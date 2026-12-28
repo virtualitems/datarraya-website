@@ -1,6 +1,6 @@
 # Datarraya
 
-> Datarraya es un ERP en la nube para distribuidoras, comercios y fábricas que manejan inventario. Integra compras, ventas, inventarios y finanzas con Bachué, un asistente de inteligencia artificial.
+> Datarraya integra la información dispersa de la operación y ofrece una visión completa para la toma de decisiones.
 
 Los equipos acceden desde el navegador. Bachué consulta registros del ERP, documentos de la empresa y guías de uso según los permisos de cada persona. El equipo conserva el control de las operaciones.
 
