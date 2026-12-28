@@ -2,269 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://datarraya.com/</loc></url>
   <url><loc>https://datarraya.com/es/tours/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/account-balance/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/account-category/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/account-closing-balance/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/account/convert-to-group/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/account/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/account/merge/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/account/update-account-name-number/</loc></url>
   <url><loc>https://datarraya.com/es/tours/accounts/account/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounting-dimension-filter/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounting-dimension/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounting-dimension/disable/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounting-period/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounts-dashboard/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounts-payable-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounts-payable/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounts-receivable-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounts-receivable/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/accounts-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/advance-payment-ledger-entry/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/asset-depreciation-ledger/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/asset-depreciations-and-balances/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/balance-sheet/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-account-balance/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-account-subtype/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-account-type/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-account/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-account/create_from-customer/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-account/create_from-supplier/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-clearance-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-clearance/update-clearance-date/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-guarantee/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-reconciliation-statement/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-reconciliation-tool/reconcile/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-statement-import-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-statement-import/import/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-transaction-rule/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-transaction/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank-transaction/unreconcile-transaction/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bank/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/billed-items-to-be-received/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/accounts/bisect-accounting-statements/build-tree/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/bisect-nodes/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/budget-variance-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/budget/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/budget/revise-budget/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/calculated-discount-mismatch/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/cash-flow/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/cashier-closing/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/chart-of-accounts-importer/import/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/cheque-print-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/cheques-and-deposits-incorrectly-cleared/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/consolidated-financial-statement/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/consolidated-trial-balance/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/cost-center-allocation/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/accounts/cost-center/convert-to-group/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/cost-center/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/cost-center/update-cost-center-name-number/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/coupon-code/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/currency-exchange-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/custom-financial-statement/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/customer-ledger-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/deferred-revenue-and-expense/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/delivered-items-to-be-billed/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/dimension-wise-accounts-balance-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/dunning-type/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/dunning/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/dunning/create_from-sales-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/dunning/resolve/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/exchange-rate-revaluation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/finance-book/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/financial-ratios/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/financial-report-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/fiscal-year/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/general-and-payment-ledger-comparison/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/general-ledger/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/gl-entry/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/gross-and-net-profit-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/gross-profit/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/inactive-sales-items/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/invalid-ledger-entries/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/invoice-discounting/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/invoice-discounting/disburse-loan/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/item-tax-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/item-wise-purchase-register/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/item-wise-sales-register/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry-template/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/create_from-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/create_from-template/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/create_inter-company/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/create_opening-entry/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/create_quick-entry/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/journal-entry/reverse-journal-entry/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/ledger-health-monitor/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/ledger-health/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/ledger-merge/start-merge/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/loyalty-point-entry/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/loyalty-program/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/mode-of-payment/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/monthly-distribution/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/opening-invoice-creation-tool/create-invoices/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/party-link/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_from-customer/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_from-payment-request/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_from-purchase-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_from-purchase-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_from-sales-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_from-sales-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_internal-transfer/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_pay/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-entry/create_receive/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-gateway-account/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-ledger-entry/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-ledger/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-order/create-journal-entries/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-order/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-period-based-on-invoice-date/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-reconciliation/reconcile/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-request/create_from-purchase-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-request/create_from-purchase-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-request/create_from-sales-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-request/create_from-sales-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-request/resend-payment-email/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-term/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payment-terms-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/payments-dashboard/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pegged-currencies/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/period-closing-voucher/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-closing-entry/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-invoice-merge-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-invoice/create_return/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-invoice/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-opening-entry/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-profile/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-register/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pos-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pricing-rule/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pricing-rule/create_from-customer/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/pricing-rule/create_from-supplier/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/process-deferred-accounting/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/process-payment-reconciliation-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/process-payment-reconciliation/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/accounts/process-period-closing-voucher/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/process-statement-of-accounts/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/process-statement-of-accounts/send-emails/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/process-subscription/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/profit-and-loss-statement/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/profitability-analysis/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/promotional-scheme/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice-trends/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/block-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create-payment/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create-purchase-receipt/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create_from-purchase-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create_from-purchase-receipt/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create_from-sales-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create_from-supplier/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create_paid/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/create_return-debit-note/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-invoice/unblock-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-register/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/purchase-taxes-and-charges-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/received-items-to-be-billed/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/repost-accounting-ledger/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/repost-payment-ledger/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice-trends/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create-delivery-note/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create-payment/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_debit-note/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_from-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_from-delivery-note/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_from-quotation/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_from-sales-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_from-timesheet/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_paid/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-invoice/create_return-credit-note/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-partners-commission/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-payment-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-register/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/sales-taxes-and-charges-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/share-balance/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/share-ledger/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/share-transfer/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/share-type/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/shareholder/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/shipping-rule/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/subscription-plan/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/subscription-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/subscription/cancel-subscription/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/subscription/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/subscription/fetch-subscription-updates/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/subscription/restart-subscription/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/supplier-ledger-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/tax-category/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/tax-rule/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/tax-withholding-category/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/tax-withholding-details/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/tax-withholding-group/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/tds-computation-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/trial-balance-for-party/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/trial-balance-simple/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/trial-balance/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/unreconcile-payment/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/accounts/voucher-wise-balance/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-activity-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-capitalization/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-capitalization/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/assets/asset-capitalization/create_from-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-category/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-dashboard/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-depreciation-schedule/make-depreciation-entry/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-depreciation-schedule/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-maintenance-log/update_maintenance-status/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-maintenance-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-maintenance-team/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-maintenance/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-maintenance/create_from-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-movement/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-movement/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-movement/create_from-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-movement/create_issue/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-movement/create_receipt/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-movement/create_transfer-and-issue/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-repair/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-repair/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-repair/create_capitalize-repair-cost/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-repair/create_from-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-shift-allocation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-shift-factor/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-value-adjustment/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-value-adjustment/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset-value-adjustment/create_from-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/create_composite-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/create_existing-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/create_from-purchase-receipt/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/restore-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/scrap-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/split-asset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/asset/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/fixed-asset-register/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/assets/location/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/assignment-rule/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/auto-repeat/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/automation-event-subscription/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/automation-flow/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/automation-flow/test-run/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/automation-run/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/automation-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/automation-trigger-queue/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/automation/milestone-tracker/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/milestone/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/automation/reminder/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/bulk-transaction/bulk-transaction-log-detail/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/bulk-transaction/bulk-transaction-log/retry-failed-transactions/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/bulk-transaction/bulk-transaction-log/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/buying-dashboard/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/buying-settings/configure/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/item-wise-purchase-history/view/</loc></url>
@@ -289,12 +34,6 @@
   <url><loc>https://datarraya.com/es/tours/buying/purchase-order/resume/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/purchase-order/update_items/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/purchase-order/update_rate-as-per-last-purchase/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/buying/request-for-quotation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/buying/request-for-quotation/create_from-material-request/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/buying/request-for-quotation/create_from-opportunity/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/buying/request-for-quotation/create_from-supplier/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/buying/request-for-quotation/link-to-material-requests/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/buying/request-for-quotation/send-emails-to-suppliers/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/requested-items-to-order-and-receive/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/subcontract-order-summary/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/subcontracted-item-to-be-received/view/</loc></url>
@@ -319,108 +58,11 @@
   <url><loc>https://datarraya.com/es/tours/buying/supplier/update_accounts/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/supplier/update_block-supplier/</loc></url>
   <url><loc>https://datarraya.com/es/tours/buying/supplier/update_portal-users/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/communication/communication-medium/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/contacts/address-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/contacts/address/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/contacts/addresses-and-contacts/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/contacts/contact/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/contacts/contact/download-vcard/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/contacts/gender/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/contacts/salutation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/access-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/activity-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/api-request-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/audit-trail/compare/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/comment/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/communication/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/communication/mark-as-read/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/communication/relink/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/custom-docperm/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/custom-role/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/core/data-export/export/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/data-import-log/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/core/data-import/import/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/database-storage-usage-by-tables/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/deleted-document/restore/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/docshare/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/doctype-settings-map/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/doctype/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/document-naming-rule/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/document-naming-settings/update_amendment-naming/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/document-naming-settings/update_naming-series/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/document-naming-settings/update_series-counter/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/document-share-key/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/document-share-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/domain-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/domain/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/duckdb-sync/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/error-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/file/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/file/import-zip/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/file/unzip/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/installed-applications/update-hooks-resolution-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/language/update_formats/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/log-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/module-def/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/module-profile/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/navbar-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/package-import/import/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/package-release/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/package/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/page/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/patch-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/permission-inspector/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/permission-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/permission-manager/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/permission-type/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/permitted-documents-for-user/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/prepared-report-analytics/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/prepared-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/recorder/start/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/report/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/report/create_from-query-report/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/role-permission-for-page-and-report/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/role-profile/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/role/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/role/replicate-role/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/role/update_permissions/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/role/update_users/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/rq-job/force-stop-job/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/rq-job/remove-failed-jobs/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/rq-job/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/rq-worker/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/scheduled-job-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/scheduled-job-type/execute/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/scheduled-job-type/skip-next-execution/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/scheduler-event/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/security-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/server-script/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/session-default-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/sms-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/sms-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/submission-queue/unlock-reference-document/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/success-action/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/system-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/translation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user-doctype-permissions/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user-group/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user-invitation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user-permission/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/core/user-permission/delete/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user-type/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/create_from-contact/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/generate-keys/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/impersonate/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/update_change-password/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/update_enabled/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/update_my-settings/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/user/update_roles/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/version/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/core/view-log/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/appointment-booking-settings/configure/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/appointment/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/campaign-efficiency/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/campaign/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/competitor/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/contract-template/create/</loc></url>
@@ -429,16 +71,11 @@
   <url><loc>https://datarraya.com/es/tours/crm/crm-dashboard/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/crm-settings/configure/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/email-campaign/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/first-response-time-for-opportunity/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/lead-conversion-time/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/lead-details/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/lead-owner-efficiency/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/lead/add-to-prospect/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/lead/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/lost-opportunity/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/market-segment/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/opportunity-lost-reason/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/opportunity-summary-by-sales-stage/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/opportunity-type/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/opportunity/close/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/opportunity/create/</loc></url>
@@ -449,137 +86,11 @@
   <url><loc>https://datarraya.com/es/tours/crm/opportunity/set-as-lost/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/prospect/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/prospect/create_from-lead/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/prospects-engaged-but-not-converted/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/crm/sales-pipeline-analytics/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/crm/sales-stage/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/audit-system-hooks/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/client-script/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/custom-field/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/custom-field/rename-fieldname/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/customize-form/reset-all-customizations/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/customize-form/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/doctype-layout/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/custom/property-setter/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/backups/download/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/backups/update_number-of-backups/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/bulk-update/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/calendar-view/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/component-explorer/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/console-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/custom-html-block/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/custom-sidebar/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/custom-workspace/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dashboard-chart-source/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dashboard-chart/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dashboard-chart/create_from-query-report/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dashboard-settings/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dashboard-view/update_customize-dashboard/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dashboard-view/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dashboard/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop-icon/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop-layout/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop/edit-sidebar/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop/logout/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop/manage-dock/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop/search/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/desktop/view_notifications/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/dock/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/event/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form-tour/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form/amend/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form/cancel/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form/delete/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form/discard/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form/duplicate/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form/rename/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/form/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/desk/global-search-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/kanban-board/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/list-filter/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/list-view-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/list/configure_settings/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/list/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/module-onboarding/reset/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/note/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/notification-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/notification-settings/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/notification-type/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/number-card/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/number-card/create_from-query-report/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/onboarding-step/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/query-report/export/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/query-report/print/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/query-report/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/desk/report-view/export/</loc></url>
   <url><loc>https://datarraya.com/es/tours/desk/report-view/print/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/report-view/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/route-history/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/setup-wizard/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/sidebar-item-group/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/sidebar/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/system-console/execute/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/system-health-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/tag-link/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/tag/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/todo-report/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/todo/close/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/todo/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/workspace-restore/restore/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/workspace-sidebar/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/workspace/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/workspace/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/desk/workspace/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/edi/code-list/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/edi/code-list/import/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/edi/common-code/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/auto-email-report/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/auto-email-report/create_from-query-report/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/document-follow/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-account/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-account/create_from-user/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-account/pull-emails/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-domain/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-flag-queue/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-group-member/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-group-member/update_unsubscribed/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-group/add-subscribers/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-group/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/email/email-group/import/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-queue/retry-sending/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-queue/suspend-sending/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-queue/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-rule/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/email-unsubscribe/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/notification/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/email/unhandled-email/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/erpnext-integrations/plaid-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/erpnext-integrations/plaid-settings/link-bank-account/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/erpnext-integrations/plaid-settings/sync-now/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/geo/country/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/geo/currency/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/geo/currency/update_enabled/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/connected-app/connect/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/connected-app/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/geolocation-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/google-calendar/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/google-contacts/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/google-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/integration-request/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/ldap-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/oauth-authorization-code/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/oauth-bearer-token/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/oauth-client/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/oauth-provider-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/oauth-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/push-notification-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/slack-webhook-url/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/social-login-key/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/token-cache/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/webhook-request-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/integrations/webhook/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/maintenance/maintenance-schedule/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/maintenance/maintenance-schedule/create_from-sales-invoice/</loc></url>
   <url><loc>https://datarraya.com/es/tours/maintenance/maintenance-schedule/create_from-sales-order/</loc></url>
@@ -665,46 +176,6 @@
   <url><loc>https://datarraya.com/es/tours/manufacturing/workstation-operating-component/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/manufacturing/workstation-type/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/manufacturing/workstation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/addresses/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/addresses/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/book_appointment/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/contact/send/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/edit-profile/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/invoices/pay/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/invoices/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/issues/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/issues/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/login/send-link/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/login/send-login-link/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/login/sign-in/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/material-requests/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/me/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/orders/pay/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/orders/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/project/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/purchase-invoices/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/purchase-orders/make-purchase-invoice/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/purchase-orders/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/quotations/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/request-data/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/request-for-account-deletion/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/rfq/make-quotation/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/shipments/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/supplier-quotations/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/tasks/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/third_party_apps/revoke/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/timesheets/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/portal/update-password/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/letter-head/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/network-printer-settings/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-format-field-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-format-snippet/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-format/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-format/edit-format/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-format/set-as-default/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-heading/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/printing/print-style/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/printing/print/print/</loc></url>
   <url><loc>https://datarraya.com/es/tours/projects/activity-cost/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/projects/activity-type/create/</loc></url>
@@ -722,8 +193,6 @@
   <url><loc>https://datarraya.com/es/tours/projects/project/duplicate-project-with-tasks/</loc></url>
   <url><loc>https://datarraya.com/es/tours/projects/project/set-project-status/</loc></url>
   <url><loc>https://datarraya.com/es/tours/projects/project/update-costing-and-billing/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/projects/project/update_progress-collection/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/projects/project/update_users/</loc></url>
   <url><loc>https://datarraya.com/es/tours/projects/project/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/projects/project/view_costing/</loc></url>
   <url><loc>https://datarraya.com/es/tours/projects/projects-settings/configure/</loc></url>
@@ -756,14 +225,7 @@
   <url><loc>https://datarraya.com/es/tours/quality-management/quality-review/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/quality-management/quality-review/update_reviews/</loc></url>
   <url><loc>https://datarraya.com/es/tours/quality-management/review/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/regional/electronic-invoice-register/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/regional/import-supplier-invoice/import/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/regional/irs-1099/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/regional/lower-deduction-certificate/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/regional/south-africa-vat-settings/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/regional/uae-vat-201/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/regional/uae-vat-settings/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/regional/vat-audit-report/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/selling/address-and-contacts/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/selling/available-stock-for-packing-items/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/selling/customer-acquisition-and-loyalty/view/</loc></url>
@@ -834,44 +296,6 @@
   <url><loc>https://datarraya.com/es/tours/selling/territory-target-variance-based-on-item-group/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/selling/territory-wise-sales/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/setup/authorization-control/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/authorization-rule/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/branch/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/brand/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/company/create-tax-template/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/company/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/company/create_inventory-accounts/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/company/update_accounts-frozen-till-date/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/company/update_default-accounts/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/company/update_enable-perpetual-inventory/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/currency-exchange/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/customer-group/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/department/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/designation/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/driver/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/email-digest/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/email-digest/send-now/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/employee-group/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/employee/create-user/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/employee/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/employee/update_relieving-date/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/global-defaults/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/holiday-list/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/incoterm/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/item-group/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/party-type/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/quotation-lost-reason/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/sales-partner/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/sales-partner/update_targets/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/sales-person/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/sales-person/update_targets/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/supplier-group/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/terms-and-conditions/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/territory/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/territory/update_targets/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/transaction-deletion-record/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/uom-conversion-factor/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/uom/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/setup/vehicle/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/available-batch-report/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/available-serial-no/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/batch-item-expiry-status/view/</loc></url>
@@ -897,7 +321,6 @@
   <url><loc>https://datarraya.com/es/tours/stock/delivery-settings/configure/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/delivery-trip/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/delivery-trip/create_from-delivery-note/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/stock/delivery-trip/notify-customers-via-email/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/fifo-queue-vs-qty-after-transaction-comparison/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/incorrect-balance-qty-after-transaction/view/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/incorrect-serial-and-batch-bundle/fix-sabb-entry/</loc></url>
@@ -1045,75 +468,5 @@
   <url><loc>https://datarraya.com/es/tours/stock/warehouse/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/warehouse/disable/</loc></url>
   <url><loc>https://datarraya.com/es/tours/stock/warehouse/update_account/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracted-items-to-be-delivered/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracted-raw-materials-to-be-received/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-bom/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-inward-order-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-inward-order/close/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-inward-order/create_from-sales-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-inward-order/re-open/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-order/close/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-order/create_from-purchase-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-order/re-open/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-order/reserve-stock/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-order/unreserve-stock/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-receipt/create_from-subcontracting-order/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/subcontracting/subcontracting-receipt/create_return/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/first-response-time-for-issues/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/issue-analytics/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/issue-priority/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/issue-summary/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/issue-type/create/</loc></url>
   <url><loc>https://datarraya.com/es/tours/support/issue/close/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/issue/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/issue/reopen/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/service-level-agreement/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/support-hour-distribution/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/support-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/warranty-claim/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/support/warranty-claim/update_resolution/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/telephony/call-log/update_summary/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/telephony/call-log/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/telephony/incoming-call-settings/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/telephony/telephony-call-type/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/telephony/voice-call-settings/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/utilities/rename-tool/rename/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/utilities/video-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/utilities/video/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/utilities/youtube-interactions/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/about-us-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/color/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/contact-us-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/discussion-reply/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/discussion-topic/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/help-article/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/help-category/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/personal-data-deletion-request/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/personal-data-deletion-request/delete-data/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/personal-data-deletion-request/put-on-hold/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/personal-data-download-request/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/portal-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/utm-campaign/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/utm-medium/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/utm-source/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/web-form-request/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/web-form/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/web-form/publish/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/web-page-view/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/web-page/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/web-template/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-analytics/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-route-meta/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-script/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-settings/configure/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-sidebar/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-slideshow/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-theme/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/website/website-theme/set-as-default-theme/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/workflow/workflow-action-master/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/workflow/workflow-action/view/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/workflow/workflow-builder/update/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/workflow/workflow-state/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/workflow/workflow-transition-tasks/create/</loc></url>
-  <url><loc>https://datarraya.com/es/tours/workflow/workflow/create/</loc></url>
 </urlset>
