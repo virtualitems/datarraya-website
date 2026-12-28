@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear pagos adelantados de varias órdenes de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/create-advance-payment'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear pagos adelantados de varias órdenes de venta a la vez en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Anticipos por registrar" clip={0}>
+            <p>Distribuciones Santa Lucía S.A.S. adelantó el pago de dos órdenes de venta. Mira cómo Marcela prepara los pagos de las dos órdenes de una sola vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos, «Ventas» es el módulo activo. Desde allí se llega a las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={2}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo está «Orden de venta (OV)». Entra ahí para ver la lista de órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Cliente»"
+            clip={3}
+            area={{ left: 46.1, top: 7.8, width: 12.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae órdenes de todos los clientes. El filtro «Cliente» permite quedarse con las del cliente que pagó por adelantado.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes del cliente"
+            clip={4}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 13.1 }}
+            placement="top"
+          >
+            <p>Escribe el cliente y elige la sugerencia. La lista queda con sus dos órdenes, en estado «Para entregar y facturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas marcadas"
+            clip={5}
+            area={{ left: 22.7, top: 19.6, width: 77.3, height: 17.2 }}
+            placement="top"
+          >
+            <p>Marca la casilla de cada orden. La cabecera cuenta «2 elementos seleccionados» y aparece el botón «Acciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Pago adelantado»"
+            clip={6}
+            area={{ left: 82.3, top: 23.3, width: 15, height: 3.9 }}
+            placement="left"
+          >
+            <p>Abre «Acciones» y elige «Pago adelantado». Si la opción no aparece, tu usuario no tiene permiso para crear entradas de pago.</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de confirmación"
+            clip={7}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 10.1 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta cuántas entradas de pago va a crear, una por cada orden marcada.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Si»"
+            clip={7}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Si» para confirmar. Con «No» no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje de la plataforma"
+            clip={8}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 24.4 }}
+            placement="bottom"
+          >
+            <p>Un mensaje avisa que se inició un trabajo en segundo plano para crear las entradas de pago y que la creación fue exitosa.</p>
+          </TourScene>
+          <TourScene heading="Pagos en borrador">
+            <p>Las entradas de pago quedan en borrador. Ábrelas una por una para corregir el importe, la cuenta y la referencia, y valídalas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Anticipos por registrar" clip={0}>
+            <p>Ferrocentro Los Álamos S.A.S. adelantó el pago de dos órdenes de venta. Mira cómo Marcela prepara desde el celular los pagos de las dos órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Ventas"
+            clip={1}
+            area={{ left: 2.8, top: 0.7, width: 16.3, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>El título de la cabecera indica el módulo activo: «Ventas». Tócalo para ver sus pantallas.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={2}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Elige «Orden de venta (OV)» en la hoja del módulo para abrir la lista de órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón de filtros"
+            clip={3}
+            area={{ left: 79.5, top: 7, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el botón de filtros para quedarte con las órdenes del cliente que pagó por adelantado.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Cliente»"
+            clip={4}
+            area={{ left: 0, top: 82.8, width: 100, height: 10.7 }}
+            placement="top"
+          >
+            <p>Agrega un filtro, elige el campo «Cliente» y el cliente. Cuando el filtro aparece en la hoja, toca «Aplicar».</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas marcadas"
+            clip={5}
+            area={{ left: 2.6, top: 11.8, width: 97.4, height: 19.9 }}
+            placement="bottom"
+          >
+            <p>La lista queda con las dos órdenes del cliente. Marca la casilla de cada una: la cabecera cuenta «2 elementos seleccionados».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Pago adelantado»"
+            clip={6}
+            area={{ left: 11.8, top: 40.4, width: 83.6, height: 3.7 }}
+            placement="top"
+          >
+            <p>Toca el botón de acciones de la cabecera y elige «Pago adelantado». Si la opción no aparece, tu usuario no tiene permiso para crear entradas de pago.</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de confirmación"
+            clip={7}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 8.6 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta cuántas entradas de pago va a crear, una por cada orden marcada.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Si»"
+            clip={7}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si» para confirmar. Con «No» no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje de la plataforma"
+            clip={8}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.3 }}
+            placement="bottom"
+          >
+            <p>Un mensaje avisa que se inició un trabajo en segundo plano para crear las entradas de pago y que la creación fue exitosa.</p>
+          </TourScene>
+          <TourScene heading="Pagos en borrador">
+            <p>Las entradas de pago quedan en borrador. Ábrelas una por una para corregir el importe, la cuenta y la referencia, y valídalas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,423 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una calificación de proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-scorecard/create'
+// Each view has its own number of clips: the phone needs more to show the window of each row.
+const DESKTOP_CLIP_COUNT = 12
+const MOBILE_CLIP_COUNT = 15
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear la calificación de un proveedor con sus criterios y ver su puntuación en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere calificar cada cierto tiempo a un proveedor que ya le ha entregado mercancía. Solo ese rol puede crear la calificación. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Configuración"
+            clip={1}
+            area={{ left: 7.1, top: 52.9, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, abre la sección «Configuración»: allí está la calificación de proveedores.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la calificación"
+            clip={2}
+            area={{ left: 7.1, top: 61.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Dentro de «Configuración», selecciona «Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista vacía"
+            clip={3}
+            area={{ left: 49.2, top: 54.5, width: 22.8, height: 4.3 }}
+            placement="top"
+          >
+            <p>La lista no trae calificaciones todavía: cada proveedor tiene como máximo una.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la calificación"
+            clip={3}
+            area={{ left: 75.8, top: 0.6, width: 22.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo, sin ventana corta, con la marca «No guardado»: la calificación todavía no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir el proveedor"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Proveedor» escribe el nombre de quien vas a calificar y elige la sugerencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={5}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El proveedor queda en el formulario. Datarraya calificará lo que recibió desde que se creó su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo de evaluación"
+            clip={5}
+            area={{ left: 61.3, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Periodo de Evaluación» define cuánto dura cada periodo: «Por Semana», «Por Mes» o «Por Año». Aquí se deja «Por Mes», el valor de partida.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la calificación"
+            clip={5}
+            area={{ left: 25, top: 17.6, width: 71.3, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>Selecciona el encabezado «Configuración de Calificación», que viene plegado.</p>
+          </TourScene>
+          <TourScene
+            heading="Función de ponderación"
+            clip={6}
+            area={{ left: 26.1, top: 29.5, width: 68.9, height: 18 }}
+            placement="bottom"
+          >
+            <p>«Función de ponderación» da más peso a los periodos recientes: el último cuenta completo y cada anterior un poco menos. Se deja como viene.</p>
+          </TourScene>
+          <TourScene
+            heading="Posiciones cargadas"
+            clip={6}
+            area={{ left: 26.1, top: 58.8, width: 68.9, height: 40.3 }}
+            placement="top"
+          >
+            <p>«Clasificación de las puntuaciones» ya trae las posiciones que existen, con su rango: Excelente, Promedio, Pobre y Very Poor (este nombre queda sin traducir). Los rangos cubren de 0 a 100 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los criterios"
+            clip={7}
+            area={{ left: 25, top: 62.3, width: 71.3, height: 8.8 }}
+            placement="top"
+          >
+            <p>Selecciona el encabezado «Configuración de los Criterios», también plegado.</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de criterios"
+            clip={8}
+            area={{ left: 26.1, top: 42.2, width: 68.9, height: 27.9 }}
+            placement="top"
+          >
+            <p>«Cargar todos los criterios» trae todos los que existen. Aquí se eligen dos a mano: haz clic en «Nombre del Criterio» de la primera fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer criterio"
+            clip={9}
+            area={{ left: 26.2, top: 56.4, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Escribe el nombre y elige el criterio. Su «Peso del Criterio» se llena solo, aquí con 60 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir otra fila"
+            clip={9}
+            area={{ left: 26.1, top: 63.5, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>Los pesos deben sumar 100 %. Selecciona «Añadir fila» y elige el segundo criterio.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo criterio"
+            clip={10}
+            area={{ left: 26.2, top: 57.7, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>La segunda fila queda con su peso, 40 %. Con el 60 % de la primera suman 100 %; si no, el formulario no se guarda.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterios completos"
+            clip={10}
+            area={{ left: 26.1, top: 43.2, width: 68.9, height: 28.1 }}
+            placement="top"
+          >
+            <p>La tabla tiene los dos criterios con pesos que suman 100 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Acciones de calificación"
+            clip={10}
+            area={{ left: 26.1, top: 78.9, width: 33.8, height: 21.1 }}
+            placement="right"
+          >
+            <p>Las cuatro casillas de «Acciones de Calificación de Proveedores» no se marcan aquí: salen de la posición que gane el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la calificación"
+            clip={10}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodos calculados"
+            clip={11}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>Al guardar, Datarraya calcula de inmediato los periodos ya transcurridos y avisa cuántos creó y qué fechas cubren. Cierra el mensaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Calificación guardada"
+            clip={12}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>El título muestra al proveedor y su posición, aquí «Excelente».</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación del proveedor"
+            clip={12}
+            area={{ left: 23.8, top: 26.9, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Puntuación del Proveedor» resume los periodos: 92,6 sobre 100, que corresponde a «Excelente».</p>
+          </TourScene>
+          <TourScene heading="Calificación lista">
+            <p>El proveedor ya está calificado. Cuando haya periodos nuevos, la calificación se actualiza sola.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere calificar cada cierto tiempo a un proveedor que ya le ha entregado mercancía. Solo ese rol puede crear la calificación. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Configuración"
+            clip={1}
+            area={{ left: 10.8, top: 93.8, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca la sección «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la calificación"
+            clip={2}
+            area={{ left: 10.8, top: 88.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Dentro de «Configuración», toca «Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista vacía"
+            clip={3}
+            area={{ left: 12.8, top: 22.1, width: 74.7, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>La lista no trae calificaciones todavía: cada proveedor tiene como máximo una.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la calificación"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo. El punto naranja junto al título indica que todavía no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir el proveedor"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Proveedor» escribe el nombre de quien vas a calificar y elige la sugerencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El proveedor queda en el formulario. Datarraya calificará lo que recibió desde que se creó su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo de evaluación"
+            clip={5}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Periodo de Evaluación» define cuánto dura cada periodo: «Por Semana», «Por Mes» o «Por Año». Se deja «Por Mes».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la calificación"
+            clip={5}
+            area={{ left: 2.3, top: 23.5, width: 95.4, height: 7.5 }}
+            placement="bottom"
+          >
+            <p>Toca el encabezado «Configuración de Calificación», que viene plegado.</p>
+          </TourScene>
+          <TourScene
+            heading="Función de ponderación"
+            clip={6}
+            area={{ left: 6.2, top: 30.3, width: 87.7, height: 32.7 }}
+            placement="bottom"
+          >
+            <p>«Función de ponderación» da más peso a los periodos recientes. Se deja como viene.</p>
+          </TourScene>
+          <TourScene
+            heading="Posiciones cargadas"
+            clip={6}
+            area={{ left: 6.2, top: 63.5, width: 87.7, height: 34.6 }}
+            placement="top"
+          >
+            <p>«Clasificación de las puntuaciones» ya trae las posiciones que existen: Excelente, Promedio, Pobre y Very Poor (sin traducir). Sus rangos cubren de 0 a 100 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los criterios"
+            clip={7}
+            area={{ left: 2.3, top: 67, width: 95.4, height: 7.5 }}
+            placement="top"
+          >
+            <p>Toca el encabezado «Configuración de los Criterios», también plegado.</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de criterios"
+            clip={8}
+            area={{ left: 6.2, top: 49.7, width: 87.7, height: 23.9 }}
+            placement="top"
+          >
+            <p>«Cargar todos los criterios» trae todos los que existen. Aquí se eligen dos a mano: toca el lápiz de la primera fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer criterio"
+            clip={9}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En la ventana de la fila, elige el «Nombre del Criterio». Su «Peso del Criterio» se llena solo, aquí con 60 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir otra fila"
+            clip={10}
+            area={{ left: 6.2, top: 67.9, width: 24.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>Los pesos deben sumar 100 %. Cierra la ventana, toca «Añadir fila» y elige el segundo criterio.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo criterio"
+            clip={11}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>La segunda fila queda con su peso, 40 %. Con el 60 % de la primera suman 100 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterios completos"
+            clip={12}
+            area={{ left: 6.2, top: 49.4, width: 87.7, height: 24.1 }}
+            placement="top"
+          >
+            <p>La tabla tiene los dos criterios. El peso de cada uno se ve en la ventana de su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Acciones de calificación"
+            clip={13}
+            area={{ left: 6.2, top: 81, width: 87.7, height: 19 }}
+            placement="top"
+          >
+            <p>Las cuatro casillas de «Acciones de Calificación de Proveedores» no se marcan aquí: salen de la posición que gane el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la calificación"
+            clip={13}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodos calculados"
+            clip={14}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 17.4 }}
+            placement="bottom"
+          >
+            <p>Al guardar, Datarraya calcula de inmediato los periodos ya transcurridos y avisa cuántos creó. Cierra el mensaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Calificación guardada"
+            clip={15}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>El título muestra al proveedor y el punto de color de su posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación del proveedor"
+            clip={15}
+            area={{ left: 6.2, top: 30.1, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Puntuación del Proveedor» resume los periodos: 92,6 sobre 100, que corresponde a «Excelente».</p>
+          </TourScene>
+          <TourScene heading="Calificación lista">
+            <p>El proveedor ya está calificado. Cuando haya periodos nuevos, la calificación se actualiza sola.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

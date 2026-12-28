@@ -1,0 +1,157 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un certificado de tasa de retención reducida'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/regional/lower-deduction-certificate/create'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya el certificado que reduce la retención de impuestos a un proveedor."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Certificado del proveedor" clip={0}>
+            <p>Envases La Arboleda presentó un certificado que le reduce la tasa de retención. Mira cómo Laura lo registra para que se aplique en sus pagos.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la pantalla"
+            clip={1}
+            area={{ left: 31.3, top: 11.7, width: 17.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar», escribe «Certificado de deducción más baja» y elige su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el certificado"
+            clip={2}
+            area={{ left: 71.5, top: 0.6, width: 27, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona «Agregar Certificado de deducción más baja» para abrir el formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Certificado y proveedor"
+            clip={3}
+            area={{ left: 26.1, top: 14, width: 68.9, height: 37.2 }}
+            placement="bottom"
+          >
+            <p>Elige la categoría y el año fiscal, escribe el número del certificado y elige el proveedor; «PAN No» se llena solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Vigencia, tasa y límite"
+            clip={4}
+            area={{ left: 26.1, top: 60, width: 68.9, height: 21 }}
+            placement="top"
+          >
+            <p>Escribe desde cuándo y hasta cuándo vale el certificado, la tasa reducida y el monto máximo que cubre.</p>
+          </TourScene>
+          <TourScene
+            heading="Certificado guardado"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el certificado quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Ya tiene número"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 33.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título pasa de «Nuevo/a» al número del certificado. Desde ahora la retención a ese proveedor usa esta tasa, dentro del límite y las fechas.</p>
+          </TourScene>
+          <TourScene heading="Retención reducida">
+            <p>Sin cálculos aparte: el certificado queda listo para aplicarse en las retenciones del proveedor.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Certificado del proveedor" clip={0}>
+            <p>Cartones Nogalverde presentó un certificado que le reduce la tasa de retención. Mira cómo Laura lo registra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la pantalla"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 76.9, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Certificado de deducción más baja» y toca la opción «Lista».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el certificado"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca «Agregar» para abrir el formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Certificado y proveedor"
+            clip={3}
+            area={{ left: 6.2, top: 12, width: 87.7, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Elige la categoría y el año fiscal, y anota el número del certificado. La empresa ya viene puesta.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor y PAN"
+            clip={3}
+            area={{ left: 6.2, top: 52.6, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige el proveedor: «PAN No» se llena solo con su identificación tributaria.</p>
+          </TourScene>
+          <TourScene
+            heading="Vigencia, tasa y límite"
+            clip={4}
+            area={{ left: 6.2, top: 64, width: 87.7, height: 34.7 }}
+            placement="top"
+          >
+            <p>Baja y escribe desde cuándo y hasta cuándo vale el certificado, la tasa reducida y el monto máximo que cubre.</p>
+          </TourScene>
+          <TourScene
+            heading="Certificado guardado"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el certificado quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Ya tiene número"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título pasa de «Nuevo/a» al número del certificado. Desde ahora la retención a ese proveedor usa esta tasa, dentro del límite y las fechas.</p>
+          </TourScene>
+          <TourScene heading="Retención reducida">
+            <p>Sin cálculos aparte: el certificado queda listo para aplicarse en las retenciones del proveedor.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

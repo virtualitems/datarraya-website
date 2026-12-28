@@ -1,0 +1,198 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el tablero de Ventas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/selling-dashboard/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las cifras y los gráficos del tablero de Ventas."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Un vistazo a las ventas" clip={0}>
+            <p>Diana quiere saber cómo van las ventas sin abrir informe por informe. Mira cómo las consulta en el tablero de Ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Ventas». Su barra lateral muestra las pantallas del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 7.1, top: 11.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral selecciona «Tablero». Es una vista de solo lectura: mirarla no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventas anuales"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.1, height: 12.5 }}
+            placement="bottom"
+          >
+            <p>«Ventas anuales» suma las órdenes de venta validadas del año en curso. La cifra sale abreviada: la «B» indica miles de millones.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedidos por enviar y facturar"
+            clip={2}
+            area={{ left: 48, top: 8.1, width: 50.5, height: 12.5 }}
+            placement="bottom"
+          >
+            <p>«Órdenes de Ventas para Enviar» y «Órdenes de Ventas a Facturar» cuentan las órdenes validadas que aún esperan entrega o factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes activos"
+            clip={2}
+            area={{ left: 22.7, top: 21, width: 25.1, height: 12.5 }}
+            placement="right"
+          >
+            <p>«Clientes activos» cuenta los clientes que no están deshabilitados.</p>
+          </TourScene>
+          <TourScene
+            heading="Tendencias de órdenes de ventas"
+            clip={3}
+            area={{ left: 22.7, top: 4.7, width: 75.9, height: 43.2 }}
+            placement="bottom"
+          >
+            <p>El gráfico «Tendencias de ordenes de ventas» muestra el importe de las órdenes mes a mes, de enero a diciembre.</p>
+          </TourScene>
+          <TourScene
+            heading="Principales clientes"
+            clip={4}
+            area={{ left: 22.7, top: 34, width: 37.8, height: 51.5 }}
+            placement="top"
+          >
+            <p>«Principales clientes» compara en barras a los clientes con mayor importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Análisis de órdenes de venta"
+            clip={4}
+            area={{ left: 60.7, top: 34, width: 37.8, height: 51.5 }}
+            placement="top"
+          >
+            <p>«Análisis de órdenes de venta» reparte en una dona el importe por facturar y el ya facturado.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventas por artículo"
+            clip={5}
+            area={{ left: 22.7, top: 52, width: 75.9, height: 43.2 }}
+            placement="top"
+          >
+            <p>«Item-wise Annual Sales» muestra el importe vendido por artículo, de mayor a menor. Su nombre aparece en inglés.</p>
+          </TourScene>
+          <TourScene heading="Ventas a la vista">
+            <p>Ya sabes dónde mirar cada cifra y cada gráfico del tablero. Vuelve cuando quieras: consultarlo no modifica nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Un vistazo a las ventas" clip={0}>
+            <p>Diana quiere saber desde el celular cómo van las ventas. Mira cómo las consulta en el tablero de Ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 41.4, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y, en la hoja que se abre, elige «Ventas». La hoja muestra las pantallas del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 10.8, top: 59, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Tablero». Es una vista de solo lectura: mirarla no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventas anuales"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>«Ventas anuales» suma las órdenes de venta validadas del año en curso. La cifra sale abreviada: la «B» indica miles de millones.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedidos por enviar y facturar"
+            clip={2}
+            area={{ left: 2.3, top: 17.9, width: 95.4, height: 21.6 }}
+            placement="bottom"
+          >
+            <p>«Órdenes de Ventas para Enviar» y «Órdenes de Ventas a Facturar» cuentan las órdenes validadas que aún esperan entrega o factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes activos"
+            clip={2}
+            area={{ left: 2.3, top: 39.9, width: 95.4, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>«Clientes activos» cuenta los clientes que no están deshabilitados.</p>
+          </TourScene>
+          <TourScene
+            heading="Tendencias de órdenes de ventas"
+            clip={3}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 36.8 }}
+            placement="bottom"
+          >
+            <p>El gráfico «Tendencias de ordenes de ventas» muestra el importe de las órdenes mes a mes, de enero a diciembre.</p>
+          </TourScene>
+          <TourScene
+            heading="Principales clientes"
+            clip={4}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 36.8 }}
+            placement="bottom"
+          >
+            <p>«Principales clientes» compara en barras a los clientes con mayor importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Análisis de órdenes de venta"
+            clip={5}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 44 }}
+            placement="bottom"
+          >
+            <p>«Análisis de órdenes de venta» reparte en una dona el importe por facturar y el ya facturado.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventas por artículo"
+            clip={6}
+            area={{ left: 2.3, top: 52.4, width: 95.4, height: 36.8 }}
+            placement="top"
+          >
+            <p>«Item-wise Annual Sales» muestra el importe vendido por artículo, de mayor a menor. Su nombre aparece en inglés.</p>
+          </TourScene>
+          <TourScene heading="Ventas a la vista">
+            <p>Ya sabes dónde mirar cada cifra y cada gráfico del tablero. Vuelve cuando quieras: consultarlo no modifica nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cerrar una incidencia resuelta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/support/issue/close'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cerrar una incidencia resuelta en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Incidencia abierta" clip={0}>
+            <p>Camila, del equipo de soporte, cierra una incidencia que ya quedó resuelta. Empieza en «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 30.0, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar»: se abre el cuadro de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe Incidencia"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 8.2, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Escribe Incidencia. Entre las sugerencias aparece su lista, con ese mismo nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de incidencias"
+            clip={2}
+            area={{ left: 25.5, top: 19.0, width: 12.4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir la lista se abren las incidencias. La que vas a cerrar aparece con el estado Abrir.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la incidencia"
+            clip={3}
+            area={{ left: 59.9, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Abre la incidencia. Su estado es Abrir: no está cerrada, así que se puede cerrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Detalles de la resolución"
+            clip={4}
+            area={{ left: 23.8, top: 41.8, width: 25.2, height: 58.2 }}
+            placement="right"
+          >
+            <p>Anota la solución en «Detalles de la resolución»: qué se hizo y cómo quedó resuelto.</p>
+          </TourScene>
+          <TourScene
+            heading="Cerrar la incidencia"
+            clip={5}
+            area={{ left: 59.9, top: 1.1, width: 5.6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona Cerrar. El aviso Guardado confirma que la incidencia se cerró, y el estado pasa a Cerrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Se puede reabrir"
+            clip={5}
+            area={{ left: 77.1, top: 0.6, width: 6.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En lugar de Cerrar aparece Reabrir: sirve si la incidencia vuelve a necesitar trabajo.</p>
+          </TourScene>
+          <TourScene heading="Incidencia cerrada">
+            <p>La incidencia ya no necesita trabajo. Queda cerrada en la lista, con la solución registrada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Incidencia abierta" clip={0}>
+            <p>Camila, del equipo de soporte, cierra una incidencia que ya quedó resuelta. Empieza con Buscar en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca Buscar en la barra inferior: se abre la búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe Incidencia"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 30.1, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe Incidencia. Entre los resultados aparece la lista del mismo nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de incidencias"
+            clip={2}
+            area={{ left: 11.3, top: 16.4, width: 85.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Toca la lista. La incidencia que vas a cerrar aparece entre las demás.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la incidencia"
+            clip={3}
+            area={{ left: 6.2, top: 23.3, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca la incidencia. Su estado es Abrir: no está cerrada, así que se puede cerrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Detalles de la resolución"
+            clip={4}
+            area={{ left: 6.2, top: 6.6, width: 87.4, height: 50.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Detalles de la resolución» y anota la solución: qué se hizo y cómo quedó resuelto.</p>
+          </TourScene>
+          <TourScene
+            heading="Cerrar la incidencia"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Toca ⋯ y después Cerrar. El punto verde y el aviso Guardado confirman que la incidencia quedó cerrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Se puede reabrir"
+            clip={5}
+            area={{ left: 66.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca ⋯: el menú ofrece Reabrir, que devuelve la incidencia a Abrir si vuelve a necesitar trabajo.</p>
+          </TourScene>
+          <TourScene heading="Incidencia cerrada">
+            <p>La incidencia ya no necesita trabajo. Queda cerrada en la lista, con la solución registrada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

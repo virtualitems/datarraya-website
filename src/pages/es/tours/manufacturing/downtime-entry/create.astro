@@ -1,0 +1,261 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar una parada de máquina'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/downtime-entry/create'
+const CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar una parada de máquina y ver el tiempo de inactividad calculado en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se registra" clip={0}>
+            <p>Andrés quiere dejar anotado que la prensa hidráulica estuvo parada una hora y media, con su causa y quién la operaba. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Herramientas"
+            clip={1}
+            area={{ left: 7.1, top: 48.7, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, abre la sección «Herramientas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la entrada"
+            clip={2}
+            area={{ left: 7.1, top: 57, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Entrada de tiempo de inactividad» en esa sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la entrada"
+            clip={3}
+            area={{ left: 72.6, top: 0.6, width: 26, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, pulsa «Agregar Entrada de tiempo de inactividad».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={4}
+            area={{ left: 28.3, top: 83.8, width: 16.4, height: 5.6 }}
+            placement="top"
+          >
+            <p>Se abre una ventana corta sin el campo «Observaciones». Pulsa «Editar formulario completo» para abrir el formulario entero.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 56.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario está vacío y marcado «No guardado»: todavía no se ha creado nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Máquina y operador"
+            clip={6}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>Elige la máquina en «Estación de trabajo / máquina» y el empleado en «Operador».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio y fin de la parada"
+            clip={7}
+            area={{ left: 61.3, top: 7.6, width: 33.8, height: 26.1 }}
+            placement="left"
+          >
+            <p>Escribe «Desde hora» y «Hasta hora». El fin debe ser posterior al inicio y no puede cruzarse con otra entrada de la misma máquina.</p>
+          </TourScene>
+          <TourScene
+            heading="Causa de la parada"
+            clip={8}
+            area={{ left: 26.1, top: 45.4, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Detener la razón» elige la causa de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Observaciones"
+            clip={8}
+            area={{ left: 61.3, top: 49.2, width: 33.8, height: 43.3 }}
+            placement="left"
+          >
+            <p>Escribe los detalles en «Observaciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la entrada"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar»: si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la entrada quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo calculado"
+            clip={10}
+            area={{ left: 50.4, top: 34.2, width: 25.2, height: 12.7 }}
+            placement="left"
+          >
+            <p>«Tiempo de Inactividad» se calcula solo: 90 minutos entre las dos horas.</p>
+          </TourScene>
+          <TourScene heading="Parada registrada">
+            <p>La parada queda guardada y se suma al análisis de tiempo de inactividad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se registra" clip={0}>
+            <p>Andrés quiere dejar anotado desde el celular que la prensa hidráulica estuvo parada una hora y media, con su causa y quién la operaba. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Herramientas"
+            clip={1}
+            area={{ left: 10.8, top: 88.9, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca la sección «Herramientas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la entrada"
+            clip={2}
+            area={{ left: 10.8, top: 88.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Entrada de tiempo de inactividad».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la entrada"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={4}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>Se abre una hoja corta sin el campo «Observaciones». Toca «Editar formulario completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario está vacío y el punto naranja indica «No guardado»: todavía no se ha creado nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Máquina y operador"
+            clip={6}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige la máquina en «Estación de trabajo / máquina» y el empleado en «Operador».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio y fin de la parada"
+            clip={7}
+            area={{ left: 6.2, top: 31.8, width: 87.7, height: 22.2 }}
+            placement="bottom"
+          >
+            <p>Escribe «Desde hora» y «Hasta hora». El fin debe ser posterior al inicio y no puede cruzarse con otra entrada de la misma máquina.</p>
+          </TourScene>
+          <TourScene
+            heading="Causa de la parada"
+            clip={8}
+            area={{ left: 6.2, top: 50.1, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>En «Detener la razón» elige la causa de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Observaciones"
+            clip={8}
+            area={{ left: 6.2, top: 61.7, width: 87.7, height: 37 }}
+            placement="top"
+          >
+            <p>Escribe los detalles en «Observaciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la entrada"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»: si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la entrada quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo calculado"
+            clip={10}
+            area={{ left: 6.2, top: 30, width: 87.4, height: 10.9 }}
+            placement="bottom"
+          >
+            <p>«Tiempo de Inactividad» se calcula solo: 90 minutos entre las dos horas.</p>
+          </TourScene>
+          <TourScene heading="Parada registrada">
+            <p>La parada queda guardada y se suma al análisis de tiempo de inactividad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

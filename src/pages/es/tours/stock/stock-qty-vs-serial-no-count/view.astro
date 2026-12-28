@@ -1,0 +1,158 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar el stock con los números de serie'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-qty-vs-serial-no-count/view'
+const CLIP_COUNT_DESKTOP = 3
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar en Datarraya la cantidad en stock de los artículos con serie contra sus números de serie."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Cuadra el stock?" clip={0}>
+            <p>En la Bodega Principal hay impresoras y taladros con número de serie. Mira cómo Laura comprueba que las existencias coincidan con las series registradas.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén, selecciona «Inicio» en la barra lateral. Ahí están los informes agrupados por tarjetas.</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={1}
+            area={{ left: 49.9, top: 41.8, width: 19.6, height: 3.9 }}
+            placement="top"
+          >
+            <p>En la tarjeta «Informes de auditoría», selecciona «Cantidad de stock vs serie sin recuento».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y almacén"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida y pide un almacén. «Mostrar artículos desactivados» es opcional: márcalo si quieres incluirlos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Escribe «Bodega Principal» y elige «Bodega Principal - DFS». El informe se calcula al elegirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Un artículo por fila"
+            clip={3}
+            area={{ left: 22.7, top: 26.7, width: 70.3, height: 11.1 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo con número de serie: la impresora térmica y el taladro percutor.</p>
+          </TourScene>
+          <TourScene
+            heading="Series contra stock"
+            clip={3}
+            area={{ left: 56.6, top: 17, width: 36.3, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>«Serie sin recuento» cuenta los números de serie activos, «Cant. de existencias» es el stock y «Diferencia» los contrasta. En la impresora son 3 y 3: cuadra.</p>
+          </TourScene>
+          <TourScene heading="Revisión terminada">
+            <p>Una diferencia distinta de cero señalaría un artículo por revisar. Consultar el informe no corrige nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Cuadra el stock?" clip={0}>
+            <p>En la Bodega Principal hay impresoras y taladros con número de serie. Mira cómo Laura comprueba desde el celular que las existencias coincidan con las series registradas.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y, en la hoja, elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 64.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Informes de auditoría», toca «Cantidad de stock vs serie sin recuento».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y almacén"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.9 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía elegida y pide un almacén. «Mostrar artículos desactivados» es opcional.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Bodega Principal» y elige «Bodega Principal - DFS». El informe se calcula al elegirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Un artículo por fila"
+            clip={4}
+            area={{ left: 2.3, top: 32.4, width: 97.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo con número de serie: la impresora térmica y el taladro percutor.</p>
+          </TourScene>
+          <TourScene
+            heading="Series y stock"
+            clip={5}
+            area={{ left: 0, top: 24.1, width: 100, height: 17.8 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Serie sin recuento» cuenta los números de serie activos y «Cant. de existencias» es el stock. En la impresora son 3 y 3.</p>
+          </TourScene>
+          <TourScene
+            heading="La diferencia"
+            clip={6}
+            area={{ left: 0, top: 24.1, width: 99.7, height: 17.8 }}
+            placement="bottom"
+          >
+            <p>Sigue deslizando hasta «Diferencia»: 0 significa que el stock y las series cuadran.</p>
+          </TourScene>
+          <TourScene heading="Revisión terminada">
+            <p>Una diferencia distinta de cero señalaría un artículo por revisar. Consultar el informe no corrige nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

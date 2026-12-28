@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una tarea de un proyecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/task/create'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una tarea de un proyecto en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una tarea nueva" clip={0}>
+            <p>El equipo de Valeria arranca la capacitación comercial y ella debe registrar una tarea dentro del proyecto. Mira cómo la crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la tarea"
+            clip={1}
+            area={{ left: 86.9, top: 0.7, width: 11.5, height: 5.1 }}
+            placement="bottom"
+          >
+            <p>En la lista de tareas selecciona «Agregar Tarea». Se abre la ventana corta «Nuevo/a: Tarea» con los campos básicos.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={1}
+            area={{ left: 28.3, top: 93.2, width: 16.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Editar formulario completo» para ver todos los campos de la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Asunto y proyecto"
+            clip={2}
+            area={{ left: 26.1, top: 14.9, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>Escribe el asunto y elige el proyecto al que pertenece la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Prioridad y tarea padre"
+            clip={2}
+            area={{ left: 61.3, top: 24.7, width: 33.8, height: 29 }}
+            placement="left"
+          >
+            <p>Define la prioridad. Para una subtarea, elige la tarea padre, que debe ser un grupo del mismo proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y horas"
+            clip={3}
+            area={{ left: 26.1, top: 39.3, width: 68.9, height: 22.6 }}
+            placement="top"
+          >
+            <p>En «Línea de tiempo» anota las fechas previstas de inicio y de finalización y el tiempo previsto en horas.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={4}
+            area={{ left: 26.1, top: 49.1, width: 68.9, height: 50.9 }}
+            placement="top"
+          >
+            <p>Describe el trabajo en «Descripción de la tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea guardada"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la tarea quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Número y estado"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 31.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La tarea tiene su propio número y nace en estado «Abrir», que es lo esperado.</p>
+          </TourScene>
+          <TourScene heading="Tarea registrada">
+            <p>La tarea ya forma parte del proyecto y su equipo puede empezar a trabajar en ella.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una tarea nueva" clip={0}>
+            <p>El equipo de Valeria arranca la capacitación comercial y ella debe registrar una tarea dentro del proyecto. Mira cómo la crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la tarea"
+            clip={1}
+            area={{ left: 71.1, top: 0.8, width: 25.7, height: 4.1 }}
+            placement="bottom"
+          >
+            <p>En la lista de tareas toca «Agregar». Se abre la hoja corta «Nuevo/a: Tarea» con los campos básicos.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={1}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Editar formulario completo» para ver todos los campos de la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Asunto y proyecto"
+            clip={2}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el asunto y elige el proyecto al que pertenece la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Prioridad y tarea padre"
+            clip={2}
+            area={{ left: 6.2, top: 67.2, width: 87.7, height: 24.8 }}
+            placement="top"
+          >
+            <p>Define la prioridad. Para una subtarea, elige la tarea padre, que debe ser un grupo del mismo proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y horas"
+            clip={3}
+            area={{ left: 6.2, top: 26.5, width: 87.7, height: 30.6 }}
+            placement="bottom"
+          >
+            <p>En «Línea de tiempo» anota las fechas previstas de inicio y de finalización y el tiempo previsto en horas.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={4}
+            area={{ left: 6.2, top: 48.2, width: 87.7, height: 50.5 }}
+            placement="top"
+          >
+            <p>Describe el trabajo en «Descripción de la tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea guardada"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la tarea quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Número y estado"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto naranja indica el estado «Abrir», lo esperado en una tarea nueva, que ya tiene su propio número.</p>
+          </TourScene>
+          <TourScene heading="Tarea registrada">
+            <p>La tarea ya forma parte del proyecto y su equipo puede empezar a trabajar en ella.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

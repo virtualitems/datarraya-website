@@ -1,0 +1,174 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Asignar una tarea a una persona'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/task/assign'
+const DESKTOP_CLIPS = 5
+const MOBILE_CLIPS = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo asignar una tarea a una persona en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Una tarea sin responsable" clip={0}>
+            <p>Sofía tiene abierta la tarea «Preparar informe de avance mensual» y quiere que Julián Ortega se encargue. Mira cómo se la asigna.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la tarea"
+            clip={1}
+            area={{ left: 77.1, top: 17.6, width: 22.6, height: 7.6 }}
+            placement="left"
+          >
+            <p>Selecciona la tarea en la lista. En el panel lateral aparece «Asignar», todavía sin nadie.</p>
+          </TourScene>
+          <TourScene
+            heading="Selecciona «Asignar»"
+            clip={2}
+            area={{ left: 77.1, top: 17.6, width: 22.6, height: 7.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Asignar» en el panel lateral. Se abre la ventana «Agregar a Tareas», que pregunta a quién asignar la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige a la persona"
+            clip={3}
+            area={{ left: 28.3, top: 19.1, width: 43.4, height: 16.9 }}
+            placement="bottom"
+          >
+            <p>En «Asignar a» escribe el nombre y elige a Julián Ortega. Puedes elegir a más de una persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha y prioridad"
+            clip={4}
+            area={{ left: 28.3, top: 29.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Completado por» escribe la fecha límite y en «Prioridad» elige «Alto». Son opcionales.</p>
+          </TourScene>
+          <TourScene
+            heading="Comentario"
+            clip={4}
+            area={{ left: 28.3, top: 45.3, width: 43.4, height: 54.7 }}
+            placement="left"
+          >
+            <p>El «Comentario» llega con la tarea a la persona asignada; aquí le pide reunir las cifras del cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la ventana"
+            clip={4}
+            area={{ left: 65.2, top: 93.2, width: 6.5, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Agregar». Si cierras la ventana sin hacerlo, no se asigna nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea asignada"
+            clip={5}
+            area={{ left: 77.1, top: 17.6, width: 22.6, height: 12.6 }}
+            placement="left"
+          >
+            <p>El panel lateral muestra a la persona asignada (julian.ortega@example.com) bajo «Asignar». Para retirar la asignación, quítalo desde ese mismo panel.</p>
+          </TourScene>
+          <TourScene heading="Responsable asignado">
+            <p>Julián ya tiene la tarea en su lista de pendientes, con su fecha límite, su prioridad y el comentario de Sofía.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Una tarea sin responsable" clip={0}>
+            <p>Sofía tiene abierta la tarea «Coordinar entrega de materiales» y quiere que Julián Ortega se encargue. Mira cómo se la asigna desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la tarea"
+            clip={1}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca la tarea en la lista. El panel lateral está bajo el menú «⋯» de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el panel lateral"
+            clip={2}
+            area={{ left: 0, top: 9.2, width: 72.6, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Alternar Barra Lateral». El panel muestra «Asignar», todavía sin nadie.</p>
+          </TourScene>
+          <TourScene
+            heading="Toca «Asignar»"
+            clip={3}
+            area={{ left: 4.6, top: 1.2, width: 37.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca «Asignar». Se abre la ventana «Agregar a Tareas», que pregunta a quién asignar la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige a la persona"
+            clip={4}
+            area={{ left: 4.6, top: 14.2, width: 90.8, height: 14.5 }}
+            placement="bottom"
+          >
+            <p>En «Asignar a» escribe el nombre y elige a Julián Ortega. Puedes elegir a más de una persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha y prioridad"
+            clip={5}
+            area={{ left: 4.6, top: 28.4, width: 90.8, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En «Completado por» escribe la fecha límite y en «Prioridad» elige «Alto». Son opcionales.</p>
+          </TourScene>
+          <TourScene
+            heading="Comentario"
+            clip={5}
+            area={{ left: 4.6, top: 50.3, width: 90.8, height: 49.7 }}
+            placement="top"
+          >
+            <p>El «Comentario» llega con la tarea a la persona asignada; aquí le pide reunir las cifras del cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la ventana"
+            clip={5}
+            area={{ left: 74.1, top: 94.2, width: 21.3, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Agregar». Si cierras la ventana sin hacerlo, no se asigna nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea asignada"
+            clip={6}
+            area={{ left: 0, top: 9.2, width: 72.6, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Al abrir de nuevo el panel lateral, «Asignar» muestra a Julián Ortega. Para retirar la asignación, quítalo desde ese mismo panel.</p>
+          </TourScene>
+          <TourScene heading="Responsable asignado">
+            <p>Julián ya tiene la tarea en su lista de pendientes, con su fecha límite, su prioridad y el comentario de Sofía.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

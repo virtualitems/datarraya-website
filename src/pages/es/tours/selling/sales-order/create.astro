@@ -1,0 +1,277 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar el pedido de un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/create'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya una orden de venta con el pedido de un cliente."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó un pedido" clip={0}>
+            <p>Consultores Alto Guayacán envió su orden de compra OC-2384 por 40 resmas de papel. Mira cómo Valentina la registra como orden de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la orden"
+            clip={1}
+            area={{ left: 76.6, top: 0.6, width: 21.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Ventas, abre «Orden de venta (OV)» y selecciona «Agregar Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y fecha de entrega"
+            clip={2}
+            area={{ left: 26.1, top: 14.9, width: 45.5, height: 29 }}
+            placement="right"
+          >
+            <p>Elige el cliente y anota la fecha de entrega. El tipo «Ventas» y la fecha de hoy ya vienen puestos.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega y producto"
+            clip={3}
+            area={{ left: 26.1, top: 25.6, width: 68.9, height: 27.6 }}
+            placement="bottom"
+          >
+            <p>Indica de qué bodega sale la mercancía, escoge el producto y escribe la cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio e importe"
+            clip={3}
+            area={{ left: 69.3, top: 45.4, width: 23.3, height: 7.6 }}
+            placement="top"
+          >
+            <p>Aparecen solos: el precio sale de la lista de venta y el importe se calcula con la cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={4}
+            area={{ left: 26.1, top: 22.8, width: 68.9, height: 27.8 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla «IVA 19 %». La tabla calcula el impuesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Total de la orden"
+            clip={4}
+            area={{ left: 26.1, top: 75.6, width: 33.8, height: 9.3 }}
+            placement="top"
+          >
+            <p>Comprueba el total con IVA: $ 1.185.240.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo de pago"
+            clip={5}
+            area={{ left: 26.1, top: 21.1, width: 68.9, height: 26 }}
+            placement="bottom"
+          >
+            <p>En «Términos», elige la plantilla de pago. La fecha límite y el importe se llenan solos.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de venta"
+            clip={5}
+            area={{ left: 26.1, top: 60.6, width: 68.9, height: 39.4 }}
+            placement="top"
+          >
+            <p>Elige también las condiciones que acepta el cliente. Su texto aparece debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de compra del cliente"
+            clip={6}
+            area={{ left: 26.1, top: 48.5, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Más información → Información Adicional», anota el número OC-2384 que envió el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que la orden quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Todavía en borrador"
+            clip={7}
+            area={{ left: 57, top: 1.3, width: 5.9, height: 4.2 }}
+            placement="bottom"
+          >
+            <p>«Borrador» en rojo es lo esperado: falta validarla para comprometer el inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={8}
+            area={{ left: 66.7, top: 73.3, width: 32.2, height: 25.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. Los avisos te dicen que todo salió bien.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista para entregar y facturar"
+            clip={8}
+            area={{ left: 40.5, top: 1.3, width: 12.4, height: 4.2 }}
+            placement="bottom"
+          >
+            <p>El estado «Para entregar y facturar» es el esperado: siguen la entrega y la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario comprometido"
+            clip={9}
+            area={{ left: 58.9, top: 14, width: 8.8, height: 16 }}
+            placement="bottom"
+          >
+            <p>Abre la fila, entra al producto y elige «Vista → Cantidad de inventario proyectado»: hay 40 unidades en «Cant. Reservada».</p>
+          </TourScene>
+          <TourScene heading="Pedido registrado">
+            <p>El inventario quedó comprometido y la orden está lista para entregar y facturar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó un pedido" clip={0}>
+            <p>Consultores Alto Guayacán envió su orden de compra OC-2384 por 40 resmas de papel. Mira cómo Valentina la registra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la orden"
+            clip={1}
+            area={{ left: 63, top: 0.5, width: 34.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Orden de venta (OV)» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y fecha de entrega"
+            clip={2}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Elige el cliente y anota la fecha de entrega. El tipo «Ventas» y la fecha de hoy ya vienen puestos.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega y producto"
+            clip={3}
+            area={{ left: 6.2, top: 26.5, width: 87.7, height: 23.6 }}
+            placement="bottom"
+          >
+            <p>Elige la bodega de salida y el producto. Desliza la fila para escribir la cantidad y ver el precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio e importe"
+            clip={3}
+            area={{ left: 6.2, top: 64.5, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>El precio sale de la lista de venta y el total se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={4}
+            area={{ left: 5.1, top: 17.5, width: 89.7, height: 38 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla «IVA 19 %». El impuesto se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Total de la orden"
+            clip={4}
+            area={{ left: 6.2, top: 63.1, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Comprueba el total con IVA: $ 614.040.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo de pago"
+            clip={5}
+            area={{ left: 6.2, top: 18.1, width: 87.7, height: 22.2 }}
+            placement="bottom"
+          >
+            <p>En «Términos», elige la plantilla de pago. El calendario de pago se llena solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de venta"
+            clip={5}
+            area={{ left: 6.2, top: 51.8, width: 87.7, height: 48.2 }}
+            placement="top"
+          >
+            <p>Elige también las condiciones que acepta el cliente. Su texto aparece debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de compra del cliente"
+            clip={6}
+            area={{ left: 6.2, top: 41.6, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Más información → Información Adicional», anota el número OC-2384 que envió el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que la orden quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Todavía en borrador"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo significa «Borrador». Es lo esperado: falta validar la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={8}
+            area={{ left: 0.5, top: 77.3, width: 99, height: 22 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. Los avisos te dicen que todo salió bien.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista para entregar y facturar"
+            clip={8}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Para entregar y facturar». Es lo esperado: siguen la entrega y la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario comprometido"
+            clip={9}
+            area={{ left: 21.5, top: 40.4, width: 29, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Abre la fila, entra al producto y toca «⋯ → Vista → Cantidad de inventario proyectado»: hay 40 en «Cant. Reservada».</p>
+          </TourScene>
+          <TourScene heading="Pedido registrado">
+            <p>El inventario quedó comprometido y la orden está lista para entregar y facturar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

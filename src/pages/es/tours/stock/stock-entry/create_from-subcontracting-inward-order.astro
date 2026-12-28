@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Recibir el material que aporta un cliente para su pedido'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry/create_from-subcontracting-inward-order'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo recibir en Datarraya el material que un cliente entrega para fabricar su pedido."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó el material del cliente" clip={0}>
+            <p>Comercial Monteverde entregó láminas de cartón y etiquetas para que le fabriquemos sus cajas plegables. Mira cómo Camila registra ese material.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la orden"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 19.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Con la búsqueda escribe «Orden de subcontratación entrante» y selecciona su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 42.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Abre la orden del pedido. Su estado «Abrir» indica que aún falta recibir material.</p>
+          </TourScene>
+          <TourScene
+            heading="Material del cliente"
+            clip={3}
+            area={{ left: 74.3, top: 0.6, width: 12.4, height: 10 }}
+            placement="bottom"
+          >
+            <p>Despliega «Receive» y selecciona «Material del cliente». Datarraya prepara una entrada de inventario con lo que falta por recibir.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los materiales"
+            clip={4}
+            area={{ left: 26.1, top: 42.9, width: 68.9, height: 28.1 }}
+            placement="top"
+          >
+            <p>La entrada «Recibir del cliente» ya trae cada material, su cantidad y la bodega del cliente. Ajusta las cantidades a lo que llegó.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que la entrada quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 49, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» es lo esperado: mientras no la valides, el material no se recibe.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada validada"
+            clip={6}
+            area={{ left: 70.7, top: 91.4, width: 28.2, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso «Validado» te dice que el material ya fue recibido.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={6}
+            area={{ left: 49, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambió de «Borrador» a «Validado»: la entrada ya no se modifica.</p>
+          </TourScene>
+          <TourScene
+            heading="Material en la bodega del cliente"
+            clip={6}
+            area={{ left: 23.9, top: 36.6, width: 51.7, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>Cada material entró a la bodega del cliente, listo para usarse en su pedido.</p>
+          </TourScene>
+          <TourScene heading="Material recibido">
+            <p>El material del cliente quedó registrado y la orden sabe cuánto ha recibido.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó el material del cliente" clip={0}>
+            <p>Comercial Monteverde entregó láminas de cartón y etiquetas para que le fabriquemos sus cajas plegables. Mira cómo Camila registra ese material desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la orden"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 72.5, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En «Buscar» escribe «Orden de subcontratación entrante» y toca su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca la orden del pedido. El punto naranja indica que está abierta y aún falta recibir material.</p>
+          </TourScene>
+          <TourScene
+            heading="Material del cliente"
+            clip={3}
+            area={{ left: 59, top: 0.5, width: 36.9, height: 12.8 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», abre «Receive» y elige «Material del cliente». Datarraya prepara la entrada de inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los materiales"
+            clip={4}
+            area={{ left: 6.2, top: 42.8, width: 87.7, height: 24.1 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: cada material trae su cantidad. Ajústalas a lo que llegó.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que la entrada quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo es «Borrador»: mientras no la valides, el material no se recibe.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada validada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso «Validado» te dice que el material ya fue recibido.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul es «Validado»: la entrada ya no se modifica.</p>
+          </TourScene>
+          <TourScene
+            heading="Material en la bodega del cliente"
+            clip={6}
+            area={{ left: 6.2, top: 26.7, width: 87.4, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>Cada material entró a la bodega del cliente, listo para usarse en su pedido.</p>
+          </TourScene>
+          <TourScene heading="Material recibido">
+            <p>El material del cliente quedó registrado y la orden sabe cuánto ha recibido.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,245 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Configurar los valores y controles del inventario'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-settings/configure'
+const CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo configurar en Datarraya los valores predeterminados y los controles del inventario."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Reglas del inventario" clip={0}>
+            <p>Las reglas con que Datarraya maneja el stock se definen en un solo lugar. Mira cómo Laura las revisa y cambia un valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la configuración"
+            clip={1}
+            area={{ left: 6.3, top: 81.1, width: 15.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>En Almacén, abre la sección «Configuración» de la barra lateral y selecciona «Configuración de inventarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Predeterminados"
+            clip={2}
+            area={{ left: 23.8, top: 21.3, width: 51.9, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>La primera pestaña define cómo se ordenan los productos, el método de valoración y las opciones de la lista de precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Validaciones de stock"
+            clip={3}
+            area={{ left: 23.8, top: 21.3, width: 26.4, height: 45.7 }}
+            placement="right"
+          >
+            <p>Aquí se decide si se permite el stock negativo y cuánto más de lo pedido se puede entregar o recibir.</p>
+          </TourScene>
+          <TourScene
+            heading="Serie y lote"
+            clip={4}
+            area={{ left: 23.8, top: 14.9, width: 26.4, height: 22 }}
+            placement="right"
+          >
+            <p>Activa el seguimiento por número de serie y lote y elige con qué criterio se escogen.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas de stock"
+            clip={5}
+            area={{ left: 23.8, top: 14.9, width: 25.2, height: 10.8 }}
+            placement="right"
+          >
+            <p>Esta casilla habilita la reserva de existencias para pedidos concretos.</p>
+          </TourScene>
+          <TourScene
+            heading="Calidad"
+            clip={6}
+            area={{ left: 23.8, top: 22.8, width: 26.4, height: 25 }}
+            placement="right"
+          >
+            <p>Define qué ocurre cuando una inspección de calidad se rechaza o no se ha enviado.</p>
+          </TourScene>
+          <TourScene
+            heading="Planificación de stock"
+            clip={7}
+            area={{ left: 23.8, top: 21.3, width: 26.4, height: 27.6 }}
+            placement="right"
+          >
+            <p>Permite crear solicitudes de materiales automáticas cuando el stock llega al nivel de reaprovisionamiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierre de stock"
+            clip={8}
+            area={{ left: 23.8, top: 21.3, width: 26.4, height: 67.2 }}
+            placement="right"
+          >
+            <p>Limita los cambios al stock pasado: los días a congelar, la fecha hasta la que está congelado y el rol autorizado a registrar con fecha anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Numeración de documentos"
+            clip={9}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 28 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra la serie de numeración de cada tipo de transacción de inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia un valor"
+            clip={10}
+            area={{ left: 23.8, top: 21.3, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>De vuelta en «Predeterminados», cambia «Ordenar productos por» a la otra opción. El formulario queda marcado como «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={11}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, salir de la pantalla no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={11}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el ajuste ya está en uso; las reglas se aplican a los documentos que se guarden desde ahora.</p>
+          </TourScene>
+          <TourScene heading="Inventario configurado">
+            <p>Ya conoces dónde vive cada regla del stock y cómo guardar un cambio.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Reglas del inventario" clip={0}>
+            <p>Las reglas con que Datarraya maneja el stock se definen en un solo lugar. Mira cómo Laura las revisa y cambia un valor desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la configuración"
+            clip={1}
+            area={{ left: 8.2, top: 82.5, width: 89.2, height: 6.2 }}
+            placement="top"
+          >
+            <p>Toca «Almacén ⌄», abre «Configuración» y toca «Configuración de inventarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Predeterminados"
+            clip={2}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>La primera pestaña define cómo se ordenan los productos, el grupo de artículos y el método de valoración.</p>
+          </TourScene>
+          <TourScene
+            heading="Validaciones de stock"
+            clip={3}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 36.8 }}
+            placement="bottom"
+          >
+            <p>Aquí se decide si se permite el stock negativo y cuánto más de lo pedido se puede entregar o recibir.</p>
+          </TourScene>
+          <TourScene
+            heading="Serie y lote"
+            clip={4}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 19 }}
+            placement="bottom"
+          >
+            <p>Activa el seguimiento por número de serie y lote y elige con qué criterio se escogen.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas de stock"
+            clip={5}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>Esta casilla habilita la reserva de existencias para pedidos concretos.</p>
+          </TourScene>
+          <TourScene
+            heading="Calidad"
+            clip={6}
+            area={{ left: 6.2, top: 19.5, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Define qué ocurre cuando una inspección de calidad se rechaza o no se ha enviado.</p>
+          </TourScene>
+          <TourScene
+            heading="Planificación de stock"
+            clip={7}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 23.6 }}
+            placement="bottom"
+          >
+            <p>Permite crear solicitudes de materiales automáticas cuando el stock llega al nivel de reaprovisionamiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierre de stock"
+            clip={8}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 30 }}
+            placement="bottom"
+          >
+            <p>Limita los cambios al stock pasado: los días a congelar, la fecha de congelación y el rol autorizado a registrar con fecha anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Numeración de documentos"
+            clip={9}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 28 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra la serie de numeración de cada tipo de transacción de inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia un valor"
+            clip={10}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>De vuelta en «Predeterminados», cambia «Ordenar productos por» a la otra opción. El punto junto al título indica que falta guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={11}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, salir de la pantalla no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el ajuste ya está en uso; las reglas se aplican a los documentos que se guarden desde ahora.</p>
+          </TourScene>
+          <TourScene heading="Inventario configurado">
+            <p>Ya conoces dónde vive cada regla del stock y cómo guardar un cambio.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

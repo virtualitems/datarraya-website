@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Devolver mercancía a un proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/purchase-receipt/create_purchase-return'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo devolver a un proveedor en Datarraya la mercancía recibida."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Resmas defectuosas" clip={0}>
+            <p>Llegaron resmas defectuosas de Envases La Arboleda. Mira cómo Laura devuelve 20 al proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el recibo validado"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 36.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra», abre el recibo que quieres devolver. Está validado y en estado «Por facturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la devolución"
+            clip={2}
+            area={{ left: 60.5, top: 0.6, width: 27.9, height: 28.3 }}
+            placement="bottom"
+          >
+            <p>Despliega «Crear» y selecciona «Devolución de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Es un retorno"
+            clip={3}
+            area={{ left: 73, top: 20.5, width: 22, height: 14.9 }}
+            placement="left"
+          >
+            <p>Se abre un recibo nuevo con «Es un retorno» marcado y enlazado al recibo original.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades en negativo"
+            clip={4}
+            area={{ left: 26.1, top: 27, width: 68.9, height: 28.1 }}
+            placement="top"
+          >
+            <p>Las líneas llegan con todas las cantidades del recibo, en negativo: así salen del inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo lo que devuelves"
+            clip={5}
+            area={{ left: 26.1, top: 27, width: 68.9, height: 21.9 }}
+            placement="top"
+          >
+            <p>Elimina la línea que no devuelves y corrige la cantidad de la que sí: aquí, 20 resmas.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la devolución quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 50.9, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Todavía es un borrador: la mercancía no ha salido del inventario hasta validarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={7}
+            area={{ left: 66.7, top: 80.6, width: 32.2, height: 18.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso dice que todo salió bien: la mercancía ya salió del inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Retornar»"
+            clip={7}
+            area={{ left: 52.1, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Retornar» es el esperado para una devolución validada.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución en el original"
+            clip={8}
+            area={{ left: 59.3, top: 18.9, width: 16.3, height: 9.9 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Conexiones» del recibo original, «Devoluciones» ya lista la nueva devolución.</p>
+          </TourScene>
+          <TourScene heading="Mercancía devuelta">
+            <p>La mercancía salió del inventario y la devolución quedó ligada al recibo original, sin ajustes manuales.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Resmas defectuosas" clip={0}>
+            <p>Llegaron resmas defectuosas de Envases La Arboleda. Mira cómo Laura devuelve 20 al proveedor desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el recibo validado"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra», abre el recibo que quieres devolver. Está validado: el punto naranja es «Por facturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la devolución"
+            clip={2}
+            area={{ left: 10.3, top: 5, width: 89.2, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», despliega «Crear» y elige «Devolución de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Es un retorno"
+            clip={3}
+            area={{ left: 6.2, top: 18.2, width: 87.7, height: 13 }}
+            placement="left"
+          >
+            <p>Se abre un recibo nuevo con «Es un retorno» marcado y enlazado al recibo original.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades en negativo"
+            clip={4}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 24.1 }}
+            placement="top"
+          >
+            <p>Las líneas llegan con todas las cantidades del recibo, en negativo: así salen del inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo lo que devuelves"
+            clip={5}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 18.8 }}
+            placement="top"
+          >
+            <p>Elimina la línea que no devuelves y corrige la cantidad de la que sí: aquí, 20 resmas.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la devolución quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo indica un borrador: la mercancía no ha salido del inventario hasta validarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={7}
+            area={{ left: 0.5, top: 83.4, width: 99, height: 15.9 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso dice que todo salió bien: la mercancía ya salió del inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Retornar»"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto gris es el estado «Retornar», el esperado para una devolución validada.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución en el original"
+            clip={8}
+            area={{ left: 6.2, top: 63.2, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Conexiones» del recibo original, «Devoluciones» ya lista la nueva devolución.</p>
+          </TourScene>
+          <TourScene heading="Mercancía devuelta">
+            <p>La mercancía salió del inventario y la devolución quedó ligada al recibo original, sin ajustes manuales.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

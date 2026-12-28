@@ -1,0 +1,278 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los artículos que un proveedor subcontratado debe entregar'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/subcontracted-item-to-be-received/view'
+const DESKTOP_CLIP_COUNT = 7
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los artículos terminados que un proveedor subcontratado aún debe entregar."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué falta por entregar" clip={0}>
+            <p>Parte de la producción la hace un taller externo y hay que saber qué artículos terminados faltan por llegar. Mira cómo Datarraya lo muestra por proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras» y, en la barra lateral, «Inicio». Ahí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 89.5, width: 9.5, height: 3.9 }}
+            placement="top"
+          >
+            <p>En «Informes de subcontratación», selecciona «Artículos a recibir».</p>
+          </TourScene>
+          <TourScene
+            heading="Faltan los filtros"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>«Proveedor» es obligatorio y empieza vacío, por eso se marca en rojo y la tabla dice «Por favor, defina los filtros». Las dos fechas también son obligatorias y ya vienen llenas con el último mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el origen"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El primer filtro decide de dónde salen las órdenes. Por defecto es «Orden de subcontratación»; «Orden de compra (OC)» muestra solo las del flujo anterior de subcontratación.</p>
+          </TourScene>
+          <TourScene
+            heading="Origen elegido"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro ahora dice «Orden de compra (OC)». Sin proveedor, la tabla sigue pidiendo los filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el proveedor"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el proveedor al que le encargaste los artículos. Solo se listan sus órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el proveedor elegido, Datarraya consulta sus órdenes de compra del flujo anterior y las muestra en la tabla de abajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de fijar las fechas"
+            clip={4}
+            area={{ left: 47.6, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Las fechas limitan las órdenes por su fecha. Si mueves el periodo hacia adelante, cambia primero «Hasta la fecha»; hacia atrás, primero «Desde la fecha», o Datarraya avisa que el inicio supera al fin.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo fijado"
+            clip={5}
+            area={{ left: 25.2, top: 14, width: 64, height: 16 }}
+            placement="bottom"
+          >
+            <p>Con el periodo del 01-12-2026 al 20-12-2026, la orden del 08-12-2026 sigue en la lista: el informe filtra por la fecha de cada orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de volver a subcontratación"
+            clip={5}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver las órdenes de subcontratación, que son el origen habitual, vuelve a elegir «Orden de subcontratación».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes con artículos pendientes"
+            clip={6}
+            area={{ left: 25.3, top: 14, width: 40.3, height: 16 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo terminado de una orden de subcontratación, con su proveedor, código y nombre. Solo salen líneas sin recibir completas.</p>
+          </TourScene>
+          <TourScene
+            heading="Requerida, recibida y pendiente"
+            clip={6}
+            area={{ left: 64.7, top: 14, width: 24.6, height: 34.3 }}
+            placement="left"
+          >
+            <p>«Cantidad requerida» es lo pedido, «Cantidad recibida» lo que ya llegó y «Cantidad pendiente» lo que falta. La última fila suma cada columna. Aquí no se ha recibido nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de cambiar de proveedor"
+            clip={6}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cambia el proveedor para consultar a otro taller con el mismo periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor sin pendientes"
+            clip={7}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ese proveedor no tiene artículos por recibir en el periodo.</p>
+          </TourScene>
+          <TourScene heading="Entregas bajo control">
+            <p>Ya puedes saber qué le falta entregar a cada proveedor de subcontratación. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué falta por entregar" clip={0}>
+            <p>Parte de la producción la hace un taller externo y hay que saber qué artículos terminados faltan por llegar. Mira cómo Datarraya lo muestra por proveedor desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título para abrir la hoja de módulos, elige «Compras» y toca «Inicio». Ahí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 67.5, width: 31.3, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de subcontratación», toca «Artículos a recibir».</p>
+          </TourScene>
+          <TourScene
+            heading="Faltan los filtros"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>«Proveedor» es obligatorio y empieza vacío, por eso se marca en rojo y la tabla dice «Por favor, defina los filtros». Las dos fechas también son obligatorias y ya vienen llenas con el último mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el origen"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El primer filtro decide de dónde salen las órdenes. Por defecto es «Orden de subcontratación»; «Orden de compra (OC)» muestra solo las del flujo anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Origen elegido"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El filtro ahora dice «Orden de compra (OC)». Sin proveedor, la tabla sigue pidiendo los filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el proveedor"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Proveedor» y elige el proveedor al que le encargaste los artículos. Solo se listan sus órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el proveedor elegido, Datarraya consulta sus órdenes de compra del flujo anterior y las muestra en la tabla de abajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de fijar las fechas"
+            clip={5}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Las fechas limitan las órdenes por su fecha. Si mueves el periodo hacia adelante, cambia primero la fecha de fin; hacia atrás, primero la de inicio.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo fijado"
+            clip={6}
+            area={{ left: 10.5, top: 29, width: 41.8, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Con el periodo del 01-12-2026 al 20-12-2026, la orden del 08-12-2026 sigue en la lista: el informe filtra por la fecha de cada orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de volver a subcontratación"
+            clip={6}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para ver las órdenes de subcontratación, que son el origen habitual, vuelve a elegir «Orden de subcontratación».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes con artículos pendientes"
+            clip={7}
+            area={{ left: 11, top: 29, width: 41.8, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo terminado de una orden. Solo salen líneas sin recibir completas. Desliza la tabla para ver más columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Requerida, recibida y pendiente"
+            clip={8}
+            area={{ left: 16.9, top: 29, width: 80.8, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>«Cantidad requerida» es lo pedido, «Cantidad recibida» lo que ya llegó y «Cantidad pendiente» lo que falta. Aquí no se ha recibido nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de cambiar de proveedor"
+            clip={8}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cambia el proveedor para consultar a otro taller con el mismo periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor sin pendientes"
+            clip={9}
+            area={{ left: 32.5, top: 64.6, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ese proveedor no tiene artículos por recibir en el periodo.</p>
+          </TourScene>
+          <TourScene heading="Entregas bajo control">
+            <p>Ya puedes saber qué le falta entregar a cada proveedor de subcontratación. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar lo solicitado con lo consumido en las órdenes de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-variance-report/view'
+const DESKTOP_CLIPS = 5
+const MOBILE_CLIPS = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar en Datarraya las cantidades solicitadas y consumidas de las órdenes de trabajo."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="¿Se consumió lo previsto?" clip={0}>
+            <p>Quien supervisa la producción quiere saber si las órdenes de trabajo gastaron los materiales que su lista de materiales pedía. Mira cómo el informe de varianza lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Manufactura» abierto, selecciona «Inicio» en la barra lateral. Ahí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 72.7, top: 37.2, width: 13.3, height: 3.9 }}
+            placement="left"
+          >
+            <p>En «Informes de BOM» selecciona «Informe de varianza BOM».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>El informe tiene dos filtros, «Lista de materiales (LdM) No.» y «Orden de trabajo». Ninguno es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Todas las órdenes"
+            clip={2}
+            area={{ left: 26.8, top: 14, width: 62.3, height: 25.1 }}
+            placement="top"
+          >
+            <p>Sin filtros, la tabla lista las órdenes de trabajo validadas que ya produjeron algo. La primera fila de cada orden trae su LdM, el bien terminado y las cantidades ordenada y producida; las filas siguientes traen una materia prima cada una.</p>
+          </TourScene>
+          <TourScene
+            heading="Una LdM sin órdenes"
+            clip={3}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>Si eliges una lista de materiales que ninguna orden con producción usa, el informe muestra «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por LdM"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el inicio de otra lista de materiales y elígela. La tabla se actualiza sola y deja de mostrar la columna de la LdM.</p>
+          </TourScene>
+          <TourScene
+            heading="Las órdenes de la LdM"
+            clip={4}
+            area={{ left: 25.3, top: 14, width: 38.8, height: 20.5 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las órdenes que fabricaron con esa lista: cada una con su bien terminado y las cantidades ordenada y producida, y debajo sus materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Consumo mayor al solicitado"
+            clip={4}
+            area={{ left: 72.6, top: 28.3, width: 19.8, height: 6.3 }}
+            placement="left"
+          >
+            <p>«Cant. Solicitada» es lo que pedía la LdM para lo producido y «Cantidad consumida» lo que se gastó de verdad. Aquí se pedían 10 y se consumieron 13: hay varianza.</p>
+          </TourScene>
+          <TourScene
+            heading="Consumo menor al solicitado"
+            clip={4}
+            area={{ left: 72.6, top: 42.1, width: 19.8, height: 6.3 }}
+            placement="left"
+          >
+            <p>En la segunda orden de la misma materia prima se pedían 10 y se consumieron 8: la varianza también puede ser a favor.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por orden"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige una «Orden de trabajo» de la lista, que ya viene acotada a la LdM. La tabla muestra solo esa orden y sus materias primas.</p>
+          </TourScene>
+          <TourScene heading="Consumo bajo control">
+            <p>Ya puedes comparar lo solicitado con lo consumido por LdM o por orden de trabajo. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="¿Se consumió lo previsto?" clip={0}>
+            <p>Quien supervisa la producción quiere saber si las órdenes de trabajo gastaron los materiales que su lista de materiales pedía. Mira cómo el informe de varianza lo muestra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Manufactura» y, en la hoja del módulo, elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 43.4, width: 43.6, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de BOM» toca «Informe de varianza BOM».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 14 }}
+            placement="bottom"
+          >
+            <p>El informe tiene dos filtros, uno bajo otro: «Lista de materiales (LdM) No.» y «Orden de trabajo». Ninguno es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Todas las órdenes"
+            clip={4}
+            area={{ left: 15.9, top: 17.7, width: 34.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Sin filtros, la tabla lista las órdenes validadas que ya produjeron algo: la primera fila de cada orden trae su LdM y sus cantidades, y las siguientes, una materia prima cada una.</p>
+          </TourScene>
+          <TourScene
+            heading="Una LdM sin órdenes"
+            clip={5}
+            area={{ left: 32.5, top: 53.3, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Si eliges una lista de materiales que ninguna orden con producción usa, el informe muestra «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por LdM"
+            clip={6}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el inicio de otra lista de materiales y elígela. La tabla se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Las órdenes de la LdM"
+            clip={7}
+            area={{ left: 11, top: 17.7, width: 34.1, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las órdenes que fabricaron con esa lista, con su bien terminado y sus cantidades. Desliza la tabla hacia la izquierda para ver el resto.</p>
+          </TourScene>
+          <TourScene
+            heading="Consumo mayor al solicitado"
+            clip={8}
+            area={{ left: 32.6, top: 29.9, width: 65.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>«Cant. Solicitada» es lo que pedía la LdM y «Cantidad consumida» lo que se gastó. Aquí se pedían 10 y se consumieron 13: hay varianza.</p>
+          </TourScene>
+          <TourScene
+            heading="Consumo menor al solicitado"
+            clip={8}
+            area={{ left: 32.6, top: 41.6, width: 65.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>En la segunda orden se pedían 10 y se consumieron 8: la varianza también puede ser a favor.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por orden"
+            clip={9}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige una «Orden de trabajo»; la tabla muestra solo esa orden y sus materias primas.</p>
+          </TourScene>
+          <TourScene heading="Consumo bajo control">
+            <p>Ya puedes comparar lo solicitado con lo consumido por LdM o por orden de trabajo. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

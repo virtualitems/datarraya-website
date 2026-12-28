@@ -1,0 +1,190 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el resumen de las órdenes de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/work-order-summary/view'
+const DESKTOP_CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el resumen de las órdenes de trabajo y su avance en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Cómo van las órdenes de trabajo" clip={0}>
+            <p>Quieres ver de un vistazo el estado y el avance de las órdenes de trabajo. Mira cómo el jefe de producción lo consulta en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 30.1, width: 16.5, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, selecciona «Resumen de la orden de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Arriba están los filtros: «Compañía», «Basado en», las fechas «Desde la fecha de publicación» y «Hasta la fecha de publicación», «Estado», «Ordenes de venta», «Elemento de producción», «Edad» y «Gráficos basados en».</p>
+          </TourScene>
+          <TourScene
+            heading="Las columnas de la tabla"
+            clip={2}
+            area={{ left: 26.5, top: 63.5, width: 35.6, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada fila es una orden de trabajo, con su estado, el artículo, la cantidad por producir y la cantidad producida.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha del período"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Basado en» eliges a qué fecha se aplica el período: creación, fecha prevista o fecha real. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por estado"
+            clip={4}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Estado» eliges «Completado» y la tabla muestra solo esas órdenes. Como el estado ya está elegido, desaparece su columna.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico"
+            clip={5}
+            area={{ left: 48.2, top: 14.8, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La última lista, «Gráficos basados en», elige lo que muestra el gráfico de abajo. Con «Cantidad» ves por mes lo pendiente y lo completado.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas, edad y plazo"
+            clip={6}
+            area={{ left: 64.5, top: 63.5, width: 34.1, height: 25.1 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla a la derecha ves las fechas reales, la edad y, con el estado «Completado», el «Plazo de ejecución (en minutos)».</p>
+          </TourScene>
+          <TourScene heading="Resumen a la vista">
+            <p>Ya puedes revisar el avance de las órdenes de trabajo con otros filtros cuando lo necesites. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cómo van las órdenes de trabajo" clip={0}>
+            <p>Quieres ver de un vistazo el estado y el avance de las órdenes de trabajo. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Manufactura» y elige «Inicio» en la hoja del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 54.1, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Resumen de la orden de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 53.3 }}
+            placement="bottom"
+          >
+            <p>Arriba están los filtros, desde «Compañía» hasta «Gráficos basados en», uno bajo otro.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha del período"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Basado en» eliges a qué fecha se aplica el período. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por estado"
+            clip={5}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Estado» eliges «Completado» y la tabla muestra solo esas órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico"
+            clip={6}
+            area={{ left: 2.1, top: 18.2, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>La última lista, «Gráficos basados en», elige lo que muestra el gráfico. Con «Cantidad» ves por mes lo pendiente y lo completado.</p>
+          </TourScene>
+          <TourScene
+            heading="Las órdenes en la tabla"
+            clip={7}
+            area={{ left: 12.6, top: 34.4, width: 87.4, height: 10.1 }}
+            placement="top"
+          >
+            <p>Más abajo está la tabla: una fila por orden de trabajo, con su artículo y la cantidad por producir.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas previstas"
+            clip={8}
+            area={{ left: 24.4, top: 34.4, width: 75.6, height: 10.1 }}
+            placement="top"
+          >
+            <p>Desliza la tabla a la izquierda para ver la fecha de creación y las fechas previstas de inicio y de finalización.</p>
+          </TourScene>
+          <TourScene
+            heading="Edad y plazo"
+            clip={9}
+            area={{ left: 11.8, top: 34.4, width: 85.9, height: 10.1 }}
+            placement="top"
+          >
+            <p>Al final están la fecha real de finalización, la edad y el plazo de ejecución en minutos de las órdenes completadas.</p>
+          </TourScene>
+          <TourScene heading="Resumen a la vista">
+            <p>Ya puedes revisar el avance de las órdenes de trabajo con otros filtros cuando lo necesites. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

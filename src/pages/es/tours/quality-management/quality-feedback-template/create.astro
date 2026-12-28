@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una plantilla de comentarios de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/quality-feedback-template/create'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una plantilla de comentarios de calidad en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Plantillas de comentarios" clip={0}>
+            <p>El módulo «Calidad» está abierto. Vamos a crear una plantilla con los aspectos que las personas calificarán en un comentario de calidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Configuración"
+            clip={1}
+            area={{ left: 7.1, top: 40.4, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda del módulo «Calidad», abre la sección «Configuración». Debajo aparece «Plantilla de comentarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={2}
+            area={{ left: 71.5, top: 0.6, width: 27, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Plantilla de comentarios». En la lista, «Agregar Plantilla de comentarios de calidad» abre una plantilla nueva; solo aparece a quien tiene permiso para crearla.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 58.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario vacío muestra la marca «No guardado»: todavía no se ha creado nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la plantilla"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre en «Nombre de Plantilla», aquí «Experiencia de compra en tienda virtual». Ninguna otra plantilla puede llamarse igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetros a calificar"
+            clip={5}
+            area={{ left: 26.2, top: 27.6, width: 68.8, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>En la tabla «Parámetros» escribe cada aspecto en «Parámetro»: «Claridad de los precios en góndola» en la fila 1 y, con «Añadir fila», «Rapidez del cobro en caja» en la fila 2.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que la plantilla ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre como título"
+            clip={6}
+            area={{ left: 22.7, top: 0.3, width: 47.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra el nombre de la plantilla como título. Ya puedes elegirla en un comentario de calidad nuevo.</p>
+          </TourScene>
+          <TourScene heading="Plantilla lista">
+            <p>La plantilla quedó creada con sus dos parámetros y se puede usar cuando necesites recoger comentarios de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Plantillas de comentarios" clip={0}>
+            <p>Desde el celular, el módulo «Calidad» está abierto. Vamos a crear una plantilla con los aspectos que las personas calificarán en un comentario de calidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Configuración"
+            clip={1}
+            area={{ left: 10.8, top: 83.9, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Calidad» para abrir la lista de entradas y toca «Configuración». Debajo aparece «Plantilla de comentarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Plantilla de comentarios». En la lista, «Agregar» abre una plantilla nueva; solo aparece a quien tiene permiso para crearla.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario vacío muestra el punto naranja de «No guardado»: todavía no se ha creado nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la plantilla"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre en «Nombre de Plantilla», aquí «Satisfacción con la entrega a domicilio». Ninguna otra plantilla puede llamarse igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetros a calificar"
+            clip={5}
+            area={{ left: 6.4, top: 23.6, width: 93.6, height: 12 }}
+            placement="bottom"
+          >
+            <p>En «Parámetros» toca el lápiz de la fila y escribe «Puntualidad de la entrega». Con «Añadir fila» agrega la fila 2, «Estado del empaque recibido».</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que la plantilla ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre como título"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El nombre de la plantilla pasa a ser el título del formulario. Ya puedes elegirla en un comentario de calidad nuevo.</p>
+          </TourScene>
+          <TourScene heading="Plantilla lista">
+            <p>La plantilla quedó creada con sus dos parámetros y se puede usar cuando necesites recoger comentarios de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,189 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cancelar un asiento contable presentado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/accounts/journal-entry/cancel'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cancelar un asiento contable presentado en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un asiento presentado" clip={0}>
+            <p>Laura Gómez tiene que anular el asiento del pago de arriendo de diciembre, que ya está presentado. Mira cómo lo cancela en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Cuentas"
+            clip={1}
+            area={{ left: 0.4, top: 25, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Cuentas».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de asientos"
+            clip={2}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral, selecciona «Asiento contable». La lista muestra los asientos de la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el asiento presentado"
+            clip={3}
+            area={{ left: 21.5, top: 0.3, width: 44.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Selecciona el asiento presentado para abrirlo. Su título aparece en el encabezado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cancelar"
+            clip={3}
+            area={{ left: 91.5, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Cancelar» en el encabezado. Datarraya pide confirmarlo antes de anular el asiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la cancelación"
+            clip={4}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Si» para confirmar la cancelación del asiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cancelado»"
+            clip={5}
+            area={{ left: 60.9, top: 1.1, width: 6.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Cancelado» y el aviso confirman la anulación. Sus líneas ya no cuentan en los saldos.</p>
+          </TourScene>
+          <TourScene
+            heading="Rectificar"
+            clip={5}
+            area={{ left: 91.1, top: 0.6, width: 7.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Rectificar» para crear una copia corregida del asiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Copia en borrador"
+            clip={6}
+            area={{ left: 50.5, top: 1.1, width: 7.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La copia aparece como «No guardado». Corrígela y guárdala cuando esté lista.</p>
+          </TourScene>
+          <TourScene heading="Cancelación lista">
+            <p>El asiento cancelado ya no cuenta en los saldos, y su copia está lista para corregir.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un asiento presentado" clip={0}>
+            <p>Laura Gómez tiene que anular el asiento del pago de arriendo de diciembre, que ya está presentado. Mira cómo lo cancela desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Cuentas"
+            clip={1}
+            area={{ left: 26.1, top: 32.6, width: 15.4, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Inicio» y elige «Cuentas» en la lista de aplicaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Asiento contable"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Asiento contable» en la lista de Cuentas.</p>
+          </TourScene>
+          <TourScene
+            heading="Asiento presentado"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los asientos de la compañía. Toca el asiento presentado para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el asiento"
+            clip={3}
+            area={{ left: 0, top: 0.2, width: 65.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>El encabezado muestra el título del asiento y el botón para cancelarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cancelar"
+            clip={3}
+            area={{ left: 74.6, top: 0.5, width: 23.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Cancelar» en el encabezado. Datarraya pide confirmarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la cancelación"
+            clip={4}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 22.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si» para confirmar la cancelación.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cancelado»"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo y el aviso «Cancelado» confirman la anulación. Sus líneas ya no cuentan en los saldos.</p>
+          </TourScene>
+          <TourScene
+            heading="Rectificar"
+            clip={5}
+            area={{ left: 73.4, top: 0.5, width: 24.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Rectificar» para crear una copia corregida del asiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Copia en borrador"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>La copia aparece como «No guardado», con el punto naranja. Corrígela y guárdala cuando esté lista.</p>
+          </TourScene>
+          <TourScene heading="Cancelación lista">
+            <p>El asiento cancelado ya no cuenta en los saldos, y su copia está lista para corregir.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

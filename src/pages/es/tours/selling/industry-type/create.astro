@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un tipo de industria'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/industry-type/create'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un tipo de industria para clasificar clientes en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Clasifica a tus clientes" clip={0}>
+            <p>Marcela, de ventas, quiere clasificar a los clientes por industria y necesita un tipo nuevo. Mira cómo lo crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos, selecciona «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Buscar o escribir un comando». Escribe allí «Tipo de Industria».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista encontrada"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados aparece «Lista Tipo de Industria». Selecciónala para abrir la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un tipo"
+            clip={4}
+            area={{ left: 80.9, top: 0.6, width: 17.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los tipos que ya existen. Selecciona «Agregar Tipo de Industria»; el botón aparece solo si tu rol puede crear tipos de industria.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={5}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre la ventana «Nuevo/a: Tipo de Industria» con el campo «Industria», obligatorio. Escribe en él el nombre de la industria; «Editar formulario completo» abriría el formulario entero.</p>
+          </TourScene>
+          <TourScene
+            heading="Industria escrita"
+            clip={6}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El nombre que escribes identifica al tipo de industria, así que no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el tipo"
+            clip={6}
+            area={{ left: 65, top: 27.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de guardado"
+            clip={7}
+            area={{ left: 73, top: 91.4, width: 25.9, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» con el nombre del tipo confirma que ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo en la lista"
+            clip={8}
+            area={{ left: 22.7, top: 17.6, width: 76, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>El tipo nuevo aparece en la primera fila de la lista.</p>
+          </TourScene>
+          <TourScene heading="Industria lista">
+            <p>Ya puedes elegir este tipo en el campo «Industria» de cualquier cliente para clasificarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Clasifica a tus clientes" clip={0}>
+            <p>Marcela, de ventas, quiere clasificar a los clientes por industria y necesita un tipo nuevo. Mira cómo lo crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>En la barra inferior, toca «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 2.6, top: 44.4, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Buscar o escribir un comando». Toca el cuadro y escribe «Tipo de Industria».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista encontrada"
+            clip={3}
+            area={{ left: 10.8, top: 60.3, width: 44, height: 3.7 }}
+            placement="top"
+          >
+            <p>Entre los resultados aparece «Lista Tipo de Industria». Tócala para abrir la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un tipo"
+            clip={4}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los tipos que ya existen. Toca «Agregar»; el botón aparece solo si tu rol puede crear tipos de industria.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={5}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Se abre la hoja «Nuevo/a: Tipo de Industria» con el campo «Industria», obligatorio. Toca el campo y escribe el nombre de la industria.</p>
+          </TourScene>
+          <TourScene
+            heading="Industria escrita"
+            clip={6}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>El nombre que escribes identifica al tipo de industria, así que no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el tipo"
+            clip={6}
+            area={{ left: 49.5, top: 93.6, width: 47.9, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». Si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de guardado"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» con el nombre del tipo confirma que ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo en la lista"
+            clip={8}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>El tipo nuevo aparece en la primera fila de la lista.</p>
+          </TourScene>
+          <TourScene heading="Industria lista">
+            <p>Ya puedes elegir este tipo en el campo «Industria» de cualquier cliente para clasificarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

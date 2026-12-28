@@ -1,0 +1,103 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Elegir qué documentos busca la búsqueda global'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/desk/global-search-settings/configure'
+const DESKTOP_CLIP_COUNT = 8
+// The mobile layout has no «Mover», so its tour has one clip fewer than the desktop one.
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo elegir los documentos que busca la búsqueda global y su orden en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Ajustar la búsqueda global" clip={0}>
+            <p>Marta decide qué documentos aparecen en la búsqueda global y en qué orden. Mira cómo lo hace desde la configuración.</p>
+          </TourScene>
+          <TourScene heading="Abre la configuración" clip={1} area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }} placement="bottom">
+            <p>En «Buscar», escribe «Configuración de búsqueda global» y selecciónala.</p>
+          </TourScene>
+          <TourScene heading="Añade un tipo de documento" clip={2} area={{ left: 23.9, top: 56.5, width: 51.7, height: 7.8 }} placement="top">
+            <p>Selecciona «Añadir fila», escribe «Evento» en «Tipo de Documento» y elige la opción de la lista. La fila nueva queda al final y el estado pasa a «No guardado».</p>
+          </TourScene>
+          <TourScene heading="Quita un tipo de documento" clip={3} area={{ left: 23.9, top: 38.8, width: 51.7, height: 6.4 }} placement="top">
+            <p>Marca la fila que sobra y selecciona «Eliminar fila». El tipo sale de la lista y las filas de abajo suben una posición.</p>
+          </TourScene>
+          <TourScene heading="Cambio pendiente" clip={3} area={{ left: 44.7, top: 1.1, width: 8.1, height: 4.4 }} placement="bottom">
+            <p>El estado «No guardado» indica que los cambios todavía no se aplican a la búsqueda.</p>
+          </TourScene>
+          <TourScene heading="Elige la nueva posición" clip={4} area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }} placement="bottom">
+            <p>En la fila que quieres subir, selecciona «Mover», escribe el número de la nueva posición y selecciona «Update».</p>
+          </TourScene>
+          <TourScene heading="La fila cambia de lugar" clip={5} area={{ left: 23.9, top: 26.8, width: 51.7, height: 7.8 }} placement="bottom">
+            <p>«Nota de entrega» pasa a la segunda posición. La búsqueda revisa los documentos en ese orden.</p>
+          </TourScene>
+          <TourScene heading="Campos de búsqueda" clip={6} area={{ left: 29.5, top: 52.3, width: 9, height: 4.7 }} placement="right">
+            <p>En la fila «Cliente», selecciona «Configurar» y marca los campos que la búsqueda revisa. Aquí se marca «Territorio».</p>
+          </TourScene>
+          <TourScene heading="Campos actualizados" clip={7} area={{ left: 72, top: 91.4, width: 26.9, height: 7.8 }} placement="top">
+            <p>El aviso «Campos de búsqueda actualizados» confirma que la fila ya tiene los campos nuevos.</p>
+          </TourScene>
+          <TourScene heading="Lista guardada" clip={8} area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }} placement="top">
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la lista y su orden ya se usan en la búsqueda global.</p>
+          </TourScene>
+          <TourScene heading="Búsqueda ajustada">
+            <p>Los documentos quedan en el orden elegido. Si sales de la página antes de «Guardar», se conserva la lista anterior.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Ajustar la búsqueda global" clip={0}>
+            <p>Marta decide qué documentos aparecen en la búsqueda global. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene heading="Abre la configuración" clip={1} area={{ left: 0, top: 0, width: 100, height: 6.5 }} placement="bottom">
+            <p>Toca «Buscar» en la barra de abajo, escribe «Configuración de búsqueda global» y tócala.</p>
+          </TourScene>
+          <TourScene heading="Añade un tipo de documento" clip={2} area={{ left: 6.4, top: 48.2, width: 86.9, height: 6.7 }} placement="top">
+            <p>Toca «Añadir fila», escribe «Formulario Web» en «Tipo de Documento» y elige la opción de la lista. La fila nueva queda al final.</p>
+          </TourScene>
+          <TourScene heading="Abre una fila" clip={3} area={{ left: 54.6, top: 5.9, width: 20.8, height: 4.7 }} placement="bottom">
+            <p>Toca el lápiz de la fila que quieres quitar. El editor de la fila ofrece «Eliminar».</p>
+          </TourScene>
+          <TourScene heading="Cambio pendiente" clip={4} area={{ left: 35.6, top: 0.9, width: 8.7, height: 3.8 }} placement="bottom">
+            <p>Al tocar «Eliminar», el tipo sale de la lista y las filas de abajo suben una posición. El punto naranja junto al título indica que el cambio todavía no se guarda.</p>
+          </TourScene>
+          <TourScene heading="Campos de búsqueda" clip={5} area={{ left: 8, top: 54.3, width: 42, height: 6.6 }} placement="top">
+            <p>En la fila «Cliente», abre el editor, toca «Configurar» y marca los campos que la búsqueda revisa. Aquí se marca «Moneda de facturación».</p>
+          </TourScene>
+          <TourScene heading="Campos actualizados" clip={6} area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }} placement="top">
+            <p>El aviso «Campos de búsqueda actualizados» confirma que la fila ya tiene los campos nuevos.</p>
+          </TourScene>
+          <TourScene heading="Lista guardada" clip={7} area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }} placement="top">
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la lista ya se usa en la búsqueda global.</p>
+          </TourScene>
+          <TourScene heading="Búsqueda ajustada">
+            <p>La lista queda con el tipo añadido, sin el tipo quitado y con los campos elegidos. Si sales de la página antes de «Guardar», se conserva la lista anterior.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un tipo de entrada de stock'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry-type/create'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un tipo de entrada de stock con su propósito en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un tipo para cada operación" clip={0}>
+            <p>La bodega necesita un tipo de entrada de stock propio para repartir mercancía entre puntos de venta. Mira cómo Datarraya lo crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entrada de stock"
+            clip={1}
+            area={{ left: 27, top: 66.1, width: 21.5, height: 5.2 }}
+            placement="top"
+          >
+            <p>En el inicio de Almacén, en la sección «Configuración», selecciona «Tipo de entrada de stock» para abrir la lista de tipos.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un tipo"
+            clip={2}
+            area={{ left: 76.7, top: 0.6, width: 21.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae los tipos estándar de la plataforma. Selecciona «Agregar Tipo de entrada de stock» para crear uno nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del tipo"
+            clip={3}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre con el que las personas elegirán este tipo al registrar una entrada, aquí «Reposición de punto de venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Propósito"
+            clip={3}
+            area={{ left: 28.3, top: 23.3, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El propósito decide cómo las entradas de este tipo mueven el stock. Elegimos «Transferencia de material» para pasar mercancía de una bodega a otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={3}
+            area={{ left: 65.1, top: 37.5, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si cierras el cuadro antes, el tipo no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo guardado"
+            clip={4}
+            area={{ left: 66.7, top: 88.9, width: 32.2, height: 10.3 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» confirma que el tipo ya existe y el cuadro se cierra.</p>
+          </TourScene>
+          <TourScene
+            heading="El tipo en la lista"
+            clip={5}
+            area={{ left: 22.7, top: 87.4, width: 76, height: 7.4 }}
+            placement="top"
+          >
+            <p>El tipo nuevo aparece al final de la lista con su propósito. Ya se puede elegir en una entrada de stock.</p>
+          </TourScene>
+          <TourScene heading="Tipo listo">
+            <p>Creaste un tipo de entrada de stock con su propósito. Úsalo al registrar tus próximas entradas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un tipo para cada operación" clip={0}>
+            <p>Desde el celular, la bodega necesita un tipo de entrada de stock propio para dar de baja la mercancía dañada. Mira cómo Datarraya lo crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entrada de stock"
+            clip={1}
+            area={{ left: 5.1, top: 54.4, width: 89.7, height: 4.4 }}
+            placement="top"
+          >
+            <p>En el inicio de Almacén, baja a la sección «Configuración» y toca «Tipo de entrada de stock» para abrir la lista de tipos.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un tipo"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista trae los tipos estándar de la plataforma. Toca «Agregar» para crear uno nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del tipo"
+            clip={3}
+            area={{ left: 2.6, top: 73.3, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe el nombre con el que se elegirá este tipo al registrar una entrada, aquí «Baja por humedad».</p>
+          </TourScene>
+          <TourScene
+            heading="Propósito"
+            clip={3}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>El propósito decide cómo las entradas de este tipo mueven el stock. Elegimos «Expedición de Material» para dar salida a mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={3}
+            area={{ left: 49.5, top: 93.6, width: 47.9, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». Si cierras el cuadro antes, el tipo no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» confirma que el tipo ya existe y el cuadro se cierra.</p>
+          </TourScene>
+          <TourScene
+            heading="El tipo en la lista"
+            clip={5}
+            area={{ left: 2.6, top: 73.9, width: 95.1, height: 5.9 }}
+            placement="top"
+          >
+            <p>El tipo nuevo aparece al final de la lista. Ya se puede elegir en una entrada de stock.</p>
+          </TourScene>
+          <TourScene heading="Tipo listo">
+            <p>Creaste un tipo de entrada de stock con su propósito. Úsalo al registrar tus próximas entradas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

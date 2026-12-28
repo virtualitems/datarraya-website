@@ -1,0 +1,158 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar las variantes de un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-variant-details/view'
+const CLIP_COUNT_DESKTOP = 4
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar las variantes de un artículo con su inventario y sus pedidos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Variantes de un artículo" clip={0}>
+            <p>Un artículo con variantes, como un guante en varias tallas, se vende en versiones distintas. Mira cómo Datarraya las compara en un solo informe, sin modificar nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén, selecciona «Inicio» en la barra lateral. Ahí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 21.3, width: 17.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de artículos» está «Detalles de la Variante del Artículo». Selecciónalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres filtros"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>El informe ofrece «Productos», «Grupos de productos» y «Almacenes». Mientras no elijas nada, la tabla dice «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la plantilla"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Abre «Productos» y marca la plantilla del artículo. El informe se actualiza solo con ella y sus variantes.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por variante"
+            clip={3}
+            area={{ left: 25.3, top: 13.8, width: 36.3, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>La primera fila es la plantilla, con el total; debajo hay una fila por variante con el valor de su atributo, aquí la talla «Large», «Medium» y «Small».</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario y pedidos"
+            clip={4}
+            area={{ left: 64.5, top: 13.8, width: 34, height: 29.7 }}
+            placement="left"
+          >
+            <p>Al deslizar la tabla se ven las cantidades de cada variante: «Inventario Actual», lo que está «En producción» y las «Órdenes de venta abiertas».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto tienes de cada variante. También puedes acotar con «Grupos de productos» y «Almacenes». Consultar el informe no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Variantes de un artículo" clip={0}>
+            <p>Un artículo con variantes, como un guante en varias tallas, se vende en versiones distintas. Mira cómo Datarraya las compara desde el celular, sin modificar nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título «Almacén» para abrir la hoja del módulo y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 56.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de artículos está «Detalles de la Variante del Artículo». Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres filtros"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 15.4 }}
+            placement="bottom"
+          >
+            <p>El informe ofrece «Productos», «Grupos de productos» y «Almacenes». Mientras no elijas nada, la tabla dice «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la plantilla"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Abre «Productos» y marca la plantilla del artículo. El informe se actualiza solo con ella y sus variantes.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por variante"
+            clip={4}
+            area={{ left: 11, top: 22.6, width: 54.6, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>La primera fila es la plantilla, con el total; debajo hay una fila por cada variante.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor del atributo"
+            clip={5}
+            area={{ left: 34.6, top: 22.6, width: 29, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: la columna del atributo, aquí «Size», dice la talla de cada variante.</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario y pedidos"
+            clip={6}
+            area={{ left: 30.5, top: 22.6, width: 69.5, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Sigue deslizando: «Inventario Actual» y «En producción» muestran las cantidades de cada variante. Más a la derecha están las órdenes de venta abiertas.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto tienes de cada variante. También puedes acotar con «Grupos de productos» y «Almacenes». Consultar el informe no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

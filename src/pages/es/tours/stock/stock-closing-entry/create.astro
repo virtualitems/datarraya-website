@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cerrar el stock de un período'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-closing-entry/create'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cerrar el stock de un período en Datarraya para conservar sus saldos."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Fin de período" clip={0}>
+            <p>Laura debe dejar guardados los saldos de inventario hasta el 9 de febrero de 2026. Mira cómo cierra el stock de ese período.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el cierre de stock"
+            clip={1}
+            area={{ left: 76.1, top: 0.6, width: 22.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Inicio» y selecciona la tarjeta «Asiento de cierre de stock». Luego selecciona «Agregar Asiento de cierre de stock».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fecha"
+            clip={2}
+            area={{ left: 26.1, top: 7.6, width: 68.9, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Revisa que la compañía sea la correcta y escribe en «Hasta la fecha» el último día del período que quieres cerrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Asiento guardado"
+            clip={3}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el asiento quedó registrado como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa el período"
+            clip={3}
+            area={{ left: 50.4, top: 25.8, width: 25.2, height: 28.4 }}
+            placement="left"
+          >
+            <p>«Desde la fecha» se llena sola con el día siguiente al cierre anterior, o con la fecha del primer movimiento de stock. Comprueba que el período sea el esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Valida el cierre"
+            clip={3}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cuando el período esté bien, selecciona «Validar» y confirma. Desde ese momento no se pueden registrar movimientos con fecha anterior o igual a la del cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierre en cola"
+            clip={4}
+            area={{ left: 48.2, top: 1.1, width: 7.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El mensaje avisa que el cierre quedó en cola. El estado «En Progreso» es lo esperado: Datarraya calcula los saldos en segundo plano.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={5}
+            area={{ left: 48.2, top: 1.1, width: 7.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Recarga el asiento hasta que el estado cambie a «Completado». Tardó unos segundos.</p>
+          </TourScene>
+          <TourScene
+            heading="Saldos conservados"
+            clip={5}
+            area={{ left: 23.8, top: 11.7, width: 16.3, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>«Saldo de cierre de stock» muestra cuántos saldos guardó el cierre: uno por cada artículo y bodega con movimientos en el período.</p>
+          </TourScene>
+          <TourScene heading="Período cerrado">
+            <p>El stock hasta el 9 de febrero de 2026 quedó cerrado y sus saldos, guardados.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Fin de período" clip={0}>
+            <p>Laura debe dejar guardados los saldos de inventario hasta el 9 de febrero de 2026. Mira cómo cierra el stock de ese período desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el cierre de stock"
+            clip={1}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Inicio» y toca la tarjeta «Asiento de cierre de stock». Luego toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fecha"
+            clip={2}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>Revisa la compañía y escribe en «Hasta la fecha» el último día del período que quieres cerrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Asiento guardado"
+            clip={3}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el asiento quedó registrado como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa el período"
+            clip={3}
+            area={{ left: 6.2, top: 38.8, width: 87.4, height: 24.2 }}
+            placement="top"
+          >
+            <p>«Desde la fecha» se llena sola con el día siguiente al cierre anterior, o con la fecha del primer movimiento de stock. Comprueba que el período sea el esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Valida el cierre"
+            clip={3}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» y confirma. Desde ese momento no se pueden registrar movimientos con fecha anterior o igual a la del cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierre en cola"
+            clip={4}
+            area={{ left: 37.7, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El mensaje avisa que el cierre quedó en cola. El punto gris, «En Progreso», es lo esperado: Datarraya calcula los saldos en segundo plano.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={5}
+            area={{ left: 37.7, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Recarga el asiento hasta que el punto se ponga verde: «Completado». Tardó unos segundos.</p>
+          </TourScene>
+          <TourScene
+            heading="Saldos conservados"
+            clip={5}
+            area={{ left: 6.2, top: 10, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>«Saldo de cierre de stock» muestra cuántos saldos guardó el cierre: uno por cada artículo y bodega con movimientos en el período.</p>
+          </TourScene>
+          <TourScene heading="Período cerrado">
+            <p>El stock hasta el 9 de febrero de 2026 quedó cerrado y sus saldos, guardados.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

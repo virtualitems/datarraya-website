@@ -1,0 +1,278 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las necesidades de materiales de un programa maestro'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/material-requirements-planning-report/view'
+const DESKTOP_CLIP_COUNT = 10
+const MOBILE_CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar qué hay que fabricar y comprar, y para cuándo, según un programa maestro de producción, en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué fabricar y qué comprar" clip={0}>
+            <p>Tienes un programa maestro con pedidos de mesas y sillas y necesitas saber cuántas unidades fabricar, cuánta materia prima comprar y para cuándo. Mira cómo el jefe de producción lo consulta en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura» y, en su barra lateral, «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 49.9, top: 33.7, width: 20.8, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de planificación, selecciona «Informe de planificación de necesidades de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 19.4 }}
+            placement="bottom"
+          >
+            <p>Arriba están «Compañía», las dos fechas, «Código del Producto», «Almacén», «MPS» y el tipo de material, más las casillas «Añadir inventario de seguridad» (marcada) y «Mostrar en vista de cubos».</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén y MPS son obligatorios"
+            clip={2}
+            area={{ left: 72.6, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Almacén» y «MPS» están en rojo y el informe pide «Por favor, defina los filtros». Sin ellos no muestra nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={3}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el almacén padre del programa. El informe suma las existencias de ese almacén y de sus almacenes hijos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el programa maestro"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 63.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el programa en «MPS». Las fechas «Desde» y «Hasta» cambian solas a las del programa y el informe se calcula.</p>
+          </TourScene>
+          <TourScene
+            heading="Demanda contra suministro"
+            clip={4}
+            area={{ left: 22.6, top: 25.6, width: 76, height: 26 }}
+            placement="bottom"
+          >
+            <p>El gráfico «Demanda vs. Oferta» compara, por fecha de entrega, lo que piden los pedidos con lo que ya hay o está pedido.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por producto"
+            clip={5}
+            area={{ left: 27.9, top: 40.6, width: 70.3, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada producto terminado muestra debajo las materias primas de su lista de materiales. Lee «Cant. demandada», «Cant. planificada» y «Disponible», las existencias del almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué pedir y qué fabricar"
+            clip={6}
+            area={{ left: 37.9, top: 40.6, width: 58.2, height: 25.1 }}
+            placement="top"
+          >
+            <p>Más a la derecha están «Pedido de compra planificado», «Orden de trabajo planificada», «Stock de seguridad» y «Cant. Solicitada», la cantidad que falta cubrir.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y lista de materiales"
+            clip={7}
+            area={{ left: 49.3, top: 40.6, width: 49.2, height: 16 }}
+            placement="top"
+          >
+            <p>Al final: «Cantidad mínima de Pedido», «Fecha de entrega», «Tiempo de espera», «Fecha de lanzamiento», cuándo hay que lanzar el pedido u orden, y la lista de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de la vista de cubos"
+            clip={8}
+            area={{ left: 47.6, top: 14.7, width: 13.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Marca «Mostrar en vista de cubos» para ver las cantidades sumadas por periodo en vez de por fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Opciones de la vista de cubos"
+            clip={9}
+            area={{ left: 47.6, top: 14.7, width: 38.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Con la casilla marcada aparecen dos filtros: la fecha en que se basa la vista («Fecha de entrega») y el tamaño del cubo («Mensual»).</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades por mes"
+            clip={10}
+            area={{ left: 53.9, top: 49.8, width: 45.8, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla tiene ahora una columna por mes, como «dic 2026» y «ene 2027», con la cantidad planificada de cada producto.</p>
+          </TourScene>
+          <TourScene heading="Necesidades a la vista">
+            <p>Ya sabes qué fabricar, qué comprar y cuándo lanzarlo. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué fabricar y qué comprar" clip={0}>
+            <p>Tienes un programa maestro con pedidos de mesas y sillas y necesitas saber cuántas unidades fabricar, cuánta materia prima comprar y para cuándo. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir la hoja del módulo «Manufactura» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 20, width: 73.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de planificación, toca «Informe de planificación de necesidades de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 2.3, top: 7.6, width: 95.4, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>Los filtros van uno bajo otro: «Compañía», las dos fechas, «Código del Producto», «Almacén», «MPS», el tipo de material y las casillas «Añadir inventario de seguridad» (marcada) y «Mostrar en vista de cubos».</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén y MPS son obligatorios"
+            clip={3}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 10.4 }}
+            placement="top"
+          >
+            <p>«Almacén» y «MPS» están en rojo y el informe pide «Por favor, defina los filtros». Sin ellos no muestra nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={4}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige el almacén padre del programa. El informe suma las existencias de ese almacén y de sus almacenes hijos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el programa maestro"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 27.5 }}
+            placement="bottom"
+          >
+            <p>Elige el programa en «MPS». Las fechas «Desde» y «Hasta» cambian solas a las del programa y el informe se calcula.</p>
+          </TourScene>
+          <TourScene
+            heading="Demanda contra suministro"
+            clip={6}
+            area={{ left: 2.1, top: 18.2, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>Desplaza la pantalla: el gráfico «Demanda vs. Oferta» compara, por fecha de entrega, lo que piden los pedidos con lo que ya hay o está pedido.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por producto"
+            clip={7}
+            area={{ left: 19.5, top: 18.2, width: 80.5, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Más abajo está la tabla. Cada producto terminado muestra debajo las materias primas de su lista de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={8}
+            area={{ left: 0, top: 18.2, width: 62.8, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla a la izquierda para leer «Cant. planificada» y «Disponible», las existencias del almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué pedir y qué fabricar"
+            clip={9}
+            area={{ left: 0, top: 18.2, width: 100, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Sigue deslizando: «Orden de trabajo planificada» y «Stock de seguridad». Más a la derecha siguen «Cant. Solicitada», lo que falta cubrir, y las fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y lista de materiales"
+            clip={10}
+            area={{ left: 0, top: 18.2, width: 97.6, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Al final están la «Fecha de lanzamiento», cuándo hay que lanzar el pedido u orden, y la lista de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de la vista de cubos"
+            clip={11}
+            area={{ left: 2.3, top: 47.2, width: 95.4, height: 5.5 }}
+            placement="top"
+          >
+            <p>Marca «Mostrar en vista de cubos» para ver las cantidades sumadas por periodo en vez de por fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Opciones de la vista de cubos"
+            clip={12}
+            area={{ left: 2.3, top: 47.2, width: 95.4, height: 16.9 }}
+            placement="top"
+          >
+            <p>Con la casilla marcada aparecen dos filtros: la fecha en que se basa la vista («Fecha de entrega») y el tamaño del cubo («Mensual»).</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla por periodos"
+            clip={13}
+            area={{ left: 19.5, top: 18.2, width: 80.5, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>La tabla cambia a la vista de cubos: después del nombre del producto hay una columna por mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades por mes"
+            clip={14}
+            area={{ left: 27.9, top: 18.2, width: 72.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Capacidad (Mensual)» y, a su derecha, «dic 2026» y los demás meses traen la cantidad planificada de cada producto.</p>
+          </TourScene>
+          <TourScene heading="Necesidades a la vista">
+            <p>Ya sabes qué fabricar, qué comprar y cuándo lanzarlo. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

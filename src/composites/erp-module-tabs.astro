@@ -1,0 +1,126 @@
+---
+import ERPModuleFeatures from '../contents/erp-module-features.astro'
+import { ERP_MODULES } from './erp-modules'
+---
+
+<div class="module-catalog">
+  <div class="module-tabs" role="tablist" aria-label="Módulos del ERP" aria-orientation="vertical">
+    {ERP_MODULES.map((module, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${module.id}`}
+        aria-controls={`module-${module.id}`}
+        aria-selected={index === 0}
+        tabindex={index === 0 ? 0 : -1}
+      >
+        {module.title}
+        <span class="text-sm text-brand-light">{module.features.length}</span>
+      </button>
+    ))}
+  </div>
+  <div class="grid gap-9">
+    {ERP_MODULES.map((module, index) => (
+      <section
+        role="tabpanel"
+        class="module-panel"
+        id={`module-${module.id}`}
+        aria-labelledby={`title-${module.id}`}
+        tabindex="0"
+        data-active={index === 0}
+      >
+        <div class="flex items-center justify-between gap-3">
+          <h3 id={`title-${module.id}`} class="text-2xl font-semibold">{module.title}</h3>
+          <span class="text-sm text-brand-light">{module.features.length} funcionalidades</span>
+        </div>
+        <ERPModuleFeatures module={module} />
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  const catalog = document.querySelector('.module-catalog')
+  if (catalog) {
+    const tabs = Array.from(catalog.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+    const panels = catalog.querySelectorAll<HTMLElement>('.module-panel')
+
+    function selectModule(index: number) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index
+        tab.setAttribute('aria-selected', String(selected))
+        tab.tabIndex = selected ? 0 : -1
+        panels[position].dataset.active = String(selected)
+      })
+      panels[index].scrollTop = 0
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectModule(index))
+      tab.addEventListener('keydown', (event) => {
+        const destinations: Record<string, number> = {
+          ArrowUp: (index + tabs.length - 1) % tabs.length,
+          ArrowDown: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }
+        const next = destinations[event.key]
+        if (next === undefined) return
+        event.preventDefault()
+        tabs[next].focus()
+        selectModule(next)
+      })
+    })
+
+    catalog.setAttribute('data-ready', '')
+  }
+</script>
+
+<style>
+  .module-tabs {
+    display: none;
+  }
+
+  .module-catalog[data-ready] {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .module-catalog[data-ready] .module-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .module-tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.8rem;
+    text-align: left;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .module-tabs button:hover {
+    background: #1b3553;
+  }
+
+  .module-tabs button[aria-selected="true"] {
+    background: #254c74;
+    box-shadow: inset 3px 0 0 var(--color-brand-light);
+  }
+
+  .module-catalog[data-ready] .module-panel {
+    height: 39rem;
+    overflow-y: auto;
+    scrollbar-color: #526e90 transparent;
+    padding-right: 0.5rem;
+  }
+
+  .module-catalog[data-ready] .module-panel[data-active="false"] {
+    display: none;
+  }
+</style>

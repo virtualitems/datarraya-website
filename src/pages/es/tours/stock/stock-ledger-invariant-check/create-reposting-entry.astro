@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Reenviar el inventario desde un movimiento del libro mayor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ledger-invariant-check/create-reposting-entry'
+const DESKTOP_CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo reenviar el inventario desde un movimiento del libro mayor en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Un movimiento que hay que reenviar" clip={0}>
+            <p>Andrés encontró en el libro mayor de existencias un movimiento que no cuadra. Mira cómo pide a Datarraya que recalcule el inventario desde esa fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 30.4, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Buscar» en la barra izquierda y escribe el nombre del informe. La sugerencia «Informe» abre la comprobación.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe pide primero el elemento y el almacén; hasta entonces no muestra movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige elemento y almacén"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Elige el elemento y su almacén. El informe lista los movimientos de esa combinación.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del libro mayor"
+            clip={3}
+            area={{ left: 22.7, top: 17, width: 77.3, height: 20.8 }}
+            placement="top"
+          >
+            <p>Cada fila es un movimiento del libro mayor. Elige uno reciente, porque el reenvío recalcula desde su fecha en adelante.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca una fila"
+            clip={4}
+            area={{ left: 22.7, top: 31.3, width: 77.3, height: 6.5 }}
+            placement="top"
+          >
+            <p>Marca con su casilla una sola fila. El aviso «1 fila seleccionada» lo confirma.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear entrada de reenvío"
+            clip={4}
+            area={{ left: 65.2, top: 0.6, width: 15.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con la fila marcada, pulsa «Crear entrada de reenvío» en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma el reenvío"
+            clip={5}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 36.7 }}
+            placement="bottom"
+          >
+            <p>El cuadro advierte que el reenvío cambia el valor de las cuentas de inventario y de los informes de existencias. Pulsa «Si» para continuar; «No» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de reenvío creada"
+            clip={6}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>El mensaje «Traspaso de entradas creadas» muestra el código del registro nuevo, que queda en cola y recalcula el inventario.</p>
+          </TourScene>
+          <TourScene heading="Reenvío en marcha">
+            <p>Ya pediste el reenvío del inventario desde ese movimiento.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Un movimiento que hay que reenviar" clip={0}>
+            <p>Andrés encontró en el libro mayor de existencias un movimiento que no cuadra. Mira cómo pide desde el celular que Datarraya recalcule el inventario desde esa fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 25.2, top: 22.4, width: 74.8, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior y escribe el nombre del informe. Toca la sugerencia «Informe».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe pide primero el elemento y el almacén; hasta entonces no muestra movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige elemento y almacén"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Elige el elemento y su almacén. El informe lista los movimientos de esa combinación.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del libro mayor"
+            clip={3}
+            area={{ left: 2.3, top: 24.1, width: 97.7, height: 17.8 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un movimiento del libro mayor. Elige uno reciente, porque el reenvío recalcula desde su fecha en adelante.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca una fila"
+            clip={4}
+            area={{ left: 2.3, top: 36.3, width: 97.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Toca la casilla de una sola fila para marcarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear entrada de reenvío"
+            clip={5}
+            area={{ left: 6.4, top: 0.5, width: 91.3, height: 12.8 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Crear entrada de reenvío» en el menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma el reenvío"
+            clip={6}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 36.3 }}
+            placement="bottom"
+          >
+            <p>El cuadro advierte que el reenvío cambia el valor de las cuentas de inventario y de los informes de existencias. Toca «Si» para continuar; «No» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de reenvío creada"
+            clip={7}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>El mensaje «Traspaso de entradas creadas» muestra el código del registro nuevo, que queda en cola y recalcula el inventario.</p>
+          </TourScene>
+          <TourScene heading="Reenvío en marcha">
+            <p>Ya pediste el reenvío del inventario desde ese movimiento.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

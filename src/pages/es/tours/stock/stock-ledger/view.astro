@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el mayor de inventarios'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ledger/view'
+const CLIP_COUNT_DESKTOP = 7
+const CLIP_COUNT_MOBILE = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el mayor de inventarios y ver cada movimiento de stock en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Revisar cada movimiento" clip={0}>
+            <p>Quieres saber qué entró y qué salió de un producto en una bodega, y cuánto queda. Mira cómo el mayor de inventarios lo muestra movimiento por movimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén, selecciona «Inicio» en la barra lateral. Ahí están los informes de stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Mayor de Inventarios"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 10.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Reportes de Stock», selecciona «Mayor de Inventarios». El informe se abre con los movimientos del último mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Arriba van la compañía y las fechas «Desde la fecha» y «Hasta la fecha». El informe lista los movimientos de ese período.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el inicio del período"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe otra fecha en «Desde la fecha». La tabla se actualiza sola con los movimientos desde ese día.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por almacén"
+            clip={4}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un almacén en «Almacenes» para ver solo sus movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={5}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un producto en «Productos». Con un producto y un almacén, la tabla muestra solo su historia.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila de apertura"
+            clip={5}
+            area={{ left: 22.7, top: 40.1, width: 77.3, height: 6.5 }}
+            placement="top"
+          >
+            <p>La fila «Apertura» da el balance que había antes del período: es el punto de partida de los movimientos que siguen.</p>
+          </TourScene>
+          <TourScene
+            heading="Entradas, salidas y balance"
+            clip={5}
+            area={{ left: 60, top: 30.3, width: 21.5, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un movimiento: «En Cant.» lo que entró, «Cant. enviada» lo que salió y «Balance» lo que quedó después.</p>
+          </TourScene>
+          <TourScene
+            heading="Comprobante de cada fila"
+            clip={6}
+            area={{ left: 73.7, top: 46, width: 14.1, height: 4 }}
+            placement="top"
+          >
+            <p>En «Comprobante #» está el documento que causó el movimiento. Selecciónalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento del movimiento"
+            clip={7}
+            area={{ left: 53.6, top: 5.8, width: 46.4, height: 7.5 }}
+            placement="bottom"
+          >
+            <p>El documento se abre en un panel lateral, sin salir del informe. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Mayor a la mano">
+            <p>Ya puedes seguir cada movimiento de un producto, con su balance corrido. Los movimientos cancelados no aparecen en el informe.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Revisar cada movimiento" clip={0}>
+            <p>Desde el celular quieres saber qué entró y qué salió de un producto en una bodega. Mira cómo el mayor de inventarios lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Mayor de Inventarios"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 35.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Reportes de Stock», toca «Mayor de Inventarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>Arriba van la compañía y las fechas «Desde la fecha» y «Hasta la fecha». La tabla lista los movimientos de ese período.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el inicio del período"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe otra fecha en «Desde la fecha». La tabla se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por almacén"
+            clip={5}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Elige un almacén en «Almacenes» para ver solo sus movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={6}
+            area={{ left: 2.3, top: 29.4, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Elige un producto en «Productos». Con un producto y un almacén, la tabla muestra solo su historia.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila de apertura"
+            clip={7}
+            area={{ left: 2.3, top: 47.2, width: 97.7, height: 5.6 }}
+            placement="top"
+          >
+            <p>La fila «Apertura» da el balance que había antes del período: es el punto de partida de los movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Entradas, salidas y balance"
+            clip={8}
+            area={{ left: 0, top: 38.9, width: 62.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla. Cada fila es un movimiento: «En Cant.» lo que entró, «Cant. enviada» lo que salió y «Balance» lo que quedó.</p>
+          </TourScene>
+          <TourScene
+            heading="Comprobante de cada fila"
+            clip={9}
+            area={{ left: 16.2, top: 52.3, width: 46.2, height: 3.4 }}
+            placement="top"
+          >
+            <p>Al final de la fila, «Comprobante #» indica el documento que causó el movimiento. Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento del movimiento"
+            clip={10}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>El documento se abre en su propia pantalla. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Mayor a la mano">
+            <p>Ya puedes seguir cada movimiento de un producto, con su balance corrido. Los movimientos cancelados no aparecen en el informe.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

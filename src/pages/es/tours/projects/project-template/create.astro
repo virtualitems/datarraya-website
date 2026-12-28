@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una plantilla de proyecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project-template/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una plantilla de proyecto en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una plantilla de proyecto" clip={0}>
+            <p>Marcela quiere que cada proyecto nuevo de implementación arranque con las mismas tareas. Mira cómo crea la plantilla «Implementación de software contable».</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de proyecto"
+            clip={1}
+            area={{ left: 7.1, top: 52.9, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda ya está el módulo «Proyectos». Abre la sección «Configuración» y selecciona «Plantilla de proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la plantilla"
+            clip={2}
+            area={{ left: 78.9, top: 0.6, width: 19.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista selecciona «Agregar Plantilla de proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 41.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo, vacío y con la marca «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre y tipo"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 19.2 }}
+            placement="right"
+          >
+            <p>Escribe el «Nombre» de la plantilla y, si quieres, elige el «Tipo de proyecto»: aquí «Externo».</p>
+          </TourScene>
+          <TourScene
+            heading="Primera tarea"
+            clip={5}
+            area={{ left: 26.2, top: 41.3, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>En la tabla «Tareas» elige en «Tarea» una tarea de plantilla: «Preparar el contrato de servicio». Datarraya llena el «Asunto».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea que depende de otra"
+            clip={6}
+            area={{ left: 26.2, top: 41.3, width: 68.8, height: 13.9 }}
+            placement="top"
+          >
+            <p>Con «Añadir fila» agrega «Firmar el contrato con el cliente». Depende de la primera, por eso las dos tienen que estar en la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que la plantilla quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla habilitada"
+            clip={7}
+            area={{ left: 22.7, top: 0.3, width: 44.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La plantilla queda «Habilitado» y ya se puede elegir en «De la plantilla» al crear un proyecto.</p>
+          </TourScene>
+          <TourScene heading="Plantilla lista">
+            <p>La plantilla ya está disponible. Si ya no quieres ofrecerla, marca «Deshabilitado» más adelante.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una plantilla de proyecto" clip={0}>
+            <p>Marcela quiere que cada proyecto nuevo de implementación arranque con las mismas tareas. Mira cómo crea la plantilla «Implementación de tienda en línea» desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de proyecto"
+            clip={1}
+            area={{ left: 10.8, top: 88.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Abre el módulo «Proyectos» desde el título de la pantalla, abre «Configuración» y toca «Plantilla de proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la plantilla"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo, vacío. El punto naranja indica que aún no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre y tipo"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el «Nombre» de la plantilla y, si quieres, elige el «Tipo de proyecto»: aquí «Externo».</p>
+          </TourScene>
+          <TourScene
+            heading="Primera tarea"
+            clip={5}
+            area={{ left: 6.4, top: 35.5, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>En la tabla «Tareas» elige en «Tarea» una tarea de plantilla: «Levantar los requisitos del cliente». Datarraya llena el «Asunto».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea que depende de otra"
+            clip={6}
+            area={{ left: 6.4, top: 35.5, width: 87.2, height: 12 }}
+            placement="bottom"
+          >
+            <p>Con «Añadir fila» agrega «Aprobar el alcance con el cliente». Depende de la primera, por eso las dos tienen que estar en la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que la plantilla quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla habilitada"
+            clip={7}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica que la plantilla está habilitada y ya se puede elegir en «De la plantilla» al crear un proyecto.</p>
+          </TourScene>
+          <TourScene heading="Plantilla lista">
+            <p>La plantilla ya está disponible. Si ya no quieres ofrecerla, marca «Deshabilitado» más adelante.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

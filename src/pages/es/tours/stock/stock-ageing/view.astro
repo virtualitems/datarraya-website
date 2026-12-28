@@ -1,0 +1,198 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Revisar cuánto tiempo llevan guardadas las existencias'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ageing/view'
+const CLIP_COUNT_DESKTOP = 6
+const CLIP_COUNT_MOBILE = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo revisar en Datarraya cuánto tiempo llevan guardadas las existencias."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Qué stock está parado?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber hace cuánto tiempo están guardadas las existencias. Mira cómo lo revisa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» elegido en la barra izquierda, selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 13.6, height: 3.9 }}
+            placement="right"
+          >
+            <p>Entre los reportes de stock, selecciona «Antigüedad de existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fecha"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y la fecha de hoy. Cámbialos para ver la antigüedad a otro día.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y edad promedio"
+            clip={2}
+            area={{ left: 73, top: 66.5, width: 16.7, height: 6.3 }}
+            placement="top"
+          >
+            <p>Cada fila muestra la cantidad disponible de un producto y su edad promedio en días.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por elemento"
+            clip={3}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el producto en «Elemento». Almacén, tipo de almacén y marca acotan el informe de la misma manera.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese producto"
+            clip={3}
+            area={{ left: 22.7, top: 76.2, width: 77.3, height: 6.5 }}
+            placement="top"
+          >
+            <p>La tabla se queda con la fila de ese producto, con su cantidad total.</p>
+          </TourScene>
+          <TourScene
+            heading="Mostrar stock en almacén"
+            clip={4}
+            area={{ left: 35.1, top: 14.7, width: 13.4, height: 8.5 }}
+            placement="right"
+          >
+            <p>Marca «Mostrar stock en almacén» para separar la cantidad por almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por almacén"
+            clip={4}
+            area={{ left: 22.7, top: 33.4, width: 77.3, height: 11.1 }}
+            placement="bottom"
+          >
+            <p>Ahora el producto aparece una vez por almacén, con la columna «Almacén» y su propia cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Bandas de antigüedad"
+            clip={5}
+            area={{ left: 41.8, top: 23.7, width: 23, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: cada banda, como «0 - 30» días, trae la cantidad y el valor del stock con esa edad.</p>
+          </TourScene>
+          <TourScene
+            heading="Las bandas más viejas"
+            clip={6}
+            area={{ left: 55, top: 23.7, width: 23, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Lo que está en las bandas más viejas, como «91 - Above», es stock que lleva mucho tiempo sin moverse.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Consultar el informe no cambia nada en el inventario: puedes repetirlo con otras fechas o productos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Qué stock está parado?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber hace cuánto tiempo están guardadas las existencias. Mira cómo lo revisa desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo, elige «Almacén» si hace falta y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 44.5, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los reportes de stock, toca «Antigüedad de existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fecha"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y la fecha de hoy. Cámbialos para ver la antigüedad a otro día.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por elemento"
+            clip={4}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige el producto en «Elemento». Almacén, tipo de almacén y marca acotan el informe igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Mostrar stock en almacén"
+            clip={5}
+            area={{ left: 2.3, top: 26.5, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Marca «Mostrar stock en almacén» para separar la cantidad por almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por almacén"
+            clip={5}
+            area={{ left: 2.3, top: 47.2, width: 97.7, height: 9.5 }}
+            placement="top"
+          >
+            <p>El producto aparece una vez por almacén. La tabla es ancha: se desliza hacia los lados.</p>
+          </TourScene>
+          <TourScene
+            heading="Bandas de antigüedad"
+            clip={6}
+            area={{ left: 43.6, top: 38.9, width: 56.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Al deslizar, cada banda, como «0 - 30» días, trae la cantidad y el valor del stock con esa edad.</p>
+          </TourScene>
+          <TourScene
+            heading="Las bandas más viejas"
+            clip={7}
+            area={{ left: 60.5, top: 38.9, width: 39.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Lo que está en las bandas más viejas, como «91 - Above», es stock que lleva mucho tiempo sin moverse.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Consultar el informe no cambia nada en el inventario: puedes repetirlo con otras fechas o productos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

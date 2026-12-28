@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear varias tareas bajo una tarea de grupo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/task/add-multiple'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear varias tareas a la vez bajo una tarea de grupo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Varias tareas a la vez" clip={0}>
+            <p>Sofía tiene que cargar las tareas de la «Campaña de fidelización». Mira cómo las crea de una vez, bajo una tarea de grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la vista en árbol"
+            clip={1}
+            area={{ left: 67.6, top: 0.6, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de tareas, abre el menú de vistas y elige «Vista en árbol». Se abre la página «Árbol Tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proyecto"
+            clip={2}
+            area={{ left: 43.3, top: 7.8, width: 18.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el proyecto en el filtro «Proyecto». El árbol muestra solo sus tareas; las que no tienen padre cuelgan del proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir Multiple"
+            clip={3}
+            area={{ left: 30, top: 72.7, width: 40.8, height: 23.6 }}
+            placement="top"
+          >
+            <p>Pasa el cursor sobre la tarea de grupo que recibirá las nuevas, abre «⋯» y elige «Añadir Multiple».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por tarea"
+            clip={4}
+            area={{ left: 28.3, top: 16.4, width: 43.4, height: 24.6 }}
+            placement="bottom"
+          >
+            <p>En la ventana «Agregar Tareas Múltiples», selecciona «Añadir fila» por cada tarea y escribe su «Asunto». Si cierras la ventana, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea las tareas"
+            clip={4}
+            area={{ left: 66.4, top: 50.6, width: 5.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Crear» cuando estén todos los asuntos.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas nuevas"
+            clip={5}
+            area={{ left: 27.5, top: 76.3, width: 68.1, height: 15 }}
+            placement="top"
+          >
+            <p>Abre la tarea de grupo con su flecha: las tareas nuevas aparecen debajo, una por cada fila. Ábrelas después para completar fechas, prioridad y demás detalles.</p>
+          </TourScene>
+          <TourScene heading="Tareas listas">
+            <p>Las tareas quedaron creadas bajo la tarea de grupo y listas para completarse una a una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Varias tareas a la vez" clip={0}>
+            <p>Sofía tiene que cargar las tareas del «Cierre contable del trimestre». Mira cómo las crea de una vez desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la vista en árbol"
+            clip={1}
+            area={{ left: 50.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el botón de vistas de la lista de tareas y elige «Vista en árbol». Se abre la página «Árbol Tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proyecto"
+            clip={2}
+            area={{ left: 2.3, top: 11.8, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el proyecto en el filtro «Proyecto». El árbol muestra solo sus tareas.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir Multiple"
+            clip={3}
+            area={{ left: 14.9, top: 75.5, width: 84.7, height: 16.8 }}
+            placement="top"
+          >
+            <p>Toca «⋯» en la fila de la tarea de grupo que recibirá las nuevas y elige «Añadir Multiple».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por tarea"
+            clip={4}
+            area={{ left: 4.6, top: 11.6, width: 90.8, height: 21.1 }}
+            placement="bottom"
+          >
+            <p>En la ventana «Agregar Tareas Múltiples», toca «Añadir fila» por cada tarea y escribe su «Asunto». Si cierras la ventana, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea las tareas"
+            clip={4}
+            area={{ left: 78.1, top: 40.9, width: 17.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Crear» cuando estén todos los asuntos.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas nuevas"
+            clip={5}
+            area={{ left: 6.7, top: 80.2, width: 93.3, height: 12.8 }}
+            placement="top"
+          >
+            <p>Abre la tarea de grupo con su flecha: las tareas nuevas aparecen debajo, una por cada fila. Ábrelas después para completar fechas, prioridad y demás detalles.</p>
+          </TourScene>
+          <TourScene heading="Tareas listas">
+            <p>Las tareas quedaron creadas bajo la tarea de grupo y listas para completarse una a una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Fijar el precio de un producto en una lista de precios'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-price/create'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo fijar en Datarraya el precio de venta o de compra de un producto."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un precio nuevo" clip={0}>
+            <p>Laura debe fijar cuánto cuesta vender la resma oficio de 90 g. Mira cómo le pone precio en una lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Elemento»"
+            clip={1}
+            area={{ left: 4.6, top: 14.4, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En Almacén, la barra lateral lleva a «Elemento». Allí se busca el producto y se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña «Precios»"
+            clip={2}
+            area={{ left: 63.6, top: 6, width: 4.8, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La pestaña «Precios» del producto reúne los precios activos de compra y de venta. Este producto aún no tiene ninguno.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir precio"
+            clip={2}
+            area={{ left: 66.4, top: 18.9, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Añadir precio» para abrir un cuadro corto con lo esencial.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y unidad"
+            clip={3}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 19.2 }}
+            placement="right"
+          >
+            <p>El cuadro ya trae el código del producto y su unidad de medida, tomados del producto abierto.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista y precio"
+            clip={3}
+            area={{ left: 28.3, top: 33.2, width: 43.4, height: 19.2 }}
+            placement="right"
+          >
+            <p>Elige la «Lista de precios»: define si el precio es de compra o de venta. Escribe el «Precio» con coma para los decimales.</p>
+          </TourScene>
+          <TourScene
+            heading="Más datos del precio"
+            clip={3}
+            area={{ left: 28.3, top: 57.2, width: 16.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>«Editar formulario completo» abre el formulario con el cliente o proveedor, el lote y las fechas «Válida desde» y «Válido hasta», para un precio temporal.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio guardado"
+            clip={4}
+            area={{ left: 75, top: 91.4, width: 23.9, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al pulsar «Guardar», el aviso «Se ha guardado» confirma que el precio existe y se abre su registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio activo"
+            clip={5}
+            area={{ left: 23.9, top: 31.3, width: 51.7, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>De vuelta en el producto, la pestaña «Precios» ya lista la «Lista de venta» con su precio. Los documentos nuevos lo usarán.</p>
+          </TourScene>
+          <TourScene heading="Precio fijado">
+            <p>La resma oficio de 90 g ya tiene precio de venta. Repite el proceso con una lista de compra para fijar lo que cuesta comprarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un precio nuevo" clip={0}>
+            <p>Laura debe fijar cuánto cuesta comprar las carpetas colgantes. Mira cómo le pone precio desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Elemento»"
+            clip={1}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» y elige «Elemento». Allí se busca el producto y se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña «Precios»"
+            clip={2}
+            area={{ left: 53.9, top: 5.1, width: 15.9, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>La pestaña «Precios» del producto reúne sus precios activos de compra y de venta. Este aún no tiene ninguno.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir precio"
+            clip={2}
+            area={{ left: 63.2, top: 16.1, width: 30.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir precio» para abrir una hoja corta con lo esencial.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y unidad"
+            clip={3}
+            area={{ left: 2.6, top: 56.5, width: 94.9, height: 16.4 }}
+            placement="top"
+          >
+            <p>La hoja ya trae el código del producto y su unidad de medida, tomados del producto abierto.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista y precio"
+            clip={3}
+            area={{ left: 2.6, top: 73.3, width: 94.9, height: 16.4 }}
+            placement="top"
+          >
+            <p>Elige la «Lista de precios»: define si el precio es de compra o de venta. Escribe el «Precio» con coma para los decimales.</p>
+          </TourScene>
+          <TourScene
+            heading="Más datos del precio"
+            clip={3}
+            area={{ left: 2.6, top: 93.6, width: 53.7, height: 5.2 }}
+            placement="top"
+          >
+            <p>«Editar formulario completo» abre el formulario con el proveedor o cliente, el lote y las fechas de validez, para un precio temporal.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Se ha guardado» confirma que el precio existe y se abre su registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio activo"
+            clip={5}
+            area={{ left: 6.4, top: 29, width: 93.6, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>De vuelta en el producto, la pestaña «Precios» ya lista la «Lista de compra». Los documentos nuevos usarán ese precio.</p>
+          </TourScene>
+          <TourScene heading="Precio fijado">
+            <p>Las carpetas colgantes ya tienen precio de compra. Repite el proceso con una lista de venta para fijar su precio de venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar el plazo de entrega de un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-lead-time/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya cuánto tarda fabricar o comprar un artículo."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Planear con tiempos reales" clip={0}>
+            <p>Laura necesita que la planeación sepa cuánto tarda fabricar un tubo de PVC y cuántos días toma comprarlo. Mira cómo lo registra.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la pantalla"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 16.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Buscar» escribe «Plazo de entrega del artículo» y selecciona «Lista Plazo de entrega del artículo».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un plazo"
+            clip={2}
+            area={{ left: 74.8, top: 0.6, width: 23.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los plazos ya registrados. Selecciona «Agregar Plazo de entrega del artículo».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el artículo"
+            clip={3}
+            area={{ left: 26.1, top: 14.9, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Código del Producto» elige el artículo al que pertenecen los tiempos.</p>
+          </TourScene>
+          <TourScene
+            heading="Puesto de trabajo"
+            clip={4}
+            area={{ left: 26.1, top: 32.9, width: 68.9, height: 28.9 }}
+            placement="bottom"
+          >
+            <p>Anota las horas de cada turno y cuántos puestos de trabajo hay. «N.º de turnos» ya trae 1 y puedes cambiarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo por unidad"
+            clip={5}
+            area={{ left: 26.1, top: 70.6, width: 33.8, height: 12.7 }}
+            placement="top"
+          >
+            <p>En «Tiempo de fabricación» escribe los minutos que toma hacer una unidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Capacidad calculada"
+            clip={5}
+            area={{ left: 61.3, top: 83.9, width: 33.8, height: 12.7 }}
+            placement="top"
+          >
+            <p>Con esas cifras Datarraya calcula sola la «Capacidad» diaria: unidades que se pueden fabricar por día.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo de compra"
+            clip={6}
+            area={{ left: 26.1, top: 21.3, width: 33.8, height: 12.7 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Tiempo de compra» escribe los días que pasan entre pedir el artículo y recibirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo guardado"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que el plazo quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro creado"
+            clip={7}
+            area={{ left: 22.7, top: 0.3, width: 22.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título ya muestra el código del artículo y no el aviso «No guardado»: el registro existe.</p>
+          </TourScene>
+          <TourScene heading="Plazo registrado">
+            <p>La planeación ya cuenta con el tiempo de fabricación y de compra de este artículo para calcular capacidad y fechas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Planear con tiempos reales" clip={0}>
+            <p>Laura necesita que la planeación sepa cuánto tarda fabricar un perfil de aluminio y cuántos días toma comprarlo. Mira cómo lo registra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la pantalla"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 60.7, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar», escribe «Plazo de entrega del artículo» y toca «Lista Plazo de entrega del artículo».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un plazo"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los plazos ya registrados. Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el artículo"
+            clip={3}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Código del Producto» elige el artículo al que pertenecen los tiempos.</p>
+          </TourScene>
+          <TourScene
+            heading="Puesto de trabajo"
+            clip={4}
+            area={{ left: 6.2, top: 28.1, width: 87.7, height: 33.1 }}
+            placement="bottom"
+          >
+            <p>Anota las horas de cada turno y cuántos puestos de trabajo hay. «N.º de turnos» ya trae 1.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo por unidad"
+            clip={5}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 10.9 }}
+            placement="top"
+          >
+            <p>En «Tiempo de fabricación» escribe los minutos que toma hacer una unidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Capacidad calculada"
+            clip={5}
+            area={{ left: 6.2, top: 85.3, width: 87.7, height: 13.3 }}
+            placement="top"
+          >
+            <p>Datarraya calcula sola la «Capacidad» diaria: unidades que se pueden fabricar por día.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo de compra"
+            clip={6}
+            area={{ left: 6.2, top: 18.1, width: 87.7, height: 10.9 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Tiempo de compra» escribe los días entre pedir el artículo y recibirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo guardado"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que el plazo quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro creado"
+            clip={7}
+            area={{ left: 9.5, top: 0.5, width: 14, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título ya muestra el código del artículo y no el punto naranja de «No guardado»: el registro existe.</p>
+          </TourScene>
+          <TourScene heading="Plazo registrado">
+            <p>La planeación ya cuenta con el tiempo de fabricación y de compra de este artículo para calcular capacidad y fechas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

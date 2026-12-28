@@ -1,0 +1,261 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el estado de las máquinas de una planta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/visual-plant-floor/view'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya el estado de las estaciones de trabajo de una planta."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué máquinas están trabajando" clip={0}>
+            <p>Andrés quiere saber de un vistazo qué máquinas de la nave están produciendo y cuáles no. Mira cómo lo hace en la planta visual.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral, selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Planta visual"
+            clip={2}
+            area={{ left: 49.9, top: 82.4, width: 6.9, height: 3.9 }}
+            placement="top"
+          >
+            <p>En la tarjeta «Herramientas» selecciona «Planta visual».</p>
+          </TourScene>
+          <TourScene
+            heading="La página pide una planta"
+            clip={3}
+            area={{ left: 21.6, top: 7.5, width: 50.1, height: 11.5 }}
+            placement="bottom"
+          >
+            <p>La página «Planta visual» trae cuatro filtros: «Planta», que es obligatoria, «Tipo de Máquina», «Máquina» y «Estado». Mientras no elijas una planta no aparece ninguna estación.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la planta"
+            clip={3}
+            area={{ left: 21.6, top: 7.5, width: 13.8, height: 11.5 }}
+            placement="bottom"
+          >
+            <p>Haz clic en «Planta», escribe parte del nombre y elige la planta de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Estaciones de la planta"
+            clip={4}
+            area={{ left: 22.7, top: 17.4, width: 60.7, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Aparece una tarjeta por cada estación de trabajo asignada a esa planta.</p>
+          </TourScene>
+          <TourScene
+            heading="Una tarjeta"
+            clip={4}
+            area={{ left: 22.7, top: 17.4, width: 15.5, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Cada tarjeta muestra las iniciales de la estación, su nombre y su estado. «Production», en verde, indica que la máquina está produciendo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estados y colores"
+            clip={4}
+            area={{ left: 37.8, top: 17.4, width: 45.6, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>«Idle» sale en gris, «Maintenance» en amarillo y «Problem» en rojo. Las estaciones que no están en producción se ven atenuadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por tipo"
+            clip={4}
+            area={{ left: 34.4, top: 7.5, width: 13.8, height: 11.5 }}
+            placement="bottom"
+          >
+            <p>Para ver solo un tipo de máquina, elige un valor en «Tipo de Máquina». «Máquina» sirve para dejar una sola estación y ofrece las de ese tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estaciones del tipo"
+            clip={5}
+            area={{ left: 22.7, top: 17.4, width: 30.6, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>La página se actualiza y deja solo las estaciones de ese tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por estado"
+            clip={5}
+            area={{ left: 60.1, top: 7.5, width: 11.6, height: 11.5 }}
+            placement="bottom"
+          >
+            <p>Abre «Estado» y elige, por ejemplo, «Producción». Los filtros se suman.</p>
+          </TourScene>
+          <TourScene
+            heading="Estaciones en producción"
+            clip={6}
+            area={{ left: 22.7, top: 17.4, width: 15.5, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Solo queda la estación del tipo elegido que está produciendo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una planta sin estaciones"
+            clip={7}
+            area={{ left: 21.6, top: 7.5, width: 13.8, height: 11.5 }}
+            placement="bottom"
+          >
+            <p>Con los filtros vacíos, una planta sin estaciones asignadas deja la página sin tarjetas.</p>
+          </TourScene>
+          <TourScene heading="Planta a la vista">
+            <p>Ya puedes revisar cuándo quieras qué máquinas producen. La consulta no modifica ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué máquinas están trabajando" clip={0}>
+            <p>Andrés quiere saber de un vistazo qué máquinas de la nave están produciendo y cuáles no. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Planta visual"
+            clip={2}
+            area={{ left: 5.1, top: 67.6, width: 22.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la tarjeta «Herramientas» toca «Planta visual».</p>
+          </TourScene>
+          <TourScene
+            heading="La página pide una planta"
+            clip={3}
+            area={{ left: 0, top: 6.4, width: 100, height: 35.1 }}
+            placement="bottom"
+          >
+            <p>La página trae cuatro filtros: «Planta», que es obligatoria, «Tipo de Máquina», «Máquina» y «Estado». Sin planta no aparece ninguna estación.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la planta"
+            clip={3}
+            area={{ left: 0, top: 6.4, width: 100, height: 9.8 }}
+            placement="bottom"
+          >
+            <p>Toca «Planta», escribe parte del nombre y elige la planta de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Estaciones de la planta"
+            clip={4}
+            area={{ left: 2.6, top: 40, width: 94.9, height: 32.1 }}
+            placement="top"
+          >
+            <p>Aparece una tarjeta por cada estación de trabajo asignada a esa planta.</p>
+          </TourScene>
+          <TourScene
+            heading="Una tarjeta"
+            clip={4}
+            area={{ left: 2.6, top: 40, width: 48.2, height: 16.4 }}
+            placement="top"
+          >
+            <p>Cada tarjeta muestra las iniciales de la estación, su nombre y su estado. «Production», en verde, indica que la máquina está produciendo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estados y colores"
+            clip={4}
+            area={{ left: 2.6, top: 40, width: 94.9, height: 32.1 }}
+            placement="bottom"
+          >
+            <p>«Idle» sale en gris, «Maintenance» en amarillo y «Problem» en rojo. Las que no están en producción se ven atenuadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por tipo"
+            clip={4}
+            area={{ left: 0, top: 14.8, width: 100, height: 9.8 }}
+            placement="bottom"
+          >
+            <p>Para ver solo un tipo de máquina, elige un valor en «Tipo de Máquina». «Máquina» deja una sola estación y ofrece las de ese tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estaciones del tipo"
+            clip={5}
+            area={{ left: 2.6, top: 40, width: 94.9, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>La página se actualiza y deja solo las estaciones de ese tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por estado"
+            clip={5}
+            area={{ left: 0, top: 31.6, width: 36.7, height: 9.8 }}
+            placement="bottom"
+          >
+            <p>Toca «Estado» y elige, por ejemplo, «Producción». Los filtros se suman.</p>
+          </TourScene>
+          <TourScene
+            heading="Estaciones en producción"
+            clip={6}
+            area={{ left: 2.6, top: 40, width: 48.2, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Solo queda la estación del tipo elegido que está produciendo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una planta sin estaciones"
+            clip={7}
+            area={{ left: 0, top: 6.4, width: 100, height: 9.8 }}
+            placement="bottom"
+          >
+            <p>Con los filtros vacíos, una planta sin estaciones asignadas deja la página sin tarjetas.</p>
+          </TourScene>
+          <TourScene heading="Planta a la vista">
+            <p>Ya puedes revisar cuándo quieras qué máquinas producen. La consulta no modifica ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

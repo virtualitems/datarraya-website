@@ -1,0 +1,252 @@
+---
+import chatStyles from '../../../erpnext/data_assistant/data_assistant/public/css/data_assistant.bundle.css?raw'
+
+const LOGO_URL = `${import.meta.env.BASE_URL}logo-square.svg`
+
+const EXAMPLES = [
+  {
+    label: '¿Cuánto está vencido?',
+    question: '¿Cuánto nos deben en total los clientes y cuánto de eso está vencido?',
+    answer: 'Los clientes nos deben $16.560.000 COP. De ese total, $10.890.000 ya están vencidos.\n\n' +
+      'El saldo de la factura 00008 ya refleja el abono de $400.000. Quedan $450.000 por cobrar.',
+    sources: ['7 facturas de venta', 'Pago ACC-PAY-2026-00002']
+  },
+  {
+    label: '¿Cómo van las ventas?',
+    question: 'Compara las ventas facturadas de agosto a diciembre de 2026.',
+    answer: 'Noviembre fue el mes de mayor facturación, con $6.040.000 COP. ' +
+      'En diciembre facturamos $3.120.000, una caída de $2.920.000.\n\n' +
+      'Agosto · $900.000\nSeptiembre · $4.200.000\nOctubre · $3.600.000',
+    sources: ['8 facturas de venta de 2026']
+  },
+  {
+    label: '¿Cuánto vale lo rechazado?',
+    question: '¿Por qué rechazamos parte del pedido de motores industriales y cuánto vale esa mercancía?',
+    answer: 'Tres de los 10 motores industriales se sobrecalentaron durante la prueba de carga. ' +
+      'El equipo de calidad rechazó esas tres unidades.\n\n' +
+      'El proveedor, Motores Andinos SAS, facturó $8.000.000 COP por motor. ' +
+      'Las unidades rechazadas suman $24.000.000 COP.',
+    sources: ['Inspección de calidad simulada', 'Factura de compra simulada']
+  },
+  {
+    label: '¿Quién compra más sillas?',
+    question: '¿Cuántas sillas ergonómicas hemos vendido y a qué clientes?',
+    answer: 'Vendimos 17 sillas ergonómicas. Distribuidora Andina SAS compró 10, ' +
+      'Comercializadora del Pacífico Ltda. compró 5 y Clínica Santa Lucía compró 2.',
+    sources: ['Artículo ART-003', '3 facturas de venta']
+  },
+  {
+    label: '¿Qué cobros priorizo?',
+    question: '¿Cuáles son las 5 facturas de venta sin cobrar más grandes y cuánto suman?',
+    answer: 'Las cinco suman $15.090.000 COP. Estos son los saldos pendientes por factura.\n\n' +
+      'Distribuidora Andina SAS · $4.200.000\nSupermercados La Sabana SA · $3.600.000\n' +
+      'Clínica Santa Lucía · $2.640.000\nFerretería El Constructor · $2.550.000\n' +
+      'Comercializadora del Pacífico Ltda. · $2.100.000',
+    sources: ['Facturas ACC-SINV-2026-00001 a 00005']
+  },
+  {
+    label: '¿Cuánto puedo gastar en el viaje?',
+    question: 'Voy a viajar para cobrar la factura vencida más grande. ' +
+      '¿Cuánto nos deben y cuál es el tope diario de alimentación?',
+    answer: 'Distribuidora Andina SAS debe $4.200.000 COP por esa factura.\n\n' +
+      'La política de viáticos cubre hasta $80.000 COP diarios en alimentación en Colombia ' +
+      'y hasta USD 60 diarios en el exterior.',
+    sources: ['Factura ACC-SINV-2026-00001', 'Política de viáticos']
+  }
+] as const
+---
+
+<assistant-demo id="bachue-demo" class="block min-w-0">
+  <template shadowrootmode="open">
+    <style is:inline set:html={chatStyles}></style>
+    <style is:inline>
+      :host {
+        display: block;
+        --font-stack: var(--font-sans, system-ui, sans-serif);
+        --text-base: 14px;
+        --text-lg: 16px;
+        --text-xs: 12px;
+        --text-tiny: 11px;
+      }
+
+      [hidden] { display: none !important; }
+
+      .demo-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        max-width: 38rem;
+        margin-inline: auto;
+      }
+
+      .demo-questions { min-width: 0; }
+      .demo-conversation { min-width: 0; }
+
+      .demo-label {
+        margin: 0 0 10px;
+        color: var(--color-brand-light, #b5ddfd);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .demo-tabs {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+      }
+
+      .demo-tab {
+        min-height: 44px;
+        padding: 8px 9px;
+        color: var(--chat-text);
+        background: var(--chat-surface-solid);
+        border: 1px solid var(--chat-outline);
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.3;
+        text-align: left;
+        transition: background 140ms ease, border-color 140ms ease;
+      }
+
+      .demo-tab:hover {
+        border-color: var(--chat-accent);
+      }
+
+      .demo-tab[aria-selected="true"] {
+        color: var(--color-brand-strong, #005cad);
+        background: var(--color-brand-soft, #e6f4ff);
+        border-color: var(--chat-accent);
+        font-weight: 600;
+      }
+
+      .chat-panel {
+        position: relative;
+        inset: auto;
+        z-index: auto;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        grid-template-rows: auto 1fr;
+        border: 1px solid color-mix(in srgb, var(--chat-outline) 72%, var(--chat-accent) 28%);
+        border-radius: 20px;
+        box-shadow: 0 16px 40px rgb(0 0 0 / 9%), 0 2px 10px rgb(0 0 0 / 4%);
+        animation: none;
+      }
+
+      .chat-header { grid-template-columns: auto minmax(0, 1fr); }
+      .chat-log {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        overflow: visible;
+      }
+
+      [role="tabpanel"] { grid-area: 1 / 1; min-width: 0; align-self: start; }
+      /* Keep the tallest conversation in the layout at every viewport width. */
+      [role="tabpanel"][hidden] { display: block !important; visibility: hidden; }
+      .chat-source-item:hover { background: transparent; }
+
+      @media (min-width: 64rem) {
+        .demo-layout {
+          max-width: 32rem;
+          grid-template-columns: minmax(0, 1fr) 8.5rem;
+          align-items: center;
+        }
+
+        .demo-questions { grid-column: 2; grid-row: 1; }
+        .demo-conversation { grid-column: 1; grid-row: 1; }
+        .chat-panel { min-height: 390px; }
+      }
+    </style>
+
+    <div class="demo-layout">
+      <div class="demo-questions">
+        <p class="demo-label" id="demo-label">Elige una pregunta</p>
+        <div class="demo-tabs" role="tablist" aria-labelledby="demo-label" aria-orientation="vertical">
+          {EXAMPLES.map((example, index) => (
+            <button
+              type="button"
+              class="demo-tab"
+              role="tab"
+              id={`question-${index}`}
+              aria-controls={`conversation-${index}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+            >{example.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="demo-conversation">
+        <div class="chat-panel">
+          <div class="chat-aurora" aria-hidden="true"></div>
+          <header class="chat-header">
+            <div class="chat-agent-mark" aria-hidden="true">
+              <span class="chat-agent-halo"></span>
+              <img class="chat-agent-core" src={LOGO_URL} alt="" width="32" height="32" />
+            </div>
+            <div class="chat-heading">
+              <div class="chat-title-line"><h2 class="chat-title">Bachué</h2></div>
+              <span class="chat-availability"><i></i> Demostración</span>
+            </div>
+          </header>
+          <div class="chat-log">
+            {EXAMPLES.map((example, index) => (
+              <section
+                role="tabpanel"
+                id={`conversation-${index}`}
+                aria-labelledby={`question-${index}`}
+                tabindex="0"
+                hidden={index !== 0}
+              >
+                <div class="chat-msg chat-question">
+                  <div class="chat-message-avatar" aria-hidden="true">
+                    <svg class="chat-message-user-icon" viewBox="0 0 24 24">
+                      <circle cx="12" cy="8" r="3.25"></circle>
+                      <path d="M5.5 20c.5-3.3 3.15-5.5 6.5-5.5s6 2.2 6.5 5.5"></path>
+                    </svg>
+                  </div>
+                  <div class="chat-message-body">
+                    <span class="chat-message-author">Usted</span>
+                    <div class="chat-text">{example.question}</div>
+                  </div>
+                </div>
+                <div class="chat-msg chat-outcome">
+                  <div class="chat-message-avatar" aria-hidden="true">
+                    <img class="chat-message-logo" src={LOGO_URL} alt="" width="28" height="28" />
+                  </div>
+                  <div class="chat-message-body">
+                    <span class="chat-message-author">Bachué</span>
+                    <div class="chat-text">{example.answer}</div>
+                    <div class="chat-sources">
+                      <div class="chat-sources-heading">
+                        <span class="chat-sources-icon" aria-hidden="true">◎</span>
+                        <span class="chat-sources-title">Fuentes</span>
+                        <span class="chat-sources-count">{example.sources.length}</span>
+                      </div>
+                      <div class="chat-sources-list">
+                        {example.sources.map((source) => (
+                          <div class="chat-source-item"><span class="chat-source">{source}</span></div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+</assistant-demo>
+
+<script>
+  import { AssistantDemoElement } from './assistant-demo.ts'
+
+  if (!customElements.get('assistant-demo')) {
+    customElements.define('assistant-demo', AssistantDemoElement)
+  }
+</script>

@@ -1,0 +1,262 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Revisar si el stock alcanza para fabricar una lista de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-stock-analysis/view'
+const DESKTOP_CLIP_COUNT = 9
+const MOBILE_CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo revisar si el stock alcanza para fabricar una lista de materiales en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="¿Alcanza el stock para fabricar?" clip={0}>
+            <p>Quieres saber si el almacén tiene los materiales para fabricar 20 mesas de comedor. Mira cómo el jefe de producción lo revisa en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 72.7, top: 33.7, width: 13.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de LdM, selecciona «Análisis de stock de LdM».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 18.1 }}
+            placement="bottom"
+          >
+            <p>El informe pide la lista de materiales y ofrece el almacén, la cantidad por fabricar y la casilla de artículos explotados. Hasta elegir la LdM no muestra la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la LdM"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del nombre en «LdM» y elige la lista de materiales de la mesa de comedor. La tabla muestra cada material con su cantidad por unidad y lo disponible.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>En «Almacén» selecciona «Bodega Análisis». La columna de disponible cuenta solo el stock de ese almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Indica la cantidad"
+            clip={5}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>Escribe 20 en «Artículos PT a fabricar». El informe agrega las columnas de cantidad requerida y diferencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos máximos producibles"
+            clip={5}
+            area={{ left: 25.2, top: 50.5, width: 27.7, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>La última fila indica cuántas unidades alcanza a fabricar el stock. Aparece en rojo con un 0 porque falta un material.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades por material"
+            clip={6}
+            area={{ left: 47.2, top: 22.4, width: 38.8, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla se ven la cantidad por unidad, la disponible, la solicitada y la diferencia de cada material.</p>
+          </TourScene>
+          <TourScene
+            heading="Un material con faltante"
+            clip={6}
+            area={{ left: 74.8, top: 36.7, width: 11.2, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>El segundo material tiene diferencia de -20 en rojo: hay 0 disponibles y se necesitan 20, así que el stock no cubre la producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Un material suficiente"
+            clip={6}
+            area={{ left: 74.8, top: 32.2, width: 11.2, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>El primer material tiene diferencia de 40 en verde: hay 120 disponibles y se necesitan 80, así que le sobra stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos explotados"
+            clip={7}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>Marca «Mostrar disponibilidad de artículos explotados». El informe reemplaza el subensamble por los materiales que lo componen.</p>
+          </TourScene>
+          <TourScene
+            heading="Materiales del subensamble"
+            clip={8}
+            area={{ left: 25.3, top: 36.7, width: 27.7, height: 24.6 }}
+            placement="bottom"
+          >
+            <p>El tablero de mesa se sustituye por la lámina de madera y el barniz, y los artículos máximos producibles pasan a 15.</p>
+          </TourScene>
+          <TourScene
+            heading="La madera no alcanza"
+            clip={9}
+            area={{ left: 74.8, top: 36.7, width: 11.2, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Con los materiales a la vista, la lámina de madera muestra -10 en rojo: hay 30 y se necesitan 40. Ahí está el faltante real.</p>
+          </TourScene>
+          <TourScene heading="Stock a la vista">
+            <p>Ya sabes qué materiales alcanzan, cuáles faltan y cuántas unidades puedes fabricar. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="¿Alcanza el stock para fabricar?" clip={0}>
+            <p>Quieres saber si el almacén tiene los materiales para fabricar 20 mesas de comedor. Mira cómo el jefe de producción lo revisa desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo «Manufactura» y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 40.4, width: 42.9, height: 3.3 }}
+            placement="top"
+          >
+            <p>Entre los informes de LdM, toca «Análisis de stock de LdM».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 26.1 }}
+            placement="bottom"
+          >
+            <p>El informe pide la lista de materiales y ofrece el almacén, la cantidad por fabricar y la casilla de artículos explotados, uno bajo otro.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la LdM"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del nombre en «LdM» y toca la lista de materiales de la mesa de comedor. La tabla aparece con cada material.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Almacén» elige «Bodega Análisis». La disponibilidad cuenta solo el stock de ese almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Indica la cantidad"
+            clip={6}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe 20 en «Artículos PT a fabricar». El informe agrega las columnas de cantidad requerida y diferencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Los materiales"
+            clip={7}
+            area={{ left: 10.8, top: 18.2, width: 49.5, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>La tabla lista cada material de la LdM: dos materiales y un subensamble, el tablero de mesa.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos máximos producibles"
+            clip={7}
+            area={{ left: 10.8, top: 42.1, width: 89.2, height: 5.3 }}
+            placement="top"
+          >
+            <p>La última fila indica cuántas unidades alcanza a fabricar el stock. Su valor aparece en rojo, con un 0, porque falta un material.</p>
+          </TourScene>
+          <TourScene
+            heading="Un material con faltante"
+            clip={8}
+            area={{ left: 19.7, top: 30.4, width: 36.7, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hasta «Diferencia Cant.». La segunda fila tiene -20 en rojo: no hay stock del tablero y se necesitan 20.</p>
+          </TourScene>
+          <TourScene
+            heading="Un material suficiente"
+            clip={8}
+            area={{ left: 19.7, top: 26.5, width: 36.7, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>La primera fila tiene 40 en verde: hay 120 patas y se necesitan 80, así que el stock sobra.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos explotados"
+            clip={9}
+            area={{ left: 2.3, top: 12.3, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Marca «Mostrar disponibilidad de artículos explotados». El informe reemplaza el subensamble por sus materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Materiales del subensamble"
+            clip={10}
+            area={{ left: 11, top: 30.4, width: 89, height: 21 }}
+            placement="bottom"
+          >
+            <p>El tablero de mesa se sustituye por la lámina de madera y el barniz, y los artículos máximos producibles pasan a 15.</p>
+          </TourScene>
+          <TourScene
+            heading="La madera no alcanza"
+            clip={11}
+            area={{ left: 19.7, top: 30.4, width: 36.7, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>La lámina de madera muestra -10 en rojo: hay 30 y se necesitan 40. Ahí está el faltante real.</p>
+          </TourScene>
+          <TourScene heading="Stock a la vista">
+            <p>Ya sabes qué materiales alcanzan, cuáles faltan y cuántas unidades puedes fabricar. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

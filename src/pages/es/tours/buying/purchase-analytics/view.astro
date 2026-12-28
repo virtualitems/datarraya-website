@@ -1,0 +1,310 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Analizar las compras por proveedor, grupo o producto a lo largo del tiempo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-analytics/view'
+const CLIP_COUNT_DESKTOP = 8
+const CLIP_COUNT_MOBILE = 16
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo analizar las compras por proveedor, grupo o producto a lo largo del tiempo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Cómo evolucionan las compras" clip={0}>
+            <p>Andrés, comprador, quiere saber cuánto compra la empresa a cada proveedor y cómo cambia de un periodo a otro. Mira cómo lo hace con el informe «Analítico de compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo «Compras», selecciona «Inicio» en la barra lateral para ver los informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 48.1, width: 11.2, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de compras, selecciona «Analítico de compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>Los filtros muestran solo su valor: agrupa por «Proveedor», cuenta las «Factura de Compra» y mide el «Valor», del 01-01-2026 al 31-12-2026, en tu compañía, con el rango «Mensual» y las curvas en «Seleccionar». Todos son obligatorios salvo la entidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por mes"
+            clip={2}
+            area={{ left: 27.8, top: 71.9, width: 60.8, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla tiene una fila por proveedor con facturas, una columna por mes, de «Jan 2026» a «Dec 2026», y una fila «Total». Las facturas son de diciembre, por eso los primeros meses salen en 0 y el gráfico aún no dibuja curvas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el rango"
+            clip={2}
+            area={{ left: 35.1, top: 14.7, width: 13.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>Para ver menos columnas, cambia el rango de «Mensual» a «Trimestral». El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por trimestre"
+            clip={3}
+            area={{ left: 27.8, top: 71.9, width: 70.2, height: 25.1 }}
+            placement="top"
+          >
+            <p>Ahora hay una columna por trimestre. Las facturas están en el «Trimestre 4 2026»: 5.000.000 y 31.104.000, que suman 36.104.000 en la fila «Total».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el documento"
+            clip={3}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para contar otro documento, cambia «Factura de Compra» por «Orden de compra (OC)». La lista también ofrece «Recibo de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes de compra"
+            clip={4}
+            area={{ left: 28, top: 71.9, width: 70.2, height: 28.1 }}
+            placement="top"
+          >
+            <p>La tabla suma ahora las órdenes de compra validadas y hay valores desde el «Trimestre 1 2026»; el primer proveedor suma 29.755.500 en el año.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupa de otra forma"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para agrupar las compras, cambia «Proveedor» por «Grupo de Productos». Las otras opciones son «Grupo de proveedores» y «Elemento».</p>
+          </TourScene>
+          <TourScene
+            heading="Por grupo de productos"
+            clip={5}
+            area={{ left: 27.9, top: 71.9, width: 59.2, height: 25.1 }}
+            placement="top"
+          >
+            <p>Ahora cada fila es un grupo de productos, bajo la fila «Todos los grupos de productos» que los suma. «Papelería» suma 85.237.000 en el año.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor o cantidad"
+            clip={5}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para medir unidades en lugar de dinero, cambia «Valor» por «Cantidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades por trimestre"
+            clip={6}
+            area={{ left: 27.9, top: 71.9, width: 59.2, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla muestra ahora unidades pedidas: «Papelería» suma 44 en el «Trimestre 1 2026» y 4.238 en el «Trimestre 4 2026».</p>
+          </TourScene>
+          <TourScene
+            heading="Curvas del gráfico"
+            clip={6}
+            area={{ left: 47.6, top: 14.7, width: 13.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>El gráfico solo dibuja las filas que marques en la tabla. Para dibujarlas todas, cambia las curvas de «Seleccionar» a «Todos».</p>
+          </TourScene>
+          <TourScene
+            heading="Una curva por fila"
+            clip={7}
+            area={{ left: 22.6, top: 31, width: 76, height: 40.6 }}
+            placement="top"
+          >
+            <p>El gráfico dibuja una curva por grupo de productos a lo largo de los trimestres; la subida está en el «Trimestre 4 2026».</p>
+          </TourScene>
+          <TourScene
+            heading="Fija las fechas"
+            clip={7}
+            area={{ left: 72.6, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para cambiar el periodo, escribe otras fechas en los dos filtros de fecha; por ejemplo, del 01-01-2025 al 31-12-2025.</p>
+          </TourScene>
+          <TourScene
+            heading="Un año sin compras"
+            clip={8}
+            area={{ left: 27.9, top: 71.9, width: 59.2, height: 25.1 }}
+            placement="top"
+          >
+            <p>En 2025 no hay órdenes de compra: todas las cifras quedan en 0 y las curvas son planas. Es el resultado esperado, no un error.</p>
+          </TourScene>
+          <TourScene heading="Compras bajo control">
+            <p>Ya puedes repetir este análisis con otros agrupamientos, documentos y periodos cuando lo necesites. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Cómo evolucionan las compras" clip={0}>
+            <p>Andrés, comprador, quiere saber desde el celular cuánto compra la empresa a cada proveedor y cómo cambia de un periodo a otro. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título del módulo «Compras» y, en la hoja que se abre, toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 48.3, width: 36.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Entre los informes de compras, toca «Analítico de compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 45.5 }}
+            placement="bottom"
+          >
+            <p>Los filtros, uno bajo otro, muestran solo su valor: «Proveedor», «Factura de Compra», «Valor», del 01-01-2026 al 31-12-2026, tu compañía y «Mensual». Debajo está «Seleccionar».</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por mes"
+            clip={4}
+            area={{ left: 32.6, top: 18.2, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>La tabla tiene una fila por proveedor con facturas y una columna por mes. Al deslizarla se ve «Dec 2026», el mes de las facturas, y el «Total».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el rango"
+            clip={5}
+            area={{ left: 2.3, top: 46.4, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>Para ver menos columnas, cambia el rango de «Mensual» a «Trimestral».</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por trimestre"
+            clip={6}
+            area={{ left: 32.6, top: 18.3, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla, las facturas aparecen en el «Trimestre 4 2026»: 5.000.000 y 31.104.000, y el «Total».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el documento"
+            clip={7}
+            area={{ left: 2.3, top: 18, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para contar otro documento, cambia «Factura de Compra» por «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes de compra"
+            clip={8}
+            area={{ left: 32.6, top: 18.2, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>La tabla suma ahora las órdenes de compra validadas: el primer proveedor suma 26.222.500 en el «Trimestre 4 2026» y 29.755.500 en total.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupa de otra forma"
+            clip={9}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para agrupar las compras, cambia «Proveedor» por «Grupo de Productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Por grupo de productos"
+            clip={10}
+            area={{ left: 32.6, top: 18.3, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es ahora un grupo de productos; la primera, «Todos los grupos de productos», suma 79.558.500 en el «Trimestre 4 2026».</p>
+          </TourScene>
+          <TourScene
+            heading="Valor o cantidad"
+            clip={11}
+            area={{ left: 2.3, top: 23.7, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para medir unidades en lugar de dinero, cambia «Valor» por «Cantidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades por trimestre"
+            clip={12}
+            area={{ left: 32.6, top: 18.2, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra ahora unidades pedidas: 4.588 en el «Trimestre 4 2026» para todos los grupos.</p>
+          </TourScene>
+          <TourScene
+            heading="Curvas del gráfico"
+            clip={13}
+            area={{ left: 2.3, top: 47.6, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>El gráfico solo dibuja las filas que marques en la tabla. Para dibujarlas todas, cambia las curvas de «Seleccionar» a «Todos».</p>
+          </TourScene>
+          <TourScene
+            heading="Una curva por fila"
+            clip={14}
+            area={{ left: 2.1, top: 18.3, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico dibuja una curva por grupo de productos a lo largo de los trimestres; la subida está al final.</p>
+          </TourScene>
+          <TourScene
+            heading="Fija las fechas"
+            clip={15}
+            area={{ left: 2.3, top: 29.4, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Para cambiar el periodo, escribe otras fechas en los dos filtros de fecha; por ejemplo, del 01-01-2025 al 31-12-2025.</p>
+          </TourScene>
+          <TourScene
+            heading="Un año sin compras"
+            clip={16}
+            area={{ left: 32.6, top: 18.2, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>En 2025 no hay órdenes de compra: todas las cifras quedan en 0. Es el resultado esperado, no un error.</p>
+          </TourScene>
+          <TourScene heading="Compras bajo control">
+            <p>Ya puedes repetir este análisis con otros agrupamientos, documentos y periodos. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,245 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Medir el tiempo de trabajo con el temporizador'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/timesheet/start-timer'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo medir el tiempo de trabajo con el temporizador en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas con temporizador" clip={0}>
+            <p>Lucía Vargas empieza a trabajar en la tarea «Revisión de la instalación eléctrica» del proyecto «Centro de distribución de Funza» y quiere medir su tiempo con el temporizador. En la barra izquierda, selecciona el módulo «Proyectos» y abre «Registro de Horas». Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro nuevo"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 37.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Registro de Horas». Se abre un registro nuevo, todavía «No guardado», con tu empleado ya completado.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciar Temporizador"
+            clip={2}
+            area={{ left: 78.9, top: 0.6, width: 13.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la cabecera, selecciona «Iniciar Temporizador».</p>
+          </TourScene>
+          <TourScene
+            heading="La ventana Temporizador"
+            clip={2}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 38.9 }}
+            placement="right"
+          >
+            <p>Se abre la ventana «Temporizador». Pide el «Tipo de actividad» y, si quieres, el «Proyecto», la «Tarea» y las «Horas esperadas».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de actividad"
+            clip={3}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige «Ejecución» en «Tipo de actividad». Es el único dato obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto y tarea"
+            clip={3}
+            area={{ left: 28.3, top: 23.3, width: 43.4, height: 19.2 }}
+            placement="right"
+          >
+            <p>Elige el proyecto «Centro de distribución de Funza» y su tarea. La tarea aparece con su código y el tiempo quedará asociado a ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Reloj en marcha"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Iniciar». El registro se guarda solo: el aviso «Guardado» lo confirma. La ventana se cierra y el reloj sigue corriendo.</p>
+          </TourScene>
+          <TourScene
+            heading="Reanudar Temporizador"
+            clip={4}
+            area={{ left: 68.8, top: 0.6, width: 15.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el trabajo en curso, el botón de la cabecera ahora dice «Reanudar Temporizador».</p>
+          </TourScene>
+          <TourScene
+            heading="Fila del temporizador"
+            clip={5}
+            area={{ left: 23.9, top: 38.3, width: 51.7, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>En «Tablas de Tiempo», el temporizador agregó una fila con «Ejecución», la hora de inicio y el proyecto. Las horas siguen en cero porque el trabajo no ha terminado.</p>
+          </TourScene>
+          <TourScene
+            heading="El reloj corre"
+            clip={6}
+            area={{ left: 28.3, top: 58.9, width: 43.4, height: 14.3 }}
+            placement="right"
+          >
+            <p>Selecciona «Reanudar Temporizador». La ventana vuelve con los mismos datos y el reloj muestra el tiempo que lleva el trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Completo"
+            clip={6}
+            area={{ left: 46.3, top: 71.5, width: 7.3, height: 5.7 }}
+            placement="left"
+          >
+            <p>Cuando termines el trabajo, selecciona «Completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo guardado"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>«Completo» detiene el reloj y guarda de nuevo: el aviso «Guardado» lo confirma. No hace falta usar «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Horas trabajadas"
+            clip={8}
+            area={{ left: 23.9, top: 38.3, width: 51.7, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La fila ya tiene la hora de fin y las horas trabajadas. Como el reloj corrió solo unos segundos, son una fracción de hora.</p>
+          </TourScene>
+          <TourScene heading="Tiempo registrado">
+            <p>El tiempo de Lucía en «Revisión de la instalación eléctrica» quedó registrado en un registro de horas en «Borrador». Cuando termine el día o el período, lo valida.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas con temporizador" clip={0}>
+            <p>Lucía Vargas empieza a trabajar desde el celular en la tarea «Inspección del sistema de ventilación» del proyecto «Centro de distribución de Cota» y quiere medir su tiempo con el temporizador. Abre «Registro de Horas» desde el módulo «Proyectos». Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro nuevo"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar». Se abre un registro nuevo, todavía sin guardar (punto naranja), con tu empleado ya completado.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciar Temporizador"
+            clip={2}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Iniciar Temporizador».</p>
+          </TourScene>
+          <TourScene
+            heading="La ventana Temporizador"
+            clip={2}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Se abre la ventana «Temporizador». Pide el «Tipo de actividad» y, si quieres, el «Proyecto», la «Tarea» y las «Horas esperadas».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de actividad"
+            clip={3}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige «Ejecución» en «Tipo de actividad». Es el único dato obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto y tarea"
+            clip={3}
+            area={{ left: 4.6, top: 17.5, width: 90.8, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige el proyecto «Centro de distribución de Cota» y su tarea. La tarea aparece con su código y el tiempo quedará asociado a ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Reloj en marcha"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Iniciar». El registro se guarda solo: el aviso «Guardado» lo confirma. La ventana se cierra y el reloj sigue corriendo.</p>
+          </TourScene>
+          <TourScene
+            heading="Reanudar Temporizador"
+            clip={4}
+            area={{ left: 68.7, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el trabajo en curso, el menú «⋯» ahora ofrece «Reanudar Temporizador».</p>
+          </TourScene>
+          <TourScene
+            heading="Fila del temporizador"
+            clip={5}
+            area={{ left: 6.4, top: 47.4, width: 86.9, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>En «Tablas de Tiempo», el temporizador agregó una fila con «Ejecución» y la hora de inicio. Las horas siguen en cero porque el trabajo no ha terminado.</p>
+          </TourScene>
+          <TourScene
+            heading="El reloj corre"
+            clip={6}
+            area={{ left: 4.6, top: 47.9, width: 90.8, height: 12.2 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Reanudar Temporizador». La ventana vuelve con los mismos datos y el reloj muestra el tiempo que lleva el trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Completo"
+            clip={6}
+            area={{ left: 37.9, top: 58.6, width: 23.9, height: 4.9 }}
+            placement="top"
+          >
+            <p>Cuando termines el trabajo, toca «Completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo guardado"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>«Completo» detiene el reloj y guarda de nuevo: el aviso «Guardado» lo confirma. No hace falta tocar «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Horas trabajadas"
+            clip={8}
+            area={{ left: 6.2, top: 47.4, width: 87.4, height: 20.7 }}
+            placement="bottom"
+          >
+            <p>La fila ya tiene la hora de fin, y «Horas de trabajo total» muestra lo trabajado. Como el reloj corrió solo unos segundos, es una fracción de hora.</p>
+          </TourScene>
+          <TourScene heading="Tiempo registrado">
+            <p>El tiempo de Lucía en «Inspección del sistema de ventilación» quedó registrado en un registro de horas en «Borrador». Cuando termine el día o el período, lo valida.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

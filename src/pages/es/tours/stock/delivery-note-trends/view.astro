@@ -1,0 +1,246 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar las entregas por período'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/delivery-note-trends/view'
+const CLIP_COUNT_DESKTOP = 6
+const CLIP_COUNT_MOBILE = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar en Datarraya las cantidades y los montos entregados en cada período."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Cómo evolucionan las entregas?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere comparar cuánto entregó a sus clientes en cada período del año. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» en la barra izquierda, selecciona «Inicio» en el panel lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de movimientos"
+            clip={1}
+            area={{ left: 72.7, top: 21.4, width: 16.8, height: 3.9 }}
+            placement="left"
+          >
+            <p>Entre los informes de movimientos, selecciona «Evolución de las notas de entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida. Cámbiala en «Compañía» si necesitas otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Año fiscal"
+            clip={2}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Año fiscal» marca el año que se compara. El informe usa el año vigente y puedes elegir otro.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y monto por mes"
+            clip={2}
+            area={{ left: 73, top: 56.8, width: 19.8, height: 16 }}
+            placement="top"
+          >
+            <p>Cada fila muestra la cantidad y el monto entregados en cada mes. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Largo del período"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La primera lista fija la duración de cada período. Con «Trimestral», el informe suma los meses de cada trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Columnas por trimestre"
+            clip={3}
+            area={{ left: 54.1, top: 56.8, width: 38.8, height: 16 }}
+            placement="top"
+          >
+            <p>Las columnas pasan a ser trimestres, cada uno con su cantidad y su monto.</p>
+          </TourScene>
+          <TourScene
+            heading="Basado en"
+            clip={4}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La segunda lista decide qué es cada fila. Con «Cliente», el informe agrupa las entregas por cliente en lugar de por producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por cliente"
+            clip={4}
+            area={{ left: 25.7, top: 56.8, width: 19.8, height: 20.6 }}
+            placement="top"
+          >
+            <p>Ahora cada fila es un cliente, con lo que se le entregó en cada trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupar por"
+            clip={5}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Agrupar por» agrega un segundo nivel. Elige «Elemento» para ver el detalle de cada cliente por producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo nivel"
+            clip={5}
+            area={{ left: 64.3, top: 56.8, width: 10.4, height: 20.6 }}
+            placement="top"
+          >
+            <p>Debajo de cada cliente aparece una fila por cada producto que se le entregó.</p>
+          </TourScene>
+          <TourScene
+            heading="Total de cada fila"
+            clip={6}
+            area={{ left: 78.7, top: 56.8, width: 19.8, height: 16 }}
+            placement="left"
+          >
+            <p>Al final de cada fila, desplazando la tabla a la derecha, están la cantidad total y el monto total entregados en el año.</p>
+          </TourScene>
+          <TourScene heading="Entregas comparadas">
+            <p>Ya puedes repetir esta consulta con otra compañía, otro año o con otra forma de agrupar las entregas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Cómo evolucionan las entregas?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere comparar cuánto entregó a sus clientes en cada período del año. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título para elegir el módulo «Almacén» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de movimientos"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 55.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de movimientos, toca «Evolución de las notas de entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida. Cámbiala en «Compañía» si necesitas otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Año fiscal"
+            clip={3}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Año fiscal» marca el año que se compara. El informe usa el año vigente y puedes elegir otro.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y monto por mes"
+            clip={3}
+            area={{ left: 13.6, top: 76.7, width: 65.1, height: 13.6 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: cada fila muestra la cantidad y el monto entregados en cada mes. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Largo del período"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La primera lista fija la duración de cada período. Con «Trimestral», el informe suma los meses de cada trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Columnas por trimestre"
+            clip={4}
+            area={{ left: 28.5, top: 76.7, width: 65.1, height: 13.6 }}
+            placement="top"
+          >
+            <p>Las columnas pasan a ser trimestres, cada uno con su cantidad y su monto.</p>
+          </TourScene>
+          <TourScene
+            heading="Basado en"
+            clip={5}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La segunda lista decide qué es cada fila. Con «Cliente», el informe agrupa las entregas por cliente en lugar de por producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por cliente"
+            clip={5}
+            area={{ left: 13.1, top: 76.7, width: 65.1, height: 17.5 }}
+            placement="top"
+          >
+            <p>Ahora cada fila es un cliente, con lo que se le entregó en cada trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupar por"
+            clip={6}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Agrupar por» agrega un segundo nivel. Elige «Elemento» para ver el detalle de cada cliente por producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo nivel"
+            clip={6}
+            area={{ left: 10.5, top: 76.7, width: 34.1, height: 17.5 }}
+            placement="top"
+          >
+            <p>Debajo de cada cliente aparece una fila por cada producto que se le entregó.</p>
+          </TourScene>
+          <TourScene
+            heading="Total de cada fila"
+            clip={7}
+            area={{ left: 32.6, top: 76.7, width: 65.1, height: 13.6 }}
+            placement="top"
+          >
+            <p>Al final de cada fila, deslizando la tabla a la izquierda, están la cantidad total y el monto total entregados en el año.</p>
+          </TourScene>
+          <TourScene heading="Entregas comparadas">
+            <p>Ya puedes repetir esta consulta con otra compañía, otro año o con otra forma de agrupar las entregas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

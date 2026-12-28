@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las ventas por territorio'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/territory-wise-sales/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya cuánto se ofrece, se cotiza, se pide y se factura en cada territorio."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Ventas por territorio" clip={0}>
+            <p>Quien dirige las ventas quiere saber qué territorios generan más negocio. Mira cómo Datarraya compara cada territorio en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 27, top: 59.1, width: 10.8, height: 3.9 }}
+            placement="top"
+          >
+            <p>En «Informes de ventas», selecciona «Ventas por territorio».</p>
+          </TourScene>
+          <TourScene
+            heading="Las etapas por territorio"
+            clip={3}
+            area={{ left: 25.8, top: 14, width: 59.9, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Las columnas siguen el camino de la venta, de izquierda a derecha: «Monto de Oportunidad», «Cantidad de cotización», «Total de la orden» y «Monto de facturación». Cada fila de abajo es un territorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Un territorio"
+            clip={3}
+            area={{ left: 25.8, top: 37.5, width: 59.9, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la fila de un territorio se lee cuánto se ofreció en oportunidades y cuánto de eso pasó a cotización, a orden de venta y a factura. Los territorios sin documentos muestran 0.</p>
+          </TourScene>
+          <TourScene
+            heading="Período"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Fecha de Transacción» trae el último mes. Haz clic en el campo y escribe otro rango, como «de hace diez días a hoy».</p>
+          </TourScene>
+          <TourScene
+            heading="Período más corto"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 63, height: 35.7 }}
+            placement="bottom"
+          >
+            <p>El informe se recalcula solo con las oportunidades de ese período: las cifras de ese territorio bajan.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Compañía» empieza vacío: se suman todas. Haz clic en el campo y elige una compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={5}
+            area={{ left: 25.8, top: 8.1, width: 59.9, height: 35.7 }}
+            placement="bottom"
+          >
+            <p>Con la compañía elegida solo cuentan los documentos de esa compañía; sus importes se muestran en su moneda.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otros períodos o compañías. El informe solo lee datos y no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Ventas por territorio" clip={0}>
+            <p>Quien dirige las ventas quiere saber qué territorios generan más negocio. Mira cómo Datarraya lo muestra desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo, arriba a la izquierda, y en la hoja toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 48.3, width: 35.5, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de ventas», toca «Ventas por territorio».</p>
+          </TourScene>
+          <TourScene
+            heading="Territorios y oportunidades"
+            clip={4}
+            area={{ left: 12.6, top: 17.7, width: 80.5, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>La columna «Monto de Oportunidad» es lo que se ofreció en cada territorio; las demás columnas están a la derecha. Cada fila de abajo es un territorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Un territorio"
+            clip={4}
+            area={{ left: 12.6, top: 37.7, width: 80.5, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>En la fila de un territorio se lee cuánto se ofreció en oportunidades. Los territorios sin documentos muestran 0.</p>
+          </TourScene>
+          <TourScene
+            heading="Período"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Fecha de Transacción» trae el último mes. Toca el campo y escribe otro rango, como «de hace diez días a hoy».</p>
+          </TourScene>
+          <TourScene
+            heading="Período más corto"
+            clip={5}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 36.1 }}
+            placement="bottom"
+          >
+            <p>El informe se recalcula solo con las oportunidades de ese período: las cifras del territorio bajan.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Compañía» empieza vacío: se suman todas. Toca el campo y elige una compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={6}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 30.5 }}
+            placement="bottom"
+          >
+            <p>Con la compañía elegida solo cuentan los documentos de esa compañía; sus importes se muestran en su moneda.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotizaciones y órdenes"
+            clip={7}
+            area={{ left: 12.6, top: 17.7, width: 80.5, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla a la izquierda. «Cantidad de cotización» muestra cuánto de lo ofrecido pasó a cotización y «Total de la orden», cuánto pasó a orden de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Facturación"
+            clip={8}
+            area={{ left: 17.2, top: 17.7, width: 80.5, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Al deslizar un poco más, «Total de la orden» queda junto a «Monto de facturación»: lo ya facturado de esas órdenes. Un territorio sin facturas muestra 0.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otros períodos o compañías. El informe solo lee datos y no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

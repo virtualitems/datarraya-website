@@ -1,0 +1,17 @@
+---
+import warehouseSmall from '../../assets/warehouse-cardumen-480.webp?url'
+import warehouseMedium from '../../assets/warehouse-cardumen-720.webp?url'
+import warehouseLarge from '../../assets/warehouse-cardumen-960.webp?url'
+
+const WAREHOUSE_SOURCES = [
+  `${warehouseSmall} 480w`,
+  `${warehouseMedium} 720w`,
+  `${warehouseLarge} 960w`
+].join(', ')
+---
+
+<div data-slide class="relative w-full shrink-0 snap-center">
+  <img src={warehouseLarge} srcset={WAREHOUSE_SOURCES} sizes="(min-width: 64rem) 50vw, 100vw"
+    alt="Equipo de una distribuidora revisando mercancía en una bodega."
+    width="960" height="640" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+</div>

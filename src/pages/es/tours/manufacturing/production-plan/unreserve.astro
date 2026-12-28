@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Anular la reserva de stock de un plan de producción'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/production-plan/unreserve'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo anular la reserva de materias primas de un plan de producción en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se libera" clip={0}>
+            <p>Andrés tiene un plan de producción con materias primas apartadas y quiere liberarlas. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Plan de Producción"
+            clip={2}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Plan de Producción» en el menú lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el plan"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el identificador del plan con stock reservado en el filtro y abre su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Plan con reserva de stock"
+            clip={4}
+            area={{ left: 50.5, top: 55.1, width: 25.2, height: 5.1 }}
+            placement="top"
+          >
+            <p>El plan tiene «Reservar stock» marcado y sus materias primas apartadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Reservas de stock"
+            clip={4}
+            area={{ left: 68.7, top: 0.6, width: 14, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre «Reservas de stock» en el encabezado.</p>
+          </TourScene>
+          <TourScene
+            heading="Anular reserva de materias primas"
+            clip={5}
+            area={{ left: 69.8, top: 6.7, width: 20.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Este plan no tiene subconjuntos, así que el menú ofrece «Anular reserva de materias primas». Elígela.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas por anular"
+            clip={6}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 30.7 }}
+            placement="bottom"
+          >
+            <p>La ventana «Anulación de reserva de stock» lista cada reserva con su artículo, almacén y cantidad. Llegan sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir las reservas"
+            clip={7}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 30.7 }}
+            placement="bottom"
+          >
+            <p>Marca las reservas que quieres liberar, o todas con la casilla del encabezado.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la anulación"
+            clip={7}
+            area={{ left: 78.9, top: 53.6, width: 14.9, height: 5.6 }}
+            placement="top"
+          >
+            <p>Pulsa «Anular reserva de stock» para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva anulada"
+            clip={8}
+            area={{ left: 66.7, top: 88.9, width: 32.2, height: 10.3 }}
+            placement="top"
+          >
+            <p>El aviso confirma que se anuló la reserva de stock. El plan no cambia; las cantidades quedan libres.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo queda Reservar"
+            clip={9}
+            area={{ left: 69.8, top: 6.7, width: 16.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Al abrir de nuevo «Reservas de stock», el menú ya solo ofrece «Reservar para materias primas».</p>
+          </TourScene>
+          <TourScene heading="Materias primas liberadas">
+            <p>Las materias primas del plan quedaron disponibles para otros documentos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se libera" clip={0}>
+            <p>Andrés tiene un plan de producción con materias primas apartadas y quiere liberarlas. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Plan de Producción"
+            clip={2}
+            area={{ left: 2.8, top: 0.7, width: 36.4, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Plan de Producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el plan"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el identificador del plan con stock reservado en el filtro y toca su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Plan con reserva de stock"
+            clip={4}
+            area={{ left: 6.2, top: 87.6, width: 87.4, height: 4.6 }}
+            placement="top"
+          >
+            <p>El plan tiene «Reservar stock» marcado y sus materias primas apartadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Reservas de stock"
+            clip={4}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Reservas de stock».</p>
+          </TourScene>
+          <TourScene
+            heading="Anular reserva de materias primas"
+            clip={5}
+            area={{ left: 27.2, top: 17.1, width: 68.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Anular reserva de materias primas».</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas por anular"
+            clip={6}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 26.4 }}
+            placement="bottom"
+          >
+            <p>La ventana «Anulación de reserva de stock» lista las reservas sin marcar. Desliza la tabla para ver el resto de columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir las reservas"
+            clip={7}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 26.4 }}
+            placement="bottom"
+          >
+            <p>Marca las reservas que quieres liberar, o todas con la casilla del encabezado.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la anulación"
+            clip={7}
+            area={{ left: 46.6, top: 43.6, width: 48.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Anular reserva de stock» para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva anulada"
+            clip={8}
+            area={{ left: 0.5, top: 88, width: 99, height: 11.3 }}
+            placement="top"
+          >
+            <p>El aviso confirma que se anuló la reserva de stock. El plan no cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo queda Reservar"
+            clip={9}
+            area={{ left: 40.5, top: 17.1, width: 55.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Al abrir de nuevo «Reservas de stock», el menú ya solo ofrece «Reservar para materias primas».</p>
+          </TourScene>
+          <TourScene heading="Materias primas liberadas">
+            <p>Las materias primas del plan quedaron disponibles para otros documentos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,77 @@
+---
+interface Props {
+  title?: string
+  description?: string
+  author?: string
+  keywords?: string
+  canonical?: string
+  siteName?: string
+  image?: string
+  imageAlt?: string
+  icon: string
+  appleTouchIcon?: string
+  /** JSON-LD graph that describes what the page shows. */
+  structuredData?: Record<string, unknown>[]
+}
+
+const {
+  title = 'Alejandro Carrasco Rodríguez — Technical Lead · Web & AI Engineer',
+  description = 'Technical Lead and Web & AI Engineer specialized in AWS, web development, RPA/IPA automation, and AI-powered systems.',
+  author,
+  keywords,
+  canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href,
+  siteName,
+  image,
+  imageAlt,
+  icon,
+  appleTouchIcon,
+  structuredData
+} = Astro.props
+
+// Social networks require absolute URLs, which exist only when the site has a public address.
+const IMAGE_URL = image && Astro.site ? new URL(image, Astro.site).href : undefined
+
+// "<" is escaped so that no value can close the script element.
+const JSON_LD = structuredData && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': structuredData
+}).replaceAll('<', '\\u003c')
+---
+
+<!doctype html>
+<html lang="es-CO" class="h-full bg-canvas text-ink antialiased">
+  <head>
+    <title>{title}</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
+    {canonical && <link rel="canonical" href={canonical}>}
+    {author && <meta name="author" content={author}>}
+    {keywords && <meta name="keywords" content={keywords}>}
+    {siteName && <meta property="og:site_name" content={siteName}>}
+    <meta property="og:title" content={title}>
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    {canonical && <meta property="og:url" content={canonical}>}
+    <meta property="og:description" content={description}>
+    {IMAGE_URL && (
+      <Fragment>
+        <meta property="og:image" content={IMAGE_URL}>
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        {imageAlt && <meta property="og:image:alt" content={imageAlt}>}
+      </Fragment>
+    )}
+    <meta name="twitter:card" content={IMAGE_URL ? 'summary_large_image' : 'summary'}>
+    <meta name="theme-color" content="#005cad">
+    {JSON_LD && <script is:inline type="application/ld+json" set:html={JSON_LD} />}
+    <link rel="icon" href={icon}>
+    {appleTouchIcon && <link rel="apple-touch-icon" href={appleTouchIcon}>}
+    <slot name="head-extra" />
+  </head>
+  <body id="top">
+    <slot />
+    <slot name="body-extra" />
+  </body>
+</html>

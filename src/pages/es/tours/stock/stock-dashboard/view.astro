@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el tablero de Almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-dashboard/view'
+const DESKTOP_CLIP_COUNT = 3
+const MOBILE_CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las cifras y los gráficos del tablero de Almacén."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Un vistazo al inventario" clip={0}>
+            <p>Laura quiere saber cómo está el inventario sin abrir informe por informe. Mira cómo lo consulta en el tablero de Almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Almacén"
+            clip={1}
+            area={{ left: 0.4, top: 40.8, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Almacén». Su barra lateral muestra las pantallas del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 7.1, top: 11.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral selecciona «Tablero». Es una vista de solo lectura: mirarla no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres cifras"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 16.2 }}
+            placement="bottom"
+          >
+            <p>Arriba están «Total de artículos activos», «Total Almacenes» y «Valor total del stock», este último con su variación respecto al día anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor por almacén"
+            clip={2}
+            area={{ left: 22.7, top: 28.2, width: 75.9, height: 45 }}
+            placement="bottom"
+          >
+            <p>«Valor de las existencias en función del almacén» compara cuánto vale el stock de cada almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibos de compra"
+            clip={3}
+            area={{ left: 22.7, top: 7.5, width: 37.8, height: 49.8 }}
+            placement="right"
+          >
+            <p>«Tendencias de recibos de compra» suma por mes lo que ha entrado de proveedores en el último año.</p>
+          </TourScene>
+          <TourScene
+            heading="Entregas"
+            clip={3}
+            area={{ left: 60.7, top: 7.5, width: 37.8, height: 49.8 }}
+            placement="left"
+          >
+            <p>«Delivery Trends» muestra, mes a mes, lo que ha salido hacia los clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos más antiguos"
+            clip={3}
+            area={{ left: 22.7, top: 57.7, width: 37.8, height: 42.3 }}
+            placement="right"
+          >
+            <p>«Oldest Items» muestra los productos que llevan más tiempo en el almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Faltantes"
+            clip={3}
+            area={{ left: 60.7, top: 57.7, width: 37.8, height: 42.3 }}
+            placement="left"
+          >
+            <p>«Item Shortage Summary» resume los productos que están por agotarse.</p>
+          </TourScene>
+          <TourScene heading="Inventario a la vista">
+            <p>Con el tablero revisas cifras y gráficos del inventario en una sola pantalla, sin modificar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Un vistazo al inventario" clip={0}>
+            <p>Laura quiere saber cómo está el inventario sin abrir informe por informe. Mira cómo lo consulta en el tablero de Almacén desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Almacén"
+            clip={1}
+            area={{ left: 74.8, top: 21.4, width: 19.5, height: 10.2 }}
+            placement="bottom"
+          >
+            <p>Toca el nombre del módulo, arriba, y elige «Almacén» entre los módulos. Debajo aparecen las pantallas del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Tablero». Es una vista de solo lectura: mirarla no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres cifras"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 35.8 }}
+            placement="bottom"
+          >
+            <p>Arriba están «Total de artículos activos», «Total Almacenes» y «Valor total del stock», este último con su variación respecto al día anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor por almacén"
+            clip={2}
+            area={{ left: 2.3, top: 46, width: 95.4, height: 42.4 }}
+            placement="top"
+          >
+            <p>«Valor de las existencias en función del almacén» compara cuánto vale el stock de cada almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibos de compra"
+            clip={3}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>Desliza hacia abajo. «Tendencias de recibos de compra» suma por mes lo que ha entrado de proveedores.</p>
+          </TourScene>
+          <TourScene
+            heading="Entregas"
+            clip={4}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>«Delivery Trends» muestra, mes a mes, lo que ha salido hacia los clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos más antiguos"
+            clip={5}
+            area={{ left: 2.3, top: 15.2, width: 95.4, height: 36.8 }}
+            placement="bottom"
+          >
+            <p>Al final del tablero, «Oldest Items» muestra los productos que llevan más tiempo en el almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Faltantes"
+            clip={5}
+            area={{ left: 2.3, top: 52.4, width: 95.4, height: 36.8 }}
+            placement="top"
+          >
+            <p>«Item Shortage Summary» resume los productos que están por agotarse.</p>
+          </TourScene>
+          <TourScene heading="Inventario a la vista">
+            <p>Con el tablero revisas cifras y gráficos del inventario en una sola pantalla, sin modificar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

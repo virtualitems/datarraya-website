@@ -1,0 +1,96 @@
+---
+import Icon from '../contents/line-icon.astro'
+import DatarrayaDiagram from './datarraya-diagram.astro'
+
+// Montage of Pexels License clips: pexels.com/video/{id}/ for 6618331, 36375968, 30281178,
+// 6595364, 4477603 and 4292900.
+import heroVideo from '../assets/hero-port.mp4?url'
+import heroPoster from '../assets/hero-port.jpg?url'
+
+const BENEFITS = [
+  {
+    icon: 'clock',
+    title: 'Dedica menos tiempo a buscar información',
+    description: 'Haz una pregunta y obtén en una sola respuesta la información que antes buscabas cruzando distintos registros y documentos.'
+  },
+  {
+    icon: 'link',
+    title: 'Toma decisiones con todo el contexto de tu operación',
+    description: 'Evalúa tus opciones con datos de todas las áreas de tu empresa y recomendaciones que tienen en cuenta tus políticas internas.'
+  },
+  {
+    icon: 'users',
+    title: 'Dale autonomía a tu equipo',
+    description: 'Cada persona tiene a mano las guías y los datos que necesita para avanzar por su cuenta.'
+  }
+] as const
+---
+
+<section aria-labelledby="hero-title" class="relative isolate bg-ink text-white">
+  <video src={heroVideo} poster={heroPoster} autoplay muted loop playsinline aria-hidden="true"
+    class="hero-motion-image pointer-events-none absolute inset-0 -z-20 size-full object-cover"></video>
+  <div class="hero-photo-shade pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="page-shell hero-copy py-12 lg:text-center">
+    <h1 id="hero-title" class="max-w-[21ch] text-[clamp(2.55rem,5.5vw,5.25rem)]
+      leading-[1.02] font-semibold tracking-[-0.035em] text-balance lg:mx-auto">
+      Conecta tu operación con la <span class="text-brand-light">inteligencia de negocio.</span>
+    </h1>
+    <p class="mt-5 max-w-[56ch] text-[1.0625rem]/7 text-white/90 lg:mx-auto lg:text-xl/8">
+      El asistente de inteligencia artificial de Datarraya relaciona <strong>los datos y documentos de tu empresa</strong> para <strong>responder preguntas y orientar a tu equipo</strong> en sus decisiones y tareas diarias.
+    </p>
+    <div class="mt-7 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:justify-center">
+      <a href="#demo" class="button-primary ring-1 ring-brand-light/45">Solicitar demostración <Icon name="arrowRight" class="size-4" /></a>
+      <a href="#pricing" class="button-secondary">Ver planes y precios</a>
+    </div>
+  </div>
+
+  <div class="hero-diagram-shelf">
+    <div class="mx-auto max-w-[34rem] px-2 pb-8 lg:max-w-[84rem] lg:px-6 lg:pb-12">
+      <div class="rounded-3xl border border-brand-border bg-white p-1.5 shadow-xl shadow-brand-strong/10 lg:p-3">
+        <DatarrayaDiagram class="mx-auto max-w-[75rem]" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="border-y border-brand-border bg-white">
+  <dl class="page-shell grid gap-7 py-9 lg:grid-cols-3 lg:py-11 lg:gap-10">
+    {BENEFITS.map((item) => (
+      <div class="border-t-2 border-brand pt-5">
+        <Icon name={item.icon} class="size-7 text-brand-strong" />
+        <dt class="font-display mt-4 text-2xl leading-tight font-semibold text-ink">{item.title}</dt>
+        <dd class="mt-3 text-base/7 text-muted">{item.description}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .hero-motion-image {
+    object-position: center;
+  }
+
+  .hero-photo-shade {
+    background:
+      linear-gradient(180deg, rgb(8 20 38 / 52%), rgb(8 20 38 / 58%) 65%, rgb(8 20 38 / 66%));
+  }
+
+
+  .hero-diagram-shelf {
+    background: linear-gradient(to bottom, transparent 55%, var(--color-canvas) 55%);
+  }
+
+  @media (min-width: 64rem) {
+    .hero-copy {
+      display: grid;
+      align-content: center;
+      min-height: clamp(22rem, calc(100svh - 12rem), 54rem);
+      padding-block: clamp(1.5rem, 4svh, 4.5rem);
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.55rem, min(5.5vw, 10svh), 5.25rem);
+    }
+  }
+</style>

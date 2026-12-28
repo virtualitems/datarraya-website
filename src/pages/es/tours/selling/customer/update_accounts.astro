@@ -1,0 +1,302 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Definir las cuentas predeterminadas de un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer/update_accounts'
+const DESKTOP_CLIP_COUNT = 10
+const MOBILE_CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo definir las cuentas por cobrar y de anticipo de un cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Marcela, de ventas, quiere que los documentos de un cliente se contabilicen en cuentas propias de ese cliente. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas». Aparece su menú lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Cliente» en el menú lateral para ver la lista de clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en el filtro «Identificador» para dejar solo ese cliente en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista muestra solo ese cliente. Haz clic en su nombre para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Contabilidad"
+            clip={4}
+            area={{ left: 50, top: 6, width: 7.5, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>El cliente se abre en «Resumen». Abre la pestaña «Contabilidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas predeterminadas"
+            clip={5}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 28.6 }}
+            placement="bottom"
+          >
+            <p>En «Cuentas predeterminadas» se define, por compañía, en qué cuentas se contabilizan los asientos de este cliente. Ahora la tabla está vacía.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={5}
+            area={{ left: 23.8, top: 36.9, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>Pulsa «Añadir fila» para agregar las cuentas de una compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="La compañía"
+            clip={6}
+            area={{ left: 29.5, top: 30, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La fila nueva ya trae la compañía, porque es la única que existe. Con varias compañías se elige aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta predeterminada"
+            clip={6}
+            area={{ left: 43.8, top: 30, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en «Cuenta predeterminada» y elige la cuenta por cobrar donde se contabiliza lo que el cliente debe. La lista solo ofrece cuentas por cobrar de esa compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta elegida"
+            clip={7}
+            area={{ left: 43.8, top: 30, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La cuenta elegida queda en la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta de anticipo"
+            clip={7}
+            area={{ left: 58, top: 30, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en «Cuenta de anticipo» y elige la cuenta para el dinero que el cliente paga por adelantado.</p>
+          </TourScene>
+          <TourScene
+            heading="Anticipo elegido"
+            clip={8}
+            area={{ left: 58, top: 30, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La fila ya tiene las dos cuentas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={9}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Si sales del formulario antes, el cliente conserva las cuentas anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={10}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cambio quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas guardadas"
+            clip={10}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 28.8 }}
+            placement="bottom"
+          >
+            <p>La fila queda en la tabla. Los documentos nuevos de este cliente y esta compañía usarán esas cuentas.</p>
+          </TourScene>
+          <TourScene heading="Cuentas propias">
+            <p>Ya puedes repetir esto con otro cliente o con otra compañía cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Marcela, de ventas, quiere que los documentos de un cliente se contabilicen en cuentas propias de ese cliente. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 44.6, top: 37.6, width: 13.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y elige «Ventas». Se abre su menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Cliente» para ver la lista de clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra solo ese cliente. Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Contabilidad"
+            clip={4}
+            area={{ left: 76.6, top: 5, width: 23.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>El cliente se abre en «Resumen». Toca la pestaña «Contabilidad», al borde derecho de las pestañas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas predeterminadas"
+            clip={5}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 26.7 }}
+            placement="bottom"
+          >
+            <p>En «Cuentas predeterminadas» se define, por compañía, en qué cuentas se contabiliza este cliente. La tabla está vacía.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={5}
+            area={{ left: 6.2, top: 33.7, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Fila nueva"
+            clip={6}
+            area={{ left: 84.9, top: 29.6, width: 6.2, height: 3 }}
+            placement="bottom"
+          >
+            <p>La fila nueva ya trae la compañía. Toca el lápiz de la fila para editarla.</p>
+          </TourScene>
+          <TourScene
+            heading="La compañía"
+            clip={7}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Editando fila #1» muestra la compañía, que es la única que existe. Con varias compañías se elige aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta predeterminada"
+            clip={7}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Cuenta predeterminada» y elige la cuenta por cobrar de esa compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta elegida"
+            clip={8}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La cuenta elegida queda en el campo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta de anticipo"
+            clip={8}
+            area={{ left: 16.2, top: 30.7, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca «Cuenta de anticipo» y elige la cuenta para el dinero que el cliente paga por adelantado.</p>
+          </TourScene>
+          <TourScene
+            heading="Anticipo elegido"
+            clip={9}
+            area={{ left: 16.2, top: 30.7, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La fila ya tiene las dos cuentas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={10}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con la flecha de «Editando fila #1» la fila ya se cerró. Toca «Guardar»; si sales antes, el cliente conserva las cuentas anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cambio quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas guardadas"
+            clip={11}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 26.9 }}
+            placement="bottom"
+          >
+            <p>La fila queda en la tabla. Los documentos nuevos de este cliente y esta compañía usarán esas cuentas.</p>
+          </TourScene>
+          <TourScene heading="Cuentas propias">
+            <p>Ya puedes repetir esto con otro cliente o con otra compañía cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Rastrear el origen de un lote'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/serial-no-and-batch-traceability/view'
+const CLIP_COUNT_DESKTOP = 5
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo rastrear en Datarraya de dónde viene un lote y a dónde fue."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Seguir un lote" clip={0}>
+            <p>Laura necesita saber de qué documento salió un lote de leche y qué pasó con él. Mira cómo lo rastrea.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral para ver los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 19.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de serie y lote», selecciona «Trazabilidad de número de serie y lote».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros faltantes"
+            clip={2}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre con el aviso «Filtros faltantes»: pide al menos un código de producto, un lote o un número de serie. Ciérralo con la «x».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el producto"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el «Código del Producto» que quieres rastrear.</p>
+          </TourScene>
+          <TourScene
+            heading="Aparece el árbol"
+            clip={3}
+            area={{ left: 22.7, top: 14, width: 75.9, height: 43.5 }}
+            placement="bottom"
+          >
+            <p>El informe se calcula solo y muestra los lotes del producto con su cantidad y el documento que los originó.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el lote"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Lote Nro.» marca el lote que quieres seguir. El filtro de «Número de serie» funciona igual para productos con serie.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese lote"
+            clip={4}
+            area={{ left: 22.7, top: 14, width: 75.9, height: 16 }}
+            placement="bottom"
+          >
+            <p>El árbol queda con ese lote: su fecha de caducidad, la cantidad y el tipo y número del documento de donde vino.</p>
+          </TourScene>
+          <TourScene
+            heading="Sentido de la traza"
+            clip={5}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista sin etiqueta decide el sentido: «Backward» rastrea el origen, «Adelante» el uso y «Ambos» las dos cosas. Aquí queda en «Backward».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Puedes repetir el rastreo con otro lote o un número de serie; ver el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Seguir un lote" clip={0}>
+            <p>Laura necesita saber desde el celular de qué documento salió un lote de leche y qué pasó con él. Mira cómo lo rastrea.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título «Almacén» y, en la hoja del módulo, elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 62.5, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de serie y lote», toca «Trazabilidad de número de serie y lote».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros faltantes"
+            clip={3}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 17.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre con el aviso «Filtros faltantes»: pide al menos un código de producto, un lote o un número de serie. Ciérralo con la «x».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el producto"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige el «Código del Producto» que quieres rastrear.</p>
+          </TourScene>
+          <TourScene
+            heading="Aparece el árbol"
+            clip={4}
+            area={{ left: 2.3, top: 28.6, width: 95.4, height: 37 }}
+            placement="bottom"
+          >
+            <p>El informe se calcula solo y muestra los lotes del producto con su cantidad y el documento que los originó.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el lote"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>En «Lote Nro.» marca el lote que quieres seguir. El filtro de «Número de serie» funciona igual para productos con serie.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese lote"
+            clip={5}
+            area={{ left: 2.3, top: 28.6, width: 95.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>El árbol queda con ese lote. Desliza la tabla para ver su fecha de caducidad, la cantidad y el documento de donde vino.</p>
+          </TourScene>
+          <TourScene
+            heading="Sentido de la traza"
+            clip={6}
+            area={{ left: 2.3, top: 23.5, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista sin etiqueta decide el sentido: «Backward» rastrea el origen, «Adelante» el uso y «Ambos» las dos cosas. Aquí queda en «Backward».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Puedes repetir el rastreo con otro lote o un número de serie; ver el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

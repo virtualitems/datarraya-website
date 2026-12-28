@@ -1,0 +1,245 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear las solicitudes de materiales de un plan de producción'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/production-plan/material-request'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear las solicitudes de materiales de un plan de producción validado en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se pide" clip={0}>
+            <p>Andrés tiene un plan de producción validado con materias primas y quiere pedirlas a compras. Mira cómo crea las solicitudes de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Plan de Producción"
+            clip={2}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Plan de Producción» en el menú lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el plan"
+            clip={2}
+            area={{ left: 25.5, top: 19, width: 9.3, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Filtra por el identificador y selecciona el plan validado que tiene filas en «Materias primas».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan validado"
+            clip={3}
+            area={{ left: 49.8, top: 1.1, width: 7.3, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «No iniciado» indica un plan validado que todavía no pidió sus materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={4}
+            area={{ left: 75.6, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Crear» en el encabezado del plan.</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Solicitud de Materiales"
+            clip={4}
+            area={{ left: 76.1, top: 10.8, width: 22.7, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Elige «Solicitud de Materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de validación"
+            clip={5}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 10.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta «¿Quieres validar la solicitud de material?».</p>
+          </TourScene>
+          <TourScene
+            heading="Responder Si"
+            clip={5}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Si» para crear la solicitud ya validada. Con «No» queda en borrador para revisarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud creada"
+            clip={6}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>El mensaje informa la solicitud de materiales creada y su enlace.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Material Solicitado"
+            clip={7}
+            area={{ left: 48.7, top: 1.1, width: 10.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El plan pasa a «Material Solicitado».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud en Transacciones"
+            clip={7}
+            area={{ left: 23.8, top: 33.9, width: 16.4, height: 9.9 }}
+            placement="right"
+          >
+            <p>En «Transacciones» del plan aparece «Solicitud de Materiales» con la solicitud creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Ya no se ofrece"
+            clip={8}
+            area={{ left: 75, top: 5, width: 24.8, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>Ahora «Crear» solo ofrece la orden de trabajo: las cantidades pedidas quedan registradas en el plan.</p>
+          </TourScene>
+          <TourScene heading="Solicitudes listas">
+            <p>Ya creaste las solicitudes de materiales del plan de producción.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se pide" clip={0}>
+            <p>Andrés tiene un plan de producción validado con materias primas y quiere pedirlas a compras. Mira cómo crea las solicitudes de materiales, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Plan de Producción"
+            clip={2}
+            area={{ left: 2.8, top: 0.7, width: 36.4, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Plan de Producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el plan"
+            clip={2}
+            area={{ left: 11.3, top: 16.4, width: 44, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Filtra por el identificador y toca el plan validado que tiene filas en «Materias primas».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan validado"
+            clip={3}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja indica un plan validado que todavía no pidió sus materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={4}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Solicitud de Materiales"
+            clip={4}
+            area={{ left: 21.5, top: 17.1, width: 74.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Solicitud de Materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de validación"
+            clip={5}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 8.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta «¿Quieres validar la solicitud de material?».</p>
+          </TourScene>
+          <TourScene
+            heading="Responder Si"
+            clip={5}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si» para crear la solicitud ya validada. Con «No» queda en borrador para revisarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud creada"
+            clip={6}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 9.1 }}
+            placement="bottom"
+          >
+            <p>El mensaje informa la solicitud de materiales creada y su enlace.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Material Solicitado"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto indica el nuevo estado del plan, «Material Solicitado».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud en Transacciones"
+            clip={7}
+            area={{ left: 6.2, top: 33.5, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En «Transacciones» del plan aparece «Solicitud de Materiales» con la solicitud creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Ya no se ofrece"
+            clip={8}
+            area={{ left: 21.5, top: 13.5, width: 74.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Ahora «Crear» solo ofrece la orden de trabajo: las cantidades pedidas quedan registradas en el plan.</p>
+          </TourScene>
+          <TourScene heading="Solicitudes listas">
+            <p>Ya creaste las solicitudes de materiales del plan de producción.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,357 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un diseño de lista de materiales desde un archivo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-creator/create_design-file'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un diseño de Creador LdM a partir de un archivo de diseño en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Diseñar desde un archivo" clip={0}>
+            <p>Ingeniería entregó el diseño de una mesa de reuniones en un archivo. Mira cómo Datarraya arma el diseño a partir de él.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Creador LdM"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo selecciona «Creador LdM».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Creador LdM"
+            clip={2}
+            area={{ left: 83, top: 0.6, width: 15.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Creador LdM» para abrir un diseño vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Bien Terminado y compañía"
+            clip={3}
+            area={{ left: 23.8, top: 9.2, width: 73.5, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Elige el bien terminado, aquí «BDF-FIN-704». La compañía ya viene llena y «Design Name» toma el nombre del artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Adjuntar el archivo"
+            clip={3}
+            area={{ left: 61.3, top: 22.8, width: 6.6, height: 5.7 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Adjuntar», bajo «Design File», para subir el archivo de diseño.</p>
+          </TourScene>
+          <TourScene
+            heading="Archivo elegido"
+            clip={4}
+            area={{ left: 33.8, top: 13.6, width: 14.2, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Elige el archivo, aquí «mesa-reuniones-704.csv». Solo se aceptan archivos STEP (.step o .stp) o CSV.</p>
+          </TourScene>
+          <TourScene
+            heading="Subir"
+            clip={4}
+            area={{ left: 66.6, top: 30, width: 5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Subir» para enviar el archivo.</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño guardado solo"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 30.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>«Design File» muestra el archivo y el diseño se guarda solo, sin pulsar «Guardar»: queda en «Borrador» y aparecen las pestañas «Presupuesto», «Detalles» y «Conexiones».</p>
+          </TourScene>
+          <TourScene
+            heading="Árbol de partes"
+            clip={5}
+            area={{ left: 23.8, top: 48.1, width: 73.5, height: 31.4 }}
+            placement="top"
+          >
+            <p>Datarraya armó el árbol con las partes del archivo: un subensamble con dos materias primas y una pata. Ninguna tiene artículo aún: su casilla dice «Map Item».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={5}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Revisa el árbol y selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={6}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Sí» para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Map Items"
+            clip={7}
+            area={{ left: 54.6, top: 0.6, width: 9.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El diseño queda «Validado» y el árbol sigue editable. Selecciona «Map Items» para dar artículo a cada parte.</p>
+          </TourScene>
+          <TourScene
+            heading="Suggest Items"
+            clip={8}
+            area={{ left: 55.7, top: 6.7, width: 11.8, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Suggest Items» para emparejar las partes con artículos existentes. «Create Missing Items» crea los que no existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos sugeridos"
+            clip={9}
+            area={{ left: 6.3, top: 21.8, width: 87.3, height: 26.1 }}
+            placement="bottom"
+          >
+            <p>En la ventana «Map Items» quedan marcadas las partes con una coincidencia segura. El subensamble no tiene sugerencia: sigue sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="Mapear"
+            clip={9}
+            area={{ left: 88.5, top: 53.6, width: 5.2, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Mapa» para asignar los artículos marcados.</p>
+          </TourScene>
+          <TourScene
+            heading="Partes mapeadas"
+            clip={10}
+            area={{ left: 23.8, top: 42, width: 73.5, height: 35.5 }}
+            placement="top"
+          >
+            <p>Datarraya avisó «3 parts mapped»: las materias primas ya tienen artículo y la línea de abajo dice «1 parts not mapped» por el subensamble.</p>
+          </TourScene>
+          <TourScene
+            heading="Create Missing Items"
+            clip={11}
+            area={{ left: 55.7, top: 10.8, width: 11.8, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Abre otra vez «Map Items» y selecciona «Create Missing Items» para crear el artículo que falta.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear los artículos"
+            clip={12}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 29.6 }}
+            placement="bottom"
+          >
+            <p>Elige el grupo de productos, aquí «Ensambles», y selecciona «Crear». La unidad de medida ya viene en «Nos.».</p>
+          </TourScene>
+          <TourScene
+            heading="Todas con artículo"
+            clip={13}
+            area={{ left: 23.8, top: 42, width: 73.5, height: 35.5 }}
+            placement="top"
+          >
+            <p>Cada parte tiene ya su artículo y el aviso «parts not mapped» desapareció. El diseño está listo para crear sus LdM.</p>
+          </TourScene>
+          <TourScene heading="Diseño listo">
+            <p>Tu diseño nació de un archivo y cada parte tiene su artículo. Ya puedes crear sus listas de materiales.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Diseñar desde un archivo" clip={0}>
+            <p>Ingeniería entregó el diseño de una mesa de reuniones en un archivo. Mira cómo Datarraya arma el diseño a partir de él, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Creador LdM"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la hoja del módulo toca «Creador LdM».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Creador LdM"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir un diseño vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Bien Terminado y compañía"
+            clip={3}
+            area={{ left: 6.2, top: 16.2, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige el bien terminado, aquí «BDF-FIN-702». La compañía ya viene llena.</p>
+          </TourScene>
+          <TourScene
+            heading="Adjuntar el archivo"
+            clip={3}
+            area={{ left: 6.2, top: 36.3, width: 21.6, height: 4.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Adjuntar», bajo «Design File».</p>
+          </TourScene>
+          <TourScene
+            heading="Archivo elegido"
+            clip={4}
+            area={{ left: 22.6, top: 9.2, width: 46.2, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>Elige el archivo, aquí «mesa-reuniones-702.csv». Solo se aceptan archivos STEP (.step o .stp) o CSV.</p>
+          </TourScene>
+          <TourScene
+            heading="Subir"
+            clip={4}
+            area={{ left: 78.9, top: 23.2, width: 16.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Subir» para enviar el archivo.</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño guardado solo"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El diseño se guarda solo, sin pulsar «Guardar»: el punto rojo indica «Borrador» y aparecen las pestañas «Presupuesto», «Detalles» y «Conexiones».</p>
+          </TourScene>
+          <TourScene
+            heading="Árbol de partes"
+            clip={5}
+            area={{ left: 6.2, top: 58.1, width: 87.7, height: 26.8 }}
+            placement="top"
+          >
+            <p>Datarraya armó el árbol con las partes del archivo. Ninguna tiene artículo aún: su casilla dice «Map Item».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={5}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Revisa el árbol y toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={6}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Sí» para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Map Items"
+            clip={7}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El diseño queda «Validado». Toca «⋯» y elige «Map Items» para dar artículo a cada parte.</p>
+          </TourScene>
+          <TourScene
+            heading="Suggest Items"
+            clip={8}
+            area={{ left: 4.1, top: 6.4, width: 38.9, height: 6.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Suggest Items» para emparejar las partes con artículos existentes. «Create Missing Items» crea los que no existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos sugeridos"
+            clip={9}
+            area={{ left: 4.9, top: 16.2, width: 90.3, height: 22.5 }}
+            placement="bottom"
+          >
+            <p>En la ventana «Map Items» quedan marcadas las partes con una coincidencia segura; el subensamble no tiene sugerencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Mapear"
+            clip={9}
+            area={{ left: 78.2, top: 43.6, width: 17.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Mapa» para asignar los artículos marcados.</p>
+          </TourScene>
+          <TourScene
+            heading="Partes mapeadas"
+            clip={10}
+            area={{ left: 6.2, top: 52.9, width: 87.7, height: 47.1 }}
+            placement="top"
+          >
+            <p>Datarraya avisó «3 parts mapped»: las materias primas ya tienen artículo y el subensamble sigue en «Map Item».</p>
+          </TourScene>
+          <TourScene
+            heading="Create Missing Items"
+            clip={11}
+            area={{ left: 4.1, top: 10, width: 38.9, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Abre otra vez «⋯» y «Map Items», y toca «Create Missing Items» para crear el artículo que falta.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear los artículos"
+            clip={12}
+            area={{ left: 4.6, top: 12.9, width: 90.8, height: 25.2 }}
+            placement="bottom"
+          >
+            <p>Elige el grupo de productos, aquí «Ensambles», y toca «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Todas con artículo"
+            clip={13}
+            area={{ left: 6.2, top: 52.9, width: 87.7, height: 47.1 }}
+            placement="top"
+          >
+            <p>Cada parte tiene ya su artículo. El diseño está listo para crear sus LdM.</p>
+          </TourScene>
+          <TourScene heading="Diseño listo">
+            <p>Tu diseño nació de un archivo y cada parte tiene su artículo. Ya puedes crear sus listas de materiales.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

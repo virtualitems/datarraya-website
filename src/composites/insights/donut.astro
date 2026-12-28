@@ -1,0 +1,38 @@
+---
+// Orders by status: a ring with its legend in one or two columns.
+interface Props {
+  x: number
+  y: number
+  legendX: number
+  legendY: number
+  columns?: 1 | 2
+  ringScale?: number
+}
+
+const { x, y, legendX, legendY, columns = 2, ringScale = 1 } = Astro.props
+
+const SHARES = [
+  { label: 'Enviado', share: 42, color: '#4a88d1' },
+  { label: 'Cancelado', share: 25, color: '#e68aab' },
+  { label: 'En proceso', share: 16, color: '#6ab77b' },
+  { label: 'Facturado', share: 17, color: '#e3736f' }
+] as const
+
+const SEGMENTS = SHARES.map((segment, index) => ({
+  ...segment,
+  start: SHARES.slice(0, index).reduce((sum, previous) => sum + previous.share, 0)
+}))
+---
+
+<g transform={`translate(${x} ${y}) scale(${ringScale}) translate(${-x} ${-y})`}>
+{SEGMENTS.map((segment) => (
+  <circle cx={x} cy={y} r="55" fill="none" stroke={segment.color} stroke-width="26" pathLength="100"
+    stroke-dasharray={`${segment.share} ${100 - segment.share}`} stroke-dashoffset={25 - segment.start} />
+))}
+</g>
+{SEGMENTS.map((segment, index) => (
+  <g transform={`translate(${legendX + index % columns * 126} ${legendY + Math.floor(index / columns) * 22})`}>
+    <circle cx="5" cy="-4" r="5" fill={segment.color} />
+    <text x="16" font-size="11">{segment.label} ({segment.share} %)</text>
+  </g>
+))}

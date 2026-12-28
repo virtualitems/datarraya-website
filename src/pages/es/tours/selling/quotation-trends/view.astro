@@ -1,0 +1,294 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar las cotizaciones por periodos del año'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/quotation-trends/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar las cotizaciones por periodos del año en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Cotizaciones mes a mes" clip={0}>
+            <p>Sofía, de ventas, quiere comparar cuánto se cotizó en cada periodo del año, por artículo y por cliente. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral ya es la de Ventas. Selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 27, top: 52, width: 15.2, height: 3.9 }}
+            placement="right"
+          >
+            <p>En los informes de ventas selecciona «Tendencias de Presupuestos».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={3}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía, el periodo «Mensual», las filas «Basado en» el elemento, el filtro «Agrupar por» vacío, el año fiscal en curso y el filtro «Elemento» sin valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Año fiscal"
+            clip={3}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe muestra un año fiscal completo, el 2026 en este caso. Si eliges otro año en «Año fiscal», las columnas se calculan con las fechas de ese año.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Elemento»"
+            clip={3}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Sin elegir nada, el informe suma todos los elementos cotizados. Abre «Elemento», escribe «QTR» y marca «QTR-001» y «QTR-002» para ver solo esos dos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y monto por mes"
+            clip={4}
+            area={{ left: 25.3, top: 56.8, width: 67.1, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada fila es un elemento y cada mes tiene una columna «Cant.» y otra «Monto». En «Feb» se cotizaron 3 unidades de QTR-001 por $ 3.600.000 y 2 de QTR-002 por $ 1.600.000; la fila «Total» suma $ 5.200.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico del monto"
+            clip={4}
+            area={{ left: 22.6, top: 16, width: 76, height: 28 }}
+            placement="bottom"
+          >
+            <p>La línea dibuja el monto cotizado de cada mes: baja a 0 sin cotizaciones validadas y su pico es febrero, con $ 5.200.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Período»"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver menos columnas, abre el filtro del periodo y elige «Trimestral». Las otras opciones son «Semestral» y «Anual».</p>
+          </TourScene>
+          <TourScene
+            heading="Totales por trimestre"
+            clip={5}
+            area={{ left: 25.3, top: 56.8, width: 74.7, height: 25.1 }}
+            placement="top"
+          >
+            <p>Ahora las columnas son «Jan-Mar», «Apr-Jun»… En «Jan-Mar» QTR-001 suma 5 unidades por $ 6.000.000 y en «Apr-Jun» QTR-002 suma 6 por $ 4.800.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Basado en»"
+            clip={5}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Basado en» dice qué es cada fila. Ábrelo y elige «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Filas por cliente"
+            clip={6}
+            area={{ left: 25.3, top: 56.8, width: 67.1, height: 25.1 }}
+            placement="top"
+          >
+            <p>Las filas ahora son clientes: «QTR-Comercial Norte S.A.S.» cotizó 5 unidades por $ 5.200.000 en «Jan-Mar» y «QTR-Distribuciones Sur Ltda.», 2 por $ 2.400.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Agrupar por»"
+            clip={6}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Agrupar por» divide cada fila en subfilas. Ábrelo y elige «Elemento»; no puede ser igual a «Basado en».</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes por elemento"
+            clip={7}
+            area={{ left: 25.3, top: 50.4, width: 66, height: 43.5 }}
+            placement="top"
+          >
+            <p>Cada cliente trae debajo una fila por cada elemento que cotizó, con la columna «Elemento»; la fila «Total» al final suma todo el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales del informe"
+            clip={8}
+            area={{ left: 78.7, top: 50.4, width: 19.8, height: 43.5 }}
+            placement="left"
+          >
+            <p>Al final de la tabla, «Total (Cantidad)» y «Monto total» suman todos los periodos: 14 unidades por $ 14.000.000 para QTR-Comercial Norte y 22 por $ 22.000.000 en total.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya comparaste las cotizaciones por mes y por trimestre, por elemento y por cliente. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cotizaciones mes a mes" clip={0}>
+            <p>Sofía, de ventas, quiere comparar cuánto se cotizó en cada periodo del año, por artículo y por cliente. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y, en la hoja, toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja ya muestra las opciones de Ventas. Toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 48.3, width: 49.9, height: 3.3 }}
+            placement="top"
+          >
+            <p>Entre los informes de ventas, toca «Tendencias de Presupuestos».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={4}
+            area={{ left: 0, top: 5.1, width: 100, height: 36.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía, el periodo «Mensual», las filas «Basado en» el elemento, el año fiscal en curso y el filtro «Elemento» sin valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Año fiscal"
+            clip={4}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe muestra un año fiscal completo, el 2026 en este caso. Si cambias «Año fiscal», las columnas se calculan con las fechas de ese año.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Elemento»"
+            clip={4}
+            area={{ left: 2.3, top: 35.3, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Sin elegir nada, el informe suma todos los elementos. Toca «Elemento», escribe «QTR» y marca «QTR-001» y «QTR-002».</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico del monto"
+            clip={5}
+            area={{ left: 2.1, top: 32.7, width: 95.9, height: 34.6 }}
+            placement="top"
+          >
+            <p>Con los dos elementos elegidos, el gráfico dibuja el monto cotizado de cada mes; debajo está la tabla con una fila por elemento.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y monto por mes"
+            clip={6}
+            area={{ left: 43.1, top: 10, width: 56.9, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla a la izquierda. Cada mes tiene «Cant.» y «Monto»: en «Feb» se cotizaron 3 unidades de QTR-001 por $ 3.600.000 y 2 de QTR-002 por $ 1.600.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Período»"
+            clip={7}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el filtro del periodo y elige «Trimestral». Las otras opciones son «Semestral» y «Anual».</p>
+          </TourScene>
+          <TourScene
+            heading="Totales por trimestre"
+            clip={8}
+            area={{ left: 11, top: 10, width: 34.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Con el periodo «Trimestral», la tabla conserva las filas de los dos elementos y la fila «Total», pero con una columna «Cant.» y otra «Monto» por trimestre («Jan-Mar», «Apr-Jun»…), que se ven al deslizar.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Basado en»"
+            clip={9}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Basado en» dice qué es cada fila. Tócalo y elige «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Filas por cliente"
+            clip={10}
+            area={{ left: 11, top: 10, width: 34.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Las filas ahora son clientes: «QTR-Comercial Norte S.A.S.» y «QTR-Distribuciones Sur Ltda.», con su territorio y su divisa, y la fila «Total».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Agrupar por»"
+            clip={11}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Agrupar por» divide cada fila en subfilas. Tócalo y elige «Elemento»; no puede ser igual a «Basado en».</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes por elemento"
+            clip={12}
+            area={{ left: 11, top: 10, width: 34.1, height: 37.1 }}
+            placement="bottom"
+          >
+            <p>Cada cliente se divide en una subfila por cada elemento que cotizó (su código está en la columna «Elemento», que se ve al deslizar); la fila «Total» al final suma todo el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales del informe"
+            clip={13}
+            area={{ left: 32.6, top: 10, width: 65.1, height: 37.1 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Total (Cantidad)» y «Monto total» suman todos los periodos, 22 unidades por $ 22.000.000 en total.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya comparaste las cotizaciones por mes y por trimestre, por elemento y por cliente. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

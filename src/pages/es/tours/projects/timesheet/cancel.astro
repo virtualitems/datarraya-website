@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cancelar un registro de horas validado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/timesheet/cancel'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cancelar un registro de horas validado en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas ya validadas" clip={0}>
+            <p>Sergio Herrera registró seis horas en la tarea «Montaje de la línea de empaque» del proyecto «Planta de empaque de Cota», pero el registro tiene un error y debe cancelarlo. Desde el módulo «Proyectos» de la barra izquierda abre «Registro de Horas». Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro validado"
+            clip={1}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la lista de «Registro de Horas» aparece el registro de Sergio Herrera en estado «Validado». Ábrelo.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro abierto"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 27.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El registro se abre con el estado «Validado»: ya sumó sus horas a la tarea y al proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón Cancelar"
+            clip={2}
+            area={{ left: 91.5, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Arriba a la derecha está el botón «Cancelar». Antes de usarlo, mira cuántas horas tiene la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas de la tarea"
+            clip={3}
+            area={{ left: 23.8, top: 51.8, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Al abrir la tarea «Montaje de la línea de empaque», en la pestaña «Dependencias», el «Tiempo real (en horas)» es 6: las horas de este registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={4}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>Vuelve al registro y selecciona «Cancelar». Datarraya pregunta si deseas cancelarlo de forma permanente; selecciona «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cancelado»"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 28.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El aviso «Cancelado» confirma la acción y el estado del registro cambia a «Cancelado». Sus filas de tiempo ya no se pueden editar.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón Rectificar"
+            clip={5}
+            area={{ left: 91.1, top: 0.6, width: 7.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En lugar de «Cancelar» aparece «Rectificar», que crea una copia corregida del registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas quitadas"
+            clip={6}
+            area={{ left: 23.8, top: 39, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Si vuelves a abrir la tarea, su «Tiempo real (en horas)» ahora es 0: al cancelar, las horas dejaron de contar en la tarea y en el proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Copia corregida"
+            clip={7}
+            area={{ left: 22.7, top: 0.3, width: 37.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Rectificar». Se abre una copia del registro en borrador, marcada «No guardado». Corrige lo necesario y guárdala y valídala cuando esté lista.</p>
+          </TourScene>
+          <TourScene heading="Registro cancelado">
+            <p>El registro de horas quedó cancelado y sus horas ya no cuentan en la tarea ni en el proyecto. Si necesitas la versión correcta, ya tienes la copia para rectificarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas ya validadas" clip={0}>
+            <p>Sergio Herrera registró seis horas en la tarea «Montaje de la línea de empaque» del proyecto «Planta de empaque de Tenjo», pero el registro tiene un error y debe cancelarlo. Desde el celular, abre «Registro de Horas» del módulo «Proyectos». Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro validado"
+            clip={1}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>En la lista de «Registro de Horas» aparece el registro de Sergio Herrera en estado «Validado». Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro abierto"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 38.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El registro se abre con el punto azul de «Validado»: ya sumó sus horas a la tarea y al proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón Cancelar"
+            clip={2}
+            area={{ left: 74.6, top: 0.5, width: 23.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Arriba a la derecha está el botón «Cancelar». Antes de usarlo, mira cuántas horas tiene la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas de la tarea"
+            clip={3}
+            area={{ left: 6.2, top: 41.7, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Al abrir la tarea «Montaje de la línea de empaque», en la pestaña «Dependencias», el «Tiempo real (en horas)» es 6: las horas de este registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={4}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 20.3 }}
+            placement="bottom"
+          >
+            <p>Vuelve al registro y toca «Cancelar». Datarraya pregunta si deseas cancelarlo de forma permanente; toca «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cancelado»"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 38.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El aviso «Cancelado» confirma la acción y el punto de estado del registro cambia. Sus filas de tiempo ya no se pueden editar.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón Rectificar"
+            clip={5}
+            area={{ left: 73.4, top: 0.5, width: 24.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En lugar de «Cancelar» aparece «Rectificar», que crea una copia corregida del registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas quitadas"
+            clip={6}
+            area={{ left: 6.2, top: 33.2, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Si vuelves a abrir la tarea, su «Tiempo real (en horas)» ahora es 0: al cancelar, las horas dejaron de contar en la tarea y en el proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Copia corregida"
+            clip={7}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Rectificar». Se abre una copia del registro en borrador, sin guardar. Corrige lo necesario y guárdala y valídala cuando esté lista.</p>
+          </TourScene>
+          <TourScene heading="Registro cancelado">
+            <p>El registro de horas quedó cancelado y sus horas ya no cuentan en la tarea ni en el proyecto. Si necesitas la versión correcta, ya tienes la copia para rectificarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

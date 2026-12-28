@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Recibir mercancía devuelta por un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/delivery-note/create_sales-return'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo recibir en Datarraya la mercancía que un cliente devuelve de una entrega."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cliente devuelve mercancía" clip={0}>
+            <p>Librería Montebello devolvió 20 resmas de papel que recibió en una entrega. Mira cómo Mariana las recibe de vuelta en el inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la nota entregada"
+            clip={1}
+            area={{ left: 22.7, top: 52.2, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En «Nota de entrega», ubica la nota ya validada del cliente y ábrela.</p>
+          </TourScene>
+          <TourScene
+            heading="La nota ya está validada"
+            clip={2}
+            area={{ left: 49.8, top: 1.1, width: 7.3, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Por facturar» indica que la entrega está validada y se puede devolver.</p>
+          </TourScene>
+          <TourScene
+            heading="Devoluciones de ventas"
+            clip={2}
+            area={{ left: 61.7, top: 14.2, width: 14.8, height: 5.6 }}
+            placement="left"
+          >
+            <p>Abre «Crear» y selecciona «Devoluciones de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la devolución"
+            clip={3}
+            area={{ left: 73, top: 14.9, width: 22, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya crea una nota nueva con «Es un retorno» marcado y con la referencia a la entrega original.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo lo devuelto"
+            clip={4}
+            area={{ left: 26.1, top: 33.8, width: 68.9, height: 12.4 }}
+            placement="bottom"
+          >
+            <p>Quita las líneas que no se devuelven y corrige la «Cantidad». Las cantidades de una devolución van en negativo.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén que recibe"
+            clip={5}
+            area={{ left: 83.5, top: 38.4, width: 9.1, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Cada línea trae el «Almacén» de la entrega original. Cámbialo si la mercancía vuelve a otra bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la devolución quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución validada"
+            clip={7}
+            area={{ left: 66.7, top: 80.6, width: 32.2, height: 18.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. Los avisos te dicen que todo salió bien: la mercancía ya volvió al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Retornar»"
+            clip={7}
+            area={{ left: 49.8, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Retornar» es el esperado: la nota es una devolución ya validada.</p>
+          </TourScene>
+          <TourScene
+            heading="La entrega original"
+            clip={8}
+            area={{ left: 59.3, top: 21.3, width: 16.3, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En la entrega original, «Más información → Estado» muestra el «% Devuelto»: 20 de las 70 unidades entregadas.</p>
+          </TourScene>
+          <TourScene heading="Mercancía de vuelta">
+            <p>El inventario ya recibió lo devuelto y la entrega original lleva el registro de la devolución.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cliente devuelve mercancía" clip={0}>
+            <p>Papelería Altos de Menga devolvió 20 resmas de papel que recibió en una entrega. Mira cómo Mariana las recibe de vuelta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la nota entregada"
+            clip={1}
+            area={{ left: 2.6, top: 67.7, width: 97.4, height: 8.9 }}
+            placement="top"
+          >
+            <p>En «Nota de entrega», toca la nota ya validada del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="La nota ya está validada"
+            clip={2}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja es «Por facturar»: la entrega está validada y se puede devolver.</p>
+          </TourScene>
+          <TourScene
+            heading="Devoluciones de ventas"
+            clip={2}
+            area={{ left: 49.5, top: 12.8, width: 48.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯ → Crear» y elige «Devoluciones de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la devolución"
+            clip={3}
+            area={{ left: 6.2, top: 50.4, width: 87.7, height: 18 }}
+            placement="top"
+          >
+            <p>Datarraya crea una nota nueva con «Es un retorno» marcado y con la referencia a la entrega original.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo lo devuelto"
+            clip={4}
+            area={{ left: 6.2, top: 28.9, width: 93.8, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>Quita las líneas que no se devuelven y corrige la «Cantidad». Va en negativo.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén que recibe"
+            clip={5}
+            area={{ left: 16.2, top: 28.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Al abrir la línea, «Almacén» trae el de la entrega original. Cámbialo si la mercancía vuelve a otra bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la devolución quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución validada"
+            clip={7}
+            area={{ left: 0.5, top: 83.4, width: 99, height: 15.9 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. Los avisos te dicen que todo salió bien: la mercancía ya volvió al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Retornar»"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto gris es «Retornar»: la nota es una devolución ya validada.</p>
+          </TourScene>
+          <TourScene
+            heading="La entrega original"
+            clip={8}
+            area={{ left: 6.2, top: 43.2, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la entrega original, «Más información → Estado» muestra el «% Devuelto»: 20 de las 70 unidades entregadas.</p>
+          </TourScene>
+          <TourScene heading="Mercancía de vuelta">
+            <p>El inventario ya recibió lo devuelto y la entrega original lleva el registro de la devolución.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

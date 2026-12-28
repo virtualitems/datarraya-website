@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un sector de mercado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/market-segment/create'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya un sector de mercado para clasificar iniciativas y clientes."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un sector nuevo" clip={0}>
+            <p>Sofía, del equipo comercial, quiere registrar un sector de mercado para clasificar a las iniciativas y a los clientes. Mira cómo lo deja guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Sector de Mercado»"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Sector de Mercado» en «Buscar o escribir un comando» y elige «Lista Sector de Mercado».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar Sector de Mercado»"
+            clip={3}
+            area={{ left: 79.6, top: 0.6, width: 18.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de sectores, selecciona «Agregar Sector de Mercado». Si el botón no aparece, tu usuario no puede crear sectores de mercado y debes pedir el permiso al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario «Nuevo/a: Sector de Mercado»"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario con un solo campo, «Sector de Mercado». Todavía no hay nada escrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el sector"
+            clip={5}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del sector. No puede repetirse, porque también identifica el registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={5}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el nombre escrito, selecciona «Guardar». Si sales del formulario antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Sector guardado"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el sector quedó registrado y se abre su ficha.</p>
+          </TourScene>
+          <TourScene heading="Sector registrado">
+            <p>Ya puedes elegir este sector al clasificar iniciativas y clientes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un sector nuevo" clip={0}>
+            <p>Sofía, del equipo comercial, quiere registrar un sector de mercado para clasificar a las iniciativas y a los clientes. Mira cómo lo deja guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Sector de Mercado»"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 47.8, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Sector de Mercado» en «Buscar o escribir un comando» y toca «Lista Sector de Mercado».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar»"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista de sectores, toca «Agregar». Si el botón no aparece, tu usuario no puede crear sectores de mercado y debes pedir el permiso al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario «Nuevo/a: Sector de Mercado»"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario con un solo campo, «Sector de Mercado». Todavía no hay nada escrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el sector"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del sector. No puede repetirse, porque también identifica el registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={5}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el nombre escrito, toca «Guardar». Si sales del formulario antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Sector guardado"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el sector quedó registrado y se abre su ficha.</p>
+          </TourScene>
+          <TourScene heading="Sector registrado">
+            <p>Ya puedes elegir este sector al clasificar iniciativas y clientes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

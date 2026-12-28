@@ -1,0 +1,389 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un programa maestro de producción'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/master-production-schedule/create'
+const CLIP_COUNT = 15
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un programa maestro de producción con la demanda real en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Planear con la demanda real" clip={0}>
+            <p>Andrés, de producción, necesita planear la fabricación con los pedidos reales de sus clientes. Mira cómo crea un programa maestro de producción en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura»: se abre su página de inicio.</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace del programa"
+            clip={2}
+            area={{ left: 27, top: 82.4, width: 17.3, height: 3.9 }}
+            placement="top"
+          >
+            <p>En «Inicio», dentro de la tarjeta «Planificación», selecciona «Programa maestro de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo programa"
+            clip={3}
+            area={{ left: 72.1, top: 0.6, width: 26.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona «Agregar Programa maestro de producción» para empezar uno nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 56.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fechas"
+            clip={5}
+            area={{ left: 26.1, top: 24.7, width: 68.9, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>«Compañía» ya trae Distribuciones Farallones S.A.S. Escribe «Desde la fecha» y «Hasta la fecha» para fijar el período que vas a planear.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos y almacén"
+            clip={6}
+            area={{ left: 26.1, top: 46.3, width: 68.9, height: 18.5 }}
+            placement="top"
+          >
+            <p>En «Seleccionar articulos» elige los artículos que planeas y en «Almacén Padre» el almacén: el informe de necesidades lo usará.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={7}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Programa guardado"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el programa, que ya tiene su número y puede reunir la demanda.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Demanda"
+            clip={9}
+            area={{ left: 31.8, top: 6, width: 5.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Demanda».</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener órdenes de venta"
+            clip={9}
+            area={{ left: 23.8, top: 21.3, width: 15.9, height: 5.4 }}
+            placement="right"
+          >
+            <p>Selecciona «Obtener ordenes de venta»: se abre una ventana de filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente de la ventana"
+            clip={10}
+            area={{ left: 19.5, top: 15.7, width: 60.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En la ventana, elige el cliente para acotar la búsqueda. También puedes filtrar por fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar órdenes"
+            clip={10}
+            area={{ left: 64.2, top: 55.6, width: 16.2, height: 5.6 }}
+            placement="left"
+          >
+            <p>Confirma con «Obtener ordenes de venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes encontradas"
+            clip={11}
+            area={{ left: 23.8, top: 27.2, width: 51.9, height: 18.1 }}
+            placement="right"
+          >
+            <p>La tabla «Ordenes de venta» lista las órdenes que cumplen los filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener solicitudes"
+            clip={11}
+            area={{ left: 23.8, top: 45.8, width: 19.6, height: 5.4 }}
+            placement="right"
+          >
+            <p>Para la producción solicitada, selecciona «Obtener solicitudes de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de la ventana"
+            clip={12}
+            area={{ left: 50.7, top: 15.7, width: 29.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Escribe el rango de fechas de las solicitudes. «Propósito» ya viene en «Manufacturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar solicitudes"
+            clip={12}
+            area={{ left: 60.5, top: 39.7, width: 19.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Confirma con «Obtener solicitudes de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitudes encontradas"
+            clip={13}
+            area={{ left: 23.8, top: 51.7, width: 51.9, height: 18.1 }}
+            placement="right"
+          >
+            <p>La tabla «Solicitudes de Material» lista las solicitudes encontradas. Si queda vacía, amplía las fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener demanda real"
+            clip={13}
+            area={{ left: 23.8, top: 71.1, width: 13.7, height: 5.4 }}
+            placement="right"
+          >
+            <p>Selecciona «Obtener demanda real».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de productos"
+            clip={14}
+            area={{ left: 23.8, top: 15.3, width: 51.9, height: 30.3 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» se llena con cada artículo, su fecha de entrega, tiempo de entrega, fecha de inicio y cantidad planificada.</p>
+          </TourScene>
+          <TourScene
+            heading="Ver MRP"
+            clip={14}
+            area={{ left: 76.3, top: 0.6, width: 6.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Ver MRP».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe de necesidades"
+            clip={15}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el informe de planificación de necesidades de materiales con los filtros de este programa.</p>
+          </TourScene>
+          <TourScene heading="Programa listo">
+            <p>Ya tienes un programa maestro con la demanda real de tus clientes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Planear con la demanda real" clip={0}>
+            <p>Andrés, de producción, necesita planear la fabricación con los pedidos reales de sus clientes. Mira cómo crea un programa maestro de producción desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace del programa"
+            clip={2}
+            area={{ left: 5.1, top: 55.5, width: 56.9, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Inicio» y, en la tarjeta «Planificación», toca «Programa maestro de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo programa"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para empezar un programa nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario nuevo aparece marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fechas"
+            clip={5}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>«Compañía» ya trae Distribuciones Farallones S.A.S. Escribe «Desde la fecha» y «Hasta la fecha» para fijar el período.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos y almacén"
+            clip={6}
+            area={{ left: 6.2, top: 56.3, width: 87.7, height: 30.7 }}
+            placement="top"
+          >
+            <p>Elige los artículos en «Seleccionar articulos» y el almacén en «Almacén Padre»: el informe de necesidades lo usará.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={7}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Programa guardado"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el programa, que ya tiene su número.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Demanda"
+            clip={9}
+            area={{ left: 32.2, top: 5.1, width: 19.2, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Demanda».</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener órdenes de venta"
+            clip={9}
+            area={{ left: 6.2, top: 18.1, width: 52.2, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener ordenes de venta»: se abre una ventana de filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente de la ventana"
+            clip={10}
+            area={{ left: 4.6, top: 11, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la ventana, elige el cliente para acotar la búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar órdenes"
+            clip={10}
+            area={{ left: 42.1, top: 61.8, width: 53.3, height: 4.7 }}
+            placement="top"
+          >
+            <p>Confirma con «Obtener ordenes de venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes encontradas"
+            clip={11}
+            area={{ left: 6.2, top: 23.2, width: 87.4, height: 15.5 }}
+            placement="bottom"
+          >
+            <p>La tabla «Ordenes de venta» lista las órdenes que cumplen los filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener solicitudes"
+            clip={11}
+            area={{ left: 6.2, top: 39.1, width: 64.4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener solicitudes de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de la ventana"
+            clip={12}
+            area={{ left: 4.6, top: 23.2, width: 90.8, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el rango de fechas de las solicitudes. «Propósito» ya viene en «Manufacturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar solicitudes"
+            clip={12}
+            area={{ left: 29.9, top: 43.7, width: 65.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Confirma con «Obtener solicitudes de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitudes encontradas"
+            clip={13}
+            area={{ left: 6.2, top: 44.2, width: 87.4, height: 15.5 }}
+            placement="bottom"
+          >
+            <p>La tabla «Solicitudes de Material» lista las solicitudes encontradas.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener demanda real"
+            clip={13}
+            area={{ left: 6.2, top: 60.7, width: 45, height: 4.6 }}
+            placement="top"
+          >
+            <p>Toca «Obtener demanda real».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de productos"
+            clip={14}
+            area={{ left: 6.2, top: 27.5, width: 87.4, height: 26 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» se llena con cada artículo y sus fechas y cantidad planificada.</p>
+          </TourScene>
+          <TourScene
+            heading="Ver MRP"
+            clip={14}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Ver MRP».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe de necesidades"
+            clip={15}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Se abre el informe de planificación de necesidades de materiales de este programa.</p>
+          </TourScene>
+          <TourScene heading="Programa listo">
+            <p>Ya tienes un programa maestro con la demanda real de tus clientes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

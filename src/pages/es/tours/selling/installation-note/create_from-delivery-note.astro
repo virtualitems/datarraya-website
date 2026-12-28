@@ -1,0 +1,390 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar la instalación de lo que ya se entregó'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/installation-note/create_from-delivery-note'
+const DESKTOP_CLIP_COUNT = 14
+const MOBILE_CLIP_COUNT = 17
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar la instalación de productos entregados con una nota de instalación creada desde la nota de entrega en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Dejar constancia de lo instalado" clip={0}>
+            <p>Se entregaron productos a un cliente y hay que anotar lo que ya se instaló. Mira cómo se hace a partir de la nota de entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra de módulos"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos de Ventas, pulsa «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre de la lista"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Buscar o escribir un comando». Escribe «Nota de Instalación».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados elige «Lista Nota de Instalación».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la nota"
+            clip={4}
+            area={{ left: 79.6, top: 0.6, width: 19, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista pulsa «Agregar Nota de Instalación» para abrir el formulario nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el cliente"
+            clip={5}
+            area={{ left: 26.1, top: 23.9, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El formulario abre vacío. Elige el «Cliente» al que se entregaron los productos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={6}
+            area={{ left: 26.1, top: 23.9, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El nombre, el territorio y la categoría del cliente se completan solos.</p>
+          </TourScene>
+          <TourScene
+            heading="Trae la nota de entrega"
+            clip={6}
+            area={{ left: 77.6, top: 0.6, width: 14.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para cargar lo entregado pulsa «Desde nota de entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Notas de entrega del cliente"
+            clip={7}
+            area={{ left: 19.6, top: 42, width: 60.8, height: 10.6 }}
+            placement="top"
+          >
+            <p>El diálogo «Seleccionar Nota de entrega» lista las notas de entrega validadas de ese cliente que aún tienen productos por instalar.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la entrega"
+            clip={7}
+            area={{ left: 20.2, top: 47.3, width: 2, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla de la nota de entrega que se instaló.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtén los artículos"
+            clip={8}
+            area={{ left: 68.9, top: 87.9, width: 11.5, height: 5.6 }}
+            placement="top"
+          >
+            <p>Con la casilla marcada, pulsa «Obtener artículos».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de instalación"
+            clip={9}
+            area={{ left: 61.3, top: 14, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>El formulario ya trae los productos. La «Fecha de Instalación» llega con la de hoy; cámbiala si la instalación fue otro día, pero no puede ser anterior a la entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos de la entrega"
+            clip={10}
+            area={{ left: 26.2, top: 79.9, width: 68.8, height: 13.9 }}
+            placement="top"
+          >
+            <p>La tabla «Productos» trae cada artículo entregado con su «Cantidad Instalada», igual a lo que falta por instalar.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad instalada"
+            clip={10}
+            area={{ left: 48.6, top: 79.9, width: 14.7, height: 7.6 }}
+            placement="top"
+          >
+            <p>Si se instaló menos, cambia la cantidad de la fila. No puede superar lo entregado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad cambiada"
+            clip={11}
+            area={{ left: 26.2, top: 79.9, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>La primera fila queda con 6 unidades instaladas; el resto sigue pendiente en la entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la nota"
+            clip={11}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Si sales antes, no queda nada registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Nota guardada"
+            clip={12}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la nota existe como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Valida la nota"
+            clip={12}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Validar» para registrar la instalación.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={13}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="right"
+          >
+            <p>Datarraya pide confirmar. Pulsa «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Nota validada"
+            clip={14}
+            area={{ left: 60.9, top: 1.1, width: 6.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasa a «Validado» y el aviso lo confirma. La nota de entrega ya muestra lo instalado.</p>
+          </TourScene>
+          <TourScene heading="Instalación registrada">
+            <p>La instalación quedó registrada contra la nota de entrega y se puede consultar en la lista de notas de instalación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Dejar constancia de lo instalado" clip={0}>
+            <p>Se entregaron productos a un cliente y hay que anotar lo que ya se instaló. Mira cómo se hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra inferior"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre de la lista"
+            clip={2}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Nota de Instalación» en «Buscar o escribir un comando».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={3}
+            area={{ left: 10.8, top: 22.4, width: 48.5, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados toca «Lista Nota de Instalación».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la nota"
+            clip={4}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista toca «Agregar» para abrir el formulario nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el cliente"
+            clip={5}
+            area={{ left: 6.2, top: 20.4, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El formulario abre vacío. Elige el «Cliente» al que se entregaron los productos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={6}
+            area={{ left: 6.2, top: 20.4, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Los datos del cliente se completan solos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú"
+            clip={6}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» para buscar la acción que trae la nota de entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Trae la nota de entrega"
+            clip={7}
+            area={{ left: 17.2, top: 5, width: 57.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige «Desde nota de entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Notas de entrega del cliente"
+            clip={8}
+            area={{ left: 4.9, top: 41.6, width: 90.3, height: 9.3 }}
+            placement="top"
+          >
+            <p>El diálogo «Seleccionar Nota de entrega» lista las notas de entrega validadas del cliente que aún tienen productos por instalar.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la entrega"
+            clip={8}
+            area={{ left: 6.9, top: 46.1, width: 7.7, height: 3.6 }}
+            placement="right"
+          >
+            <p>Marca la casilla de la nota de entrega que se instaló.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtén los artículos"
+            clip={9}
+            area={{ left: 57.5, top: 81, width: 37.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>Con la casilla marcada, toca «Obtener artículos».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de instalación"
+            clip={10}
+            area={{ left: 6.2, top: 30.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El formulario ya trae los productos. La «Fecha de Instalación» llega con la de hoy y no puede ser anterior a la entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos de la entrega"
+            clip={11}
+            area={{ left: 6.4, top: 82.7, width: 87.2, height: 12 }}
+            placement="top"
+          >
+            <p>La tabla «Productos» trae cada artículo entregado con la cantidad que falta por instalar.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la fila"
+            clip={11}
+            area={{ left: 85.1, top: 84.5, width: 6.2, height: 3 }}
+            placement="top"
+          >
+            <p>Toca el lápiz de la primera fila para editar su cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad instalada"
+            clip={12}
+            area={{ left: 16.2, top: 53.6, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>En «Cantidad Instalada» escribe lo que se instaló. No puede superar lo entregado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad cambiada"
+            clip={13}
+            area={{ left: 16.2, top: 53.6, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La cantidad queda en 6.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la fila"
+            clip={13}
+            area={{ left: 73.6, top: 5.9, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el botón para cerrar el editor de la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila actualizada"
+            clip={14}
+            area={{ left: 6.4, top: 87.8, width: 93.6, height: 6.7 }}
+            placement="top"
+          >
+            <p>El editor se cierra y la tabla vuelve a verse con la primera fila actualizada.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la nota"
+            clip={14}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales antes, no queda nada registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Nota guardada"
+            clip={15}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la nota existe como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Valida la nota"
+            clip={15}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para registrar la instalación.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={16}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pide confirmar. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Nota validada"
+            clip={17}
+            area={{ left: 6.2, top: 31.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El estado pasa a «Validado» y el aviso lo confirma. La nota de entrega ya muestra lo instalado.</p>
+          </TourScene>
+          <TourScene heading="Instalación registrada">
+            <p>La instalación quedó registrada contra la nota de entrega y se puede consultar en la lista de notas de instalación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

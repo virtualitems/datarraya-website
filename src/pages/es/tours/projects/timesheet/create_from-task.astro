@@ -1,0 +1,341 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar las horas trabajadas desde una tarea'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/timesheet/create_from-task'
+const CLIP_COUNT = 12
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar las horas trabajadas desde una tarea en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas de una tarea" clip={0}>
+            <p>Lucía Vargas terminó cuatro horas de trabajo en la tarea «Adecuación de las oficinas» y debe dejarlas registradas. Desde el módulo «Proyectos» de la barra izquierda abre «Tarea». Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Tu tarea"
+            clip={1}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la lista, filtra por el «Proyecto» «Bodega logística de Mosquera». La tarea «Adecuación de las oficinas» aparece primero: ábrela.</p>
+          </TourScene>
+          <TourScene
+            heading="La tarea abierta"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 26, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La tarea se abre en su formulario, con el estado «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón de horas"
+            clip={2}
+            area={{ left: 23.8, top: 18.9, width: 16.3, height: 7.2 }}
+            placement="right"
+          >
+            <p>En la sección «Actividad» está el vínculo «Registro de Horas». Selecciona el botón «+» que tiene al lado.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro nuevo"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 37.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre un registro de horas nuevo, marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto"
+            clip={3}
+            area={{ left: 61.3, top: 24.7, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El «Proyecto» ya viene lleno: «Bodega logística de Mosquera», el de la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Empleado"
+            clip={3}
+            area={{ left: 26.1, top: 72.4, width: 33.8, height: 9.3 }}
+            placement="top"
+          >
+            <p>El «Empleado» aparece lleno con el empleado enlazado a tu cuenta, Lucía Vargas. Cámbialo solo si las horas son de otra persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Actividad y hora de inicio"
+            clip={4}
+            area={{ left: 16.7, top: 15.4, width: 32.6, height: 22.6 }}
+            placement="right"
+          >
+            <p>En «Tablas de Tiempo» abre la fila con el lápiz y elige el «Tipo de actividad» «Ejecución». Escribe «Desde hora» a las 09:00.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas trabajadas"
+            clip={4}
+            area={{ left: 50.7, top: 25.3, width: 31.4, height: 22.6 }}
+            placement="left"
+          >
+            <p>Escribe 4 en «Hrs»: Datarraya calcula «Hasta hora» (13:00).</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto y tarea de la fila"
+            clip={5}
+            area={{ left: 16.7, top: 63.7, width: 65.4, height: 9.3 }}
+            placement="top"
+          >
+            <p>La fila ya trae el «Proyecto» y la «Tarea» (TASK-2026-00382): la tarea desde la que abriste el registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas facturables"
+            clip={5}
+            area={{ left: 16.7, top: 79.6, width: 32.6, height: 5.1 }}
+            placement="top"
+          >
+            <p>Marca «Es Facturable» porque estas horas se cobran.</p>
+          </TourScene>
+          <TourScene
+            heading="La fila en la tabla"
+            clip={6}
+            area={{ left: 26.2, top: 74.6, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Cierra la fila. La tabla muestra la actividad «Ejecución», el inicio, las 4 horas, el proyecto y «Es Facturable» marcado.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales de facturación"
+            clip={7}
+            area={{ left: 26.1, top: 21.1, width: 33.8, height: 29 }}
+            placement="right"
+          >
+            <p>En la pestaña «Facturación», Datarraya suma 4 horas facturables, un monto facturable de $ 320.000 y un costo total de $ 180.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que el registro de horas ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={8}
+            area={{ left: 22.7, top: 0.3, width: 26.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El registro queda en «Borrador»: es lo esperado, todavía puedes cambiarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={9}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar». Datarraya pregunta si quieres validar el registro de forma permanente.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro validado"
+            clip={10}
+            area={{ left: 22.7, top: 0.3, width: 26.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Responde «Si». El aviso «Validado» y el estado «Validado» confirman que las horas quedaron registradas.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelta a la tarea"
+            clip={11}
+            area={{ left: 23.8, top: 18.8, width: 16.3, height: 9.9 }}
+            placement="right"
+          >
+            <p>Al abrir de nuevo la tarea, «Registro de Horas» muestra el registro de horas vinculado y la tarea pasó a «Working», que indica trabajo en curso.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo real"
+            clip={12}
+            area={{ left: 23.8, top: 51.7, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>En la pestaña «Dependencias», «Tiempo real (en horas)» muestra las 4 horas que registraste.</p>
+          </TourScene>
+          <TourScene heading="Horas registradas">
+            <p>Las cuatro horas de Lucía quedaron validadas y cargadas a la tarea «Adecuación de las oficinas».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas de una tarea" clip={0}>
+            <p>Desde el celular, Lucía Vargas registra cuatro horas de trabajo en la tarea «Instalación de cámaras de seguridad». Abre «Tarea» del módulo «Proyectos». Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Tu tarea"
+            clip={1}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>En la lista, la tarea «Instalación de cámaras de seguridad» del proyecto «Bodega logística de Facatativá» aparece primero. Tócala.</p>
+          </TourScene>
+          <TourScene
+            heading="La tarea abierta"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La tarea se abre en su formulario, con un punto naranja que indica el estado «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón de horas"
+            clip={2}
+            area={{ left: 6.2, top: 16.1, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En la sección «Actividad» está el vínculo «Registro de Horas». Toca el botón «+» que tiene al lado.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro nuevo"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre un registro de horas nuevo, con un punto naranja «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto"
+            clip={3}
+            area={{ left: 6.2, top: 63.2, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>El «Proyecto» ya viene lleno: «Bodega logística de Facatativá», el de la tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Empleado"
+            clip={3}
+            area={{ left: 6.2, top: 78.6, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>El «Empleado» aparece lleno con el empleado enlazado a tu cuenta, Lucía Vargas. Cámbialo solo si las horas son de otra persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Actividad y hora de inicio"
+            clip={4}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 19.3 }}
+            placement="bottom"
+          >
+            <p>En «Tablas de Tiempo» toca el lápiz de la fila y elige el «Tipo de actividad» «Ejecución». Escribe «Desde hora» a las 09:00.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas trabajadas"
+            clip={4}
+            area={{ left: 16.2, top: 64.9, width: 67.7, height: 19.3 }}
+            placement="top"
+          >
+            <p>Escribe 4 en «Hrs»: Datarraya calcula «Hasta hora» (13:00).</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto y tarea de la fila"
+            clip={5}
+            area={{ left: 16.2, top: 63.2, width: 67.7, height: 16.4 }}
+            placement="top"
+          >
+            <p>La fila ya trae el «Proyecto» y la «Tarea» (TASK-2026-00389): la tarea desde la que abriste el registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas facturables"
+            clip={5}
+            area={{ left: 16.2, top: 85.1, width: 67.7, height: 4.6 }}
+            placement="top"
+          >
+            <p>Marca «Es Facturable» porque estas horas se cobran.</p>
+          </TourScene>
+          <TourScene
+            heading="La fila en la tabla"
+            clip={6}
+            area={{ left: 6.4, top: 86.7, width: 93.6, height: 6.7 }}
+            placement="top"
+          >
+            <p>Cierra la fila. La tabla muestra la actividad «Ejecución» con su hora de inicio; desliza la tabla para ver las horas y el proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales de facturación"
+            clip={7}
+            area={{ left: 6.2, top: 18, width: 87.7, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Facturación», Datarraya suma 4 horas facturables, un monto facturable de $ 320.000 y un costo total de $ 180.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que el registro de horas ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={8}
+            area={{ left: 9.5, top: 0.5, width: 35.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto rojo junto al título indica «Borrador»: es lo esperado, todavía puedes cambiarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={9}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar». Datarraya pregunta si quieres validar el registro de forma permanente.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro validado"
+            clip={10}
+            area={{ left: 9.5, top: 0.5, width: 35.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Responde «Si». El aviso «Validado» y el punto azul confirman el estado «Validado».</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelta a la tarea"
+            clip={11}
+            area={{ left: 6.2, top: 16.1, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Al abrir de nuevo la tarea, «Registro de Horas» muestra el registro vinculado y la tarea pasó a «Working», que indica trabajo en curso.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo real"
+            clip={12}
+            area={{ left: 6.2, top: 41.7, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>En la pestaña «Dependencias», «Tiempo real (en horas)» muestra las 4 horas que registraste.</p>
+          </TourScene>
+          <TourScene heading="Horas registradas">
+            <p>Las cuatro horas de Lucía quedaron validadas y cargadas a la tarea «Instalación de cámaras de seguridad».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

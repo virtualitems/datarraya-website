@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Facturar varios recibos de compra a la vez'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/purchase-receipt/create-purchase-invoice'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya las facturas de compra de varios recibos a la vez."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Recibos sin factura" clip={0}>
+            <p>Varios recibos de compra ya validados esperan su factura. Mira cómo Laura crea todas las facturas de una sola vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra los recibos"
+            clip={1}
+            area={{ left: 57.8, top: 7.8, width: 12.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra», elige el estado «Por facturar» para ver solo los recibos que aún no tienen factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca los recibos"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla de cada recibo que quieres facturar. La lista cuenta cuántos llevas seleccionados.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Factura de Compra»"
+            clip={3}
+            area={{ left: 79.8, top: 5.8, width: 18.2, height: 5.6 }}
+            placement="left"
+          >
+            <p>Con los recibos marcados aparece «Acciones». Ábrelo y selecciona «Factura de Compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la creación"
+            clip={4}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta cuántas facturas va a crear, una por recibo. Selecciona «Si» para continuar.</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas creadas"
+            clip={5}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 24.4 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que el trabajo en segundo plano terminó: «Creación de Purchase Invoice(s) exitosa». Si algún recibo falla, el registro de la transacción masiva lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Borradores por revisar"
+            clip={6}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>En «Factura de Compra» las facturas nuevas aparecen como «Borrador», que es lo esperado. Revísalas contra la factura del proveedor y valídalas.</p>
+          </TourScene>
+          <TourScene heading="Facturación masiva lista">
+            <p>Una sola acción creó las facturas de todos los recibos: ya solo falta revisarlas y validarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Recibos sin factura" clip={0}>
+            <p>Varios recibos de compra ya validados esperan su factura. Mira cómo Laura crea todas las facturas de una sola vez desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra los recibos"
+            clip={1}
+            area={{ left: 63.6, top: 7, width: 19, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el filtro y agrega la condición «Estado» igual a «Por facturar» para ver solo los recibos sin factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca los recibos"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>Toca la casilla de cada recibo que quieres facturar. La lista cuenta cuántos llevas seleccionados.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Factura de Compra»"
+            clip={3}
+            area={{ left: 2.6, top: 39, width: 94.9, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>Con los recibos marcados, toca el botón de acciones de la cabecera y elige «Factura de Compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la creación"
+            clip={4}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta cuántas facturas va a crear, una por recibo. Toca «Si» para continuar.</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas creadas"
+            clip={5}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.3 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que el trabajo en segundo plano terminó: «Creación de Purchase Invoice(s) exitosa».</p>
+          </TourScene>
+          <TourScene
+            heading="Borradores por revisar"
+            clip={6}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>En «Factura de Compra» las facturas nuevas aparecen como borrador. Revísalas contra la factura del proveedor y valídalas.</p>
+          </TourScene>
+          <TourScene heading="Facturación masiva lista">
+            <p>Una sola acción creó las facturas de todos los recibos: ya solo falta revisarlas y validarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

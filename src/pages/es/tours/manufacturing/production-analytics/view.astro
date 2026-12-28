@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Analizar cómo evoluciona la producción por periodos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/production-analytics/view'
+const CLIP_COUNT_DESKTOP = 5
+const CLIP_COUNT_MOBILE = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo analizar la evolución de la producción por periodos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Cómo evoluciona la producción" clip={0}>
+            <p>Andrés, jefe de producción, quiere ver cuántas órdenes de trabajo hay en cada estado y cómo cambian de un periodo a otro. Mira cómo lo hace con el informe de análisis de producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral para ver los informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 26.6, width: 12, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, selecciona «Análisis de Producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía, el año en curso del 01-01-2026 al 31-12-2026 y el rango «Mensual». Los cuatro filtros son obligatorios.</p>
+          </TourScene>
+          <TourScene
+            heading="Una línea por estado"
+            clip={2}
+            area={{ left: 62.6, top: 16, width: 36, height: 40.6 }}
+            placement="left"
+          >
+            <p>El gráfico dibuja una línea por cada estado a lo largo de los meses; el aumento al final es diciembre, cuando se crearon las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Estados y meses"
+            clip={2}
+            area={{ left: 25.3, top: 56.8, width: 30.9, height: 43.2 }}
+            placement="top"
+          >
+            <p>La tabla tiene una fila por estado, desde «No iniciado» hasta «Detenido», una columna por mes y una fila «Total».</p>
+          </TourScene>
+          <TourScene
+            heading="Fija el periodo"
+            clip={2}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver un solo mes, cambia «Desde la fecha» del 01-01-2026 al 01-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo diciembre"
+            clip={3}
+            area={{ left: 25.3, top: 56.8, width: 21.4, height: 43.2 }}
+            placement="top"
+          >
+            <p>El informe se actualiza solo y deja la columna «Dec 2026»: 193 órdenes «No iniciado», 94 «Pendiente», 99 «Completado» y 442 en total.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el rango"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para desglosar el mes, cambia el rango de «Mensual» a «Semanal».</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por semana"
+            clip={4}
+            area={{ left: 64.7, top: 56.8, width: 10.4, height: 43.2 }}
+            placement="top"
+          >
+            <p>Ahora cada columna es una semana. Las 442 órdenes se crearon en la «Semana 52 2026».</p>
+          </TourScene>
+          <TourScene
+            heading="Un año sin órdenes"
+            clip={5}
+            area={{ left: 25.3, top: 56.8, width: 49.8, height: 43.2 }}
+            placement="top"
+          >
+            <p>Con las fechas 01-01-2025 y 31-12-2025 y el rango «Trimestral», todas las cifras quedan en 0: ese año no tiene órdenes de trabajo.</p>
+          </TourScene>
+          <TourScene heading="Producción bajo control">
+            <p>Ya puedes repetir este análisis con otras fechas y rangos cuando lo necesites. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Cómo evoluciona la producción" clip={0}>
+            <p>Andrés, jefe de producción, quiere ver desde el celular cuántas órdenes de trabajo hay en cada estado y cómo cambian de un periodo a otro. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título del módulo «Manufactura» y, en la hoja que se abre, toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 39.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Análisis de Producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía, el año en curso del 01-01-2026 al 31-12-2026 y el rango «Mensual». Los cuatro filtros son obligatorios.</p>
+          </TourScene>
+          <TourScene
+            heading="Una línea por estado"
+            clip={3}
+            area={{ left: 2.1, top: 30.7, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico dibuja una línea por cada estado de las órdenes de trabajo a lo largo de los meses; el aumento al final es diciembre.</p>
+          </TourScene>
+          <TourScene
+            heading="Estados y meses"
+            clip={4}
+            area={{ left: 11, top: 18.2, width: 70.3, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Debajo del gráfico, la tabla tiene una fila por estado, desde «No iniciado» hasta «Detenido», y una columna por mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Fija el periodo"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para ver un solo mes, toca «Desde la fecha» y cámbiala del 01-01-2026 al 01-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo diciembre"
+            clip={6}
+            area={{ left: 11, top: 18.2, width: 70.3, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza solo y deja la columna «Dec 2026»: 193 órdenes «No iniciado», 94 «Pendiente», 99 «Completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el rango"
+            clip={7}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para desglosar el mes, cambia el rango de «Mensual» a «Semanal».</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por semana"
+            clip={8}
+            area={{ left: 63.3, top: 18.2, width: 34.1, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Ahora cada columna es una semana. Desliza la tabla: las órdenes se crearon en la «Semana 52 2026».</p>
+          </TourScene>
+          <TourScene
+            heading="Un año sin órdenes"
+            clip={9}
+            area={{ left: 11, top: 18.2, width: 70.3, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Con las fechas 01-01-2025 y 31-12-2025 y el rango «Trimestral», todas las cifras quedan en 0: ese año no tiene órdenes.</p>
+          </TourScene>
+          <TourScene heading="Producción bajo control">
+            <p>Ya puedes repetir este análisis con otras fechas y rangos. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

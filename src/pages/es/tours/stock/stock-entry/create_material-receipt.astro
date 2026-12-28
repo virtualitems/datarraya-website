@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Ingresar mercancía sin una compra'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry/create_material-receipt'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo ingresar en Datarraya existencias que no vienen de una compra."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Material devuelto" clip={0}>
+            <p>El área administrativa devolvió 12 carpetas colgantes que no usó. No hay proveedor ni factura: mira cómo Laura las ingresa al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la entrada"
+            clip={1}
+            area={{ left: 75.8, top: 0.6, width: 22.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Entradas de inventario» y selecciona «Agregar Entradas de inventario».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entrada"
+            clip={2}
+            area={{ left: 26.1, top: 24.7, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Recepción de Materiales». Si la mercancía es comprada a un proveedor, registra un recibo de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega de destino"
+            clip={3}
+            area={{ left: 61.3, top: 51.7, width: 33.8, height: 12.7 }}
+            placement="top"
+          >
+            <p>Abre «Almacén por defecto» e indica a qué bodega entra todo.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={4}
+            area={{ left: 26.1, top: 74.3, width: 68.9, height: 12.4 }}
+            placement="top"
+          >
+            <p>Escoge el producto y la cantidad. La bodega ya está puesta y el precio base se completa solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la entrada quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor que entrará"
+            clip={5}
+            area={{ left: 50.4, top: 43.4, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Valor Total Entrante» muestra lo que sumará al inventario: $ 258.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso «Validado» indica que las unidades ya entraron.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado validado"
+            clip={6}
+            area={{ left: 52.9, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambia de «Borrador» a «Validado».</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario al día"
+            clip={7}
+            area={{ left: 60.2, top: 30.9, width: 32.7, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>En «Vista → Mayor de Inventarios» ves la entrada de 12 unidades y el nuevo saldo de 42 en la Bodega Principal.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor en contabilidad"
+            clip={8}
+            area={{ left: 35, top: 15.3, width: 34.9, height: 23.3 }}
+            placement="bottom"
+          >
+            <p>En «Vista → Libro de contabilidad» aparecen los $ 258.000 en el débito de una cuenta y el crédito de otra.</p>
+          </TourScene>
+          <TourScene heading="Material ingresado">
+            <p>Las carpetas vuelven a estar disponibles, con el inventario y la contabilidad al día.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Material devuelto" clip={0}>
+            <p>El área administrativa devolvió 12 carpetas colgantes que no usó. No hay proveedor ni factura: mira cómo Laura las ingresa al inventario desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la entrada"
+            clip={1}
+            area={{ left: 63.5, top: 0.7, width: 34.1, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>En «Entradas de inventario» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entrada"
+            clip={2}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige «Recepción de Materiales». Si es mercancía comprada, registra un recibo de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega de destino"
+            clip={3}
+            area={{ left: 6.2, top: 58.7, width: 87.7, height: 13.3 }}
+            placement="top"
+          >
+            <p>Abre «Almacén por defecto» e indica a qué bodega entra todo.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={4}
+            area={{ left: 32.1, top: 78.4, width: 53.3, height: 9.8 }}
+            placement="top"
+          >
+            <p>Escoge el producto y la cantidad. Desliza la tabla: el precio base se completa solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={5}
+            area={{ left: 1, top: 92.9, width: 97.9, height: 6.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la entrada quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor que entrará"
+            clip={5}
+            area={{ left: 6.2, top: 51.6, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Valor Total Entrante» muestra lo que sumará al inventario: $ 258.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={6}
+            area={{ left: 1, top: 92.9, width: 97.9, height: 6.2 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso «Validado» indica que las unidades ya entraron.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado validado"
+            clip={6}
+            area={{ left: 39.7, top: 0.8, width: 8.5, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul significa «Validado».</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario al día"
+            clip={7}
+            area={{ left: 9.7, top: 29.3, width: 68.5, height: 12.7 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Vista → Mayor de Inventarios» ves la entrada de 12 unidades y el nuevo saldo de 66.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas afectadas"
+            clip={8}
+            area={{ left: 43, top: 25.2, width: 46.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Vista → Libro de contabilidad» ves las dos cuentas que registran los $ 258.000.</p>
+          </TourScene>
+          <TourScene heading="Material ingresado">
+            <p>Las carpetas vuelven a estar disponibles, con el inventario y la contabilidad al día.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

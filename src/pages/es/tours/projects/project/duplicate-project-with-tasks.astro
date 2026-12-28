@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Duplicar un proyecto con sus tareas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project/duplicate-project-with-tasks'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo duplicar un proyecto junto con sus tareas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto ya armado" clip={0}>
+            <p>Diego, de Distribuciones Farallones, ya remodeló la sede de Chapinero y ahora hará lo mismo en Suba. No quiere volver a escribir las tareas. Mira cómo duplica el proyecto con todas sus tareas en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 35.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos», en «Proyecto», abre el proyecto que quieres copiar. Su nombre aparece en el título.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={2}
+            area={{ left: 67.4, top: 0.6, width: 20.5, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Acciones» y luego «Proyecto duplicado con tareas».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro del nombre"
+            clip={3}
+            area={{ left: 28.3, top: 4.2, width: 19.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Proyecto duplicado con tareas», que pide el nombre del proyecto nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del proyecto nuevo"
+            clip={4}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Nombre de Proyecto» un nombre distinto del de cualquier proyecto que ya exista.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear la copia"
+            clip={4}
+            area={{ left: 66.4, top: 27.6, width: 5.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Crear». Datarraya hace la copia del proyecto y de sus tareas.</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto duplicado"
+            clip={5}
+            area={{ left: 71.3, top: 91.4, width: 27.6, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha creado un proyecto duplicado» confirma que la copia quedó hecha.</p>
+          </TourScene>
+          <TourScene
+            heading="El proyecto nuevo"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 36.1, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya abre la copia sola. El título muestra el nombre nuevo y el avance del 20 % que ya traía el proyecto original.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas copiadas"
+            clip={6}
+            area={{ left: 23.9, top: 25.8, width: 62.6, height: 31 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Tareas» están las mismas tareas del proyecto original, ahora dentro del proyecto nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea terminada"
+            clip={6}
+            area={{ left: 36.6, top: 31.9, width: 10.5, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La tarea que estaba terminada se copia con el estado «Completado». Si no corresponde en el proyecto nuevo, cámbiala.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de las tareas"
+            clip={7}
+            area={{ left: 54.1, top: 25.8, width: 18.6, height: 32.5 }}
+            placement="bottom"
+          >
+            <p>Revisa las fechas de inicio y fin: la copia conserva las del proyecto original.</p>
+          </TourScene>
+          <TourScene heading="Proyecto copiado">
+            <p>El proyecto nuevo ya tiene las tareas del original y puedes ajustar sus fechas y estados.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto ya armado" clip={0}>
+            <p>Diego, de Distribuciones Farallones, ya remodeló la sede de Usaquén y ahora hará lo mismo en Kennedy. No quiere volver a escribir las tareas. Mira cómo duplica el proyecto con todas sus tareas desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos», en «Proyecto», toca el proyecto que quieres copiar. Su nombre aparece en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={2}
+            area={{ left: 2.1, top: 5.7, width: 65.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Acciones» y después «Proyecto duplicado con tareas».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro del nombre"
+            clip={3}
+            area={{ left: 4.6, top: 1.2, width: 64.4, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Proyecto duplicado con tareas», que pide el nombre del proyecto nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del proyecto nuevo"
+            clip={4}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Nombre de Proyecto» un nombre distinto del de cualquier proyecto que ya exista.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear la copia"
+            clip={4}
+            area={{ left: 78.1, top: 21.2, width: 17.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Crear». Datarraya hace la copia del proyecto y de sus tareas.</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto duplicado"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha creado un proyecto duplicado» confirma que la copia quedó hecha.</p>
+          </TourScene>
+          <TourScene
+            heading="El proyecto nuevo"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya abre la copia sola. La cabecera muestra el nombre nuevo, y el punto naranja indica el avance que ya traía el proyecto original.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas copiadas"
+            clip={6}
+            area={{ left: 6.4, top: 22, width: 93.6, height: 27.7 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Tareas» están las mismas tareas del proyecto original, ahora dentro del proyecto nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea terminada"
+            clip={6}
+            area={{ left: 47.9, top: 27.3, width: 34.6, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>La tarea que estaba terminada se copia con el estado «Completado». Si no corresponde en el proyecto nuevo, cámbiala.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de las tareas"
+            clip={7}
+            area={{ left: 59.3, top: 22, width: 40.7, height: 27.7 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla y revisa las fechas de inicio y fin: la copia conserva las del proyecto original.</p>
+          </TourScene>
+          <TourScene heading="Proyecto copiado">
+            <p>El proyecto nuevo ya tiene las tareas del original y puedes ajustar sus fechas y estados.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

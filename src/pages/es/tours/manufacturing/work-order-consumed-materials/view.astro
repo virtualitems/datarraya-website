@@ -1,0 +1,190 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los materiales consumidos por las órdenes de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/work-order-consumed-materials/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar los materiales que consumieron las órdenes de trabajo y detectar el consumo extra en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Cuánto material se consumió" clip={0}>
+            <p>Quieres saber cuánta materia prima gastó cada orden de trabajo y si alguna consumió más de lo previsto. Mira cómo el jefe de producción lo consulta en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 44.3, width: 20.8, height: 3.9 }}
+            placement="top"
+          >
+            <p>Entre los informes de producción, selecciona «Orden de trabajo Materiales consumidos».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 22.1 }}
+            placement="bottom"
+          >
+            <p>Arriba están «Compañía», «Desde la fecha» y «Hasta la fecha» (por defecto, el último mes), «Orden de trabajo», «Elemento de producción», «Estado» y la casilla «Exceso de materiales consumidos».</p>
+          </TourScene>
+          <TourScene
+            heading="Las órdenes de la tabla"
+            clip={2}
+            area={{ left: 26.6, top: 26.4, width: 42, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada orden aparece con su estado, el artículo que produce y las cantidades por producir y producida; solo la primera fila de cada orden lleva esos datos.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por elemento"
+            clip={3}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Elemento de producción» eliges un artículo y la tabla muestra solo sus órdenes. «Orden de trabajo» y «Estado» acotan del mismo modo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades por material"
+            clip={4}
+            area={{ left: 58.1, top: 26.4, width: 40.4, height: 29.7 }}
+            placement="left"
+          >
+            <p>Al deslizar la tabla ves, por cada materia prima, la cantidad solicitada, la transferida, la consumida, la extra consumida y la devuelta.</p>
+          </TourScene>
+          <TourScene
+            heading="Casilla de exceso"
+            clip={4}
+            area={{ left: 22.7, top: 14.7, width: 13.4, height: 11.3 }}
+            placement="right"
+          >
+            <p>Marca «Exceso de materiales consumidos» para dejar solo los materiales que se consumieron por encima de lo solicitado.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo el consumo extra"
+            clip={5}
+            area={{ left: 47.9, top: 26.4, width: 50.6, height: 16 }}
+            placement="bottom"
+          >
+            <p>Queda una sola fila: el material con tres unidades de consumo extra. Su nombre sale en rojo.</p>
+          </TourScene>
+          <TourScene heading="Consumo bajo control">
+            <p>Ya puedes revisar cuánto material gastó cada orden y localizar el que se pasó de lo previsto, sin cambiar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cuánto material se consumió" clip={0}>
+            <p>Quieres saber cuánta materia prima gastó cada orden de trabajo y si alguna consumió más de lo previsto. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título para abrir la hoja del módulo «Manufactura» y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 68.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Orden de trabajo Materiales consumidos».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 43.2 }}
+            placement="bottom"
+          >
+            <p>Arriba, uno bajo otro: «Compañía», «Desde la fecha» y «Hasta la fecha» (por defecto, el último mes), «Orden de trabajo», «Elemento de producción», «Estado» y la casilla «Exceso de materiales consumidos».</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por elemento"
+            clip={4}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Elemento de producción» eliges un artículo y la tabla muestra solo sus órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Las órdenes de la tabla"
+            clip={5}
+            area={{ left: 11, top: 18.3, width: 78.2, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Cada orden aparece con su estado y el artículo que produce; solo la primera fila de cada orden lleva esos datos.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitada y transferida"
+            clip={6}
+            area={{ left: 7.7, top: 18.3, width: 54.9, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: por cada materia prima ves la cantidad solicitada y la transferida a producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Consumida y devuelta"
+            clip={7}
+            area={{ left: 16.9, top: 18.3, width: 80.8, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están la cantidad consumida, la extra consumida y la devuelta.</p>
+          </TourScene>
+          <TourScene
+            heading="Casilla de exceso"
+            clip={8}
+            area={{ left: 2.3, top: 41, width: 95.4, height: 5.5 }}
+            placement="top"
+          >
+            <p>Toca «Exceso de materiales consumidos» para dejar solo los materiales consumidos por encima de lo solicitado.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo el consumo extra"
+            clip={9}
+            area={{ left: 42.8, top: 18.3, width: 29, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Queda una sola fila: el material con 3 unidades de consumo extra.</p>
+          </TourScene>
+          <TourScene heading="Consumo bajo control">
+            <p>Ya puedes revisar cuánto material gastó cada orden y localizar el que se pasó de lo previsto, sin cambiar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

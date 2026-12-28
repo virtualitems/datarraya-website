@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Facturar varias órdenes de venta a la vez'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/create-sales-invoice'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya las facturas de venta de varias órdenes de venta a la vez."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Órdenes por facturar" clip={0}>
+            <p>Un cliente tiene dos órdenes de venta validadas y falta facturarlas. Mira cómo Laura crea las dos facturas de una sola vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las órdenes de venta"
+            clip={1}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo «Ventas», selecciona «Orden de venta (OV)» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra la lista"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 77.3, height: 29 }}
+            placement="bottom"
+          >
+            <p>Elige el cliente en el filtro. La lista queda con sus órdenes por facturar.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las órdenes"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 13.1 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla de cada orden que quieres facturar. La barra de arriba cuenta cuántas llevas seleccionadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Factura de Venta"
+            clip={4}
+            area={{ left: 79.8, top: 0.6, width: 18.7, height: 19.2 }}
+            placement="left"
+          >
+            <p>Abre «Acciones» y selecciona «Factura de Venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la pregunta"
+            clip={5}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta cuántas facturas va a crear. Selecciona «Si» para continuar; «No» no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo en segundo plano"
+            clip={6}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 24.4 }}
+            placement="bottom"
+          >
+            <p>El mensaje avisa que las facturas se crean en segundo plano y, al terminar, confirma «Creación de Sales Invoice(s) exitosa».</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas en borrador"
+            clip={7}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 13.1 }}
+            placement="bottom"
+          >
+            <p>En «Factura de Venta» aparecen las dos facturas nuevas en estado «Borrador», una por orden. Revísalas y valídalas cuando estén correctas.</p>
+          </TourScene>
+          <TourScene heading="Facturas creadas">
+            <p>Varias órdenes pasaron a factura en un solo paso, sin abrir cada una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Órdenes por facturar" clip={0}>
+            <p>Un cliente tiene dos órdenes de venta validadas y falta facturarlas. Mira cómo Laura crea las dos facturas de una sola vez desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las órdenes de venta"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo «Ventas» y elige «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra la lista"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el inicio del identificador para acotar la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las órdenes"
+            clip={3}
+            area={{ left: 2.6, top: 37.8, width: 97.4, height: 16.4 }}
+            placement="top"
+          >
+            <p>Toca la casilla de cada orden que quieres facturar. La barra de arriba cuenta las seleccionadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Factura de Venta"
+            clip={4}
+            area={{ left: 2.6, top: 28.6, width: 94.9, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>Toca el botón de acciones de arriba a la derecha y elige «Factura de Venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la pregunta"
+            clip={5}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta cuántas facturas va a crear. Toca «Si» para continuar; «No» no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo en segundo plano"
+            clip={6}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.3 }}
+            placement="bottom"
+          >
+            <p>El mensaje avisa que las facturas se crean en segundo plano y, al terminar, confirma «Creación de Sales Invoice(s) exitosa».</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas en borrador"
+            clip={7}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En «Factura de Venta» aparecen las dos facturas nuevas, una por orden. Ábrelas para revisarlas y validarlas.</p>
+          </TourScene>
+          <TourScene heading="Facturas creadas">
+            <p>Varias órdenes pasaron a factura en un solo paso, sin abrir cada una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

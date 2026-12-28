@@ -1,0 +1,37 @@
+---
+/**
+ * Terminal element <screen-recording>: it takes no content from its consumer,
+ * only the folder that holds poster.jpg and s1.mp4, s2.mp4, ... and the number
+ * of clips.
+ */
+interface Props {
+  media: string
+  clips: number
+}
+
+const { media, clips } = Astro.props
+const CLIP_URLS: string[] = []
+for (let clip = 1; clip <= clips; clip += 1) {
+  CLIP_URLS.push(`${media}/s${clip}.mp4`)
+}
+const POSTER_URL = `${media}/poster.jpg`
+---
+
+<screen-recording class="absolute inset-0 block overflow-hidden rounded-xl">
+  <img src={POSTER_URL} alt="" class="absolute inset-0 h-full w-full">
+  {CLIP_URLS.map((url) => (
+    <video
+      src={url}
+      muted
+      playsinline
+      preload="auto"
+      class="invisible absolute inset-0 h-full w-full"
+    ></video>
+  ))}
+</screen-recording>
+
+<script>
+  import { SCREEN_RECORDING_TAG, ScreenRecordingElement } from './screen-recording.ts'
+
+  customElements.define(SCREEN_RECORDING_TAG, ScreenRecordingElement)
+</script>

@@ -1,0 +1,86 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el Control de Autorización'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/setup/authorization-control/view'
+const CLIP_COUNT = 1
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el Control de Autorización en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una consulta de configuración" clip={0}>
+            <p>Ricardo, administrador del sistema, quiere saber qué se puede configurar en «Control de Autorización».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la pantalla"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 15.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En la dirección de Datarraya, abre la ruta /desk/authorization-control. Se muestra «Control de Autorización».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin campos de autorización"
+            clip={1}
+            area={{ left: 22.7, top: 7.6, width: 54.5, height: 35.5 }}
+            placement="bottom"
+          >
+            <p>Solo aparecen los controles habituales del formulario, comentarios y actividad. No hay campos para configurar límites de aprobación.</p>
+          </TourScene>
+          <TourScene heading="Consulta terminada">
+            <p>Puedes salir de la pantalla sin guardar cambios.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          {/* Same steps as above with the text and the area of the mobile interface: "toca" instead of "selecciona", the "⋯" menu, the short labels. */}
+          <TourScene heading="Una consulta de configuración" clip={0}>
+            <p>Ricardo, administrador del sistema, quiere saber qué se puede configurar en «Control de Autorización» desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la pantalla"
+            clip={1}
+            area={{ left: 2.3, top: 0.5, width: 35.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la dirección de Datarraya, abre la ruta /desk/authorization-control. El título de la pantalla aparece abreviado.</p>
+          </TourScene>
+          <TourScene
+            heading="Sin campos de autorización"
+            clip={1}
+            area={{ left: 2.6, top: 7.5, width: 94.8, height: 32 }}
+            placement="bottom"
+          >
+            <p>Solo aparecen los controles habituales del formulario, comentarios y actividad. No hay campos para configurar límites de aprobación.</p>
+          </TourScene>
+          <TourScene heading="Consulta terminada">
+            <p>Puedes salir de la pantalla sin guardar cambios.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

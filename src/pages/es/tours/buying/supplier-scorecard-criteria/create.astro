@@ -1,0 +1,357 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un criterio de calificación de proveedores'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-scorecard-criteria/create'
+const CLIP_COUNT = 12
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un criterio con su fórmula para calificar a los proveedores en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere registrar un criterio con el que calificar a los proveedores, por ejemplo la calidad de lo que entregan. Solo ese rol puede crearlo. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del módulo"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral queda marcado «Inicio»: allí están los enlaces del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir los criterios"
+            clip={2}
+            area={{ left: 49.9, top: 82.4, width: 20.1, height: 3.9 }}
+            placement="top"
+          >
+            <p>En la sección «Configuración» de «Inicio», selecciona «Criterios de Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista vacía"
+            clip={3}
+            area={{ left: 46, top: 54.5, width: 29.2, height: 4.3 }}
+            placement="top"
+          >
+            <p>La plataforma no trae criterios: la lista está vacía y el texto de ayuda sale en inglés, sin traducir.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar el criterio"
+            clip={3}
+            area={{ left: 69.4, top: 0.6, width: 29.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Criterios de Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={4}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 42 }}
+            placement="bottom"
+          >
+            <p>Se abre una ventana corta con los tres campos obligatorios: «Nombre del Criterio», «Puntuación Máxima» y «Fórmula de Criterios».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del criterio"
+            clip={5}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Nombre del Criterio» cómo se llama; es el identificador del registro y no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación máxima"
+            clip={6}
+            area={{ left: 28.3, top: 23.3, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Puntuación Máxima» trae 100 de partida; aquí se cambia a 10. El resultado de la fórmula nunca pasa de este tope.</p>
+          </TourScene>
+          <TourScene
+            heading="Fórmula con llaves"
+            clip={7}
+            area={{ left: 28.3, top: 33.2, width: 43.4, height: 8 }}
+            placement="bottom"
+          >
+            <p>En «Fórmula de Criterios» escribe cada variable entre llaves, con su «Nombre del Parámetro». Esta divide sin cuidar el cero, para ver cómo la rechaza la plataforma.</p>
+          </TourScene>
+          <TourScene
+            heading="Completar en el formulario"
+            clip={7}
+            area={{ left: 28.3, top: 64.3, width: 16.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para agregar el peso del criterio, selecciona «Editar formulario completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={8}
+            area={{ left: 22.7, top: 0.3, width: 63.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario con lo que escribiste y la marca «No guardado»: el criterio todavía no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Peso del criterio"
+            clip={8}
+            area={{ left: 26.1, top: 54.2, width: 34.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>«Peso del Criterio» solo está en el formulario completo. Es el porcentaje que el criterio tendrá por defecto en las calificaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribir el peso"
+            clip={9}
+            area={{ left: 26.1, top: 54.2, width: 34.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>Escribe el peso, por ejemplo 40.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el criterio"
+            clip={9}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Fórmula rechazada"
+            clip={10}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>La plataforma evalúa la fórmula con todas las variables en 0 y en 1. Como la división por 0 falla, muestra el mensaje «The criteria formula fails when every variable is 0.0…» (en inglés, sin traducir) y no guarda.</p>
+          </TourScene>
+          <TourScene
+            heading="Proteger la división"
+            clip={11}
+            area={{ left: 26.1, top: 27.4, width: 68.9, height: 12 }}
+            placement="bottom"
+          >
+            <p>Cierra el mensaje y protege la división con «si el divisor no es cero», como sugiere el mensaje: «( … ) if {'{total_received_items}'} else 0».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar otra vez"
+            clip={11}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Vuelve a seleccionar «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Criterio guardado"
+            clip={12}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el criterio ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={12}
+            area={{ left: 22.7, top: 0.3, width: 42.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título muestra el nombre del criterio y ya no dice «No guardado».</p>
+          </TourScene>
+          <TourScene heading="Criterio listo">
+            <p>El criterio ya puede agregarse a las tarjetas de puntuación de los proveedores.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere registrar un criterio con el que calificar a los proveedores, por ejemplo la calidad de lo que entregan. Solo ese rol puede crearlo. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del módulo"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Inicio» en la hoja del módulo: allí están los enlaces.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir los criterios"
+            clip={2}
+            area={{ left: 5.1, top: 76.6, width: 65.9, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la sección «Configuración» de «Inicio», toca «Criterios de Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista vacía"
+            clip={3}
+            area={{ left: 2.6, top: 21, width: 95.1, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>La plataforma no trae criterios: la lista está vacía y su texto de ayuda sale en inglés.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar el criterio"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={4}
+            area={{ left: 0, top: 40.8, width: 100, height: 59.2 }}
+            placement="top"
+          >
+            <p>Se abre una hoja corta con los tres campos obligatorios: «Nombre del Criterio», «Puntuación Máxima» y «Fórmula de Criterios».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del criterio"
+            clip={5}
+            area={{ left: 2.6, top: 50.5, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe en «Nombre del Criterio» cómo se llama; no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación máxima"
+            clip={6}
+            area={{ left: 2.6, top: 58.9, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Puntuación Máxima» trae 100; aquí se cambia a 10. La fórmula nunca pasa de ese tope.</p>
+          </TourScene>
+          <TourScene
+            heading="Fórmula con llaves"
+            clip={7}
+            area={{ left: 2.6, top: 67.3, width: 94.9, height: 22.4 }}
+            placement="top"
+          >
+            <p>En «Fórmula de Criterios» escribe la operación con el «Nombre del Parámetro» de cada variable entre llaves. Esta divide sin cuidar el cero, para ver cómo la rechaza la plataforma.</p>
+          </TourScene>
+          <TourScene
+            heading="Completar en el formulario"
+            clip={7}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>Para agregar el peso, toca «Editar formulario completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={8}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario con lo que escribiste y el punto naranja de «No guardado»: el criterio todavía no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Peso del criterio"
+            clip={8}
+            area={{ left: 6.2, top: 46.2, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Peso del Criterio» solo está en el formulario completo: es el porcentaje por defecto del criterio en las calificaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribir el peso"
+            clip={9}
+            area={{ left: 6.2, top: 46.2, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el peso, por ejemplo 40.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el criterio"
+            clip={9}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Fórmula rechazada"
+            clip={10}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 19.9 }}
+            placement="bottom"
+          >
+            <p>La plataforma evalúa la fórmula con las variables en 0; la división por 0 falla. Muestra «The criteria formula fails when every variable is 0.0…» (en inglés, sin traducir) y no guarda.</p>
+          </TourScene>
+          <TourScene
+            heading="Proteger la división"
+            clip={11}
+            area={{ left: 6.2, top: 23.3, width: 87.7, height: 22.4 }}
+            placement="bottom"
+          >
+            <p>Cierra el mensaje y protege la división con «if … else 0», como sugiere el mensaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar otra vez"
+            clip={11}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Vuelve a tocar «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Criterio guardado"
+            clip={12}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el criterio ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={12}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título muestra el nombre del criterio y ya no hay punto de «No guardado».</p>
+          </TourScene>
+          <TourScene heading="Criterio listo">
+            <p>El criterio ya puede agregarse a las tarjetas de puntuación de los proveedores.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

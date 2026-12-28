@@ -1,0 +1,286 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar la calificación de un proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-scorecard/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar la puntuación, la posición y los periodos de la calificación de un proveedor en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Calificación de un proveedor" clip={0}>
+            <p>Quieres saber cómo va un proveedor: su puntuación, su posición y cómo cambió en el tiempo. Mira cómo Datarraya lo muestra, sin cambiar ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Compras»"
+            clip={0}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección «Configuración»"
+            clip={1}
+            area={{ left: 7.1, top: 52.9, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo, abre la sección «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="«Calificación del Proveedor»"
+            clip={2}
+            area={{ left: 7.1, top: 61.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Dentro de «Configuración», selecciona «Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Identificador»"
+            clip={3}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra una calificación por proveedor, con su posición en «Estado». Escribe en «Identificador» el nombre del proveedor para encontrarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila del proveedor"
+            clip={4}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Queda una sola fila, con «Promedio» en «Estado». Haz clic en el nombre para abrir la calificación.</p>
+          </TourScene>
+          <TourScene
+            heading="Posición en la cabecera"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 41.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Junto al nombre del proveedor, la cabecera muestra su posición actual, aquí «Promedio».</p>
+          </TourScene>
+          <TourScene
+            heading="Mapa de actividad"
+            clip={5}
+            area={{ left: 21.5, top: 6, width: 56.6, height: 39.2 }}
+            placement="bottom"
+          >
+            <p>El mapa «Actividad» pinta cada día de los periodos calificados; el verde es más oscuro cuando el periodo tuvo mejor puntuación.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjetas de Puntuación"
+            clip={5}
+            area={{ left: 21.5, top: 43.5, width: 56.6, height: 17.1 }}
+            placement="top"
+          >
+            <p>«Tarjetas de Puntuación» cuenta los periodos de este proveedor, aquí «Período de Calificación de Proveedores» con 5. Cada periodo tiene su propia puntuación.</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación del Proveedor"
+            clip={5}
+            area={{ left: 23.8, top: 60.6, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>«Puntuación del Proveedor» es el resultado general, de 0 a 100, que Datarraya calcula con los periodos. Es de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección de posiciones"
+            clip={5}
+            area={{ left: 22.7, top: 70.6, width: 54.2, height: 8.8 }}
+            placement="top"
+          >
+            <p>«Configuración de Calificación» está plegada. Haz clic en su encabezado para ver cómo se llega a cada posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Rango de cada posición"
+            clip={6}
+            area={{ left: 23.8, top: 40, width: 51.9, height: 30.2 }}
+            placement="top"
+          >
+            <p>Cada fila fija el rango de una posición: «Excelente» de 80 % a 100 %, «Promedio» de 50 % a 80 %, «Pobre» de 30 % a 50 % y «Very Poor» de 0 % a 30 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección de criterios"
+            clip={6}
+            area={{ left: 22.7, top: 69.7, width: 54.2, height: 8.8 }}
+            placement="top"
+          >
+            <p>«Configuración de los Criterios» también está plegada. Haz clic en su encabezado para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterios y su peso"
+            clip={7}
+            area={{ left: 23.8, top: 36, width: 51.9, height: 28.1 }}
+            placement="left"
+          >
+            <p>Cada criterio aporta a la puntuación según su «Peso del Criterio»: aquí «SSV2-Calidad de lo recibido» pesa 60 % y «SSV2-Pocos rechazos» 40 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Acciones de la calificación"
+            clip={8}
+            area={{ left: 23.8, top: 41.7, width: 25.2, height: 21.9 }}
+            placement="left"
+          >
+            <p>En «Acciones de Calificación de Proveedores» las cuatro casillas son de solo lectura: muestran qué hace Datarraya con las solicitudes y las órdenes de compra según la posición del proveedor. Aquí ninguna está marcada.</p>
+          </TourScene>
+          <TourScene heading="Calificación revisada">
+            <p>Ya leíste la puntuación, la posición y los periodos del proveedor. Consultar la calificación no cambió ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Calificación de un proveedor" clip={0}>
+            <p>Desde el celular quieres saber cómo va un proveedor: su puntuación, su posición y sus periodos. Mira cómo Datarraya lo muestra, sin cambiar ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Título de la pantalla"
+            clip={0}
+            area={{ left: 2.8, top: 0.7, width: 20.5, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla para abrir la lista de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Compras»"
+            clip={1}
+            area={{ left: 59.8, top: 27.6, width: 16.7, height: 3.6 }}
+            placement="top"
+          >
+            <p>En la hoja de módulos, toca «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección «Configuración»"
+            clip={2}
+            area={{ left: 10.8, top: 93.8, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el menú del módulo, toca la sección «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="«Calificación del Proveedor»"
+            clip={3}
+            area={{ left: 10.8, top: 88.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Dentro de «Configuración», toca «Calificación del Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Identificador»"
+            clip={4}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra una calificación por proveedor y su posición, como «Promedio». Escribe en «Identificador» el nombre del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila del proveedor"
+            clip={5}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Queda una sola fila. Toca el nombre para abrir la calificación.</p>
+          </TourScene>
+          <TourScene
+            heading="Posición junto al nombre"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Junto al nombre del proveedor, el punto de color indica su posición actual; la lista la muestra con texto, aquí «Promedio».</p>
+          </TourScene>
+          <TourScene
+            heading="Mapa de actividad"
+            clip={6}
+            area={{ left: 0, top: 5.1, width: 100, height: 35.8 }}
+            placement="bottom"
+          >
+            <p>El mapa «Actividad» pinta cada día de los periodos calificados; el verde es más oscuro cuando el periodo tuvo mejor puntuación.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjetas de Puntuación"
+            clip={6}
+            area={{ left: 0, top: 39.5, width: 100, height: 14.6 }}
+            placement="top"
+          >
+            <p>«Tarjetas de Puntuación» cuenta los periodos del proveedor, aquí «Período de Calificación de Proveedores» con 5.</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación del Proveedor"
+            clip={6}
+            area={{ left: 6.2, top: 54, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Puntuación del Proveedor» es el resultado general, de 0 a 100. Es de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección de posiciones"
+            clip={6}
+            area={{ left: 2.3, top: 71, width: 95.1, height: 7.5 }}
+            placement="top"
+          >
+            <p>«Configuración de Calificación» está plegada. Tócala para ver cómo se llega a cada posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Clasificación de las puntuaciones"
+            clip={7}
+            area={{ left: 6.2, top: 32.7, width: 87.4, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>La tabla fija el rango de cada posición: «Excelente», «Promedio», «Pobre» y «Very Poor». La puntuación del proveedor cae en uno de esos rangos.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección de criterios"
+            clip={7}
+            area={{ left: 2.3, top: 67, width: 95.1, height: 7.5 }}
+            placement="top"
+          >
+            <p>«Configuración de los Criterios» también está plegada. Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterios de calificación"
+            clip={8}
+            area={{ left: 6.2, top: 38, width: 87.4, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>La tabla lista los criterios que forman la puntuación: «SSV2-Calidad de lo recibido» y «SSV2-Pocos rechazos». Cada uno tiene su «Peso del Criterio» en la columna que queda a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Acciones de la calificación"
+            clip={9}
+            area={{ left: 6.2, top: 46.8, width: 87.4, height: 19.7 }}
+            placement="top"
+          >
+            <p>Las cuatro casillas de «Acciones de Calificación de Proveedores» son de solo lectura: muestran qué hace Datarraya con las solicitudes y las órdenes de compra según la posición. Aquí ninguna está marcada.</p>
+          </TourScene>
+          <TourScene heading="Calificación revisada">
+            <p>Ya leíste la puntuación, la posición y los periodos del proveedor. Consultar la calificación no cambió ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

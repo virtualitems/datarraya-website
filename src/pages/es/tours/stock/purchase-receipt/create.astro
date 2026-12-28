@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Recibir mercancía de un proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/purchase-receipt/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya la mercancía que entrega un proveedor."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó la mercancía" clip={0}>
+            <p>Papelera del Pacífico entregó resmas de papel con la remisión RM-18437. Mira cómo Laura las ingresa al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el recibo"
+            clip={1}
+            area={{ left: 77.8, top: 0.6, width: 20.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Recibo de compra» y selecciona «Agregar Recibo de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor y remisión"
+            clip={2}
+            area={{ left: 25.9, top: 24.4, width: 22.3, height: 19.7 }}
+            placement="right"
+          >
+            <p>Elige el proveedor y anota el número de la remisión para cruzarlo después con la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega de destino"
+            clip={3}
+            area={{ left: 49.1, top: 59.4, width: 22.7, height: 9.9 }}
+            placement="top"
+          >
+            <p>Indica a qué bodega entra la mercancía. Las líneas de productos la toman de aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos recibidos"
+            clip={4}
+            area={{ left: 25.9, top: 38.1, width: 69.2, height: 15.3 }}
+            placement="bottom"
+          >
+            <p>Escoge el producto y la cantidad. El precio viene de la lista de compra y el importe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo guardado"
+            clip={5}
+            area={{ left: 76.3, top: 91.7, width: 22.4, height: 7.2 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el recibo quedó registrado como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa las cantidades"
+            clip={5}
+            area={{ left: 23.4, top: 66.9, width: 52.4, height: 9.2 }}
+            placement="top"
+          >
+            <p>Comprueba que la cantidad y el total coincidan con lo que llegó.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={6}
+            area={{ left: 66.9, top: 73.8, width: 31.9, height: 25.1 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso te dice que todo salió bien: la mercancía ya entró al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para facturar"
+            clip={6}
+            area={{ left: 52.4, top: 1.1, width: 7, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>El estado «Por facturar» es el esperado: el recibo queda a la espera de la factura del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario al día"
+            clip={7}
+            area={{ left: 60.2, top: 31.3, width: 20.5, height: 14.3 }}
+            placement="bottom"
+          >
+            <p>En «Vista → Mayor de Inventarios» ves la entrada de 120 unidades y el nuevo saldo de 260.</p>
+          </TourScene>
+          <TourScene heading="Mercancía ingresada">
+            <p>Sin hojas de cálculo aparte: el inventario y la contabilidad quedan actualizados en el mismo paso.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó la mercancía" clip={0}>
+            <p>Papelera del Pacífico entregó resmas de papel con la remisión RM-18437. Mira cómo Laura las ingresa al inventario desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el recibo"
+            clip={1}
+            area={{ left: 63.3, top: 0.6, width: 34.1, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor y remisión"
+            clip={2}
+            area={{ left: 5.1, top: 21.3, width: 89.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige el proveedor y anota el número de la remisión para cruzarlo después con la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega de destino"
+            clip={3}
+            area={{ left: 5.1, top: 39.1, width: 89.7, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Baja hasta «Almacén Aceptado» e indica a qué bodega entra la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos recibidos"
+            clip={4}
+            area={{ left: 5.6, top: 30.9, width: 88.7, height: 12.7 }}
+            placement="bottom"
+          >
+            <p>En la fila, escoge el producto y la cantidad. El precio viene de la lista de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo guardado"
+            clip={5}
+            area={{ left: 1, top: 92.9, width: 97.9, height: 6.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el recibo quedó registrado como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa las cantidades"
+            clip={5}
+            area={{ left: 5.1, top: 50.7, width: 89.7, height: 16.1 }}
+            placement="top"
+          >
+            <p>Comprueba que la cantidad y el total coincidan con lo que llegó.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={6}
+            area={{ left: 1, top: 77.5, width: 97.9, height: 21.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso te dice que todo salió bien: la mercancía ya entró al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para facturar"
+            clip={6}
+            area={{ left: 39.7, top: 0.8, width: 8.5, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Por facturar». Es lo esperado: falta la factura del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario al día"
+            clip={7}
+            area={{ left: 14.9, top: 29.6, width: 67.7, height: 12.3 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Vista → Mayor de Inventarios» ves la entrada de 120 unidades y el nuevo saldo de 260.</p>
+          </TourScene>
+          <TourScene heading="Mercancía ingresada">
+            <p>Sin hojas de cálculo aparte: el inventario y la contabilidad quedan actualizados en el mismo paso.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

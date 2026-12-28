@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los números de serie disponibles'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/available-serial-no/view'
+const CLIP_COUNT_DESKTOP = 5
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los números de serie disponibles de un producto."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Qué series quedan en bodega?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber qué números de serie de una impresora de etiquetas siguen disponibles en febrero. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» en la barra izquierda, selecciona «Inicio» en el panel lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 14, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Informes de serie y lote», selecciona «Número de serie disponible».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y periodo"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu «Compañía» y el último mes entre «Desde la fecha» y «Hasta la fecha». Mientras no elijas un «Elemento», la tabla dice «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el periodo"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe las dos fechas del periodo que quieres revisar.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el elemento"
+            clip={4}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el «Elemento» con números de serie. El «Almacén» es opcional y sirve para acotar más. El informe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del elemento"
+            clip={4}
+            area={{ left: 25.2, top: 30.4, width: 53.8, height: 10.8 }}
+            placement="top"
+          >
+            <p>Cada fila es un movimiento del elemento en el periodo: una entrada de 4 y una salida de 1, con el balance después de cada uno.</p>
+          </TourScene>
+          <TourScene
+            heading="Series disponibles"
+            clip={5}
+            area={{ left: 69.6, top: 30.4, width: 24.5, height: 10.8 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla se ven los números de serie del movimiento y, en la columna siguiente, los que quedan disponibles después de él.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro periodo o con otro elemento cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Qué series quedan en bodega?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde el celular qué números de serie de una impresora de etiquetas siguen disponibles en febrero. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo para abrir la hoja y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 45.8, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Informes de serie y lote», toca «Número de serie disponible».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y periodo"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu «Compañía» y el último mes entre «Desde la fecha» y «Hasta la fecha». Mientras no elijas un «Elemento», la tabla dice «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el periodo"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Escribe las dos fechas del periodo que quieres revisar.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el elemento"
+            clip={5}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige el «Elemento» con números de serie. El «Almacén» es opcional y sirve para acotar más. El informe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del elemento"
+            clip={5}
+            area={{ left: 10.8, top: 54.4, width: 89.2, height: 9.2 }}
+            placement="top"
+          >
+            <p>Cada fila es un movimiento del elemento en el periodo: una entrada de 4 y una salida de 1.</p>
+          </TourScene>
+          <TourScene
+            heading="Series disponibles"
+            clip={6}
+            area={{ left: 28.2, top: 54.4, width: 71.8, height: 9.2 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: se ven los números de serie del movimiento y los que quedan disponibles después de él.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro periodo o con otro elemento cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

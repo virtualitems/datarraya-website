@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Entregar mercancía a un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/delivery-note/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya la mercancía que sale hacia un cliente sin pedido previo."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que despachar" clip={0}>
+            <p>El Colegio Los Guayacanes de la Loma necesita 40 resmas de papel y no hay un pedido previo. Mira cómo Laura las entrega y las descuenta del inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la nota de entrega"
+            clip={1}
+            area={{ left: 81.3, top: 0.6, width: 17.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Nota de entrega» y selecciona «Agregar Nota de entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y fecha"
+            clip={2}
+            area={{ left: 26.1, top: 14.9, width: 45.5, height: 19.2 }}
+            placement="right"
+          >
+            <p>Elige el cliente. La fecha y la hora de salida ya vienen puestas.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega de salida"
+            clip={3}
+            area={{ left: 61.3, top: 54.5, width: 33.8, height: 9.3 }}
+            placement="top"
+          >
+            <p>En «Asignar Almacén Fuente», indica de qué bodega sale la mercancía. Las líneas de productos la toman de aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos a entregar"
+            clip={4}
+            area={{ left: 26.1, top: 44.7, width: 68.9, height: 12.4 }}
+            placement="bottom"
+          >
+            <p>Escoge el producto y la cantidad. La unidad, el precio de venta y el importe aparecen solos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nota guardada"
+            clip={5}
+            area={{ left: 76.2, top: 91.6, width: 22.4, height: 7.4 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la nota quedó registrada como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los totales"
+            clip={5}
+            area={{ left: 23.8, top: 68.5, width: 51.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>La plataforma ya sumó 40 resmas por $940.000. Comprueba que coincida con lo acordado con el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={6}
+            area={{ left: 66.7, top: 73.2, width: 32.2, height: 26 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso te dice que todo salió bien: las resmas ya salieron de la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para facturar"
+            clip={6}
+            area={{ left: 52.4, top: 1.1, width: 6.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Por facturar» es el esperado: la entrega queda a la espera de la factura al cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario descontado"
+            clip={7}
+            area={{ left: 66.5, top: 30.9, width: 14.5, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>En «Vista → Mayor de Inventarios» ves la salida de 40 unidades y el nuevo saldo de 100.</p>
+          </TourScene>
+          <TourScene heading="Mercancía entregada">
+            <p>Sin hojas de cálculo aparte: el inventario y la contabilidad quedan actualizados en el mismo paso.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que despachar" clip={0}>
+            <p>La Fundación Cultural Los Chiminangos necesita 40 resmas de papel y no hay un pedido previo. Mira cómo Laura las entrega desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la nota de entrega"
+            clip={1}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Nota de entrega» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y fecha"
+            clip={2}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>Elige el cliente. La fecha y la hora de salida ya vienen puestas.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega de salida"
+            clip={3}
+            area={{ left: 6.2, top: 38.4, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Baja hasta «Asignar Almacén Fuente» e indica de qué bodega sale la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos a entregar"
+            clip={4}
+            area={{ left: 6.2, top: 33.3, width: 87.7, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>En la fila, escoge el producto y la cantidad. El precio de venta se completa sin escribirlo; desliza la fila para verlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nota guardada"
+            clip={5}
+            area={{ left: 1, top: 92.9, width: 97.9, height: 6.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la nota quedó registrada como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los totales"
+            clip={5}
+            area={{ left: 6.2, top: 49.8, width: 87.4, height: 16.4 }}
+            placement="top"
+          >
+            <p>La plataforma ya sumó 40 resmas por $940.000. Comprueba que coincida con lo acordado con el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={6}
+            area={{ left: 1, top: 77.5, width: 97.9, height: 21.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso te dice que todo salió bien: las resmas ya salieron de la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para facturar"
+            clip={6}
+            area={{ left: 38.8, top: 0.5, width: 10.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Por facturar». Es lo esperado: falta la factura al cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Inventario descontado"
+            clip={7}
+            area={{ left: 23.1, top: 29.3, width: 47.7, height: 12.7 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Vista → Mayor de Inventarios» ves la salida de 40 unidades y el nuevo saldo de 100.</p>
+          </TourScene>
+          <TourScene heading="Mercancía entregada">
+            <p>Sin hojas de cálculo aparte: el inventario y la contabilidad quedan actualizados en el mismo paso.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

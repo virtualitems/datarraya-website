@@ -1,0 +1,357 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una posición de la tarjeta de puntuación de proveedores'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-scorecard-standing/create'
+const CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una posición de proveedores con su rango de grado y sus avisos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere definir una posición para los proveedores con un rango de grado intermedio, que avise cuando se les pida una cotización o se les compre. Solo ese rol puede crearla. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del módulo"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral queda marcado «Inicio»: allí están los enlaces del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir las posiciones"
+            clip={2}
+            area={{ left: 49.9, top: 89.5, width: 19.7, height: 3.9 }}
+            placement="top"
+          >
+            <p>En la sección «Configuración» de «Inicio», selecciona «Tarjeta de puntuación de proveedores».</p>
+          </TourScene>
+          <TourScene
+            heading="Posiciones estándar"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 24.4 }}
+            placement="left"
+          >
+            <p>La lista ya trae cuatro posiciones, con nombres en inglés sin traducir: «Excellent», «Average», «Poor» y «Very Poor».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la posición"
+            clip={3}
+            area={{ left: 69.5, top: 0.6, width: 29, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Tarjeta de puntuación de proveedores».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 62.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo, sin ventana corta, marcado «No guardado». Ningún campo es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre en uso"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>Haz clic en «Nombre en uso» y escribe cómo se llama la posición; no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre escrito"
+            clip={5}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El nombre queda escrito. Es el identificador de la posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Color"
+            clip={5}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Color» trae «Azul». Ábrelo y elige otro de la lista: Morado, Verde, Amarillo, Naranja o Rojo.</p>
+          </TourScene>
+          <TourScene
+            heading="Color elegido"
+            clip={6}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>Ahora el campo dice «Naranja»; ese será el color de la posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Grado mínimo"
+            clip={6}
+            area={{ left: 26.1, top: 27.4, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Grado mínimo» escribe el porcentaje desde el que un proveedor tiene esta posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Mínimo escrito"
+            clip={7}
+            area={{ left: 26.1, top: 27.4, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El mínimo queda en 60.</p>
+          </TourScene>
+          <TourScene
+            heading="Grado máximo"
+            clip={7}
+            area={{ left: 26.1, top: 37.2, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Grado máximo» escribe el porcentaje hasta el que llega la posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Máximo escrito"
+            clip={8}
+            area={{ left: 26.1, top: 37.2, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El máximo queda en 70: los proveedores con una calificación entre 60 y 70 tendrán esta posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas de avisos"
+            clip={8}
+            area={{ left: 61.3, top: 7.6, width: 33.8, height: 21.9 }}
+            placement="left"
+          >
+            <p>Cuatro casillas, todas sin marcar, dicen qué ocurre con estos proveedores. Las dos «Avisar…» muestran una advertencia y las dos «Evitar…» impiden la solicitud de cotización o la orden de compra. Marca «Avisar en Pedidos de Presupuesto (RFQs)» y «Avisar en Órdenes de Compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas marcadas"
+            clip={9}
+            area={{ left: 61.3, top: 7.6, width: 33.8, height: 21.9 }}
+            placement="left"
+          >
+            <p>Las dos casillas de aviso quedan marcadas; las de evitar siguen vacías, así que no se bloquea ninguna operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la posición"
+            clip={9}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Posición guardada"
+            clip={10}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la posición ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={10}
+            area={{ left: 22.7, top: 0.3, width: 36.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título muestra el nombre de la posición y ya no dice «No guardado».</p>
+          </TourScene>
+          <TourScene heading="Posición lista">
+            <p>La posición ya puede usarse en las tarjetas de puntuación de los proveedores.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere definir una posición para los proveedores con un rango de grado intermedio, que avise cuando se les pida una cotización o se les compre. Solo ese rol puede crearla. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del módulo"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Inicio» en la hoja del módulo: allí están los enlaces.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir las posiciones"
+            clip={2}
+            area={{ left: 5.1, top: 82.6, width: 64.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la sección «Configuración» de «Inicio», toca «Tarjeta de puntuación de proveedores».</p>
+          </TourScene>
+          <TourScene
+            heading="Posiciones estándar"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 19.4 }}
+            placement="bottom"
+          >
+            <p>La lista ya trae cuatro posiciones, con nombres en inglés sin traducir: «Excellent», «Average», «Poor» y «Very Poor».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la posición"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo, sin ventana corta; el punto naranja junto al título indica que aún no está guardado. Ningún campo es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre en uso"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Nombre en uso» y escribe cómo se llama la posición; no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre escrito"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El nombre queda escrito. Es el identificador de la posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Color"
+            clip={5}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Color» trae «Azul». Tócalo y elige otro de la lista: Morado, Verde, Amarillo, Naranja o Rojo.</p>
+          </TourScene>
+          <TourScene
+            heading="Color elegido"
+            clip={6}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Ahora el campo dice «Naranja»; ese será el color de la posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Grado mínimo"
+            clip={6}
+            area={{ left: 6.2, top: 23.3, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Grado mínimo» escribe el porcentaje desde el que un proveedor tiene esta posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Mínimo escrito"
+            clip={7}
+            area={{ left: 6.2, top: 23.3, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El mínimo queda en 60.</p>
+          </TourScene>
+          <TourScene
+            heading="Grado máximo"
+            clip={7}
+            area={{ left: 6.2, top: 31.8, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Grado máximo» escribe el porcentaje hasta el que llega la posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Máximo escrito"
+            clip={8}
+            area={{ left: 6.2, top: 31.8, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El máximo queda en 70: los proveedores con una calificación entre 60 y 70 tendrán esta posición.</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas de avisos"
+            clip={8}
+            area={{ left: 6.2, top: 40.2, width: 87.7, height: 19.7 }}
+            placement="bottom"
+          >
+            <p>Las «Avisar…» muestran una advertencia y las «Evitar…» bloquean la solicitud o la orden. Marca las dos «Avisar…».</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas marcadas"
+            clip={9}
+            area={{ left: 6.2, top: 40.2, width: 87.7, height: 19.7 }}
+            placement="top"
+          >
+            <p>Las dos casillas de aviso quedan marcadas; las de evitar siguen vacías, así que no se bloquea ninguna operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la posición"
+            clip={9}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Posición guardada"
+            clip={10}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la posición ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={10}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título muestra el nombre de la posición y ya no hay punto naranja de «No guardado».</p>
+          </TourScene>
+          <TourScene heading="Posición lista">
+            <p>La posición ya puede usarse en las tarjetas de puntuación de los proveedores.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

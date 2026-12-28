@@ -1,0 +1,309 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una operación de manufactura'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/operation/create'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una operación de manufactura con sus sub operaciones en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés quiere dejar registrada la operación de acabado de muebles, con su puesto de trabajo y las dos operaciones menores que la forman. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Configuración"
+            clip={1}
+            area={{ left: 7.1, top: 52.9, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, abre la sección «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir Operación"
+            clip={2}
+            area={{ left: 7.1, top: 61.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Operación» en esa sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la operación"
+            clip={3}
+            area={{ left: 82.1, top: 0.6, width: 16.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Operación» en la lista de operaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Editar formulario completo"
+            clip={4}
+            area={{ left: 28.3, top: 27.6, width: 16.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre una ventana corta que solo pide el nombre. Selecciona «Editar formulario completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 28.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario vacío marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre y puesto"
+            clip={6}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre de la operación, que no puede repetirse, y elige el puesto de trabajo por defecto donde se hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Tarjeta de trabajo"
+            clip={7}
+            area={{ left: 26.1, top: 35.6, width: 33.8, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>La sección «Tarjeta de trabajo» empieza plegada: ábrela. «Es Operación Correctiva» queda sin marcar porque esta no es un reproceso.</p>
+          </TourScene>
+          <TourScene
+            heading="Tamaño del lote"
+            clip={8}
+            area={{ left: 26.1, top: 35.6, width: 68.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Al marcar «Crear tarjeta de trabajo en función del tamaño del lote» aparece «Tamaño del lote»; escribe 20.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de inspección"
+            clip={9}
+            area={{ left: 26.1, top: 41.2, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige la «Plantilla de Inspección de Calidad» con la que se revisa esta operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Sub operaciones"
+            clip={10}
+            area={{ left: 26.1, top: 59.2, width: 68.9, height: 21 }}
+            placement="top"
+          >
+            <p>Abre la sección «Sub operaciones», que empieza plegada. La tabla está vacía; selecciona «Añadir fila» por cada sub operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas de sub operaciones"
+            clip={11}
+            area={{ left: 26.2, top: 66.7, width: 68.8, height: 13.9 }}
+            placement="top"
+          >
+            <p>Cada fila lleva la «Operación» y su «Tiempo de Operación» en minutos: aquí, el lijado y el barnizado de piezas.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={12}
+            area={{ left: 26.1, top: 57.4, width: 68.9, height: 42.6 }}
+            placement="top"
+          >
+            <p>Abre la sección «Descripción de la operación» y escribe las instrucciones en «Descripción».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={12}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar» para crear la operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Operación guardada"
+            clip={13}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la operación quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={13}
+            area={{ left: 22.7, top: 0.3, width: 26.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La operación guardada muestra su nombre como título. Ya se puede elegir en rutas y en listas de materiales.</p>
+          </TourScene>
+          <TourScene heading="Operación lista">
+            <p>Ya creaste la operación con su puesto de trabajo, su inspección y sus sub operaciones.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés quiere dejar registrada la operación de acabado de muebles, con su puesto de trabajo y las dos operaciones menores que la forman. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Configuración"
+            clip={1}
+            area={{ left: 10.8, top: 93.8, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el menú de la hoja, toca «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir Operación"
+            clip={2}
+            area={{ left: 10.8, top: 93.3, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Operación» en esa sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la operación"
+            clip={3}
+            area={{ left: 63, top: 0.5, width: 34.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» en la lista de operaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Editar formulario completo"
+            clip={4}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>Se abre una hoja corta que solo pide el nombre. Toca «Editar formulario completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario vacío con el punto naranja de «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre y puesto"
+            clip={6}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre de la operación, que no puede repetirse, y elige el puesto de trabajo por defecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Tarjeta de trabajo"
+            clip={7}
+            area={{ left: 6.2, top: 34.4, width: 87.7, height: 14.8 }}
+            placement="bottom"
+          >
+            <p>Abre la sección «Tarjeta de trabajo», que empieza plegada. «Es Operación Correctiva» queda sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="Tamaño del lote"
+            clip={8}
+            area={{ left: 6.2, top: 34.4, width: 87.7, height: 23.2 }}
+            placement="bottom"
+          >
+            <p>Al marcar «Crear tarjeta de trabajo en función del tamaño del lote» aparece «Tamaño del lote»; escribe 20.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de inspección"
+            clip={9}
+            area={{ left: 6.2, top: 41.2, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige la «Plantilla de Inspección de Calidad» de la operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Sub operaciones"
+            clip={10}
+            area={{ left: 6.2, top: 65, width: 87.7, height: 17.9 }}
+            placement="top"
+          >
+            <p>Abre la sección «Sub operaciones». La tabla está vacía; toca «Añadir fila» por cada sub operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas de sub operaciones"
+            clip={11}
+            area={{ left: 6.4, top: 71.4, width: 93.6, height: 12 }}
+            placement="top"
+          >
+            <p>Cada fila lleva la «Operación» y su «Tiempo de Operación», que queda a la derecha de la tabla: el lijado y el barnizado de piezas.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={12}
+            area={{ left: 6.2, top: 63.7, width: 87.7, height: 36.3 }}
+            placement="top"
+          >
+            <p>Abre «Descripción de la operación» y escribe las instrucciones en «Descripción».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={12}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar» para crear la operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Operación guardada"
+            clip={13}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la operación quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={13}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La operación guardada muestra su nombre como título. Ya se puede elegir en rutas y en listas de materiales.</p>
+          </TourScene>
+          <TourScene heading="Operación lista">
+            <p>Ya creaste la operación con su puesto de trabajo, su inspección y sus sub operaciones.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

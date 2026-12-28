@@ -1,0 +1,150 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Revisar dónde falla el valor de las existencias'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/incorrect-stock-value-report/view'
+const DESKTOP_CLIPS = 3
+const MOBILE_CLIPS = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo revisar en Datarraya dónde el valor de las existencias de una cuenta deja de coincidir con la contabilidad."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Valor de las existencias" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde qué fecha el valor del inventario de una cuenta no coincide con la contabilidad. Mira cómo lo hace en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Almacén» y, en el panel lateral, «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={1}
+            area={{ left: 49.9, top: 25, width: 19.4, height: 6.6 }}
+            placement="top"
+          >
+            <p>En la lista «Informes de auditoría» selecciona «Informe incorrecto sobre el valor de las existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros por definir"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida en «Compañía», pero muestra «Por favor, defina los filtros» hasta que elijas también la «Cuenta» y la fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la cuenta"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Cuenta» escribe «Stock In Hand» y elige la cuenta de existencias de la compañía. El campo solo ofrece cuentas de tipo almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de inicio"
+            clip={3}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Desde la fecha» escribe 01-02-2026, con el formato día-mes-año de la pantalla. El informe revisa los movimientos a partir de ese día.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={3}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="left"
+          >
+            <p>«Nada para mostrar» indica que el valor de las existencias coincide con la contabilidad en ese período. Si hubiera diferencias, cada fila sería un documento donde dejan de coincidir. Consultar no corrige nada.</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes abrir el informe, definir compañía, cuenta y fecha, y leer su resultado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Valor de las existencias" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde qué fecha el valor del inventario de una cuenta no coincide con la contabilidad. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir el módulo «Almacén» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 82.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la lista «Informes de auditoría» toca «Informe incorrecto sobre el valor de las existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros por definir"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida en «Compañía», pero muestra «Por favor, defina los filtros» hasta que elijas también la «Cuenta» y la fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la cuenta"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Cuenta» escribe «Stock In Hand» y toca la cuenta de existencias de la compañía. El campo solo ofrece cuentas de tipo almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de inicio"
+            clip={4}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Desde la fecha» escribe 01-02-2026, con el formato día-mes-año de la pantalla. El informe revisa los movimientos a partir de ese día.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={4}
+            area={{ left: 32.5, top: 59, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» indica que el valor de las existencias coincide con la contabilidad en ese período. Si hubiera diferencias, cada fila sería un documento donde dejan de coincidir. Consultar no corrige nada.</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes abrir el informe, definir compañía, cuenta y fecha, y leer su resultado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

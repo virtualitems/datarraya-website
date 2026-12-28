@@ -1,0 +1,293 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un enrutamiento'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/routing/create'
+const CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un enrutamiento con la secuencia de operaciones de un producto en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés quiere guardar la ruta de fabricación de unas mesas: corte, ensamble y pintura, cada una con su tiempo. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Configuración"
+            clip={1}
+            area={{ left: 7.1, top: 52.9, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, abre la sección «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir Enrutamiento"
+            clip={2}
+            area={{ left: 7.1, top: 65.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Enrutamiento» en esa sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar el enrutamiento"
+            clip={3}
+            area={{ left: 82.8, top: 0.6, width: 15.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona «Agregar Enrutamiento».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 32.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre directamente el formulario vacío, marcado «No guardado». No hay ventana corta previa.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del enrutamiento"
+            clip={5}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Nombre de Enrutamiento» un nombre que ningún otro use.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir fila"
+            clip={5}
+            area={{ left: 26.1, top: 32.8, width: 7.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la tabla «Operación de la lista de materiales (LdM)», selecciona «Añadir fila» por cada operación, en el orden en que se hacen.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la operación"
+            clip={6}
+            area={{ left: 31.8, top: 25.8, width: 8.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En la celda «Operación» elige la primera operación, «RTG-Corte de piezas».</p>
+          </TourScene>
+          <TourScene
+            heading="Puesto de trabajo"
+            clip={6}
+            area={{ left: 84.9, top: 25.8, width: 8.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>El «Puesto de trabajo» se llena solo con el de la operación. Puedes cambiarlo o elegir un «Tipo de estación de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo de operación"
+            clip={7}
+            area={{ left: 83.1, top: 25.8, width: 11.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Tiempo de Operación» los minutos que dura: 20. Es obligatorio y empieza sin valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Las demás filas"
+            clip={8}
+            area={{ left: 26.2, top: 25.8, width: 68.8, height: 20 }}
+            placement="bottom"
+          >
+            <p>Agrega una fila por operación, con su tiempo en minutos. «ID de secuencia» queda vacío: la plataforma lo numera al guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={9}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, el enrutamiento no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Enrutamiento guardado"
+            clip={10}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el enrutamiento quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={10}
+            area={{ left: 22.7, top: 0.3, width: 30.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El documento muestra su nombre como título y el estado «Habilitado».</p>
+          </TourScene>
+          <TourScene
+            heading="ID de secuencia"
+            clip={11}
+            area={{ left: 37.3, top: 30, width: 8.8, height: 19.9 }}
+            placement="bottom"
+          >
+            <p>Las filas quedaron numeradas 1, 2 y 3. Si escribes los números tú, una fila no puede llevar uno menor que el de arriba.</p>
+          </TourScene>
+          <TourScene heading="Enrutamiento listo">
+            <p>Ya existe el enrutamiento. Puedes elegirlo en una lista de materiales con operaciones, que tomará estas filas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés quiere guardar desde el celular la ruta de fabricación de unas mesas: corte, ensamble y pintura. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Configuración"
+            clip={1}
+            area={{ left: 10.8, top: 93.8, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir Enrutamiento"
+            clip={2}
+            area={{ left: 10.8, top: 88.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Enrutamiento» en esa sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar el enrutamiento"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre directamente el formulario vacío; el punto naranja indica que no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del enrutamiento"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Nombre de Enrutamiento» un nombre que ningún otro use.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir fila"
+            clip={5}
+            area={{ left: 6.2, top: 28, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» por cada operación, en el orden en que se hacen.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la operación"
+            clip={6}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la ventana «Editando fila #1», elige la «Operación»: «RTG-Corte de piezas».</p>
+          </TourScene>
+          <TourScene
+            heading="Puesto de trabajo"
+            clip={6}
+            area={{ left: 16.2, top: 47, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>El «Puesto de trabajo» se llena solo con el de la operación. Puedes cambiarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo de operación"
+            clip={7}
+            area={{ left: 16.2, top: 55.4, width: 67.7, height: 10.9 }}
+            placement="top"
+          >
+            <p>Escribe en «Tiempo de Operación» los minutos que dura: 20. Es obligatorio y empieza en cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Las demás filas"
+            clip={8}
+            area={{ left: 6.4, top: 22, width: 93.6, height: 17.2 }}
+            placement="bottom"
+          >
+            <p>Cierra la ventana y agrega una fila por operación, con su tiempo. «ID de secuencia» queda vacío: la plataforma lo numera al guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={9}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, el enrutamiento no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Enrutamiento guardado"
+            clip={10}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el enrutamiento quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Título con el nombre"
+            clip={10}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El documento muestra su nombre como título y el punto azul indica que está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="ID de secuencia"
+            clip={11}
+            area={{ left: 51.3, top: 25.8, width: 28.7, height: 17.1 }}
+            placement="bottom"
+          >
+            <p>Las filas quedaron numeradas 1, 2 y 3. Si escribes los números tú, una fila no puede llevar uno menor que el de arriba.</p>
+          </TourScene>
+          <TourScene heading="Enrutamiento listo">
+            <p>Ya existe el enrutamiento. Puedes elegirlo en una lista de materiales con operaciones, que tomará estas filas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

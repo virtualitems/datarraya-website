@@ -1,0 +1,68 @@
+---
+import Icon from '../contents/line-icon.astro'
+
+const RESPONSIBILITIES = [
+  {
+    title: 'Incluido en la suscripción',
+    icon: 'cloud',
+    items: ['Activación técnica y alojamiento administrado', 'Mantenimiento, copias de seguridad y soporte', 'Documentación, introducción y sesiones de acompañamiento']
+  },
+  {
+    title: 'A cargo de tu organización',
+    icon: 'users',
+    items: ['Definir y configurar procesos, permisos y datos', 'Designar un responsable de adopción', 'Realizar las operaciones y verificar las decisiones']
+  }
+] as const
+
+const STEPS = [
+  { title: 'Diagnóstico y demostración', text: 'Revisamos las necesidades y mostramos el funcionamiento con datos de prueba.' },
+  { title: 'Elección de plan', text: 'Calculamos la capacidad necesaria y acordamos las condiciones de suscripción.' },
+  { title: 'Activación y adopción', text: 'Tras contratar, se prevé la activación técnica en 4 días hábiles y sesiones de orientación.' }
+]
+---
+
+<section id="adoption" aria-labelledby="adoption-title" class="section-space bg-brand-mist">
+  <div class="page-shell">
+    <div class="grid items-start gap-5 lg:grid-cols-[1fr_0.85fr] lg:gap-14">
+      <h2 id="adoption-title" class="section-title">Aprende a gestionar tu empresa con Datarraya</h2>
+      <p class="text-lg/7 text-muted">
+        Dedica tus esfuerzos a definir cómo funciona tu empresa. El alojamiento, mantenimiento
+        y soporte técnico forman parte del servicio, y las sesiones de orientación ayudan
+        a que tu equipo aprenda a configurar y operar la plataforma.
+      </p>
+    </div>
+    <div class="mt-8 grid gap-4 lg:grid-cols-2">
+      {RESPONSIBILITIES.map((item) => (
+        <article class="rounded-2xl border border-brand-border bg-white p-6 lg:p-8">
+          <div class="flex items-center gap-3">
+            <Icon name={item.icon} class="size-6 shrink-0 text-brand-strong" />
+            <h3 class="text-xl font-semibold">{item.title}</h3>
+          </div>
+          <ul class="mt-5 space-y-3">
+            {item.items.map((text) => (
+              <li class="flex gap-2 text-base/6 text-muted">
+                <Icon name="check" class="mt-1 size-4 shrink-0 text-brand-strong" />{text}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <p class="mt-5 text-base/6 text-muted">
+      Si necesitas que ejecutemos la migración, parametrización o una capacitación adicional,
+      puedes contratar servicios profesionales por separado a $150.000 COP por hora antes de impuestos.
+    </p>
+
+    <h3 class="mt-10 text-2xl font-semibold">Cómo comenzar</h3>
+    <ol class="mt-5 grid gap-6 lg:grid-cols-3">
+      {STEPS.map((step, index) => (
+        <li class="border-t-2 border-brand pt-4">
+          <span class="font-display text-3xl font-semibold text-brand-strong">{index + 1}</span>
+          <h4 class="mt-2 text-lg font-semibold">{step.title}</h4>
+          <p class="mt-1 text-base/6 text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+    <a href="#demo" class="button-primary mt-8">Solicitar demostración <Icon name="arrowRight" class="size-4" /></a>
+  </div>
+</section>

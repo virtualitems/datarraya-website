@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un tipo de proyecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project-type/create'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un tipo de proyecto en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un tipo de proyecto" clip={0}>
+            <p>Julián quiere clasificar los proyectos de asesoría para clientes externos. Mira cómo crea el tipo «Consultoría estratégica».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de proyecto"
+            clip={1}
+            area={{ left: 7.1, top: 44.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda ya está el módulo «Proyectos». Abre la sección «Configuración» y selecciona «Tipo de proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el tipo"
+            clip={2}
+            area={{ left: 80.6, top: 0.6, width: 17.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista selecciona «Agregar Tipo de proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={3}
+            area={{ left: 28.3, top: 27.6, width: 16.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>Se abre una ventana corta con solo el nombre. Selecciona «Editar formulario completo» para ver también la descripción.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 37.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo, vacío y con la marca «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre y descripción"
+            clip={5}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe el nombre en «Tipo de proyecto»: «Consultoría estratégica». Explica para qué sirve en «Descripción».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que el tipo quedó creado.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo creado"
+            clip={6}
+            area={{ left: 22.7, top: 0.3, width: 27.1, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El nombre del tipo queda como título del registro y ya se puede elegir en los proyectos y en las plantillas de proyecto.</p>
+          </TourScene>
+          <TourScene heading="Tipo listo">
+            <p>El tipo «Consultoría estratégica» ya está disponible para clasificar proyectos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un tipo de proyecto" clip={0}>
+            <p>Julián quiere clasificar los proyectos de revisión periódica de equipos. Mira cómo crea el tipo «Mantenimiento de equipos» desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de proyecto"
+            clip={1}
+            area={{ left: 10.8, top: 78.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Abre el módulo «Proyectos» desde el título de la pantalla, abre «Configuración» y toca «Tipo de proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el tipo"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Hoja corta"
+            clip={3}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>Se abre una hoja corta con solo el nombre. Toca «Editar formulario completo» para ver también la descripción.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario completo, vacío. El punto naranja indica que aún no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre y descripción"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 48.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre en «Tipo de proyecto»: «Mantenimiento de equipos». Explica para qué sirve en «Descripción».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={6}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que el tipo quedó creado.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo creado"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El nombre del tipo queda como título del registro y ya se puede elegir en los proyectos y en las plantillas de proyecto.</p>
+          </TourScene>
+          <TourScene heading="Tipo listo">
+            <p>El tipo «Mantenimiento de equipos» ya está disponible para clasificar proyectos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

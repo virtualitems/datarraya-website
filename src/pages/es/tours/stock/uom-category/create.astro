@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una categoría de unidades de medida'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/uom-category/create'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya una categoría que agrupe unidades de medida."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una categoría nueva" clip={0}>
+            <p>Laura necesita una categoría para agrupar unidades de medida, como la de embalajes. Mira cómo la crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Categoría UOM"
+            clip={1}
+            area={{ left: 27, top: 59.5, width: 8.2, height: 3.9 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» y, en la sección «Configuración», abre «Categoría UOM».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la categoría"
+            clip={2}
+            area={{ left: 81.7, top: 0.6, width: 16.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Categoría UOM» para abrir un cuadro corto de captura.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la categoría"
+            clip={3}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe el «Nombre Categoría». Es el único dato que pide la plataforma.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la categoría"
+            clip={3}
+            area={{ left: 65.1, top: 27.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, la categoría no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Categoría creada"
+            clip={4}
+            area={{ left: 22.7, top: 17.6, width: 76, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La categoría aparece al inicio de la lista y ya puede agrupar factores de conversión.</p>
+          </TourScene>
+          <TourScene heading="Lista para usar">
+            <p>Ya puedes asignar esta categoría a tus unidades de medida.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una categoría nueva" clip={0}>
+            <p>Laura necesita una categoría para agrupar unidades de medida, como la de iluminación. Mira cómo la crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Categoría UOM"
+            clip={1}
+            area={{ left: 5.1, top: 48.9, width: 27, height: 3.3 }}
+            placement="top"
+          >
+            <p>En Almacén, toca «Inicio» y, en la sección «Configuración», abre «Categoría UOM».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la categoría"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir una hoja corta de captura.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la categoría"
+            clip={3}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe el «Nombre Categoría». Es el único dato que pide la plataforma.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la categoría"
+            clip={3}
+            area={{ left: 49.5, top: 93.6, width: 47.9, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, la categoría no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Categoría creada"
+            clip={4}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>La categoría aparece al inicio de la lista y ya puede agrupar factores de conversión.</p>
+          </TourScene>
+          <TourScene heading="Lista para usar">
+            <p>Ya puedes asignar esta categoría a tus unidades de medida.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

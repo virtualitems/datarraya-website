@@ -1,0 +1,198 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el resumen de las tarjetas de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/job-card-summary/view'
+const CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el resumen de las tarjetas de trabajo de Manufactura en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cómo van las tarjetas de trabajo" clip={0}>
+            <p>Como jefe de producción necesitas saber qué operaciones están terminadas y cuáles siguen abiertas. Mira cómo Datarraya lo resume en un solo informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Manufactura» abierto, selecciona «Inicio» en la barra lateral para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 57.6, width: 16.7, height: 3.9 }}
+            placement="right"
+          >
+            <p>Entre los informes de producción, selecciona «Resumen de la tarjeta de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 16.4 }}
+            placement="left"
+          >
+            <p>Arriba están la compañía, el año fiscal, las fechas de contabilización, el estado, las órdenes de trabajo, el elemento de producción, el puesto de trabajo y la operación. Al cambiar uno, el informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abiertas y completadas por mes"
+            clip={2}
+            area={{ left: 62, top: 22.6, width: 37, height: 40.6 }}
+            placement="left"
+          >
+            <p>El gráfico cuenta las tarjetas de cada mes: «Abrir» agrupa las que no están completadas y «Completado» las terminadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por estado"
+            clip={3}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige «Completado» en «Estado». El gráfico y la tabla muestran solo las tarjetas terminadas, y la columna «Estado» ya no hace falta.</p>
+          </TourScene>
+          <TourScene
+            heading="Las columnas de la tabla"
+            clip={3}
+            area={{ left: 25.3, top: 63.5, width: 58.5, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada fila es una tarjeta: su número, la fecha de contabilización, la orden de trabajo, el elemento de producción, el puesto de trabajo y la operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad, horas y tiempo"
+            clip={4}
+            area={{ left: 61.3, top: 63.5, width: 37.2, height: 25.1 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla ves la cantidad completada, las horas de inicio y fin y el tiempo requerido en minutos. La última fila suma las cantidades y los minutos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una tarjeta"
+            clip={5}
+            area={{ left: 25.3, top: 73.2, width: 8.8, height: 6.3 }}
+            placement="top"
+          >
+            <p>Selecciona el número de una tarjeta para ver su detalle sin salir del informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la tarjeta"
+            clip={6}
+            area={{ left: 53.6, top: 5.8, width: 46.4, height: 7.5 }}
+            placement="bottom"
+          >
+            <p>La tarjeta se abre en un panel lateral con su estado, la orden, la operación y el puesto de trabajo. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene heading="Producción a la vista">
+            <p>Ya puedes revisar el avance de cada operación y filtrar por estado, puesto de trabajo u operación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cómo van las tarjetas de trabajo" clip={0}>
+            <p>Como jefe de producción necesitas saber qué operaciones están terminadas y cuáles siguen abiertas. Mira cómo Datarraya lo resume, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo «Manufactura» y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 54.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Resumen de la tarjeta de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>Los filtros van uno bajo otro. Primero están la compañía, el año fiscal y las fechas de contabilización; debajo siguen el estado, las órdenes, el elemento, el puesto de trabajo y la operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Abiertas y completadas por mes"
+            clip={4}
+            area={{ left: 2.1, top: 18.2, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico cuenta las tarjetas de cada mes: «Abrir» agrupa las que no están completadas y «Completado» las terminadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por estado"
+            clip={5}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige «Completado» en «Estado». El gráfico y la tabla muestran solo las tarjetas terminadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Las columnas de la tabla"
+            clip={6}
+            area={{ left: 11, top: 18.2, width: 89, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una tarjeta: su número, la fecha, la orden de trabajo y el elemento de producción. Desliza la tabla para ver el resto.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad, horas y tiempo"
+            clip={7}
+            area={{ left: 0, top: 18.2, width: 97.7, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Al deslizar aparecen las horas de inicio y fin y el tiempo requerido en minutos, a la derecha de la cantidad completada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una tarjeta"
+            clip={8}
+            area={{ left: 11, top: 26.5, width: 29, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Toca el número de una tarjeta para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la tarjeta"
+            clip={9}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>La tarjeta se abre en su propia pantalla, con la orden, la operación y el puesto de trabajo. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene heading="Producción a la vista">
+            <p>Ya puedes revisar el avance de cada operación y filtrar por estado, puesto de trabajo u operación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

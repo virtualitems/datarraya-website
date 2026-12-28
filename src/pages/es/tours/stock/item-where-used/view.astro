@@ -1,0 +1,142 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar dónde se usa un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-where-used/view'
+const CLIP_COUNT_DESKTOP = 3
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo ver en qué listas de materiales y otros registros se usa un artículo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Dónde se usa este artículo?" clip={0}>
+            <p>Antes de cambiar o descontinuar un artículo conviene saber qué lo usa. Mira cómo Datarraya lo muestra sin modificar nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén, selecciona «Inicio» en la barra lateral. Ahí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 23.1, width: 12.2, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de artículos» está «Dónde se usa el artículo». Selecciónalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres filtros"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe pide «Elemento», «Compañía» y «Sección». Mientras no elijas el artículo, la tabla pide definir los filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el artículo"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el código en «Elemento» y elige la sugerencia. El informe se actualiza solo con ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Dónde se usa"
+            clip={3}
+            area={{ left: 25.8, top: 14, width: 53.6, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un lugar donde aparece el artículo: la sección, el tipo de referencia y el documento, aquí listas de materiales. Con «Sección» puedes limitar la lista a un solo tipo de uso.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué registros usan el artículo. Consultar el informe no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Dónde se usa este artículo?" clip={0}>
+            <p>Antes de cambiar o descontinuar un artículo conviene saber qué lo usa. Mira cómo Datarraya lo muestra desde el celular, sin modificar nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título «Almacén» para abrir la hoja del módulo y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 40.1, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de artículos está «Dónde se usa el artículo». Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres filtros"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe pide «Elemento», «Compañía» y «Sección». Mientras no elijas el artículo, la tabla pide definir los filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el artículo"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el código en «Elemento» y elige la sugerencia. El informe se actualiza solo con ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Dónde se usa"
+            clip={4}
+            area={{ left: 12.6, top: 23.3, width: 77.9, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un lugar donde aparece el artículo: la sección y el tipo de referencia, aquí listas de materiales. Con «Sección» puedes limitar la lista a un solo tipo de uso.</p>
+          </TourScene>
+          <TourScene
+            heading="El documento"
+            clip={5}
+            area={{ left: 28.7, top: 23.3, width: 59.7, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: la columna «Documento» dice qué registro usa el artículo, con su lista de materiales.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué registros usan el artículo. Consultar el informe no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

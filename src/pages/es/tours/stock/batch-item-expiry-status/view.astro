@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Revisar qué lotes vencieron o están por vencer'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/batch-item-expiry-status/view'
+const CLIP_COUNT_DESKTOP = 4
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo revisar en Datarraya qué lotes vencieron o están por vencer."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Qué lotes vencen?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber qué lotes de leche ya vencieron o están por vencer. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» en la barra izquierda, selecciona «Inicio» en el panel lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de serie y lote"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 16.4, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Informes de serie y lote», selecciona «Estado de Caducidad de Lote de Productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Rango de caducidad"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» y «Hasta la fecha» fijan el rango de fechas de caducidad que se revisa. El informe abre desde el inicio del año hasta 30 días adelante.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por lote"
+            clip={2}
+            area={{ left: 25.3, top: 14, width: 36.3, height: 25.1 }}
+            placement="right"
+          >
+            <p>Cada fila es un lote con existencias, con su producto. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Amplía el rango"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe otra fecha en «Hasta la fecha». El informe se actualiza solo y suma los lotes que vencen hasta ese día.</p>
+          </TourScene>
+          <TourScene
+            heading="Vencimiento y días"
+            clip={3}
+            area={{ left: 76.5, top: 14, width: 19.1, height: 29.7 }}
+            placement="left"
+          >
+            <p>«Expira el» da la fecha y «Caducidad (en días)» los días que faltan. Cero o menos significa que el lote ya venció; aquí -18 es un lote vencido.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={4}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Si hace falta, elige un producto en «Elemento» para ver solo sus lotes.</p>
+          </TourScene>
+          <TourScene
+            heading="Lotes del producto"
+            clip={4}
+            area={{ left: 25.3, top: 14, width: 70.2, height: 29.7 }}
+            placement="left"
+          >
+            <p>La tabla muestra los lotes de ese producto, ordenados por fecha de caducidad.</p>
+          </TourScene>
+          <TourScene heading="Caducidades a la vista">
+            <p>Ya puedes repetir esta consulta con otras fechas o productos cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Qué lotes vencen?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber qué lotes de leche ya vencieron o están por vencer. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título para elegir el módulo «Almacén» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de serie y lote"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 70.6, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Informes de serie y lote», toca «Estado de Caducidad de Lote de Productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Rango de caducidad"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» y «Hasta la fecha» fijan el rango de fechas de caducidad que se revisa. El informe abre desde el inicio del año hasta 30 días adelante.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por lote"
+            clip={3}
+            area={{ left: 11, top: 23.3, width: 80.5, height: 21.4 }}
+            placement="top"
+          >
+            <p>Cada fila es un lote con existencias, con su producto. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Amplía el rango"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe otra fecha en «Hasta la fecha». El informe se actualiza solo y suma los lotes que vencen hasta ese día.</p>
+          </TourScene>
+          <TourScene
+            heading="Vencimiento y días"
+            clip={4}
+            area={{ left: 35.1, top: 23.3, width: 62.6, height: 25.4 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: «Expira el» da la fecha y «Caducidad (en días)» los días que faltan. Cero o menos significa que el lote ya venció.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={5}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Si hace falta, elige un producto en «Elemento» para ver solo sus lotes.</p>
+          </TourScene>
+          <TourScene
+            heading="Lotes del producto"
+            clip={5}
+            area={{ left: 11, top: 23.3, width: 80.5, height: 25.4 }}
+            placement="top"
+          >
+            <p>La tabla muestra los lotes de ese producto, ordenados por fecha de caducidad.</p>
+          </TourScene>
+          <TourScene heading="Caducidades a la vista">
+            <p>Ya puedes repetir esta consulta con otras fechas o productos cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

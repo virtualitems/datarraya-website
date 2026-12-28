@@ -1,0 +1,462 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Planificar las visitas vendidas en una orden de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/maintenance/maintenance-schedule/create_from-sales-order'
+const DESKTOP_CLIP_COUNT = 23
+const MOBILE_CLIP_COUNT = 24
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo planificar las visitas vendidas en una orden de venta de mantenimiento en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Visitas ya vendidas" clip={0}>
+            <p>Un cliente compró en una orden de venta el mantenimiento de dos equipos. Mira cómo el equipo de mantenimiento planifica esas visitas en un calendario a partir de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={1}
+            area={{ left: 0.4, top: 61.9, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Estás en Ventas. Selecciona «Calidad» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Mantenimiento"
+            clip={2}
+            area={{ left: 7.1, top: 36.2, width: 12, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En la barra lateral de Calidad, selecciona la sección «Mantenimiento» para desplegarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario de Mantenimiento"
+            clip={3}
+            area={{ left: 7.1, top: 40.4, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Dentro de la sección, selecciona «Calendario de Mantenimiento».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un calendario"
+            clip={4}
+            area={{ left: 74.4, top: 0.6, width: 24.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Calendario de Mantenimiento». Si el botón no aparece, pide el permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener artículos de"
+            clip={5}
+            area={{ left: 77, top: 0.6, width: 15, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En el formulario vacío, abre «Obtener artículos de» para traer los datos de otro documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={6}
+            area={{ left: 77.4, top: 5.8, width: 13, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Orden de venta (OV)» en el menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por cliente"
+            clip={7}
+            area={{ left: 40.7, top: 13.5, width: 18.6, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El cuadro lista todas las órdenes validadas de la compañía, sean o no de mantenimiento. Escribe el cliente en «Cliente» para encontrar la tuya.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la orden"
+            clip={8}
+            area={{ left: 19.6, top: 45.7, width: 60.8, height: 6.9 }}
+            placement="bottom"
+          >
+            <p>La lista quedó con la orden del cliente. Marca su casilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener artículos"
+            clip={9}
+            area={{ left: 68.9, top: 87.9, width: 11.5, height: 5.6 }}
+            placement="top"
+          >
+            <p>Con la orden marcada, selecciona «Obtener artículos».</p>
+          </TourScene>
+          <TourScene
+            heading="Productos de la orden"
+            clip={10}
+            area={{ left: 26.1, top: 29.2, width: 68.9, height: 28.1 }}
+            placement="bottom"
+          >
+            <p>El calendario recibe el cliente y una fila en «Productos» por cada artículo de la orden, con «Número de visitas» en 0 y sin fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la primera fila"
+            clip={10}
+            area={{ left: 26.2, top: 37.5, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Selecciona el lápiz de la primera fila para completar sus datos en la ventana «Editando fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de inicio"
+            clip={11}
+            area={{ left: 16.7, top: 15.4, width: 65.4, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>El producto ya viene de la orden. Escribe la «Fecha de inicio» del servicio.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha final"
+            clip={12}
+            area={{ left: 50.7, top: 25.3, width: 31.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe la «Fecha Final», que solo está en esta ventana. Entre las dos fechas se reparten las visitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo"
+            clip={13}
+            area={{ left: 50.7, top: 35.1, width: 31.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige el «Periodo» entre visitas, por ejemplo «Trimestral».</p>
+          </TourScene>
+          <TourScene
+            heading="Número de visitas"
+            clip={14}
+            area={{ left: 16.7, top: 51.3, width: 32.6, height: 9.3 }}
+            placement="top"
+          >
+            <p>Escribe el «Número de visitas», que debe encajar con el periodo: un servicio trimestral durante un año lleva cuatro.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={15}
+            area={{ left: 50.7, top: 51.3, width: 31.4, height: 9.3 }}
+            placement="top"
+          >
+            <p>Elige la «Persona de ventas» responsable de esas visitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la fila"
+            clip={16}
+            area={{ left: 80.2, top: 6.1, width: 3.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cierra la ventana con el botón de la esquina y repite lo mismo en la segunda fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda fila completa"
+            clip={17}
+            area={{ left: 16.7, top: 15.4, width: 32.6, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>La segunda fila queda con el mismo recorrido, para su propio artículo. Cierra también esta ventana.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el calendario"
+            clip={18}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con las dos filas listas, selecciona «Guardar». Mientras no guardes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario guardado"
+            clip={19}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el calendario existe como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de las visitas"
+            clip={20}
+            area={{ left: 23.8, top: 29, width: 51.9, height: 60.2 }}
+            placement="left"
+          >
+            <p>Al guardar, la tabla «Programas» ya trae una línea por visita con su fecha prevista. «Generar planificación» solo la recalcula.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={20}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cuando las fechas sean las acordadas, selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={21}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres validar de forma permanente. Selecciona «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario validado"
+            clip={22}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» indica que el calendario ya no se puede cambiar y quedó en marcha.</p>
+          </TourScene>
+          <TourScene
+            heading="Visitas planificadas"
+            clip={23}
+            area={{ left: 23.8, top: 27, width: 51.9, height: 53.4 }}
+            placement="left"
+          >
+            <p>La tabla «Programas» muestra las ocho visitas pendientes, cuatro por artículo, con la persona de ventas de cada una.</p>
+          </TourScene>
+          <TourScene heading="Visitas listas">
+            <p>Las visitas vendidas en la orden ya están planificadas. También puedes empezar desde la orden validada de mantenimiento con «Crear» y «Calendario de Mantenimiento».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Visitas ya vendidas" clip={0}>
+            <p>Un cliente compró en una orden de venta el mantenimiento de dos equipos. Mira cómo el equipo de mantenimiento planifica esas visitas desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el selector de módulos"
+            clip={1}
+            area={{ left: 2.8, top: 0.7, width: 16.6, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Estás en Ventas. Toca el nombre del módulo en la cabecera para ver todos los módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={2}
+            area={{ left: 80.1, top: 37.6, width: 15.1, height: 3.6 }}
+            placement="top"
+          >
+            <p>En la hoja de módulos, toca «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Mantenimiento"
+            clip={3}
+            area={{ left: 10.8, top: 93.8, width: 40, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja de Calidad, toca la sección «Mantenimiento» para desplegarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario de Mantenimiento"
+            clip={4}
+            area={{ left: 10.8, top: 88.9, width: 45, height: 3.3 }}
+            placement="top"
+          >
+            <p>Dentro de la sección, toca «Calendario de Mantenimiento».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un calendario"
+            clip={5}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar». Si el botón no aparece, pide el permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú ⋯"
+            clip={6}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el formulario vacío, toca «⋯»: ahí está «Obtener artículos de».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={7}
+            area={{ left: 55.4, top: 5.7, width: 42.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener artículos de» y luego «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por cliente"
+            clip={8}
+            area={{ left: 8.5, top: 21.3, width: 83.1, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El cuadro lista todas las órdenes validadas de la compañía, sean o no de mantenimiento. Escribe el cliente en «Cliente» para encontrar la tuya.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la orden"
+            clip={9}
+            area={{ left: 4.9, top: 48.8, width: 90.3, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>La lista quedó con la orden del cliente. Toca su casilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener artículos"
+            clip={10}
+            area={{ left: 4.6, top: 88.2, width: 37.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>Con la orden marcada, toca «Obtener artículos».</p>
+          </TourScene>
+          <TourScene
+            heading="Productos de la orden"
+            clip={11}
+            area={{ left: 6.2, top: 28.9, width: 87.7, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>El calendario recibe el cliente y una fila en «Productos» por cada artículo de la orden, con «Número de visitas» en 0 y sin fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la primera fila"
+            clip={11}
+            area={{ left: 6.4, top: 36, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la primera fila para completar sus datos.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de inicio"
+            clip={12}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 38.5 }}
+            placement="bottom"
+          >
+            <p>El producto ya viene de la orden. Escribe la «Fecha de inicio» del servicio.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha final"
+            clip={13}
+            area={{ left: 16.2, top: 47.4, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe la «Fecha Final», que solo está en esta ventana. Entre las dos fechas se reparten las visitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo"
+            clip={14}
+            area={{ left: 16.2, top: 47.4, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Elige el «Periodo» entre visitas, por ejemplo «Trimestral».</p>
+          </TourScene>
+          <TourScene
+            heading="Número de visitas"
+            clip={15}
+            area={{ left: 16.2, top: 47.4, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe el «Número de visitas», que debe encajar con el periodo: un servicio trimestral durante un año lleva cuatro.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={16}
+            area={{ left: 16.2, top: 55, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Elige la «Persona de ventas» responsable de esas visitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la fila"
+            clip={17}
+            area={{ left: 73.6, top: 5.9, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cierra la ventana con el botón de la esquina y repite lo mismo en la segunda fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda fila completa"
+            clip={18}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>La segunda fila queda con el mismo recorrido, para su propio artículo. Cierra también esta ventana.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el calendario"
+            clip={19}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con las dos filas listas, toca «Guardar». Mientras no guardes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario guardado"
+            clip={20}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el calendario existe como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de las visitas"
+            clip={21}
+            area={{ left: 6.2, top: 28.1, width: 87.4, height: 55.7 }}
+            placement="top"
+          >
+            <p>Al guardar, la tabla «Programas» ya trae una línea por visita con su fecha prevista. «Generar planificación» solo la recalcula.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={21}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cuando las fechas sean las acordadas, toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={22}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres validar de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario validado"
+            clip={23}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» indica que el calendario ya no se puede cambiar y quedó en marcha.</p>
+          </TourScene>
+          <TourScene
+            heading="Visitas planificadas"
+            clip={24}
+            area={{ left: 6.2, top: 31, width: 87.4, height: 42.6 }}
+            placement="bottom"
+          >
+            <p>La tabla «Programas» muestra las ocho visitas pendientes, cuatro por artículo, con la persona de ventas de cada una.</p>
+          </TourScene>
+          <TourScene heading="Visitas listas">
+            <p>Las visitas vendidas en la orden ya están planificadas. También puedes empezar desde la orden validada de mantenimiento con «Crear» y «Calendario de Mantenimiento».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

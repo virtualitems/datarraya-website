@@ -1,0 +1,310 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar qué órdenes de compra faltan por recibir y facturar'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order-analysis/view'
+const CLIP_COUNT_DESKTOP = 8
+const CLIP_COUNT_MOBILE = 16
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar qué órdenes de compra faltan por recibir y facturar en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Qué falta por llegar y facturar" clip={0}>
+            <p>Andrés, comprador, quiere saber qué se pidió en las órdenes de compra, qué ya llegó, qué ya se facturó y qué falta de cada una. Mira cómo lo hace con el informe «Análisis de órdenes de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo «Compras», selecciona «Inicio» en la barra lateral para ver los informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 48, width: 16.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de compras, selecciona «Análisis de órdenes de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 19.4 }}
+            placement="bottom"
+          >
+            <p>Los filtros muestran solo su valor. Los tres primeros, en negrita, son obligatorios: tu compañía y el periodo, que empieza con el último mes. «Proyecto», «Orden de compra» y «Estado» están vacíos y son opcionales, y las dos casillas de agrupar están sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico de importes"
+            clip={2}
+            area={{ left: 42.7, top: 29.6, width: 36.2, height: 32 }}
+            placement="left"
+          >
+            <p>El anillo reparte el importe entre «Importe a Facturar» (97 %) e «Importe facturado» (3 %).</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo pedido"
+            clip={2}
+            area={{ left: 26, top: 66.5, width: 74, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla tiene una fila por cada artículo de cada orden de compra, con su fecha, estado, proveedor y cantidad pedida, y más columnas a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Fija el periodo"
+            clip={2}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver otro periodo, cambia «Desde la fecha» y «Hasta la fecha». El informe se actualiza solo. Aquí el periodo pasa a ir del 08-12-2026 al 12-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese periodo"
+            clip={3}
+            area={{ left: 25.3, top: 66.5, width: 74.7, height: 20.6 }}
+            placement="top"
+          >
+            <p>La tabla y el gráfico muestran ahora solo las órdenes de esos días, entre el 08-12-2026 y el 12-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el estado"
+            clip={3}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Estado» admite varios valores. Para dejar las órdenes a las que aún les falta algo, elige «Para recibir y pagar», que la tabla escribe como «To Receive and Bill».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese estado"
+            clip={4}
+            area={{ left: 25.3, top: 66.5, width: 74.7, height: 20.6 }}
+            placement="top"
+          >
+            <p>Desaparecen las órdenes «Completed». Quedan cuatro filas «To Receive and Bill» y el gráfico baja a 2765000, mitad por facturar y mitad facturado.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupa por orden de compra"
+            clip={4}
+            area={{ left: 22.7, top: 14.7, width: 13.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Para ver una fila por orden y no una por artículo, marca «Agrupar por orden de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por orden"
+            clip={5}
+            area={{ left: 25.3, top: 66.5, width: 74.7, height: 20.6 }}
+            placement="top"
+          >
+            <p>Las cuatro filas pasan a tres órdenes: la que tenía dos artículos suma 65 unidades. Desaparece la columna del código del artículo y la fila «Total» suma 235 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupa por artículo"
+            clip={5}
+            area={{ left: 35.1, top: 14.7, width: 13.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Para sumar por artículo, marca «Agrupar por artículo». La otra casilla se desmarca sola: no se pueden usar las dos a la vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={6}
+            area={{ left: 25.2, top: 66.5, width: 74.8, height: 20.6 }}
+            placement="top"
+          >
+            <p>Quedan dos filas: «PAP-002», con 120 unidades pedidas, y «PAP-003», con 115, cada una con su unidad de medida.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibido, facturado y pendiente"
+            clip={7}
+            area={{ left: 23.4, top: 66.5, width: 57, height: 20.6 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla a la derecha están las cantidades recibida (135 en total) y pendiente (100), y los importes facturado y pendiente. Lo recibido y lo facturado salen en verde cuando son mayores que 0.</p>
+          </TourScene>
+          <TourScene
+            heading="Consulta otro periodo"
+            clip={7}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cambia el periodo a enero de 2025, del 01-01-2025 al 31-01-2025, en que no se pidió nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={8}
+            area={{ left: 55.3, top: 40.9, width: 10.7, height: 28.3 }}
+            placement="right"
+          >
+            <p>Cuando ninguna orden validada cumple los filtros, el informe muestra «Nada para mostrar». Es el resultado esperado, no un error.</p>
+          </TourScene>
+          <TourScene heading="Compras a la vista">
+            <p>Ya puedes repetir esta consulta con otros periodos, estados y agrupaciones. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Qué falta por llegar y facturar" clip={0}>
+            <p>Andrés, comprador, quiere saber desde el celular qué se pidió en las órdenes de compra, qué ya llegó, qué ya se facturó y qué falta de cada una. Mira cómo lo hace con el informe «Análisis de órdenes de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo «Compras» y, en la hoja que se abre, toca «Inicio» para ver los informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 48.4, width: 53, height: 3.3 }}
+            placement="top"
+          >
+            <p>Entre los informes de compras, toca «Análisis de órdenes de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 3.8, top: 7.6, width: 88.2, height: 14.7 }}
+            placement="bottom"
+          >
+            <p>Los filtros muestran solo su valor. Los tres primeros, en negrita, son obligatorios: tu compañía y el periodo, que empieza con el último mes. «Proyecto», «Orden de compra» y «Estado» son opcionales, y las dos casillas de agrupar están sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico de importes"
+            clip={4}
+            area={{ left: 2.1, top: 18.2, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico de anillo reparte el importe entre «Importe a Facturar» e «Importe facturado»: en el último mes, 97 % por facturar y 3 % facturado.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo pedido"
+            clip={5}
+            area={{ left: 13.3, top: 30.5, width: 26.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>La tabla tiene una fila por cada artículo de cada orden de compra, con su fecha, estado y proveedor, y más columnas a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Fija el periodo"
+            clip={6}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Para ver otro periodo, cambia «Desde la fecha» y «Hasta la fecha». Aquí el periodo pasa a ir del 08-12-2026 al 12-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese periodo"
+            clip={7}
+            area={{ left: 11, top: 18.2, width: 26.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra ahora solo las órdenes de esos días, entre el 08-12-2026 y el 12-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el estado"
+            clip={8}
+            area={{ left: 2.3, top: 35.1, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>«Estado» admite varios valores. Para dejar las órdenes a las que aún les falta algo, elige «Para recibir y pagar», que la tabla escribe como «To Receive and Bill».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese estado"
+            clip={9}
+            area={{ left: 11, top: 18.2, width: 26.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Desaparecen las órdenes «Completed»: quedan cuatro filas «To Receive and Bill».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupa por orden de compra"
+            clip={10}
+            area={{ left: 2.3, top: 40.5, width: 95.4, height: 5.5 }}
+            placement="top"
+          >
+            <p>Para ver una fila por orden y no una por artículo, marca «Agrupar por orden de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por orden"
+            clip={11}
+            area={{ left: 11, top: 18.2, width: 26.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Las cuatro filas pasan a tres órdenes: la que tenía dos artículos suma 65 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupa por artículo"
+            clip={12}
+            area={{ left: 2.3, top: 47, width: 95.4, height: 5.5 }}
+            placement="top"
+          >
+            <p>Para sumar por artículo, marca «Agrupar por artículo». La otra casilla se desmarca sola: no se pueden usar las dos a la vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={13}
+            area={{ left: 10.8, top: 18.2, width: 29, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Quedan dos filas: «PAP-002», con 120 unidades pedidas, y «PAP-003», con 115.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibido, facturado y pendiente"
+            clip={14}
+            area={{ left: 68.7, top: 18.2, width: 29, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla a la derecha, las columnas pasan bajo las dos primeras, que quedan fijas, hasta «Compañía». En el camino están las cantidades recibida y pendiente y los importes facturado y pendiente; lo recibido y lo facturado salen en verde cuando son mayores que 0.</p>
+          </TourScene>
+          <TourScene
+            heading="Consulta otro periodo"
+            clip={15}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Cambia el periodo a enero de 2025, del 01-01-2025 al 31-01-2025, en que no se pidió nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={16}
+            area={{ left: 32.5, top: 74.9, width: 35, height: 24.2 }}
+            placement="top"
+          >
+            <p>Cuando ninguna orden validada cumple los filtros, el informe muestra «Nada para mostrar». Es el resultado esperado, no un error.</p>
+          </TourScene>
+          <TourScene heading="Compras a la vista">
+            <p>Ya puedes repetir esta consulta con otros periodos, estados y agrupaciones. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

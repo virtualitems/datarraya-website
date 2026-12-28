@@ -1,0 +1,293 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Asignar a un proveedor sus cuentas por pagar y de anticipo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier/update_accounts'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo asignar a un proveedor su cuenta por pagar y su cuenta de anticipo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, quiere que un proveedor use sus propias cuentas por pagar y de anticipo y no las predeterminadas de la compañía. Mira cómo lo hace en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú del módulo, selecciona «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del proveedor en «Identificador»: la lista queda con ese proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona el proveedor para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Contabilidad"
+            clip={3}
+            area={{ left: 50, top: 6, width: 7.5, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la ficha, abre la pestaña «Contabilidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas por empresa"
+            clip={4}
+            area={{ left: 23.8, top: 21.3, width: 51.9, height: 28.6 }}
+            placement="bottom"
+          >
+            <p>La tabla «Cuentas por empresa» está vacía: este proveedor usa las cuentas predeterminadas de la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={4}
+            area={{ left: 23.8, top: 43.3, width: 7.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Añadir fila» para definir cuentas propias de este proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="La compañía"
+            clip={5}
+            area={{ left: 29.5, top: 36.4, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La fila nueva ya trae la «Compañía», porque solo hay una. Si hubiera varias, elige aquí la que corresponda.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta predeterminada"
+            clip={5}
+            area={{ left: 43.8, top: 36.4, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En «Cuenta predeterminada» elige la cuenta por pagar, la que registra lo que le debes al proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta elegida"
+            clip={6}
+            area={{ left: 43.8, top: 36.4, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La cuenta «SUA-Proveedores Nacionales - DFS» queda en la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta de anticipo"
+            clip={6}
+            area={{ left: 58, top: 36.4, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En «Cuenta de anticipo» elige la cuenta para los pagos que le haces por adelantado.</p>
+          </TourScene>
+          <TourScene
+            heading="Anticipo elegido"
+            clip={7}
+            area={{ left: 58, top: 36.4, width: 15.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La cuenta «SUA-Anticipos a Proveedores - DFS» queda como cuenta de anticipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Mientras no lo hagas, el proveedor sigue con las cuentas anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor guardado"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las cuentas quedaron en el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas guardadas"
+            clip={9}
+            area={{ left: 23.8, top: 21.3, width: 51.9, height: 28.8 }}
+            placement="bottom"
+          >
+            <p>La fila con la compañía y las dos cuentas queda en la tabla. Los documentos nuevos de este proveedor y esta compañía las usarán.</p>
+          </TourScene>
+          <TourScene heading="Cuentas propias">
+            <p>El proveedor ya tiene sus cuentas por pagar y de anticipo. Puedes repetirlo con otras compañías añadiendo una fila para cada una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, quiere que un proveedor use sus propias cuentas por pagar y de anticipo y no las predeterminadas de la compañía. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y, en la hoja, el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el menú del módulo, toca «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del proveedor en «Identificador»: la lista queda con ese proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca el proveedor para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Contabilidad"
+            clip={3}
+            area={{ left: 76.6, top: 5, width: 23.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Contabilidad»; si no la ves, desliza las pestañas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas por empresa"
+            clip={4}
+            area={{ left: 6.2, top: 18, width: 87.4, height: 29 }}
+            placement="bottom"
+          >
+            <p>La tabla «Cuentas por empresa» está vacía: este proveedor usa las cuentas predeterminadas de la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={4}
+            area={{ left: 6.2, top: 41.5, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» para definir cuentas propias de este proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="La compañía"
+            clip={5}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la fila para abrirla. La «Compañía» ya viene elegida porque solo hay una.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta predeterminada"
+            clip={5}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Cuenta predeterminada» elige la cuenta por pagar, la que registra lo que le debes al proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta elegida"
+            clip={6}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La cuenta «SUA-Proveedores Nacionales - DFS» queda en la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta de anticipo"
+            clip={6}
+            area={{ left: 16.2, top: 30.7, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Cuenta de anticipo» elige la cuenta para los pagos que le haces por adelantado.</p>
+          </TourScene>
+          <TourScene
+            heading="Anticipo elegido"
+            clip={7}
+            area={{ left: 16.2, top: 30.7, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La cuenta «SUA-Anticipos a Proveedores - DFS» queda como cuenta de anticipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cierra la fila y toca «Guardar». Mientras no lo hagas, el proveedor sigue con las cuentas anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor guardado"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las cuentas quedaron en el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuentas guardadas"
+            clip={9}
+            area={{ left: 6.2, top: 18, width: 87.4, height: 29.2 }}
+            placement="bottom"
+          >
+            <p>La fila queda en la tabla con la compañía y las dos cuentas. Los documentos nuevos de este proveedor y esta compañía las usarán.</p>
+          </TourScene>
+          <TourScene heading="Cuentas propias">
+            <p>El proveedor ya tiene sus cuentas por pagar y de anticipo. Puedes repetirlo con otras compañías añadiendo una fila para cada una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

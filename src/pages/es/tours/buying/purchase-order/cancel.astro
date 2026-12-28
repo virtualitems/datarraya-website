@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cancelar una orden de compra'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order/cancel'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cancelar una orden de compra que no debe existir y liberar lo que pedía en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés hizo una orden de compra a un proveedor que ya no debe existir. Mira cómo la cancela en Datarraya para liberar lo que pedía.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden, en estado «Para recibir y pagar». Selecciónala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={4}
+            area={{ left: 21.5, top: 0.3, width: 32.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La orden está validada y no se recibió ni se facturó nada: muestra el estado «Para recibir y pagar». Solo una orden validada se puede cancelar.</p>
+          </TourScene>
+          <TourScene
+            heading="El botón «Cancelar»"
+            clip={4}
+            area={{ left: 91.5, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Cancelar» en la cabecera. Si sales del formulario sin pulsarlo, la orden no cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Diálogo de confirmación"
+            clip={5}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>Datarraya pide confirmar con «¿Cancelar permanentemente…?» y el identificador de la orden. «No» deja todo como está.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar con «Si»"
+            clip={5}
+            area={{ left: 68.4, top: 19, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Si» para cancelar la orden. Una orden cancelada no se puede volver a abrir.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Cancelado»"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Aparece el aviso «Cancelado» abajo a la derecha: la acción se hizo y lo pedido en la orden queda liberado en sus solicitudes de material y pedidos de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cancelado»"
+            clip={6}
+            area={{ left: 21.5, top: 0.3, width: 49.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El estado de la orden pasa a «Cancelado» y la cabecera deja de ofrecer «Crear» y «Actualizar elementos».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Rectificar»"
+            clip={6}
+            area={{ left: 91.1, top: 0.6, width: 7.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En su lugar aparece «Rectificar», que prepara una orden corregida a partir de esta.</p>
+          </TourScene>
+          <TourScene heading="Orden cancelada">
+            <p>La orden quedó cancelada y lo que pedía ya no cuenta como pendiente de recibir.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés hizo una orden de compra a un proveedor que ya no debe existir. Mira cómo la cancela desde el celular para liberar lo que pedía.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden que buscaste. Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={4}
+            area={{ left: 0, top: 0.2, width: 65.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>La orden se abre con el punto de estado en naranja: «Para recibir y pagar». Solo una orden validada se puede cancelar.</p>
+          </TourScene>
+          <TourScene
+            heading="El botón «Cancelar»"
+            clip={4}
+            area={{ left: 74.6, top: 0.5, width: 23.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Cancelar» en la cabecera; no está dentro de «⋯». Si sales del formulario sin tocarlo, la orden no cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Diálogo de confirmación"
+            clip={5}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 20.3 }}
+            placement="bottom"
+          >
+            <p>Datarraya pide confirmar con «¿Cancelar permanentemente…?» y el identificador de la orden. «No» deja todo como está.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar con «Si»"
+            clip={5}
+            area={{ left: 84.5, top: 13.9, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si» para cancelar la orden. Una orden cancelada no se puede volver a abrir.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Cancelado»"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Aparece el aviso «Cancelado» abajo: la acción se hizo y lo pedido en la orden queda liberado en sus solicitudes de material y pedidos de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cancelado»"
+            clip={6}
+            area={{ left: 0, top: 0.2, width: 64.2, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>El punto de estado pasa a rojo: la orden quedó «Cancelado».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Rectificar»"
+            clip={6}
+            area={{ left: 73.4, top: 0.5, width: 24.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En lugar de «Cancelar» aparece «Rectificar», que prepara una orden corregida a partir de esta.</p>
+          </TourScene>
+          <TourScene heading="Orden cancelada">
+            <p>La orden quedó cancelada y lo que pedía ya no cuenta como pendiente de recibir.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,373 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear la lista de materiales de una variante de artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom/create_variant-bom'
+const CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear la lista de materiales de una variante de artículo a partir de la lista de su plantilla en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una variante necesita su lista" clip={0}>
+            <p>Un armario modular se fabrica con distintos acabados y cada acabado usa su propio panel. Mira cómo se crea la lista de materiales de una variante a partir de la lista de su plantilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista «LdM»"
+            clip={1}
+            area={{ left: 7.1, top: 19.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «LdM».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por identificador"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el identificador de la lista de la plantilla para encontrarla entre las demás.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM de la plantilla"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Esta es la lista de materiales del artículo plantilla. Ábrela.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Plantilla»"
+            clip={3}
+            area={{ left: 42.2, top: 1.1, width: 5.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Plantilla» indica que la lista es de un artículo con variantes y ya está validada.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Crear»"
+            clip={3}
+            area={{ left: 76, top: 10, width: 16.6, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Crear» y luego «Lista de materiales variante». Esta opción solo aparece en artículos con variantes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento variante"
+            clip={4}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En la ventana, elige en «Elemento variante» la variante para la que haces la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas"
+            clip={4}
+            area={{ left: 28.3, top: 27.1, width: 43.4, height: 12.4 }}
+            placement="bottom"
+          >
+            <p>Aparece la tabla «Materias primas» con cada componente de la plantilla que tiene variantes, para que indiques cuál usa esta variante.</p>
+          </TourScene>
+          <TourScene
+            heading="Variante de la materia prima"
+            clip={5}
+            area={{ left: 41.8, top: 31.7, width: 11.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En la columna «Elemento variante» elige la variante del panel que corresponde al acabado.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Crear» de la ventana"
+            clip={5}
+            area={{ left: 66.4, top: 49, width: 5.3, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Crear» para generar la lista de la variante.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM nueva sin guardar"
+            clip={6}
+            area={{ left: 35.9, top: 1.1, width: 8.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Se abre una lista nueva «No guardado», ya con el artículo de la variante.</p>
+          </TourScene>
+          <TourScene
+            heading="Componentes de la variante"
+            clip={6}
+            area={{ left: 26.1, top: 46, width: 68.9, height: 24.6 }}
+            placement="top"
+          >
+            <p>Los componentes de la plantilla pasan a la lista, y el panel de la plantilla se cambia por el de la variante que elegiste. Ajusta aquí lo que difiera.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={6}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Guardado»"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la lista quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM en borrador"
+            clip={7}
+            area={{ left: 45.7, top: 1.1, width: 6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La lista de la variante tiene su propio identificador y está en «Borrador».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={7}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Revisa los componentes y selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={8}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Datarraya pide confirmar; selecciona «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Validado»"
+            clip={9}
+            area={{ left: 77.3, top: 91.4, width: 22.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma la validación.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Predeterminado»"
+            clip={9}
+            area={{ left: 45.7, top: 1.1, width: 9.4, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La variante ya tiene su lista validada y marcada como «Predeterminado».</p>
+          </TourScene>
+          <TourScene
+            heading="La lista de la plantilla"
+            clip={10}
+            area={{ left: 42.2, top: 1.1, width: 5.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Al volver a la lista de la plantilla, sigue como «Plantilla» y sin cambios.</p>
+          </TourScene>
+          <TourScene heading="Lista de la variante lista">
+            <p>Ya puedes fabricar la variante con su propia lista de materiales. Repite el proceso para cada variante.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una variante necesita su lista" clip={0}>
+            <p>Un armario modular se fabrica con distintos acabados y cada acabado usa su propio panel. Mira cómo se crea desde el celular la lista de materiales de una variante a partir de la lista de su plantilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista «LdM»"
+            clip={1}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «LdM» en la lista de opciones del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por identificador"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el identificador de la lista de la plantilla para encontrarla.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM de la plantilla"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>Esta es la lista de materiales de la plantilla. Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Plantilla»"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto naranja junto al título indica el estado «Plantilla»: la lista es de un artículo con variantes y ya está validada.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «⋯» y «Crear»"
+            clip={3}
+            area={{ left: 2.1, top: 12.8, width: 54.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Crear» y «Lista de materiales variante». Esta opción solo aparece en artículos con variantes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento variante"
+            clip={4}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la ventana, elige en «Elemento variante» la variante para la que haces la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas"
+            clip={4}
+            area={{ left: 4.6, top: 20.7, width: 90.8, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>La tabla «Materias primas» muestra cada componente de la plantilla que tiene variantes, para que indiques cuál usa esta variante.</p>
+          </TourScene>
+          <TourScene
+            heading="Variante de la materia prima"
+            clip={5}
+            area={{ left: 49.7, top: 24.6, width: 39, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>En la columna «Elemento variante» elige la variante del panel que corresponde al acabado.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Crear» de la ventana"
+            clip={5}
+            area={{ left: 78.1, top: 39.5, width: 17.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Crear» para generar la lista de la variante.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM nueva sin guardar"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 38.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre una lista nueva con el punto naranja de «No guardado», ya con el artículo de la variante.</p>
+          </TourScene>
+          <TourScene
+            heading="Componentes de la variante"
+            clip={6}
+            area={{ left: 6.2, top: 53.9, width: 87.7, height: 21.1 }}
+            placement="top"
+          >
+            <p>Los componentes de la plantilla pasan a la lista, y el panel de la plantilla se cambia por el de la variante que elegiste. Ajusta aquí lo que difiera.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={6}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Guardado»"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la lista quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM en borrador"
+            clip={7}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto rojo y el título con el identificador nuevo indican que la lista de la variante está en «Borrador».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={7}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Revisa los componentes y toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={8}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pide confirmar; toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Validado»"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma la validación.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Predeterminado»"
+            clip={9}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto verde indica que la variante ya tiene su lista validada y marcada como «Predeterminado».</p>
+          </TourScene>
+          <TourScene
+            heading="La lista de la plantilla"
+            clip={10}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Al volver con la flecha de atrás, la lista de la plantilla sigue como «Plantilla» y sin cambios.</p>
+          </TourScene>
+          <TourScene heading="Lista de la variante lista">
+            <p>Ya puedes fabricar la variante con su propia lista de materiales. Repite el proceso para cada variante.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

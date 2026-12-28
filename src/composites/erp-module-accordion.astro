@@ -1,0 +1,26 @@
+---
+import Icon from '../contents/line-icon.astro'
+import ERPModuleFeatures from '../contents/erp-module-features.astro'
+import { ERP_MODULES } from './erp-modules'
+---
+
+<div class="divide-y divide-white/20 border-y border-white/20">
+  {ERP_MODULES.map((module) => (
+    <details class="group">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center gap-3 py-3 font-semibold">
+        <span class="flex-1">{module.title}</span>
+        <span class="text-sm text-brand-light">{module.features.length}</span>
+        <Icon name="chevronDown" class="size-5 shrink-0 text-brand-light group-open:rotate-180" />
+      </summary>
+      <div class="pb-5">
+        <ERPModuleFeatures module={module} />
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

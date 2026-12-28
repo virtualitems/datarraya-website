@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un parámetro de inspección de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/quality-inspection-parameter/create'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un parámetro de inspección de calidad en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="El punto de partida" clip={0}>
+            <p>En el taller necesitan medir una nueva característica de las piezas en cada inspección. Mira cómo Laura la registra como parámetro desde el inicio de Almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjeta del parámetro"
+            clip={1}
+            area={{ left: 27, top: 80.2, width: 21.5, height: 5.2 }}
+            placement="top"
+          >
+            <p>En «Inicio» de Almacén, la tarjeta «Parámetros de inspección de calidad» está en la sección «Configuración». Al abrirla aparece la lista de parámetros.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un parámetro"
+            clip={2}
+            area={{ left: 70.5, top: 0.6, width: 28.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Agregar Parámetros de inspección de calidad» para empezar un registro nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={3}
+            area={{ left: 28.3, top: 27.6, width: 16.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>El cuadro corto solo pide el nombre. Pulsa «Editar formulario completo» para ver también el grupo y la descripción.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del parámetro"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe el nombre en «Parámetro»; es lo que se medirá en cada inspección.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo de parámetros"
+            clip={4}
+            area={{ left: 26.1, top: 17.5, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>Si el parámetro pertenece a un grupo, elígelo en «Grupo de parámetros».</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={4}
+            area={{ left: 26.1, top: 27.4, width: 68.9, height: 51.9 }}
+            placement="top"
+          >
+            <p>Agrega en «Descripción» cómo se mide, para que quien inspeccione sepa qué hacer.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={4}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar»: mientras no lo hagas, el formulario marca «No guardado» y no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetro guardado"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el parámetro ya existe y se puede usar en plantillas e inspecciones.</p>
+          </TourScene>
+          <TourScene heading="Parámetro listo">
+            <p>El parámetro queda disponible para agregarlo a las plantillas de inspección de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="El punto de partida" clip={0}>
+            <p>En el taller necesitan medir una nueva característica de las piezas. Mira cómo Laura la registra como parámetro desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjeta del parámetro"
+            clip={1}
+            area={{ left: 5.1, top: 66.5, width: 89.7, height: 4.4 }}
+            placement="top"
+          >
+            <p>En «Inicio» de Almacén, baja hasta la sección «Configuración» y toca «Parámetros de inspección de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un parámetro"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para empezar un registro nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={3}
+            area={{ left: 2.6, top: 93.6, width: 53.7, height: 5.2 }}
+            placement="top"
+          >
+            <p>El cuadro corto solo pide el nombre. Toca «Editar formulario completo» para ver también el grupo y la descripción.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del parámetro"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre en «Parámetro»; es lo que se medirá en cada inspección.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo de parámetros"
+            clip={4}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Si el parámetro pertenece a un grupo, elígelo en «Grupo de parámetros».</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={4}
+            area={{ left: 6.2, top: 23.3, width: 87.7, height: 22 }}
+            placement="bottom"
+          >
+            <p>Agrega en «Descripción» cómo se mide, para que quien inspeccione sepa qué hacer.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={4}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»: mientras no lo hagas, el punto naranja indica que el registro no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetro guardado"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el parámetro ya existe y se puede usar en plantillas e inspecciones.</p>
+          </TourScene>
+          <TourScene heading="Parámetro listo">
+            <p>El parámetro queda disponible para agregarlo a las plantillas de inspección de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,294 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Pronosticar la demanda con suavizado exponencial'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/exponential-smoothing-forecasting/view'
+const DESKTOP_CLIP_COUNT = 11
+const MOBILE_CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo pronosticar la demanda de un artículo con el informe de suavizado exponencial en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué pedirá el próximo año" clip={0}>
+            <p>Necesitas estimar cuántas unidades de un artículo se venderán el próximo año a partir de las ventas anteriores. Mira cómo la jefa de producción lo calcula en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Previsión»"
+            clip={1}
+            area={{ left: 49.9, top: 39.9, width: 5.5, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de planificación, selecciona «Previsión». Se abre «Pronóstico de suavizado exponencial».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Los filtros traen valores: tu compañía, desde hoy hasta dentro de un año (el periodo a pronosticar), documento base, cantidad, 3 años de historia, periodo anual y constante 0.3. Solo el artículo y el almacén son opcionales.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por artículo"
+            clip={2}
+            area={{ left: 47.6, top: 14.7, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver un solo artículo, elige su código en «Código del Producto», que ahora está vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo filtrado"
+            clip={3}
+            area={{ left: 47.6, top: 14.7, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza solo y calcula únicamente el artículo elegido.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres totales"
+            clip={3}
+            area={{ left: 22.7, top: 22.9, width: 75.7, height: 16 }}
+            placement="bottom"
+          >
+            <p>Arriba están la demanda total y el pronóstico total de los datos anteriores, y el «Pronóstico total (datos futuros)» del periodo que filtraste.</p>
+          </TourScene>
+          <TourScene
+            heading="Demanda y pronóstico"
+            clip={3}
+            area={{ left: 22.6, top: 41.4, width: 76, height: 40.6 }}
+            placement="top"
+          >
+            <p>El gráfico compara la línea «Demanda» con la línea «Pronóstico» periodo a periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Demanda de cada periodo"
+            clip={4}
+            area={{ left: 45.7, top: 73.3, width: 43.4, height: 16 }}
+            placement="top"
+          >
+            <p>En la tabla, cada columna con un periodo pasado muestra la demanda real del artículo y su almacén; la última fila suma la cantidad total.</p>
+          </TourScene>
+          <TourScene
+            heading="Pronóstico de los periodos futuros"
+            clip={5}
+            area={{ left: 69.3, top: 73.3, width: 29.2, height: 16 }}
+            placement="top"
+          >
+            <p>Al desplazar la tabla hacia la derecha están las columnas marcadas «(Pronóstico)», con la cantidad esperada en cada periodo futuro.</p>
+          </TourScene>
+          <TourScene
+            heading="Constante de suavizado"
+            clip={6}
+            area={{ left: 35.1, top: 5.8, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La constante de suavizado está en 0.3. Cámbiala a 0.6 para que las ventas recientes pesen más.</p>
+          </TourScene>
+          <TourScene
+            heading="Pronóstico con 0.6"
+            clip={7}
+            area={{ left: 22.7, top: 22.9, width: 75.7, height: 16 }}
+            placement="bottom"
+          >
+            <p>Los totales cambian al instante: el pronóstico de los datos futuros pasa de 80,754 a 87,072.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad o importe"
+            clip={8}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Basado en» está en «Cant.». Cámbialo a «Importe» para pronosticar el valor de las ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales en pesos"
+            clip={9}
+            area={{ left: 22.7, top: 22.9, width: 75.7, height: 16 }}
+            placement="bottom"
+          >
+            <p>El mismo cálculo se hace sobre el valor de las ventas y los totales aparecen en pesos.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento base"
+            clip={10}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Basado en documento» está en «Orden de venta (OV)». Puedes elegir otro documento, como «Cotización».</p>
+          </TourScene>
+          <TourScene
+            heading="Documento sin historial"
+            clip={11}
+            area={{ left: 55.3, top: 53.8, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>Si ese documento no tiene registros validados en la historia, el informe dice «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene heading="Pronóstico a la mano">
+            <p>Ya puedes repetir el cálculo con otros artículos, periodos o constantes. El informe solo calcula: no crea ningún registro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué pedirá el próximo año" clip={0}>
+            <p>Necesitas estimar cuántas unidades de un artículo se venderán el próximo año a partir de las ventas anteriores. Mira cómo la jefa de producción lo calcula desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo «Manufactura» y, en la hoja, elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Previsión»"
+            clip={2}
+            area={{ left: 5.1, top: 25.3, width: 18, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de planificación, toca «Previsión». Se abre «Pronóstico de suavizado exponencial».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 2.3, top: 7, width: 95.4, height: 15.5 }}
+            placement="bottom"
+          >
+            <p>Arriba están tu compañía y el periodo a pronosticar, desde hoy hasta dentro de un año. Más abajo siguen documento base, cantidad, 3 años de historia, periodo anual y constante 0.3; solo el artículo y el almacén son opcionales.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por artículo"
+            clip={3}
+            area={{ left: 2.3, top: 52.4, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>Para ver un solo artículo, elige su código en «Código del Producto», que ahora está vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo filtrado"
+            clip={4}
+            area={{ left: 2.3, top: 52.4, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>El informe se actualiza solo y calcula únicamente el artículo elegido.</p>
+          </TourScene>
+          <TourScene
+            heading="Tres totales"
+            clip={5}
+            area={{ left: 2.6, top: 18.2, width: 94.9, height: 33.1 }}
+            placement="bottom"
+          >
+            <p>Desliza hacia abajo: están la demanda total y el pronóstico total de los datos anteriores, y el «Pronóstico total (datos futuros)».</p>
+          </TourScene>
+          <TourScene
+            heading="Demanda y pronóstico"
+            clip={6}
+            area={{ left: 2.1, top: 18.2, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico compara la línea «Demanda» con la línea «Pronóstico» periodo a periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Demanda de cada periodo"
+            clip={7}
+            area={{ left: 10.8, top: 18.2, width: 36.7, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra el artículo y su almacén; la última fila suma la cantidad total. Desliza la tabla para ver los periodos.</p>
+          </TourScene>
+          <TourScene
+            heading="Pronóstico de los periodos futuros"
+            clip={8}
+            area={{ left: 58.2, top: 18.2, width: 41.8, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Al deslizar a la derecha aparecen las columnas marcadas «(Pronóstico)», con la cantidad esperada en cada periodo futuro.</p>
+          </TourScene>
+          <TourScene
+            heading="Constante de suavizado"
+            clip={9}
+            area={{ left: 2.3, top: 12.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La constante de suavizado está en 0.3. Cámbiala a 0.6 para que las ventas recientes pesen más.</p>
+          </TourScene>
+          <TourScene
+            heading="Pronóstico con 0.6"
+            clip={10}
+            area={{ left: 2.6, top: 30.7, width: 94.9, height: 33.1 }}
+            placement="top"
+          >
+            <p>Los totales cambian al instante: el pronóstico de los datos futuros pasa de 80,754 a 87,072.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad o importe"
+            clip={11}
+            area={{ left: 2.3, top: 12.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Basado en» está en «Cant.». Cámbialo a «Importe» para pronosticar el valor de las ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales en pesos"
+            clip={12}
+            area={{ left: 2.6, top: 47.7, width: 94.9, height: 33.1 }}
+            placement="top"
+          >
+            <p>El mismo cálculo se hace sobre el valor de las ventas y los totales aparecen en pesos.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento base"
+            clip={13}
+            area={{ left: 2.3, top: 12.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Basado en documento» está en «Orden de venta (OV)». Puedes elegir otro documento, como «Cotización».</p>
+          </TourScene>
+          <TourScene
+            heading="Documento sin historial"
+            clip={14}
+            area={{ left: 32.5, top: 53.4, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Si ese documento no tiene registros validados en la historia, el informe dice «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene heading="Pronóstico a la mano">
+            <p>Ya puedes repetir el cálculo con otros artículos, periodos o constantes. El informe solo calcula: no crea ningún registro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

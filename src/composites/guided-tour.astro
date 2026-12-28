@@ -1,0 +1,173 @@
+---
+/**
+ * Composite element <guided-tour>: the consumer supplies one ScreenRecording
+ * and the TourScene steps in their order. The size of the recording gives the
+ * proportion; the host of the tour gives its height in --tour-height.
+ */
+interface Props {
+  width: number
+  height: number
+}
+
+const { width, height } = Astro.props
+const PROPORTION = `aspect-ratio:${width}/${height}`
+const WIDTH = `width:min(100%,calc(var(--tour-height)*${width}/${height}))`
+---
+
+<guided-tour
+  class="relative block rounded-xl bg-white shadow-xl"
+  style={`${PROPORTION};${WIDTH}`}
+>
+  <slot />
+  <button
+    data-tour-replay
+    type="button"
+    hidden
+    class="button-primary absolute bottom-4 left-1/2 -translate-x-1/2"
+  >
+    Ver de nuevo
+  </button>
+</guided-tour>
+
+<script>
+  import introJs from 'intro.js'
+
+  import { GUIDED_TOUR_TAG, GuidedTourElement } from './guided-tour.ts'
+  import { PanelPlacement } from './panel-placement.ts'
+
+  GuidedTourElement.engine = introJs
+  GuidedTourElement.placement = new PanelPlacement()
+  customElements.define(GUIDED_TOUR_TAG, GuidedTourElement)
+</script>
+
+<style is:global>
+  @import 'intro.js/introjs.css';
+
+  /* The tour places the panel itself: the library lets it leave the screen. */
+  .tour-tooltip.introjs-tooltip {
+    position: fixed !important;
+    inset: var(--panel-top, 0) auto auto var(--panel-left, 0) !important;
+    width: min(22rem, calc(100vw - 1rem));
+    min-width: 0;
+    max-width: none;
+    margin: 0 !important;
+    transform: none !important;
+    visibility: hidden;
+    border-radius: 0.75rem;
+    font-family: Barlow, ui-sans-serif, system-ui, sans-serif;
+    color: var(--color-ink);
+  }
+
+  .tour-tooltip.introjs-tooltip[data-placed] {
+    visibility: visible;
+  }
+
+  .tour-tooltip .introjs-arrow {
+    display: none !important;
+  }
+
+  .tour-tooltip[data-side]:not([data-side='none'])::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    transform: rotate(45deg);
+  }
+
+  .tour-tooltip[data-side='bottom']::before {
+    top: -7px;
+    left: var(--panel-arrow);
+  }
+
+  .tour-tooltip[data-side='top']::before {
+    bottom: -7px;
+    left: var(--panel-arrow);
+  }
+
+  .tour-tooltip[data-side='right']::before {
+    top: var(--panel-arrow);
+    left: -7px;
+  }
+
+  .tour-tooltip[data-side='left']::before {
+    top: var(--panel-arrow);
+    right: -7px;
+  }
+
+  .tour-tooltip .introjs-tooltip-title {
+    font-family: 'Barlow Semi Condensed', Barlow, sans-serif;
+    font-size: 1.35rem;
+  }
+
+  .tour-tooltip .introjs-tooltiptext {
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+
+  .tour-tooltip .introjs-progressbar {
+    background-color: var(--color-brand-strong);
+  }
+
+  .tour-tooltip .introjs-button.introjs-nextbutton,
+  .tour-tooltip .introjs-button.introjs-donebutton {
+    border-color: var(--color-brand-strong);
+    background: var(--color-brand-strong);
+    color: #ffffff;
+    text-shadow: none;
+  }
+
+  /* Phones, upright or lying down: a smaller panel that hides less. */
+  @media (max-width: 767.98px), (max-height: 500px) {
+    .tour-tooltip.introjs-tooltip {
+      width: min(19rem, calc(100vw - 1rem));
+    }
+
+    .tour-tooltip .introjs-tooltip-header {
+      padding: 0.5rem 0.875rem 0;
+    }
+
+    .tour-tooltip .introjs-tooltip-title {
+      font-size: 1.05rem;
+    }
+
+    .tour-tooltip .introjs-tooltiptext {
+      padding: 0.25rem 0.875rem;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .tour-tooltip .introjs-progress {
+      margin: 0.375rem 0.625rem;
+    }
+
+    .tour-tooltip .introjs-helperNumberLayer {
+      padding: 0;
+      font-size: 0.8rem;
+    }
+
+    .tour-tooltip .introjs-tooltipbuttons {
+      padding: 0.375rem 0.625rem;
+    }
+  }
+
+  @media (max-height: 500px) {
+    .tour-tooltip.introjs-tooltip {
+      width: min(15rem, 36vw);
+    }
+  }
+
+  /* A sliding highlight would cross the new screen at the old position. */
+  .introjs-helperLayer,
+  .introjs-tooltipReferenceLayer,
+  .introjs-disableInteraction {
+    transition: none !important;
+  }
+
+  body.is-playing .introjs-overlay,
+  body.is-playing .introjs-helperLayer,
+  body.is-playing .introjs-tooltipReferenceLayer,
+  body.is-playing .introjs-disableInteraction {
+    display: none;
+  }
+</style>

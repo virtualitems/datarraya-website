@@ -1,0 +1,261 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Actualizar las tarifas de una orden de compra con la última compra'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order/update_rate-as-per-last-purchase'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo actualizar las tarifas de una orden de compra en borrador con las de la última compra en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés tiene una orden de compra en borrador con tarifas que ya no son las de su última compra. Mira cómo las actualiza en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el borrador"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el borrador"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden «POUR-OC-0001» en estado «Borrador». Selecciónala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en borrador"
+            clip={4}
+            area={{ left: 21.5, top: 0.3, width: 35.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La orden se abre con el estado «Borrador». La opción para actualizar tarifas solo está disponible mientras la orden no se valida.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifas actuales"
+            clip={5}
+            area={{ left: 23.9, top: 38.1, width: 51.7, height: 20 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» muestra en «Precio» 2.900, 4.800 y 1.500 pesos para los guantes, los cascos y las gafas. Son las tarifas con que se escribió la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Herramientas"
+            clip={5}
+            area={{ left: 72.7, top: 0.6, width: 11.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la cabecera de la orden, abre el menú «Herramientas».</p>
+          </TourScene>
+          <TourScene
+            heading="Actualizar tasa según la última compra"
+            clip={6}
+            area={{ left: 73.2, top: 5.8, width: 22.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Actualizar tasa según la última compra». Datarraya busca, para cada artículo, la compra validada más reciente.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifas nuevas"
+            clip={7}
+            area={{ left: 23.9, top: 38.1, width: 51.7, height: 20 }}
+            placement="bottom"
+          >
+            <p>Sin ningún mensaje, el «Precio» de los guantes pasa a 2.400 y el de los cascos a 5.200, las tarifas de su última compra, y la orden queda «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo sin compra anterior"
+            clip={7}
+            area={{ left: 23.9, top: 50.3, width: 51.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>Las gafas no tienen compra anterior: su fila conserva 1.500.</p>
+          </TourScene>
+          <TourScene
+            heading="Total recalculado"
+            clip={8}
+            area={{ left: 59.3, top: 40.8, width: 16.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El «Total» baja de 256.000 a 239.000 pesos con las tarifas nuevas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Las tarifas nuevas solo existen en la pantalla. Selecciona «Guardar» para conservarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la orden conserva las tarifas de la última compra.</p>
+          </TourScene>
+          <TourScene heading="Tarifas al día">
+            <p>La orden sigue en borrador, ya con las tarifas de la última compra y su total, lista para validarse.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés tiene una orden de compra en borrador con tarifas que ya no son las de su última compra. Mira cómo las actualiza desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="right"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="right"
+          >
+            <p>En la hoja del módulo, toca «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el borrador"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el borrador"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden «POUR-OC-0007» de «Suministros Industriales del Cauca S.A.S.». Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en borrador"
+            clip={4}
+            area={{ left: 0, top: 0.2, width: 69.2, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>La orden se abre con el punto de estado en rojo («Borrador»). La opción para actualizar tarifas solo está disponible mientras la orden no se valida.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifas actuales"
+            clip={5}
+            area={{ left: 6.2, top: 33.2, width: 87.4, height: 21.1 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla «Productos» hasta la columna «Precio»: 2.900, 4.800 y 1.500 pesos para los guantes, los cascos y las gafas.</p>
+          </TourScene>
+          <TourScene
+            heading="Herramientas"
+            clip={5}
+            area={{ left: 68.7, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la cabecera, toca «⋯» y abre el submenú «Herramientas».</p>
+          </TourScene>
+          <TourScene
+            heading="Actualizar tasa según la última compra"
+            clip={6}
+            area={{ left: 23.8, top: 9.2, width: 74, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Actualizar tasa según la última compra». Datarraya busca, para cada artículo, la compra validada más reciente.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifas nuevas"
+            clip={7}
+            area={{ left: 6.2, top: 33.2, width: 87.4, height: 21.1 }}
+            placement="bottom"
+          >
+            <p>Sin ningún mensaje, el «Precio» de los guantes pasa a 2.400 y el de los cascos a 5.200, las tarifas de su última compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo sin compra anterior"
+            clip={7}
+            area={{ left: 50, top: 47.7, width: 28.7, height: 6.5 }}
+            placement="top"
+          >
+            <p>Las gafas no tienen compra anterior: su «Precio» conserva 1.500.</p>
+          </TourScene>
+          <TourScene
+            heading="Total recalculado"
+            clip={8}
+            area={{ left: 6.2, top: 30.1, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El «Total» baja de 256.000 a 239.000 pesos con las tarifas nuevas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Las tarifas nuevas solo existen en la pantalla. Toca «Guardar» para conservarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la orden conserva las tarifas de la última compra.</p>
+          </TourScene>
+          <TourScene heading="Tarifas al día">
+            <p>La orden sigue en borrador, ya con las tarifas de la última compra y su total, lista para validarse.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

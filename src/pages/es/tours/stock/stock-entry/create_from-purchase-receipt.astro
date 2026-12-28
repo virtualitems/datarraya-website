@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Trasladar mercancía recibida a otro almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry/create_from-purchase-receipt'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo trasladar en Datarraya la mercancía de un recibo de compra a otro almacén."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Mercancía por trasladar" clip={0}>
+            <p>Cartones Nogalverde entregó resmas y cuadernos que quedaron en Bodega Principal. Mira cómo Laura los traslada a Bodega Centro.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el recibo"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 36.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Recibo de compra» y entra al recibo ya validado. El estado «Por facturar» indica que la mercancía está recibida.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la entrada de stock"
+            clip={2}
+            area={{ left: 61.3, top: 5, width: 27.2, height: 23.9 }}
+            placement="bottom"
+          >
+            <p>En «Crear» selecciona «Hacer entrada de stock».</p>
+          </TourScene>
+          <TourScene
+            heading="Transferencia lista"
+            clip={3}
+            area={{ left: 26.1, top: 46.7, width: 68.9, height: 18.5 }}
+            placement="top"
+          >
+            <p>Se abre una transferencia de material con los productos del recibo y, como origen, el almacén que los recibió.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de destino"
+            clip={4}
+            area={{ left: 45, top: 51.3, width: 14.2, height: 13.8 }}
+            placement="top"
+          >
+            <p>Escribe en cada línea el «Almacén de destino» al que pasa la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajusta la cantidad"
+            clip={5}
+            area={{ left: 71.5, top: 51.3, width: 11, height: 13.8 }}
+            placement="top"
+          >
+            <p>Baja la «Cant.» de la línea que no se traslada completa.</p>
+          </TourScene>
+          <TourScene
+            heading="Transferencia guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que la transferencia quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 43.9, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» es lo esperado: la mercancía aún no se mueve hasta que se valide.</p>
+          </TourScene>
+          <TourScene
+            heading="Traslado validado"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma con «Sí». El aviso «Validado» indica que el traslado se hizo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={7}
+            area={{ left: 53.6, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Validado» significa que la mercancía ya está en el almacén de destino.</p>
+          </TourScene>
+          <TourScene heading="Mercancía trasladada">
+            <p>Sin movimientos manuales: el inventario ya refleja el traslado entre almacenes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Mercancía por trasladar" clip={0}>
+            <p>Cartones Nogalverde entregó resmas y cuadernos que quedaron en Bodega Principal. Mira cómo Laura los traslada a Bodega Centro desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el recibo"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra», toca el recibo ya validado. El punto naranja es «Por facturar»: la mercancía está recibida.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la entrada de stock"
+            clip={2}
+            area={{ left: 10.3, top: 5, width: 89.2, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Crear» y elige «Hacer entrada de stock».</p>
+          </TourScene>
+          <TourScene
+            heading="Transferencia lista"
+            clip={3}
+            area={{ left: 6.2, top: 46, width: 87.7, height: 15.9 }}
+            placement="top"
+          >
+            <p>Se abre una transferencia de material con los productos del recibo y, como origen, el almacén que los recibió.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de destino"
+            clip={4}
+            area={{ left: 18.7, top: 49.9, width: 39, height: 11.8 }}
+            placement="top"
+          >
+            <p>Toca cada línea y escribe el «Almacén de destino» al que pasa la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajusta la cantidad"
+            clip={5}
+            area={{ left: 35.6, top: 49.9, width: 28.7, height: 11.8 }}
+            placement="top"
+          >
+            <p>Baja la «Cant.» de la línea que no se traslada completa.</p>
+          </TourScene>
+          <TourScene
+            heading="Transferencia guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que la transferencia quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo es «Borrador», lo esperado: la mercancía aún no se mueve hasta que se valide.</p>
+          </TourScene>
+          <TourScene
+            heading="Traslado validado"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma con «Sí». El aviso «Validado» indica que el traslado se hizo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul es «Validado»: la mercancía ya está en el almacén de destino.</p>
+          </TourScene>
+          <TourScene heading="Mercancía trasladada">
+            <p>Sin movimientos manuales: el inventario ya refleja el traslado entre almacenes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

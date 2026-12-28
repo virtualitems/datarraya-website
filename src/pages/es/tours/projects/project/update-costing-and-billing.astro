@@ -1,0 +1,117 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Actualizar los costos y la facturación de un proyecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project/update-costing-and-billing'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo recalcular en Datarraya los costos y la facturación de un proyecto."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas ya registradas" clip={0}>
+            <p>En «Remodelación de la bodega de Zipaquirá» ya hay horas de trabajo aprobadas, pero las cifras del proyecto no las reflejan. Mira cómo Valentina las recalcula.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 36.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos» elige «Proyecto» y abre «Remodelación de la bodega de Zipaquirá».</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={2}
+            area={{ left: 67.4, top: 0.6, width: 20.5, height: 15 }}
+            placement="left"
+          >
+            <p>Selecciona «Acciones» y elige «Actualizar costes y facturación».</p>
+          </TourScene>
+          <TourScene
+            heading="Campos actualizados"
+            clip={3}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya recalcula las cifras con los documentos del proyecto y avisa: «Se han actualizado los campos de Costos y Facturación».</p>
+          </TourScene>
+          <TourScene
+            heading="Cifras nuevas"
+            clip={4}
+            area={{ left: 25.2, top: 24.4, width: 49.2, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Cierra el aviso y abre la pestaña «Presupuesto». Las 16 horas registradas suman un costo a la fecha de $ 650 K.</p>
+          </TourScene>
+          <TourScene heading="Proyecto al día">
+            <p>Las cifras de costos y facturación del proyecto ya coinciden con sus documentos. Repite la acción cuando registres horas o compras nuevas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Horas ya registradas" clip={0}>
+            <p>En «Remodelación de la bodega de Chía» ya hay horas de trabajo aprobadas, pero las cifras del proyecto no las reflejan. Mira cómo Valentina las recalcula desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Proyecto» toca «Remodelación de la bodega de Chía» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={2}
+            area={{ left: 2.1, top: 9.2, width: 65.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», elige «Acciones» y después «Actualizar costes y facturación».</p>
+          </TourScene>
+          <TourScene
+            heading="Campos actualizados"
+            clip={3}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 11.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya recalcula las cifras y avisa: «Se han actualizado los campos de Costos y Facturación».</p>
+          </TourScene>
+          <TourScene
+            heading="Cifras nuevas"
+            clip={4}
+            area={{ left: 10.5, top: 20.9, width: 78.7, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Cierra el aviso y abre la pestaña «Presupuesto». Las 16 horas registradas suman un costo a la fecha de $ 650 K.</p>
+          </TourScene>
+          <TourScene heading="Proyecto al día">
+            <p>Las cifras de costos y facturación del proyecto ya coinciden con sus documentos. Repite la acción cuando registres horas o compras nuevas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,117 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Buscar listas de materiales por componentes'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/bom-search/view'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo encontrar listas de materiales que contienen determinados componentes en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="¿Dónde se utilizan los componentes?" clip={0}>
+            <p>Diego necesita saber qué listas de materiales contienen tornillos y tubos de acero. Mira cómo las encuentra.</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 16.5, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Abre «Buscar», escribe «Buscar listas de materiales (LdM)» y selecciona el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros disponibles"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre en Almacén. Puedes buscar hasta cinco elementos y consultar también los sub-ensamblajes.</p>
+          </TourScene>
+          <TourScene heading="Elige los componentes" clip={3}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }} placement="bottom">
+            <p>En «Elemento 1» y «Elemento 2», selecciona TOR-M6-001 y TUB-ACE-001.</p>
+          </TourScene>
+          <TourScene heading="Coincidencia directa" clip={3}
+            area={{ left: 22.7, top: 17, width: 75.9, height: 16 }} placement="bottom">
+            <p>La tabla muestra BOM-EST-SIL-001-001, que contiene directamente ambos componentes.</p>
+          </TourScene>
+          <TourScene heading="Incluye los sub-ensamblajes" clip={4}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 8.5 }} placement="bottom">
+            <p>Marca «Buscar Sub-ensamblajes» para buscar también dentro de las listas de materiales que forman parte de otras.</p>
+          </TourScene>
+          <TourScene heading="Resultados ampliados" clip={4}
+            area={{ left: 22.7, top: 17, width: 75.9, height: 20.6 }} placement="bottom">
+            <p>Ahora aparecen ambas listas: BOM-SIL-ERG-001-001 y BOM-EST-SIL-001-001. La columna «Tipo» indica qué clase de registro es cada resultado.</p>
+          </TourScene>
+          <TourScene heading="Componentes localizados">
+            <p>Ya puedes consultar qué listas contienen esos componentes, sin modificar ningún registro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="¿Dónde se utilizan los componentes?" clip={0}>
+            <p>Diego necesita saber qué listas de materiales contienen tornillos y tubos de acero. Mira cómo las encuentra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra el informe"
+            clip={1}
+            area={{ left: 4, top: 22.4, width: 91, height: 4 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» abajo, escribe «Buscar listas de materiales (LdM)» y toca el resultado de tipo Informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros disponibles"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 33.9 }}
+            placement="bottom"
+          >
+            <p>Puedes buscar hasta cinco elementos y consultar también los sub-ensamblajes.</p>
+          </TourScene>
+          <TourScene heading="Elige los componentes" clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }} placement="bottom">
+            <p>En «Elemento 1» y «Elemento 2», toca TOR-M6-001 y TUB-ACE-001.</p>
+          </TourScene>
+          <TourScene heading="Coincidencia directa" clip={3}
+            area={{ left: 2.3, top: 41.2, width: 95.4, height: 13.5 }} placement="bottom">
+            <p>La tabla muestra BOM-EST-SIL-001-001, que contiene directamente ambos componentes.</p>
+          </TourScene>
+          <TourScene heading="Incluye los sub-ensamblajes" clip={4}
+            area={{ left: 2.3, top: 35.3, width: 95.4, height: 5.5 }} placement="top">
+            <p>Marca «Buscar Sub-ensamblajes» para buscar también dentro de las listas que forman parte de otras.</p>
+          </TourScene>
+          <TourScene heading="Resultados ampliados" clip={4}
+            area={{ left: 2.3, top: 41.2, width: 95.4, height: 17.5 }} placement="bottom">
+            <p>Ahora aparecen ambas listas. La columna «Tipo» identifica qué clase de registro es cada resultado.</p>
+          </TourScene>
+          <TourScene heading="Componentes localizados">
+            <p>Ya puedes consultar qué listas contienen esos componentes, sin modificar ningún registro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

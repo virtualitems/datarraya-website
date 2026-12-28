@@ -1,0 +1,270 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el tablero de Compras'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/buying-dashboard/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las cifras y los gráficos del tablero de Compras."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Un vistazo a las compras" clip={0}>
+            <p>Andrés quiere saber cómo van las compras sin abrir informe por informe. Mira cómo las consulta en el tablero de Compras.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Compras». Su barra lateral muestra las pantallas del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 7.1, top: 11.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral selecciona «Tablero». Es una vista de solo lectura: mirarla no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Compras y pedidos"
+            clip={2}
+            area={{ left: 22.7, top: 16.3, width: 75.9, height: 12.5 }}
+            placement="bottom"
+          >
+            <p>«Compra anual» suma lo comprado en las órdenes de compra del año, en millones («M»). «Órdenes de compra para recibir» y «Órdenes de compra a Bill» cuentan las órdenes con mercancía pendiente de recibir y con factura pendiente.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedores activos"
+            clip={2}
+            area={{ left: 22.7, top: 29.1, width: 25.1, height: 16.2 }}
+            placement="bottom"
+          >
+            <p>«Proveedores activos» cuenta los proveedores que no están deshabilitados. Debajo, el porcentaje compara con el mes pasado.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una tarjeta"
+            clip={2}
+            area={{ left: 48, top: 16.3, width: 25.1, height: 12.5 }}
+            placement="bottom"
+          >
+            <p>Cada cifra se puede pulsar. Pulsa «Órdenes de compra para recibir» para ver cuáles son esas órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista filtrada"
+            clip={3}
+            area={{ left: 75.1, top: 7.1, width: 23.4, height: 13.5 }}
+            placement="bottom"
+          >
+            <p>Se abre la lista de órdenes de compra ya filtrada por estado, como indica el contador junto a «Filtrar». Con el botón de atrás vuelves al tablero.</p>
+          </TourScene>
+          <TourScene
+            heading="Tendencias de órdenes de compra"
+            clip={4}
+            area={{ left: 22.7, top: 49.3, width: 75.9, height: 43.2 }}
+            placement="top"
+          >
+            <p>El primer gráfico muestra cuánto se pide a los proveedores mes a mes durante el año fiscal.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del gráfico"
+            clip={4}
+            area={{ left: 91.6, top: 50.9, width: 3.1, height: 5.6 }}
+            placement="left"
+          >
+            <p>El embudo de cada gráfico abre sus filtros. Pulsa el de este gráfico.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el período"
+            clip={5}
+            area={{ left: 28.3, top: 27.8, width: 43.4, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Establecer filtros» el campo «Período» trae «Mensual». Cámbialo a «Trimestral» y pulsa «Establecer».</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por trimestres"
+            clip={6}
+            area={{ left: 22.7, top: 49.3, width: 75.9, height: 43.2 }}
+            placement="top"
+          >
+            <p>El gráfico se dibuja otra vez con una marca por trimestre. Los demás filtros, como la compañía o el año fiscal, funcionan igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Material Request Analysis"
+            clip={7}
+            area={{ left: 22.7, top: 33.8, width: 37.8, height: 53.4 }}
+            placement="top"
+          >
+            <p>Reparte por estado las solicitudes de material de compra del último trimestre. Su título sale sin traducir.</p>
+          </TourScene>
+          <TourScene
+            heading="Análisis de órdenes de compra"
+            clip={7}
+            area={{ left: 60.7, top: 33.8, width: 37.8, height: 53.4 }}
+            placement="top"
+          >
+            <p>Compara el importe por facturar con el ya facturado de las órdenes del último mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Top Suppliers"
+            clip={8}
+            area={{ left: 22.7, top: 52.1, width: 75.9, height: 43.2 }}
+            placement="top"
+          >
+            <p>Cada barra es un proveedor, ordenado por lo que más recibe de él. Su título también sale sin traducir.</p>
+          </TourScene>
+          <TourScene heading="Compras a la vista">
+            <p>Ya sabes qué cuenta cada cifra y cada gráfico del tablero. Consultarlo no cambió ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Un vistazo a las compras" clip={0}>
+            <p>Andrés quiere saber cómo van las compras desde el celular. Mira cómo las consulta en el tablero de Compras.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Compras"
+            clip={1}
+            area={{ left: 58.4, top: 26.4, width: 19.5, height: 10.2 }}
+            placement="bottom"
+          >
+            <p>Toca el título del módulo y elige «Compras» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Tablero». Es una vista de solo lectura: mirarla no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Compra y recepciones"
+            clip={2}
+            area={{ left: 2.3, top: 23, width: 95.4, height: 21.6 }}
+            placement="bottom"
+          >
+            <p>«Compra anual» suma lo comprado en el año, en millones («M»). «Órdenes de compra para recibir» cuenta las que tienen mercancía pendiente.</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas y proveedores"
+            clip={2}
+            area={{ left: 2.3, top: 45, width: 95.4, height: 24.8 }}
+            placement="top"
+          >
+            <p>«Órdenes de compra a Bill» cuenta las que tienen factura pendiente. «Proveedores activos» cuenta los no deshabilitados.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una tarjeta"
+            clip={2}
+            area={{ left: 2.3, top: 34, width: 95.4, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>Cada cifra se puede tocar. Toca «Órdenes de compra para recibir» para ver cuáles son esas órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista filtrada"
+            clip={3}
+            area={{ left: 2.6, top: 6, width: 95.4, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>Se abre la lista de órdenes de compra ya filtrada por estado, como indica el contador junto al filtro. Con el botón de atrás vuelves al tablero.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelve al tablero"
+            clip={4}
+            area={{ left: 0, top: 0.2, width: 33.6, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Con el botón de atrás del celular regresas al tablero, que se abre otra vez desde arriba, en el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Tendencias de órdenes de compra"
+            clip={5}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 36.8 }}
+            placement="bottom"
+          >
+            <p>Este gráfico muestra cuánto se pide a los proveedores mes a mes durante el año fiscal.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del gráfico"
+            clip={5}
+            area={{ left: 74.9, top: 10.2, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El embudo de cada gráfico abre sus filtros. Toca el de este gráfico.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el período"
+            clip={6}
+            area={{ left: 4.6, top: 25.1, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El campo «Período» trae «Mensual». Cámbialo a «Trimestral» y toca «Establecer».</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por trimestres"
+            clip={7}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 36.8 }}
+            placement="bottom"
+          >
+            <p>El gráfico se dibuja otra vez con una marca por trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Material Request Analysis"
+            clip={8}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 45.5 }}
+            placement="bottom"
+          >
+            <p>Reparte por estado las solicitudes de material de compra del último trimestre. Su título sale sin traducir.</p>
+          </TourScene>
+          <TourScene
+            heading="Análisis de órdenes de compra"
+            clip={9}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 44 }}
+            placement="bottom"
+          >
+            <p>Compara el importe por facturar con el ya facturado de las órdenes del último mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Top Suppliers"
+            clip={10}
+            area={{ left: 2.3, top: 52.3, width: 95.4, height: 36.8 }}
+            placement="top"
+          >
+            <p>Cada barra es un proveedor, ordenado por lo que más recibe de él. Su título sale sin traducir.</p>
+          </TourScene>
+          <TourScene heading="Compras a la vista">
+            <p>Ya sabes qué cuenta cada cifra y cada gráfico del tablero. Consultarlo no cambió ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

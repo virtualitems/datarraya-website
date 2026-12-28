@@ -1,0 +1,309 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cotizar a un cliente los productos de un proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/quotation/create_from-supplier-quotation'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cotizar en Datarraya a un cliente los productos de un presupuesto de proveedor."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una oferta de proveedor" clip={0}>
+            <p>Un proveedor envió su presupuesto y ya está validado. Mira cómo Marcela ofrece esos productos a un cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Compras»"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Elige «Compras» en la barra izquierda: el presupuesto del proveedor está en ese módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={2}
+            area={{ left: 4.6, top: 26.9, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra lateral elige «Presupuesto de Proveedor» para ver la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por proveedor"
+            clip={3}
+            area={{ left: 34.4, top: 7.8, width: 12.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Hay muchos presupuestos. Escribe el proveedor y elígelo para que la lista muestre solo el suyo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el presupuesto"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 44.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Abre el presupuesto. El estado «Validado» indica que ya se puede usar para cotizar.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Crear»"
+            clip={5}
+            area={{ left: 69.3, top: 0.6, width: 14.7, height: 15 }}
+            placement="left"
+          >
+            <p>Abre «Crear» y elige «Cotización». Si la opción no aparece, falta el permiso para crear cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos del proveedor"
+            clip={6}
+            area={{ left: 26.2, top: 35.3, width: 68.8, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>La cotización nueva ya trae los productos del presupuesto, con sus cantidades y los precios de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente"
+            clip={7}
+            area={{ left: 26.1, top: 34.6, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige el cliente al que le cotizas.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={7}
+            area={{ left: 49.6, top: 24.7, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Válida hasta» llega con la fecha del proveedor. Elige en el calendario la fecha hasta la que vale tu oferta.</p>
+          </TourScene>
+          <TourScene
+            heading="Precios de venta"
+            clip={8}
+            area={{ left: 26.2, top: 35.3, width: 68.8, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>Cambia el precio de cada producto: los que llegaron son de compra y aquí van los de venta. El importe y el total se recalculan.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={9}
+            area={{ left: 26.1, top: 11.7, width: 68.9, height: 33.5 }}
+            placement="bottom"
+          >
+            <p>Elige la «Plantilla de impuestos (ventas)». Se agrega la fila del impuesto y el total sube.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos"
+            clip={10}
+            area={{ left: 26.1, top: 40.8, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos» elige las condiciones de venta; su texto se copia debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización guardada"
+            clip={11}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la cotización quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={11}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el borrador guardado aparece «Validar». Selecciónalo para dejar la cotización lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={12}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validas la cotización de forma permanente. Responde «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización validada"
+            clip={13}
+            area={{ left: 69.1, top: 83.5, width: 29.8, height: 15.7 }}
+            placement="top"
+          >
+            <p>Los avisos «Validado» y «Cotización se ha validado correctamente» confirman que quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la cotización"
+            clip={13}
+            area={{ left: 41.2, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Abrir» es lo esperado: la cotización está vigente y espera la respuesta del cliente.</p>
+          </TourScene>
+          <TourScene heading="Cotización lista">
+            <p>El cliente ya tiene su cotización con los productos del proveedor a tus precios de venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una oferta de proveedor" clip={0}>
+            <p>Un proveedor envió su presupuesto y ya está validado. Mira cómo Marcela ofrece esos productos a un cliente desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Compras»"
+            clip={1}
+            area={{ left: 45.9, top: 1.2, width: 7.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el menú junto al título para ver los módulos y las opciones de «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={2}
+            area={{ left: 0, top: 0.2, width: 41.4, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca «Presupuesto de Proveedor». Se abre su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por proveedor"
+            clip={3}
+            area={{ left: 2.6, top: 37.8, width: 97.4, height: 8.9 }}
+            placement="top"
+          >
+            <p>Busca en la lista el presupuesto del proveedor. Cada fila muestra el proveedor, el número y la fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el presupuesto"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca la fila. El punto azul del título indica que el presupuesto está validado.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Crear»"
+            clip={5}
+            area={{ left: 2.1, top: 9.2, width: 46.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Crear» y elige «Cotización».</p>
+          </TourScene>
+          <TourScene
+            heading="Productos del proveedor"
+            clip={6}
+            area={{ left: 6.4, top: 30.1, width: 87.2, height: 12 }}
+            placement="bottom"
+          >
+            <p>La cotización nueva ya trae los productos del presupuesto, con sus cantidades y los precios de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente"
+            clip={7}
+            area={{ left: 6.2, top: 29.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige el cliente al que le cotizas.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={7}
+            area={{ left: 6.2, top: 54.7, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Válida hasta» llega con la fecha del proveedor. Elige en el calendario la fecha hasta la que vale tu oferta.</p>
+          </TourScene>
+          <TourScene
+            heading="Precios de venta"
+            clip={8}
+            area={{ left: 6.4, top: 30.1, width: 87.2, height: 12 }}
+            placement="bottom"
+          >
+            <p>Cambia el precio de cada producto: los que llegaron son de compra y aquí van los de venta. Desliza la tabla para ver el precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={9}
+            area={{ left: 7.7, top: 19.1, width: 84.6, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Elige la «Plantilla de impuestos (ventas)». Se agrega la fila del impuesto y el total sube.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos"
+            clip={10}
+            area={{ left: 6.2, top: 39.8, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos» elige las condiciones de venta; su texto se copia debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización guardada"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la cotización quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={11}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el borrador guardado aparece «Validar». Tócalo para dejar la cotización lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={12}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.9 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validas la cotización de forma permanente. Responde «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización validada"
+            clip={13}
+            area={{ left: 0.5, top: 85.9, width: 99, height: 13.4 }}
+            placement="top"
+          >
+            <p>Los avisos «Validado» y «Cotización se ha validado correctamente» confirman que quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la cotización"
+            clip={13}
+            area={{ left: 41.6, top: 1.7, width: 5.1, height: 2.4 }}
+            placement="bottom"
+          >
+            <p>El punto naranja es lo esperado: la cotización está abierta y espera la respuesta del cliente.</p>
+          </TourScene>
+          <TourScene heading="Cotización lista">
+            <p>El cliente ya tiene su cotización con los productos del proveedor a tus precios de venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

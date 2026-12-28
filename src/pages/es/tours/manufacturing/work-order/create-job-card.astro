@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear las tarjetas de trabajo de una orden de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/work-order/create-job-card'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear las tarjetas de trabajo de una orden de trabajo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés tiene una orden de trabajo validada de armarios con dos operaciones y necesita sus tarjetas de trabajo. Mira cómo las crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Orden de trabajo"
+            clip={2}
+            area={{ left: 7.1, top: 27.9, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Orden de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 76.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Escribe en el filtro el identificador de la orden validada y ábrela.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear tarjeta de trabajo"
+            clip={3}
+            area={{ left: 68, top: 0.6, width: 14.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La orden está «No iniciado» y tiene operaciones, por eso el encabezado muestra «Crear tarjeta de trabajo». Selecciónalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Operaciones de la orden"
+            clip={4}
+            area={{ left: 28.3, top: 17.2, width: 43.4, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>La ventana lista cada operación con su puesto de trabajo y la cantidad por fabricar; ambas vienen marcadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la ventana"
+            clip={4}
+            area={{ left: 66.4, top: 41.4, width: 5.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Deja marcadas las operaciones que necesitan tarjeta y selecciona «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjetas creadas"
+            clip={5}
+            area={{ left: 69, top: 84.2, width: 29.9, height: 15 }}
+            placement="top"
+          >
+            <p>Datarraya avisa que creó una tarjeta de trabajo por cada operación y recarga la orden; el botón ya no aparece.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Tarjetas de Trabajo"
+            clip={6}
+            area={{ left: 52.3, top: 6, width: 11.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Tarjetas de Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjetas nuevas"
+            clip={6}
+            area={{ left: 23.9, top: 20.6, width: 59.7, height: 19.3 }}
+            placement="bottom"
+          >
+            <p>Cada operación tiene su tarjeta, en estado «Abrir», lista para trabajarse.</p>
+          </TourScene>
+          <TourScene heading="Tarjetas listas">
+            <p>Ya creaste las tarjetas de trabajo de la orden.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés tiene una orden de trabajo validada de armarios con dos operaciones y necesita sus tarjetas de trabajo. Mira cómo las crea, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Orden de trabajo"
+            clip={2}
+            area={{ left: 2.8, top: 0.7, width: 29.1, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Orden de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el identificador en el filtro y toca la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear tarjeta de trabajo"
+            clip={3}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Crear tarjeta de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Operaciones de la orden"
+            clip={4}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>La tabla lista cada operación con su puesto de trabajo y la cantidad; ambas vienen marcadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la ventana"
+            clip={4}
+            area={{ left: 78.1, top: 33.1, width: 17.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Deja marcadas las operaciones que necesitan tarjeta y toca «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjetas creadas"
+            clip={5}
+            area={{ left: 0.5, top: 86.5, width: 99, height: 12.8 }}
+            placement="top"
+          >
+            <p>Datarraya muestra un aviso por cada tarjeta creada y recarga la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Tarjetas de Trabajo"
+            clip={6}
+            area={{ left: 31.3, top: 5.1, width: 37, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Tarjetas de Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjetas nuevas"
+            clip={6}
+            area={{ left: 6.4, top: 17.5, width: 93.6, height: 16.5 }}
+            placement="bottom"
+          >
+            <p>Cada operación tiene su tarjeta lista para trabajarse.</p>
+          </TourScene>
+          <TourScene heading="Tarjetas listas">
+            <p>Ya creaste las tarjetas de trabajo de la orden.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

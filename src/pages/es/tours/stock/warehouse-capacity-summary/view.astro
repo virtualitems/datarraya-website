@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar qué tan llenos están los almacenes'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/warehouse-capacity-summary/view'
+const CLIP_COUNT = 3
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya qué tan llenos están los almacenes con reglas de almacenamiento."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Estantes con reglas" clip={0}>
+            <p>Laura quiere saber cuánto espacio queda en las estanterías que tienen una regla de almacenamiento. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el resumen"
+            clip={1}
+            area={{ left: 27, top: 47.3, width: 21.5, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>En Almacén, en «Inicio», busca la tarjeta «Reportes de Stock» y selecciona «Resumen de capacidad del Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del resumen"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>El resumen se abre con tu compañía. Puedes acotarlo con «Almacén», «Elemento» o «Almacén Padre».</p>
+          </TourScene>
+          <TourScene
+            heading="Capacidad y ocupación"
+            clip={2}
+            area={{ left: 21.5, top: 26.8, width: 78.2, height: 10.7 }}
+            placement="top"
+          >
+            <p>Cada línea muestra la capacidad que fija una regla de almacenamiento, la cantidad que hay en el almacén y el «% Ocupado». Los almacenes sin regla no aparecen.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por elemento"
+            clip={3}
+            area={{ left: 21.5, top: 7.8, width: 78.2, height: 29.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir un elemento, la lista queda solo con sus líneas: aquí CAP-701 ocupa el 75 % de su estantería.</p>
+          </TourScene>
+          <TourScene
+            heading="Editar capacidad"
+            clip={3}
+            area={{ left: 87, top: 28.6, width: 10.8, height: 5.4 }}
+            placement="left"
+          >
+            <p>«Editar capacidad» cambia la regla de esa línea. Para solo consultar, déjalo sin pulsar.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué tan llenas están tus estanterías y puedes repetir la consulta con otros filtros cuando quieras.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Estantes con reglas" clip={0}>
+            <p>Laura quiere saber cuánto espacio queda en las estanterías que tienen una regla de almacenamiento. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el resumen"
+            clip={1}
+            area={{ left: 5.1, top: 47.7, width: 89.7, height: 4.4 }}
+            placement="top"
+          >
+            <p>En Almacén, en «Inicio», baja a la tarjeta «Reportes de Stock» y toca «Resumen de capacidad del Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del resumen"
+            clip={2}
+            area={{ left: 0, top: 5.1, width: 100, height: 26.8 }}
+            placement="bottom"
+          >
+            <p>El resumen se abre con tu compañía. Puedes acotarlo con «Almacén», «Elemento» o «Almacén Padre».</p>
+          </TourScene>
+          <TourScene
+            heading="Capacidad y ocupación"
+            clip={2}
+            area={{ left: 0, top: 50.6, width: 100, height: 27.7 }}
+            placement="top"
+          >
+            <p>Cada línea muestra la capacidad de la regla, la cantidad en el almacén y el «% Ocupado». Los almacenes sin regla no aparecen.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por elemento"
+            clip={3}
+            area={{ left: 2.3, top: 17.1, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Al elegir un elemento en «Elemento», la lista queda solo con sus líneas: aquí CAP-701 ocupa el 75 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Editar capacidad"
+            clip={3}
+            area={{ left: 2.3, top: 72.3, width: 35.5, height: 4.6 }}
+            placement="top"
+          >
+            <p>«Editar capacidad» cambia la regla de esa línea. Para solo consultar, déjalo sin tocar.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué tan llenas están tus estanterías y puedes repetir la consulta con otros filtros cuando quieras.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,142 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los precios de los productos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-prices/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo ver juntos los precios de compra, de venta y de costo de los productos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Precios en un solo lugar" clip={0}>
+            <p>Laura quiere comparar lo que cuesta y lo que se cobra por cada producto sin abrir uno por uno. Mira cómo lo consulta en el informe de precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Almacén"
+            clip={1}
+            area={{ left: 0.4, top: 40.8, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos, selecciona «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={2}
+            area={{ left: 4.6, top: 6.1, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo, selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Precios de los productos"
+            clip={3}
+            area={{ left: 27, top: 35.3, width: 12.8, height: 7.3 }}
+            placement="right"
+          >
+            <p>En la tarjeta «Informes de artículos», selecciona «Precios de los productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Qué artículos se muestran"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista sin etiqueta de arriba elige qué artículos se muestran. Empieza con «Enabled Items only»; también puedes ver los deshabilitados o todos.</p>
+          </TourScene>
+          <TourScene
+            heading="Los cinco precios"
+            clip={5}
+            area={{ left: 48.8, top: 14, width: 49.8, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla ves, en cada fila, la tasa de última compra, la de valoración, las listas de precios de venta y de compra y el coeficiente de la lista de materiales. Consultar no cambia ningún precio.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya tienes los precios de compra, de venta y de costo de cada producto en una sola tabla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Precios en un solo lugar" clip={0}>
+            <p>Laura quiere comparar lo que cuesta y lo que se cobra por cada producto sin abrir uno por uno. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Almacén"
+            clip={1}
+            area={{ left: 76.6, top: 37.6, width: 15.9, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y, en la hoja que se abre, toca «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={2}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la hoja del módulo, toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Precios de los productos"
+            clip={3}
+            area={{ left: 5.1, top: 30.1, width: 41.9, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Informes de artículos», toca «Precios de los productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Qué artículos se muestran"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista sin etiqueta de arriba elige qué artículos se muestran. Empieza con «Enabled Items only»; también puedes ver los deshabilitados o todos.</p>
+          </TourScene>
+          <TourScene
+            heading="Compras y valoración"
+            clip={5}
+            area={{ left: 18.2, top: 12, width: 47.2, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: estas columnas traen la tasa de la última compra y la tasa de valoración de cada producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Listas y coeficiente"
+            clip={6}
+            area={{ left: 0, top: 12, width: 97.7, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están las listas de precios de venta y de compra y el coeficiente de la lista de materiales. Consultar no cambia ningún precio.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya tienes los precios de compra, de venta y de costo de cada producto en una sola tabla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

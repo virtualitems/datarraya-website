@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una tarjeta de trabajo a mano'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/job-card/create'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear a mano la tarjeta de trabajo de una operación en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés tiene una orden de trabajo validada de gabinetes con dos operaciones y quiere registrar a mano la tarjeta de trabajo de una de ellas. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Tarjeta de trabajo"
+            clip={2}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Tarjeta de trabajo» en el menú lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la tarjeta"
+            clip={2}
+            area={{ left: 80.4, top: 0.6, width: 18.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Tarjeta de trabajo». La lista aún no tiene tarjetas.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 37.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden y operación"
+            clip={4}
+            area={{ left: 26.1, top: 16.5, width: 33.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Detalles» elige la «Orden de trabajo» y después la «Operación»; la lista solo ofrece las de esa orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos que se llenan solos"
+            clip={4}
+            area={{ left: 61.3, top: 16.5, width: 33.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Datarraya completa solo el «Producto final» y la «Lista de materiales definitiva» de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Puesto y cantidad"
+            clip={5}
+            area={{ left: 26.1, top: 36.3, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>Elige el «Puesto de trabajo» y escribe la «Cant. para producción»; ninguno de los dos se llena solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén en proceso"
+            clip={6}
+            area={{ left: 61.3, top: 51.5, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>Elige el «Almacén de trabajos en proceso».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={6}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar» para crear la tarjeta.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjeta guardada"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la tarjeta quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Pasos de la tarjeta"
+            clip={8}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 20.3 }}
+            placement="bottom"
+          >
+            <p>La tarjeta guardada tiene su número en el panel lateral y muestra los pasos: «Iniciar trabajo», «Trabajo completo» y «Validar».</p>
+          </TourScene>
+          <TourScene heading="Tarjeta lista">
+            <p>Ya creaste la tarjeta de trabajo de la operación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés tiene una orden de trabajo validada de gabinetes con dos operaciones y quiere registrar a mano la tarjeta de trabajo de una de ellas. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Tarjeta de trabajo"
+            clip={2}
+            area={{ left: 2.8, top: 0.7, width: 36.4, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Tarjeta de trabajo» en el menú del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la tarjeta"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar». La lista aún no tiene tarjetas.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío con el punto naranja de «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden y operación"
+            clip={4}
+            area={{ left: 6.2, top: 14.1, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En «Detalles» elige la «Orden de trabajo» y después la «Operación» de esa orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos que se llenan solos"
+            clip={4}
+            area={{ left: 6.2, top: 47.7, width: 87.7, height: 16.4 }}
+            placement="top"
+          >
+            <p>El «Producto final» y la «Lista de materiales definitiva» aparecen solos.</p>
+          </TourScene>
+          <TourScene
+            heading="Puesto y cantidad"
+            clip={5}
+            area={{ left: 6.2, top: 30.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige el «Puesto de trabajo» y escribe la «Cant. para producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén en proceso"
+            clip={6}
+            area={{ left: 6.2, top: 67.1, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Elige el «Almacén de trabajos en proceso».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={6}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar» para crear la tarjeta.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjeta guardada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la tarjeta quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Pasos de la tarjeta"
+            clip={8}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 22.6 }}
+            placement="bottom"
+          >
+            <p>La tarjeta guardada muestra los pasos: «Iniciar trabajo», «Trabajo completo» y «Validar».</p>
+          </TourScene>
+          <TourScene heading="Tarjeta lista">
+            <p>Ya creaste la tarjeta de trabajo de la operación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

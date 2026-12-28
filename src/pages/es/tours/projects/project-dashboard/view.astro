@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el tablero de los proyectos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project-dashboard/view'
+const DESKTOP_CLIPS = 3
+const MOBILE_CLIPS = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya el tablero con el avance y las tareas de los proyectos."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Un tablero con las cifras" clip={0}>
+            <p>Paola, de Distribuciones Farallones, quiere ver de un vistazo cómo van las tareas de sus proyectos. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 7.1, top: 11.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Proyectos» y, en el panel lateral, «Tablero».</p>
+          </TourScene>
+          <TourScene
+            heading="Tablero «Proyecto»"
+            clip={1}
+            area={{ left: 23.3, top: 9.2, width: 74.6, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el tablero «Proyecto», con una sola tarjeta: «Resumen del proyecto». Suma las tareas de los proyectos abiertos.</p>
+          </TourScene>
+          <TourScene
+            heading="Promedio completado"
+            clip={1}
+            area={{ left: 27.6, top: 19.2, width: 13.4, height: 10.3 }}
+            placement="bottom"
+          >
+            <p>«Promedio completado» es el avance medio de los proyectos abiertos: 9,053 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas totales, completadas y atrasadas"
+            clip={1}
+            area={{ left: 45.1, top: 19.2, width: 48.5, height: 10.3 }}
+            placement="bottom"
+          >
+            <p>Las otras tres cifras cuentan tareas: 352 en total, 43 completadas y 3 atrasadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por proyecto"
+            clip={1}
+            area={{ left: 23.3, top: 33.8, width: 74.6, height: 35 }}
+            placement="top"
+          >
+            <p>Debajo, cada columna es un proyecto y muestra sus tareas totales, completadas y atrasadas, según la leyenda.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe desde «Inicio»"
+            clip={2}
+            area={{ left: 27, top: 71.2, width: 12, height: 3.9 }}
+            placement="right"
+          >
+            <p>Para ver el detalle por proyecto, selecciona «Inicio» en el panel lateral. En «Informes de proyectos» está «Resumen del proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe «Resumen del proyecto»"
+            clip={3}
+            area={{ left: 22.7, top: 16.3, width: 75.7, height: 16 }}
+            placement="bottom"
+          >
+            <p>Al abrirlo, el informe repite las cifras y trae debajo una fila por proyecto con sus tareas.</p>
+          </TourScene>
+          <TourScene heading="Tablero consultado">
+            <p>Ya sabes leer el avance y las tareas de tus proyectos. Consultar el tablero no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Un tablero con las cifras" clip={0}>
+            <p>Paola, de Distribuciones Farallones, quiere ver de un vistazo cómo van las tareas de sus proyectos. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir el módulo «Proyectos» y toca «Tablero».</p>
+          </TourScene>
+          <TourScene
+            heading="Tablero «Proyecto»"
+            clip={2}
+            area={{ left: 4.4, top: 7.8, width: 91.3, height: 5.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el tablero «Proyecto», con una sola tarjeta: «Resumen del proyecto». Suma las tareas de los proyectos abiertos.</p>
+          </TourScene>
+          <TourScene
+            heading="Promedio completado"
+            clip={2}
+            area={{ left: 27.9, top: 16.4, width: 44.1, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>«Promedio completado» es el avance medio de los proyectos abiertos: 9,053 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas totales, completadas y atrasadas"
+            clip={2}
+            area={{ left: 27.9, top: 26.1, width: 44.1, height: 28.2 }}
+            placement="bottom"
+          >
+            <p>Las otras tres cifras, una bajo otra, cuentan tareas: 352 en total, 43 completadas y 3 atrasadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por proyecto"
+            clip={2}
+            area={{ left: 4.4, top: 57.9, width: 91.3, height: 29.9 }}
+            placement="top"
+          >
+            <p>Debajo, cada columna es un proyecto y muestra sus tareas totales, completadas y atrasadas, según la leyenda.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe desde «Inicio»"
+            clip={3}
+            area={{ left: 5.1, top: 70.5, width: 39.3, height: 3.3 }}
+            placement="top"
+          >
+            <p>Para ver el detalle por proyecto, abre «Inicio» desde el título de la pantalla. En «Informes de proyectos» toca «Resumen del proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe «Resumen del proyecto»"
+            clip={4}
+            area={{ left: 2.6, top: 36.6, width: 94.9, height: 42.8 }}
+            placement="top"
+          >
+            <p>Al abrirlo, el informe repite las cifras y trae debajo una fila por proyecto con sus tareas.</p>
+          </TourScene>
+          <TourScene heading="Tablero consultado">
+            <p>Ya sabes leer el avance y las tareas de tus proyectos. Consultar el tablero no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

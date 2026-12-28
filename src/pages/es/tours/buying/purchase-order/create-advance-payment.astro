@@ -1,0 +1,293 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear pagos adelantados de varias órdenes de compra'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order/create-advance-payment'
+const CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear de una sola vez los pagos adelantados de varias órdenes de compra en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés tiene tres órdenes de compra validadas de un mismo proveedor y quiere dejar listos sus pagos adelantados. Mira cómo los crea todos de una vez en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtrar las órdenes"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe en el filtro «Identificador» el comienzo del identificador de las órdenes que vas a pagar.</p>
+          </TourScene>
+          <TourScene
+            heading="Marcar las órdenes"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 75.9, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Quedan tres órdenes en estado «Para recibir y pagar». Marca la casilla de cada una.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes marcadas"
+            clip={4}
+            area={{ left: 22.7, top: 19.6, width: 75.9, height: 22.9 }}
+            placement="bottom"
+          >
+            <p>La lista cuenta «3 elementos seleccionados». El pago adelantado se creará para estas tres.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Acciones»"
+            clip={4}
+            area={{ left: 89.4, top: 0.6, width: 9.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con las órdenes marcadas aparece el botón «Acciones» en la cabecera. Ábrelo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir «Pago adelantado»"
+            clip={5}
+            area={{ left: 82.3, top: 23.3, width: 15.1, height: 3.9 }}
+            placement="left"
+          >
+            <p>En el menú de «Acciones», selecciona «Pago adelantado».</p>
+          </TourScene>
+          <TourScene
+            heading="La pregunta de confirmación"
+            clip={6}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 10.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta «¿Crear 3 Entrada de pago ?». El número es la cantidad de documentos que se van a crear, una por orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar con «Si»"
+            clip={6}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Si» para crearlas. «No» cierra la pregunta y no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Pagos en borrador"
+            clip={7}
+            area={{ left: 35.1, top: 20, width: 10.8, height: 4 }}
+            placement="bottom"
+          >
+            <p>El mensaje avisa que se inició un trabajo en segundo plano y, al terminar, que la creación fue exitosa. Pulsa el enlace «Payment Entry(s)» para ver las entradas de pago.</p>
+          </TourScene>
+          <TourScene
+            heading="Entradas de pago creadas"
+            clip={8}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Arriba de la lista están las tres entradas nuevas, en estado «Borrador» y de tipo «Pagar»: todavía no se movió dinero. Abre una.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta del pago"
+            clip={9}
+            area={{ left: 23.8, top: 15.8, width: 51.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El pago sale de la cuenta «Cash - DFS» hacia «Creditors - DFS». Revisa que sean las cuentas correctas.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe del pago"
+            clip={9}
+            area={{ left: 23.8, top: 53.5, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>La «Cantidad Pagada» es el total de la orden: 678.000 en esta. Corrígela si vas a pagar otro monto.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar el pago"
+            clip={9}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Si todo está bien, pulsa «Validar» y confirma la pregunta con «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Pago validado"
+            clip={10}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma el pago, y el estado del documento cambia a «Validado».</p>
+          </TourScene>
+          <TourScene heading="Pagos adelantados listos">
+            <p>Las otras dos entradas de pago se revisan y se validan de la misma manera.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés tiene tres órdenes de compra validadas de un mismo proveedor y quiere dejar listos sus pagos adelantados. Mira cómo los crea todos de una vez desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtrar las órdenes"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe en el filtro «Identificador» el comienzo del identificador de las órdenes que vas a pagar.</p>
+          </TourScene>
+          <TourScene
+            heading="Marcar las órdenes"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>Quedan tres órdenes. Toca la casilla de cada una.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes marcadas"
+            clip={4}
+            area={{ left: 2.6, top: 11.8, width: 97.4, height: 27.4 }}
+            placement="bottom"
+          >
+            <p>La lista cuenta «3 elementos seleccionados». El pago adelantado se creará para estas tres.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Acciones»"
+            clip={4}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con las órdenes marcadas, la cabecera muestra el botón de acciones, el negro con las flechas. Tócalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir «Pago adelantado»"
+            clip={5}
+            area={{ left: 11.8, top: 38.2, width: 83.6, height: 3.7 }}
+            placement="top"
+          >
+            <p>En la hoja «3 elementos seleccionados», toca «Pago adelantado».</p>
+          </TourScene>
+          <TourScene
+            heading="La pregunta de confirmación"
+            clip={6}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 8.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta «¿Crear 3 Entrada de pago ?». El número es la cantidad de documentos que se van a crear, una por orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar con «Si»"
+            clip={6}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si» para crearlas. «No» cierra la pregunta y no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Pagos en borrador"
+            clip={7}
+            area={{ left: 26.8, top: 17.2, width: 35.5, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>El mensaje avisa que se inició un trabajo en segundo plano y, al terminar, que la creación fue exitosa. Toca el enlace «Payment Entry(s)».</p>
+          </TourScene>
+          <TourScene
+            heading="Entradas de pago creadas"
+            clip={8}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 23.3 }}
+            placement="bottom"
+          >
+            <p>Arriba de la lista están las tres entradas nuevas, de tipo «Pagar» y en estado «Borrador»: todavía no se movió dinero. Abre una.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta del pago"
+            clip={9}
+            area={{ left: 6.2, top: 13.5, width: 87.4, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>El pago sale de la cuenta «Cash - DFS» hacia «Creditors - DFS». Revisa que sean las cuentas correctas.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe del pago"
+            clip={9}
+            area={{ left: 6.2, top: 71, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>La «Cantidad Pagada» es el total de la orden: 678.000 en esta. Corrígela si vas a pagar otro monto.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar el pago"
+            clip={9}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Si todo está bien, toca «Validar» y confirma la pregunta con «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Pago validado"
+            clip={10}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma el pago, y el punto junto al título pasa a azul.</p>
+          </TourScene>
+          <TourScene heading="Pagos adelantados listos">
+            <p>Las otras dos entradas de pago se revisan y se validan de la misma manera.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

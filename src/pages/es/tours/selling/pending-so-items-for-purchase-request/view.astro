@@ -1,0 +1,294 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los artículos de órdenes de venta que faltan por pedir'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/pending-so-items-for-purchase-request/view'
+const DESKTOP_CLIP_COUNT = 10
+const MOBILE_CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los artículos de órdenes de venta que aún no tienen solicitud de compra."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué falta por pedir" clip={0}>
+            <p>Ventas ya confirmó órdenes y Compras necesita saber qué artículos todavía no tienen solicitud de material. Mira cómo se consulta el informe en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Buscar o escribir un comando». Escribe «SO Items For Purchase Request».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Informe Pending SO Items For Purchase Request». El nombre del informe aparece sin traducir.</p>
+          </TourScene>
+          <TourScene
+            heading="Cinco filtros vacíos"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 63.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con todas las órdenes pendientes. Sus cinco filtros, «Compañía», «Cliente», «Orden de venta (OV)», «Desde la fecha» y «Hasta la fecha», empiezan vacíos y ninguno es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en «Compañía», escribe el comienzo del nombre y elige la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={5}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza solo con las órdenes de esa compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en «Cliente», escribe «PSR-Ofic» y elige el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={6}
+            area={{ left: 35.1, top: 8.1, width: 44.5, height: 35.7 }}
+            placement="bottom"
+          >
+            <p>La tabla queda con las líneas de las órdenes de ese cliente: cada fila es un artículo de una orden que aún no está cubierto.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas"
+            clip={6}
+            area={{ left: 60.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe una fecha en «Desde la fecha» y otra en «Hasta la fecha». Se compara con la fecha de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Período elegido"
+            clip={7}
+            area={{ left: 60.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con ese período la orden más antigua sale del informe y queda una sola orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={7}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en «Orden de venta (OV)», escribe su número y elígela.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden elegida"
+            clip={8}
+            area={{ left: 40.9, top: 8.1, width: 20.1, height: 26.5 }}
+            placement="bottom"
+          >
+            <p>Solo quedan los artículos de esa orden: aquí, uno por fila con su código y su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud de materiales"
+            clip={9}
+            area={{ left: 27.3, top: 14, width: 12, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>«Solicitud de Materiales» muestra la solicitud que ya cubre parte del artículo. Si la celda está vacía, nadie ha pedido ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={10}
+            area={{ left: 42.5, top: 14, width: 45, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>«Cant. OV» es lo vendido; «Cant. Solicitada» y «Cant. Entregada», lo ya pedido y entregado. «Cant. pendiente» es lo que falta por pedir.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué artículos de tus órdenes faltan por pedir. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué falta por pedir" clip={0}>
+            <p>Ventas ya confirmó órdenes y Compras necesita saber qué artículos todavía no tienen solicitud de material. Mira cómo se consulta el informe desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el cuadro «Buscar o escribir un comando» y escribe «SO Items For Purchase Request».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={3}
+            area={{ left: 10.8, top: 22.4, width: 83.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Informe Pending SO Items For Purchase Request». El nombre del informe aparece sin traducir.</p>
+          </TourScene>
+          <TourScene
+            heading="Cinco filtros vacíos"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 27.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre con todas las órdenes pendientes. Sus cinco filtros empiezan vacíos y ninguno es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Compañía», escribe el comienzo del nombre y elige la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={5}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza solo con las órdenes de esa compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Cliente», escribe «PSR-Ofic» y elige el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={6}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 47.5 }}
+            placement="bottom"
+          >
+            <p>La tabla queda con las líneas de las órdenes de ese cliente: cada fila es un artículo que aún no está cubierto.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas"
+            clip={6}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Desde la fecha» y «Hasta la fecha» y escribe una fecha en cada una. Se compara con la fecha de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Período elegido"
+            clip={7}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Con ese período la orden más antigua sale del informe y queda una sola orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={7}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Orden de venta (OV)», escribe su número y elígela.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden elegida"
+            clip={8}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El filtro muestra la orden elegida y la tabla queda solo con sus artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos pendientes"
+            clip={8}
+            area={{ left: 10.8, top: 34.7, width: 54.6, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo de la orden, con su código y su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud de materiales"
+            clip={9}
+            area={{ left: 12.6, top: 34.7, width: 39.2, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla. «Solicitud de Materiales» muestra la solicitud que ya cubre parte del artículo; vacía significa que nadie lo ha pedido.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={10}
+            area={{ left: 12.6, top: 34.7, width: 75.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Desliza más. «Cant. OV» es lo vendido y «Cant. Solicitada», lo que ya se pidió.</p>
+          </TourScene>
+          <TourScene
+            heading="Entregado y pendiente"
+            clip={11}
+            area={{ left: 12.6, top: 34.7, width: 75.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>«Cant. Entregada» es lo ya entregado y «Cant. pendiente», lo que falta por pedir.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué artículos de tus órdenes faltan por pedir. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

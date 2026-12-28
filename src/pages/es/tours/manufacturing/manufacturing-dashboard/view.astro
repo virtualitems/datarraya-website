@@ -1,0 +1,270 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el tablero de Manufactura'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/manufacturing-dashboard/view'
+const DESKTOP_CLIP_COUNT = 7
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las cifras y los gráficos del tablero de Manufactura."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Un vistazo a la producción" clip={0}>
+            <p>Andrés quiere saber cómo va la producción sin abrir informe por informe. Mira cómo la consulta en el tablero de Manufactura.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Manufactura». Su barra lateral muestra las pantallas del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 7.1, top: 11.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral selecciona «Tablero». Es una vista de solo lectura: mirarla no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuatro cifras"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Arriba están «Monthly Total Work Order», «Órdenes de trabajo completadas mensuales», «Ongoing Job Card» y «Monthly Quality Inspection». Cuentan las órdenes de trabajo creadas y completadas del mes, las tarjetas de trabajo en curso y las inspecciones de calidad del mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad producida"
+            clip={2}
+            area={{ left: 22.7, top: 37.3, width: 37.8, height: 49.8 }}
+            placement="right"
+          >
+            <p>«Cantidad Producida» muestra, mes a mes, cuántas unidades han terminado las órdenes de trabajo del último año.</p>
+          </TourScene>
+          <TourScene
+            heading="Operación completada"
+            clip={2}
+            area={{ left: 60.7, top: 37.3, width: 37.8, height: 49.8 }}
+            placement="left"
+          >
+            <p>«Operación completada» suma por trimestre las operaciones que se terminaron en las órdenes de trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Rango de fechas"
+            clip={2}
+            area={{ left: 40.5, top: 45.5, width: 8.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cada gráfico tiene botones de periodo. En «Cantidad Producida», «Último año» abre un menú con otros rangos, como «Último trimestre».</p>
+          </TourScene>
+          <TourScene
+            heading="Rango elegido"
+            clip={3}
+            area={{ left: 22.7, top: 37.3, width: 37.8, height: 49.8 }}
+            placement="right"
+          >
+            <p>Tras elegir «Último trimestre», el botón cambia de nombre y el gráfico muestra solo esos meses.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupación"
+            clip={3}
+            area={{ left: 48.1, top: 45.5, width: 8.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Mensual» decide cada cuánto se suman los datos. Al pulsarlo se elige otra agrupación, como «Semanal».</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por semana"
+            clip={4}
+            area={{ left: 22.7, top: 37.3, width: 37.8, height: 49.8 }}
+            placement="right"
+          >
+            <p>Con «Semanal» el gráfico suma por semanas en lugar de por meses. Los demás gráficos no cambian.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes por estado"
+            clip={5}
+            area={{ left: 22.7, top: 33.9, width: 37.8, height: 51.5 }}
+            placement="top"
+          >
+            <p>«Análisis de órdenes de trabajo» reparte las órdenes por estado: «No iniciado», «Completado», «En Proceso», «Borrador» y otros. El número del centro es el total.</p>
+          </TourScene>
+          <TourScene
+            heading="Inspecciones de calidad"
+            clip={5}
+            area={{ left: 60.7, top: 33.9, width: 37.8, height: 51.5 }}
+            placement="top"
+          >
+            <p>«Análisis de inspección de calidad» muestra cuántas inspecciones fueron «Aceptado» y cuántas «Rechazado».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes pendientes"
+            clip={6}
+            area={{ left: 22.7, top: 33.9, width: 37.8, height: 51.5 }}
+            placement="top"
+          >
+            <p>«Orden de trabajo pendiente» agrupa las órdenes que faltan por terminar según su antigüedad, de «0-30 días» a «Superior a 90».</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo de inactividad"
+            clip={6}
+            area={{ left: 60.7, top: 33.9, width: 37.8, height: 51.5 }}
+            placement="top"
+          >
+            <p>«Análisis del tiempo de inactividad del mes pasado» muestra con barras cuánto tiempo estuvieron detenidas las estaciones de trabajo. Si no hay registros, deja un aviso en lugar del gráfico.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades por mes"
+            clip={7}
+            area={{ left: 22.7, top: 8.5, width: 75.9, height: 43.2 }}
+            placement="bottom"
+          >
+            <p>Al final, «Análisis de cantidad de órdenes de trabajo» compara por mes la cantidad «Pendiente» y la «Completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjetas de trabajo"
+            clip={7}
+            area={{ left: 22.7, top: 52.1, width: 75.9, height: 43.2 }}
+            placement="top"
+          >
+            <p>«Análisis de la tarjeta de trabajo» hace lo mismo con las tarjetas de trabajo: «Abrir» y «Completado».</p>
+          </TourScene>
+          <TourScene heading="Producción a la vista">
+            <p>Con el tablero revisas cifras y gráficos de la producción en una sola pantalla y cambias el periodo de cada gráfico sin modificar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Un vistazo a la producción" clip={0}>
+            <p>Andrés quiere saber cómo va la producción sin abrir informe por informe. Mira cómo la consulta en el tablero de Manufactura desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 26.4, width: 22.3, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el nombre del módulo, arriba, y elige «Manufactura» entre los módulos. Debajo aparecen las pantallas del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el tablero"
+            clip={1}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Tablero». Es una vista de solo lectura: mirarla no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuatro cifras"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 43.6 }}
+            placement="bottom"
+          >
+            <p>Arriba están «Monthly Total Work Order», «Órdenes de trabajo completadas mensuales», «Ongoing Job Card» y «Monthly Quality Inspection», con las órdenes y las inspecciones del mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad producida"
+            clip={3}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>Desliza hacia abajo. «Cantidad Producida» muestra, mes a mes, cuántas unidades han terminado las órdenes de trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Rango de fechas"
+            clip={3}
+            area={{ left: 32.3, top: 15.8, width: 26.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cada gráfico tiene botones de periodo. Toca «Último año» y elige otro rango, como «Último trimestre».</p>
+          </TourScene>
+          <TourScene
+            heading="Rango elegido"
+            clip={4}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>Tras elegir «Último trimestre», el botón cambia de nombre y el gráfico muestra solo esos meses.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupación"
+            clip={4}
+            area={{ left: 57, top: 15.8, width: 28.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Mensual» para cambiar cada cuánto se suman los datos, por ejemplo a «Semanal».</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por semana"
+            clip={5}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>Con «Semanal» el gráfico suma por semanas en lugar de por meses.</p>
+          </TourScene>
+          <TourScene
+            heading="Operación completada"
+            clip={6}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>«Operación completada» suma por trimestre las operaciones que se terminaron en las órdenes de trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes por estado"
+            clip={7}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 44 }}
+            placement="bottom"
+          >
+            <p>«Análisis de órdenes de trabajo» reparte las órdenes por estado: «No iniciado», «Completado», «En Proceso» y otros.</p>
+          </TourScene>
+          <TourScene
+            heading="Inspecciones de calidad"
+            clip={8}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 44 }}
+            placement="bottom"
+          >
+            <p>«Análisis de inspección de calidad» muestra cuántas inspecciones fueron «Aceptado» y cuántas «Rechazado».</p>
+          </TourScene>
+          <TourScene
+            heading="Más gráficos"
+            clip={9}
+            area={{ left: 2.3, top: 45.8, width: 95.4, height: 36.8 }}
+            placement="top"
+          >
+            <p>Al final del tablero, «Análisis de la tarjeta de trabajo» compara por mes las tarjetas «Abrir» y «Completado». Entre medio hay otros gráficos de órdenes pendientes y cantidades.</p>
+          </TourScene>
+          <TourScene heading="Producción a la vista">
+            <p>Con el tablero revisas cifras y gráficos de la producción en una sola pantalla y cambias el periodo de cada gráfico sin modificar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

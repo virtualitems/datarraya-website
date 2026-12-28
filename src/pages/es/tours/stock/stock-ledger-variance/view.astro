@@ -1,0 +1,150 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Encontrar variaciones del libro mayor de existencias'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ledger-variance/view'
+const DESKTOP_CLIPS = 3
+const MOBILE_CLIPS = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo encontrar en Datarraya las entradas del libro mayor de existencias cuyas cantidades o valores no cuadran."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Cantidades que no cuadran" clip={0}>
+            <p>Laura, de Distribuciones Farallones, sospecha que algunos movimientos del inventario quedaron mal calculados. Mira cómo los busca en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Almacén» y, en el panel lateral, «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 19.8, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En la lista «Informes de auditoría» selecciona «Variación del libro mayor de existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con tu compañía en el primer filtro. Cámbiala si necesitas revisar otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento y almacén"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Para acotar la búsqueda, elige un «Elemento» y un «Almacén». Sin ellos el informe revisa todos.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué comparar"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>En «Diferencia en» escoge qué comparar: cantidad, valor o valoración. Marca «Incluye Deshabilitados» si necesitas revisar también los elementos deshabilitados.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={3}
+            area={{ left: 55.3, top: 50.1, width: 10.7, height: 4.3 }}
+            placement="left"
+          >
+            <p>«Nada para mostrar» indica que no hay diferencias con esos filtros. Cada fila sería un elemento y un almacén con variación.</p>
+          </TourScene>
+          <TourScene heading="Revisión hecha">
+            <p>Ya sabes buscar variaciones en el libro mayor de existencias. Consultar el informe no corrige nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Cantidades que no cuadran" clip={0}>
+            <p>Laura, de Distribuciones Farallones, sospecha que algunos movimientos del inventario quedaron mal calculados. Mira cómo los busca desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir el módulo «Almacén» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 65, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la lista «Informes de auditoría» toca «Variación del libro mayor de existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con tu compañía en el primer filtro. Cámbiala si necesitas revisar otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento y almacén"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Para acotar la búsqueda, elige un «Elemento» y un «Almacén». Sin ellos el informe revisa todos.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué comparar"
+            clip={4}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 11.2 }}
+            placement="bottom"
+          >
+            <p>En «Diferencia en» escoge qué comparar: cantidad, valor o valoración. Marca «Incluye Deshabilitados» si necesitas revisar también los elementos deshabilitados.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={4}
+            area={{ left: 32.5, top: 71.1, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» indica que no hay diferencias con esos filtros. Cada fila sería un elemento y un almacén con variación.</p>
+          </TourScene>
+          <TourScene heading="Revisión hecha">
+            <p>Ya sabes buscar variaciones en el libro mayor de existencias. Consultar el informe no corrige nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

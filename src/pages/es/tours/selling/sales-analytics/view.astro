@@ -1,0 +1,310 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Analizar las ventas por periodo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-analytics/view'
+const DESKTOP_CLIP_COUNT = 9
+const MOBILE_CLIP_COUNT = 16
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo analizar las ventas por periodo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Cómo evolucionan las ventas" clip={0}>
+            <p>Marcela, de ventas, quiere ver cuánto se vende de cada artículo mes a mes y por trimestre. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral ya es la de Ventas. Selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 27, top: 48, width: 9.7, height: 3.9 }}
+            placement="right"
+          >
+            <p>Entre los informes de ventas selecciona «Análisis de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros de partida"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía, el año fiscal completo, agrupado por cliente, por mes y contando facturas de venta. El gráfico está vacío hasta que marques filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Basado en"
+            clip={3}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El tercer filtro dice qué documentos se cuentan y muestra «Factura de Venta». Ábrelo y elige «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes por mes"
+            clip={4}
+            area={{ left: 78.7, top: 71.9, width: 19.8, height: 25.1 }}
+            placement="top"
+          >
+            <p>El informe se recalcula con las órdenes de venta: cada fila es un cliente, cada mes tiene su columna y «Total» suma todos los meses.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de arbol"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El primer filtro, «Tipo de arbol», dice por qué se agrupan las ventas y muestra «Cliente». Ábrelo y elige «Elemento».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupado por elemento"
+            clip={5}
+            area={{ left: 28.6, top: 71.9, width: 30.9, height: 20.6 }}
+            placement="top"
+          >
+            <p>Ahora cada fila es un artículo, con su nombre y su unidad de medida, y las columnas de los meses siguen igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Entidad"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver solo algunos artículos, abre «Entidad», escribe parte del código y marca los que quieras.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo los artículos elegidos"
+            clip={6}
+            area={{ left: 27.8, top: 81.6, width: 59.2, height: 10.8 }}
+            placement="top"
+          >
+            <p>La tabla queda con los dos artículos marcados, cada uno con lo que se vendió en cada mes, y una fila «Total» con la suma.</p>
+          </TourScene>
+          <TourScene
+            heading="Desde la fecha"
+            clip={6}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe empieza el 1 de enero. Para analizar un periodo más corto cambia «Desde la fecha»; «Hasta la fecha» funciona igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo más corto"
+            clip={7}
+            area={{ left: 57.7, top: 71.9, width: 19.8, height: 20.6 }}
+            placement="top"
+          >
+            <p>Con «Desde la fecha» en abril, la primera columna de la tabla y del gráfico es abril y los meses anteriores desaparecen.</p>
+          </TourScene>
+          <TourScene
+            heading="Rango"
+            clip={7}
+            area={{ left: 35.1, top: 14.7, width: 12.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro «Rango» muestra «Mensual». Ábrelo y elige «Trimestral» para agrupar los meses de tres en tres.</p>
+          </TourScene>
+          <TourScene
+            heading="Columnas por trimestre"
+            clip={8}
+            area={{ left: 57.7, top: 71.9, width: 38.8, height: 20.6 }}
+            placement="top"
+          >
+            <p>Cada columna ahora es un trimestre. «Total» suma los tres trimestres de cada artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca una fila"
+            clip={8}
+            area={{ left: 22.7, top: 81.6, width: 17.1, height: 6.3 }}
+            placement="top"
+          >
+            <p>Para verla en el gráfico, marca la casilla de la fila de un artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico"
+            clip={9}
+            area={{ left: 22.6, top: 36.4, width: 76, height: 40.6 }}
+            placement="top"
+          >
+            <p>El gráfico dibuja una curva con lo que se vendió de ese artículo en cada trimestre. Marca más filas para comparar.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes ver las ventas por cliente o por artículo, cambiar el documento, el periodo y la longitud de cada columna. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cómo evolucionan las ventas" clip={0}>
+            <p>Marcela, de ventas, quiere ver cuánto se vende de cada artículo mes a mes y por trimestre. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y, en la hoja, toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja ya muestra las opciones de Ventas. Toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 48.4, width: 32, height: 3.3 }}
+            placement="top"
+          >
+            <p>Entre los informes de ventas, toca «Análisis de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros de partida"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 38.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía y el año fiscal completo, agrupado por cliente y contando facturas de venta. Los filtros van uno bajo otro; más abajo siguen «Rango» y «Curvas».</p>
+          </TourScene>
+          <TourScene
+            heading="Basado en"
+            clip={5}
+            area={{ left: 2.3, top: 18, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Este filtro dice qué documentos se cuentan y muestra «Factura de Venta». Tócalo y elige «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes por mes"
+            clip={6}
+            area={{ left: 32.6, top: 47.3, width: 65.1, height: 21.4 }}
+            placement="top"
+          >
+            <p>El informe se recalcula con las órdenes de venta. Cada fila es un cliente; al deslizar la tabla se ven los últimos meses y «Total».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de arbol"
+            clip={7}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El primer filtro, «Tipo de arbol», dice por qué se agrupan las ventas y muestra «Cliente». Tócalo y elige «Elemento».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrupado por elemento"
+            clip={8}
+            area={{ left: 21.8, top: 47.3, width: 78.2, height: 17.5 }}
+            placement="top"
+          >
+            <p>Ahora cada fila es un artículo, con su código y su nombre. Las columnas de los meses siguen a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Entidad"
+            clip={9}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Para ver solo algunos artículos, toca «Entidad», escribe parte del código y marca los que quieras.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo los artículos elegidos"
+            clip={10}
+            area={{ left: 19.2, top: 55.6, width: 80.8, height: 9.2 }}
+            placement="top"
+          >
+            <p>La tabla queda solo con los dos artículos marcados.</p>
+          </TourScene>
+          <TourScene
+            heading="Desde la fecha"
+            clip={11}
+            area={{ left: 2.3, top: 29.4, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe empieza el 1 de enero. Para un periodo más corto cambia «Desde la fecha»; «Hasta la fecha» funciona igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo más corto"
+            clip={12}
+            area={{ left: 50.8, top: 47.3, width: 49.2, height: 17.5 }}
+            placement="top"
+          >
+            <p>Con «Desde la fecha» en abril, la primera columna de periodo es abril y los meses anteriores desaparecen.</p>
+          </TourScene>
+          <TourScene
+            heading="Rango"
+            clip={13}
+            area={{ left: 2.3, top: 46.4, width: 91.3, height: 4.7 }}
+            placement="top"
+          >
+            <p>El filtro «Rango» muestra «Mensual». Tócalo y elige «Trimestral» para agrupar los meses de tres en tres.</p>
+          </TourScene>
+          <TourScene
+            heading="Columnas por trimestre"
+            clip={14}
+            area={{ left: 32.6, top: 47.3, width: 65.1, height: 17.5 }}
+            placement="top"
+          >
+            <p>Cada columna ahora es un trimestre y «Total» suma los tres trimestres de cada artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca una fila"
+            clip={15}
+            area={{ left: 2.3, top: 55.6, width: 56.2, height: 5.3 }}
+            placement="top"
+          >
+            <p>Para verla en el gráfico, marca la casilla de la fila de un artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico"
+            clip={16}
+            area={{ left: 2.1, top: 37.2, width: 95.9, height: 34.6 }}
+            placement="top"
+          >
+            <p>El gráfico dibuja una curva con lo que se vendió de ese artículo en cada trimestre. Marca más filas para comparar.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes ver las ventas por cliente o por artículo, cambiar el documento, el periodo y la longitud de cada columna. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

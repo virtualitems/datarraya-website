@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar la valoración del inventario'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-valuation-comparison/view'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar la valoración del inventario para encontrar diferencias en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Revisar la valoración" clip={0}>
+            <p>Laura quiere saber si el valor del inventario coincide con lo que dicen los movimientos de stock. Mira cómo lo comprueba con un informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 14.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En la barra de módulos selecciona «Buscar», escribe «Stock Valuation Comparison» y elige el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Arriba tienes «Compañía», «Desde la fecha», «Hasta la fecha», «Elemento», «Grupo de Productos» y «Almacén» para acotar la comparación.</p>
+          </TourScene>
+          <TourScene
+            heading="Sin diferencias"
+            clip={2}
+            area={{ left: 54.5, top: 52, width: 11.5, height: 11.5 }}
+            placement="top"
+          >
+            <p>Con los filtros de partida sale «Nada para mostrar»: no se encontró ninguna diferencia, que es el resultado esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el periodo"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «Desde la fecha» y «Hasta la fecha». El informe compara solo los movimientos de ese periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento y almacén"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un «Elemento» y un «Almacén» para revisar solo esa existencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Ignorar redondeos"
+            clip={4}
+            area={{ left: 35.1, top: 14.7, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>«Ignore Differences Below» oculta las diferencias menores que ese valor, que suelen ser redondeos.</p>
+          </TourScene>
+          <TourScene
+            heading="Diferencias ajustadas"
+            clip={4}
+            area={{ left: 47.6, top: 14.7, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Marca «Show Differences Settled by Adjustment Entries» para incluir las diferencias que ya se corrigieron con asientos de ajuste.</p>
+          </TourScene>
+          <TourScene
+            heading="Resultado del periodo"
+            clip={4}
+            area={{ left: 54.5, top: 52, width: 11.5, height: 11.5 }}
+            placement="top"
+          >
+            <p>Para este elemento y almacén sigue sin haber filas: «Nada para mostrar» significa que la valoración cuadra. Si hubiera filas, cada una sería una diferencia por revisar.</p>
+          </TourScene>
+          <TourScene heading="Valoración comprobada">
+            <p>Consultar el informe no corrige nada: solo te dice dónde mirar. Repítelo con otros periodos o almacenes cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Revisar la valoración" clip={0}>
+            <p>Laura quiere saber si el valor del inventario coincide con lo que dicen los movimientos de stock. Mira cómo lo comprueba con un informe desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 25.2, top: 22.4, width: 51.4, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Stock Valuation Comparison» y elige el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Los filtros están apilados: «Compañía», «Desde la fecha», «Hasta la fecha», «Elemento», «Grupo de Productos» y «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin diferencias"
+            clip={2}
+            area={{ left: 38, top: 85.5, width: 24, height: 7 }}
+            placement="top"
+          >
+            <p>Con los filtros de partida solo se ve el icono de la tabla vacía: no se encontró ninguna diferencia, que es el resultado esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el periodo"
+            clip={3}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Desde la fecha» y «Hasta la fecha». El informe compara solo los movimientos de ese periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento y almacén"
+            clip={3}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>Elige un «Elemento» y un «Almacén» para revisar solo esa existencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Ignorar redondeos"
+            clip={4}
+            area={{ left: 2.3, top: 46.7, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Ignore Differences Below» oculta las diferencias menores que ese valor, que suelen ser redondeos.</p>
+          </TourScene>
+          <TourScene
+            heading="Diferencias ajustadas"
+            clip={4}
+            area={{ left: 2.3, top: 52.4, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Show Differences Settled by Adjustment Entries» para incluir las diferencias que ya se corrigieron con asientos de ajuste.</p>
+          </TourScene>
+          <TourScene
+            heading="Resultado del periodo"
+            clip={4}
+            area={{ left: 38, top: 85.5, width: 24, height: 7 }}
+            placement="top"
+          >
+            <p>Para este elemento y almacén sigue sin haber filas: la tabla vacía significa que la valoración cuadra. Si hubiera filas, cada una sería una diferencia por revisar.</p>
+          </TourScene>
+          <TourScene heading="Valoración comprobada">
+            <p>Consultar el informe no corrige nada: solo te dice dónde mirar. Repítelo con otros periodos o almacenes cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

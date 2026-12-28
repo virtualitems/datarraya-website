@@ -1,0 +1,390 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Dar acceso al portal a las personas de un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer/update_portal-users'
+// The phone has two more clips: the pencil that opens the row and the way back to the list.
+const DESKTOP_CLIP_COUNT = 15
+const MOBILE_CLIP_COUNT = 17
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo dar acceso al portal a las personas de un cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Quien administra el sistema quiere que una persona de un cliente vea los documentos de ese cliente en el portal. Mira cómo la agrega al cliente en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú del módulo, selecciona «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en «Identificador»: la lista queda con ese cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona el cliente para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Usuario del Portal"
+            clip={4}
+            area={{ left: 46.8, top: 5.8, width: 10.4, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la ficha, abre la pestaña «Usuario del Portal». Está hacia el final de la barra de pestañas.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuarios del portal"
+            clip={5}
+            area={{ left: 23.8, top: 14.7, width: 51.9, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>La tabla «Usuarios del Portal del Cliente» está vacía: el cliente aún no tiene personas con acceso.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={5}
+            area={{ left: 23.8, top: 30, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Añadir fila» para agregar a una persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo Usuario"
+            clip={6}
+            area={{ left: 29.5, top: 23.1, width: 43.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Usuario» en la fila nueva y elige la cuenta de la persona: la lista muestra el correo y el nombre, y escribir los filtra.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario elegido"
+            clip={7}
+            area={{ left: 29.5, top: 23.1, width: 43.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La celda muestra el correo de la persona elegida. Solo se ofrecen cuentas que ya existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar»: mientras no guardes, la persona no queda agregada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={9}
+            area={{ left: 66.7, top: 91.4, width: 32.2, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cliente quedó con su usuario del portal. Guardar no envía ningún correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Rol agregado"
+            clip={9}
+            area={{ left: 66.7, top: 81.7, width: 32.2, height: 10.3 }}
+            placement="top"
+          >
+            <p>Como quien guarda tiene el rol «System Manager», Datarraya agrega a la cuenta el rol «Customer» y lo avisa. Quien no lo tiene recibe en su lugar la petición de agregar ese rol a mano. El aviso sale en inglés porque ese texto no está traducido.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario guardado"
+            clip={9}
+            area={{ left: 23.8, top: 14.7, width: 51.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>La fila queda guardada en la tabla del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisar la cuenta"
+            clip={9}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Para comprobar el rol, selecciona «Buscar» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={10}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Buscar o escribir un comando». Escribe «Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de usuarios"
+            clip={11}
+            area={{ left: 28.7, top: 11.7, width: 7.1, height: 3.9 }}
+            placement="right"
+          >
+            <p>Entre los resultados, selecciona «Lista Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la cuenta"
+            clip={12}
+            area={{ left: 18.2, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el correo de la persona en «Identificador»: la lista queda con esa cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la cuenta"
+            clip={13}
+            area={{ left: 18.2, top: 17.6, width: 80.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la cuenta para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Roles y Permisos"
+            clip={14}
+            area={{ left: 31.1, top: 6, width: 9.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la ficha de la cuenta, abre la pestaña «Roles y Permisos».</p>
+          </TourScene>
+          <TourScene
+            heading="Rol Cliente marcado"
+            clip={15}
+            area={{ left: 20.5, top: 85.8, width: 27, height: 4.7 }}
+            placement="top"
+          >
+            <p>La cuenta ahora tiene marcado el rol «Cliente», que es el rol «Customer» con el nombre que muestra la lista de roles.</p>
+          </TourScene>
+          <TourScene heading="Acceso al portal">
+            <p>Con el rol «Customer», esa persona entra al portal y ve los documentos de este cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Quien administra el sistema quiere que una persona de un cliente vea los documentos de ese cliente en el portal. Mira cómo la agrega desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 44.6, top: 37.6, width: 13.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el menú del módulo, toca «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en el filtro: la lista queda con ese cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca el cliente para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Usuario del Portal"
+            clip={4}
+            area={{ left: 32.8, top: 5, width: 34.1, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la ficha, desliza la barra de pestañas hasta «Usuario del Portal», que queda al borde, y tócala.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuarios del portal"
+            clip={5}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 18.6 }}
+            placement="bottom"
+          >
+            <p>La tabla «Usuarios del Portal del Cliente» está vacía: el cliente aún no tiene personas con acceso.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={5}
+            area={{ left: 6.2, top: 25.6, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» para agregar a una persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la fila"
+            clip={6}
+            area={{ left: 84.9, top: 21.4, width: 6.2, height: 3 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la fila nueva para editarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo Usuario"
+            clip={7}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Usuario» y elige la cuenta de la persona: la lista muestra el correo y el nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario elegido"
+            clip={8}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El campo muestra el correo de la persona elegida. Solo se ofrecen cuentas que ya existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={9}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cierra la fila y toca «Guardar»: mientras no guardes, la persona no queda agregada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={10}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cliente quedó con su usuario del portal. Guardar no envía ningún correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Rol agregado"
+            clip={10}
+            area={{ left: 0.5, top: 84.4, width: 99, height: 8.8 }}
+            placement="top"
+          >
+            <p>Como quien guarda tiene el rol «System Manager», Datarraya agrega a la cuenta el rol «Customer» y lo avisa. Quien no lo tiene recibe en su lugar la petición de agregar ese rol a mano. El aviso sale en inglés porque ese texto no está traducido.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario guardado"
+            clip={10}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La fila queda guardada en la tabla del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Volver a la lista"
+            clip={10}
+            area={{ left: 0.3, top: 0.2, width: 11.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Para comprobar el rol, toca la flecha para volver a la lista de clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la búsqueda"
+            clip={11}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>En la barra inferior, toca «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={12}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar o escribir un comando» y escribe «Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de usuarios"
+            clip={13}
+            area={{ left: 10.8, top: 22.4, width: 26.8, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados, toca «Lista Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la cuenta"
+            clip={14}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el correo de la persona en el filtro: la lista queda con esa cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la cuenta"
+            clip={15}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca la cuenta para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Roles y Permisos"
+            clip={16}
+            area={{ left: 44.5, top: 5.1, width: 32.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la ficha de la cuenta, toca la pestaña «Roles y Permisos».</p>
+          </TourScene>
+          <TourScene
+            heading="Rol Cliente marcado"
+            clip={17}
+            area={{ left: 9.7, top: 48, width: 80.3, height: 4 }}
+            placement="top"
+          >
+            <p>La cuenta ahora tiene marcado el rol «Cliente», que es el rol «Customer» con el nombre que muestra la lista de roles.</p>
+          </TourScene>
+          <TourScene heading="Acceso al portal">
+            <p>Con el rol «Customer», esa persona entra al portal y ve los documentos de este cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

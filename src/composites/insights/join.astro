@@ -1,0 +1,44 @@
+---
+// Dialog that joins another source, over the dimmed query.
+import Query from './query.astro'
+
+const TYPES = ['Comunes', 'Del ERP', 'De la hoja', 'Todos'] as const
+---
+
+<Query />
+<rect y="48" width="900" height="572" fill="#000" opacity=".25" />
+<rect x="304" y="122" width="404" height="420" rx="16" fill="#fff" />
+<text x="328" y="160" font-size="18" font-weight="600">Combinar información</text>
+<path d="m674 147 12 12m0-12-12 12" stroke="#171717" />
+
+<text x="328" y="194" fill="#737373" font-size="12">Información que vas a agregar</text>
+<rect x="328" y="202" width="356" height="32" rx="8" fill="#f3f3f3" />
+<text x="340" y="223">Metas (hoja de cálculo)</text>
+
+<text x="328" y="260" fill="#737373" font-size="12">Dato del ERP</text>
+<text x="520" y="260" fill="#737373" font-size="12">Dato de la hoja</text>
+<rect x="328" y="268" width="164" height="32" rx="8" fill="#f3f3f3" />
+<rect x="520" y="268" width="164" height="32" rx="8" fill="#f3f3f3" />
+<text x="340" y="289">Línea</text>
+<text x="506" y="289" text-anchor="middle">=</text>
+<text x="532" y="289">Línea</text>
+
+<text x="328" y="326" fill="#737373" font-size="12">Qué registros incluir</text>
+{TYPES.map((type, index) => (
+  <g>
+    <rect x={328 + index * 91} y="336" width="83" height="64" rx="10" fill="#fff"
+      stroke={index === 1 ? '#404040' : '#e5e5e5'} />
+    <circle cx={364 + index * 91} cy="358" r="7" fill="none" stroke="#525252" />
+    <circle cx={374 + index * 91} cy="358" r="7" fill="none" stroke="#525252" />
+    <text x={369 + index * 91} y="387" text-anchor="middle" font-size="12">{type}</text>
+  </g>
+))}
+
+<text x="328" y="426" fill="#737373" font-size="12">Datos para agregar</text>
+<rect x="328" y="434" width="356" height="32" rx="8" fill="#f3f3f3" />
+<text x="340" y="455">Meta del mes</text>
+
+<rect x="510" y="490" width="82" height="32" rx="8" fill="#fff" stroke="#e5e5e5" />
+<text x="551" y="511" text-anchor="middle">Cancelar</text>
+<rect x="600" y="490" width="84" height="32" rx="8" fill="#171717" />
+<text x="642" y="511" text-anchor="middle" fill="#fff">Confirmar</text>

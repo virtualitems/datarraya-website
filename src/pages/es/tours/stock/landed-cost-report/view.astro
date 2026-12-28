@@ -1,0 +1,158 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el coste de aterrizaje de la mercancía'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/landed-cost-report/view'
+const CLIP_COUNT_DESKTOP = 3
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo revisar en Datarraya los costos adicionales aplicados a la mercancía recibida."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Fletes y otros cargos" clip={0}>
+            <p>Laura quiere saber cuánto sumaron los fletes y otros cargos a la mercancía que recibió. Mira cómo lo consulta en el informe de coste de aterrizaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral para ver la lista de informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 72.7, top: 21.4, width: 15.1, height: 3.9 }}
+            placement="left"
+          >
+            <p>En «Informes de movimientos» selecciona «Informe de coste de aterrizaje».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y periodo"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y el último mes ya elegidos. Cambia «Desde la fecha» y «Hasta la fecha» para fijar el periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Comprobantes del periodo"
+            clip={2}
+            area={{ left: 25.2, top: 14, width: 60.4, height: 16 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un comprobante de costos en destino, con su coste y el recibo de compra que afecta.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota la consulta"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige «Recibo de compra» en «Tipo de comprobante de materia prima» y escribe el número del recibo en «N.º de comprobante de materia prima».</p>
+          </TourScene>
+          <TourScene
+            heading="Una sola fila"
+            clip={3}
+            area={{ left: 25.2, top: 14, width: 60.4, height: 16 }}
+            placement="bottom"
+          >
+            <p>El informe se reduce al comprobante que afecta a ese recibo. Consultarlo no cambia nada en el inventario.</p>
+          </TourScene>
+          <TourScene heading="Costos a la vista">
+            <p>Ya puedes repetir esta consulta con otro periodo o con otro recibo cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Fletes y otros cargos" clip={0}>
+            <p>Laura quiere saber cuánto sumaron los fletes y otros cargos a la mercancía que recibió. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título «Almacén» y, en la hoja que se abre, elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 49.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de movimientos» toca «Informe de coste de aterrizaje».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y periodo"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y el último mes ya elegidos. Cambia «Desde la fecha» y «Hasta la fecha» para fijar el periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Comprobantes del periodo"
+            clip={3}
+            area={{ left: 10.8, top: 34.7, width: 89.2, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un comprobante de costos en destino, con su coste.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota la consulta"
+            clip={4}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Elige «Recibo de compra» en el tipo de comprobante y escribe el número del recibo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una sola fila"
+            clip={4}
+            area={{ left: 10.5, top: 34.7, width: 89.5, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>El informe se reduce al comprobante que afecta a ese recibo. Consultarlo no cambia nada en el inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo afectado"
+            clip={5}
+            area={{ left: 0, top: 34.7, width: 96, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla para ver el tipo y el número del recibo de compra que afecta ese comprobante.</p>
+          </TourScene>
+          <TourScene heading="Costos a la vista">
+            <p>Ya puedes repetir esta consulta con otro periodo o con otro recibo cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

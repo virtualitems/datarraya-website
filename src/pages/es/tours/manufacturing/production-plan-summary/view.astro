@@ -1,0 +1,198 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el avance de un plan de producción'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/production-plan-summary/view'
+const CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el avance de un plan de producción en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Avance de un plan" clip={0}>
+            <p>Quien planifica la producción necesita saber cuánto se ha fabricado de lo que pide un plan. Mira cómo el informe «Resumen del plan de producción» lo muestra artículo por artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, con el módulo «Manufactura» abierto, selecciona «Inicio». Ahí están los accesos a los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe del plan"
+            clip={1}
+            area={{ left: 49.9, top: 30.1, width: 16.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de planificación» selecciona «Resumen del plan de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro obligatorio"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro «Plan de Producción» sale marcado porque es obligatorio. Mientras esté vacío, el informe pide «Por favor, defina los filtros».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan elegido"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el plan, aquí «MFG-PP-2026-00185». El informe se actualiza solo y solo ofrece planes validados.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedido y documento"
+            clip={3}
+            area={{ left: 25.3, top: 14, width: 65.4, height: 14 }}
+            placement="bottom"
+          >
+            <p>Cada artículo muestra su pedido de venta y la orden de trabajo que lo abastece. El código va en verde sin pendientes y en rojo con pendientes.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM Nivel"
+            clip={4}
+            area={{ left: 55.9, top: 14, width: 8.8, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>«LdM Nivel» indica el nivel de la lista de materiales: 0 es el artículo terminado del plan.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={4}
+            area={{ left: 63.8, top: 14, width: 34.8, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>«Cant. pedido», «Cantidad producida/recibida» y «Cant. pendiente» muestran el avance: la mesa auxiliar lleva 6 de 6 y el escritorio, 0 de 10.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Vista"
+            clip={5}
+            area={{ left: 69.3, top: 6.7, width: 18.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En un plan validado, el menú «Vista» de la cabecera ofrece «Resumen del plan de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan ya elegido"
+            clip={6}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El mismo informe se abre con el plan ya puesto en el filtro, sin elegirlo otra vez.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto se ha producido de cada artículo del plan y cuánto falta. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Avance de un plan" clip={0}>
+            <p>Desde el celular, quien planifica la producción puede ver cuánto se ha fabricado de lo que pide un plan. Mira cómo lo muestra el informe «Resumen del plan de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla para abrir la hoja del módulo «Manufactura» y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe del plan"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 55.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de planificación» toca «Resumen del plan de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro obligatorio"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El filtro «Plan de Producción» es obligatorio. Mientras esté vacío, el informe pide «Por favor, defina los filtros».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan elegido"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige el plan, aquí «MFG-PP-2026-00185». El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos del plan"
+            clip={4}
+            area={{ left: 11, top: 12, width: 89, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Cada artículo tiene su fila y, debajo, una fila con su total. El código va en verde si no queda nada pendiente y en rojo si sí.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento y nivel"
+            clip={5}
+            area={{ left: 12.1, top: 12, width: 75.4, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Nombre de Documento» es la orden de trabajo que abastece el artículo y «LdM Nivel» su nivel en la lista de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={6}
+            area={{ left: 14.6, top: 12, width: 83.1, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están la cantidad producida o recibida y la pendiente: 6 y 0 para la mesa auxiliar, 0 y 10 para el escritorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Vista"
+            clip={7}
+            area={{ left: 36.7, top: 6.4, width: 59.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En un plan validado, toca «⋯», luego «Vista» y elige «Resumen del plan de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan ya elegido"
+            clip={8}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con el plan ya puesto en el filtro.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto se ha producido de cada artículo y cuánto falta. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

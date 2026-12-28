@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Corregir diferencias en la valoración del inventario'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-valuation-comparison/fix-differences'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo corregir las diferencias en la valoración del inventario en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una diferencia por corregir" clip={0}>
+            <p>Laura vio que la valoración de un teclado no coincide con sus movimientos de stock. Mira cómo la corrige desde el informe de comparación.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 14.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En la barra de módulos selecciona «Buscar», escribe «Stock Valuation Comparison» y elige el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra el elemento"
+            clip={2}
+            area={{ left: 60.1, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el «Elemento» y el «Almacén» que quieres revisar para acotar el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="La fila con diferencia"
+            clip={2}
+            area={{ left: 22.7, top: 36.1, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>El informe lista el primer movimiento cuya valoración no coincide con la esperada. Esa es la diferencia que vas a corregir.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={3}
+            area={{ left: 22.7, top: 36.1, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla de la fila. El aviso «1 fila seleccionada» confirma qué diferencias se van a corregir.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Fix Differences»"
+            clip={4}
+            area={{ left: 77.5, top: 0.6, width: 13.5, height: 15.8 }}
+            placement="left"
+          >
+            <p>Abre «Fix Differences» y elige cómo corregir. «Recontabilizar» recalcula los movimientos pasados; «Adjustment Entry» ajusta la cantidad y el valor en una fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje de confirmación"
+            clip={5}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 21 }}
+            placement="bottom"
+          >
+            <p>Antes de actuar, Datarraya lista lo que hará: una recontabilización por elemento y almacén, desde la fecha de su primera diferencia. Si lo cierras no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={5}
+            area={{ left: 68.4, top: 31.3, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Si» para continuar con la recontabilización.</p>
+          </TourScene>
+          <TourScene
+            heading="Recontabilización en cola"
+            clip={6}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 17.2 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que la recontabilización quedó en cola y muestra su código. Se procesa en segundo plano y, al terminar, la diferencia desaparece del informe.</p>
+          </TourScene>
+          <TourScene heading="Diferencia en proceso de corrección">
+            <p>La corrección ya está en cola. Cuando se procese, vuelve a abrir el informe para comprobar que el elemento ya no aparece.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una diferencia por corregir" clip={0}>
+            <p>Laura vio que la valoración de un mouse no coincide con sus movimientos de stock. Mira cómo la corrige desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 25.2, top: 22.4, width: 51.4, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Stock Valuation Comparison» y elige el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra el elemento"
+            clip={2}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>Elige el «Elemento» y el «Almacén» que quieres revisar para acotar el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="La fila con diferencia"
+            clip={2}
+            area={{ left: 2.3, top: 66.5, width: 97.7, height: 5.6 }}
+            placement="top"
+          >
+            <p>El informe lista el primer movimiento cuya valoración no coincide con la esperada. Esa es la diferencia que vas a corregir.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={3}
+            area={{ left: 2.3, top: 66.5, width: 97.7, height: 5.6 }}
+            placement="top"
+          >
+            <p>Toca la casilla de la fila para marcar la diferencia que se va a corregir.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Fix Differences»"
+            clip={4}
+            area={{ left: 0.5, top: 8.5, width: 44.1, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», elige «Fix Differences» y luego «Recontabilizar». La otra opción, «Adjustment Entry», ajusta la cantidad y el valor en una fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje de confirmación"
+            clip={5}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>Antes de actuar, Datarraya lista lo que hará: una recontabilización por elemento y almacén. Si lo cierras no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={5}
+            area={{ left: 84.5, top: 26.8, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si» para continuar con la recontabilización.</p>
+          </TourScene>
+          <TourScene
+            heading="Recontabilización en cola"
+            clip={6}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 17.2 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que la recontabilización quedó en cola y muestra su código. Se procesa en segundo plano y, al terminar, la diferencia desaparece del informe.</p>
+          </TourScene>
+          <TourScene heading="Diferencia en proceso de corrección">
+            <p>La corrección ya está en cola. Cuando se procese, vuelve a abrir el informe para comprobar que el elemento ya no aparece.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

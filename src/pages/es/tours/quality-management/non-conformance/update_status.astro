@@ -1,0 +1,187 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Resolver una no conformidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/non-conformance/update_status'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo resolver una no conformidad en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene
+            heading="Una falla por cerrar"
+            clip={0}
+          >
+            <p>Una falla en planta ya se atendió y falta cerrar su registro. Mira cómo Sofía Herrera, jefa de calidad, resuelve una no conformidad en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la no conformidad"
+            clip={0}
+            area={{ left: 22.7, top: 29, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la lista «No conformidad», abre el registro «Sobrante de residuos plásticos en la línea 3», que está en estado «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Número y estado"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 25.1, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra el número del registro, que empieza con «QA-NC-», y su estado actual, «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Acción correctiva"
+            clip={2}
+            area={{ left: 23.8, top: 15.8, width: 51.8, height: 28 }}
+            placement="bottom"
+          >
+            <p>En «Acción correctiva» escribe lo que se hizo para resolver la falla.</p>
+          </TourScene>
+          <TourScene
+            heading="Acción preventiva"
+            clip={3}
+            area={{ left: 23.8, top: 15.8, width: 51.8, height: 28 }}
+            placement="bottom"
+          >
+            <p>En «Acción preventiva» escribe lo que evitará que vuelva a ocurrir.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el estado"
+            clip={4}
+            area={{ left: 50.4, top: 7.6, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Cambia «Estado» a «Resuelto» porque el problema ya se atendió. La lista también ofrece «Cancelado», para descartar el registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio sin guardar"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 29, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario marca «No guardado»: el estado anterior se conserva hasta que guardes.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={5}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Resuelto»"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 26.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El aviso «Guardado» confirma el cambio y el estado del registro pasa a «Resuelto».</p>
+          </TourScene>
+          <TourScene heading="No conformidad resuelta">
+            <p>La falla quedó atendida: el registro conserva sus acciones y su nuevo estado, y sigue en la lista para consultarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene
+            heading="Una falla por cerrar"
+            clip={0}
+          >
+            <p>Una falla en planta ya se atendió y falta cerrar su registro. Mira cómo Sofía Herrera, jefa de calidad, resuelve una no conformidad desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la no conformidad"
+            clip={0}
+            area={{ left: 2.6, top: 37.3, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>En la lista «No conformidad», toca el registro «Humedad en cartón de la bodega norte», que está en estado «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Número y estado"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 38.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra el número del registro, que empieza con «QA-NC-», y un punto de color con su estado actual, «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Acción correctiva"
+            clip={2}
+            area={{ left: 6.2, top: 13.5, width: 87.4, height: 28 }}
+            placement="bottom"
+          >
+            <p>En «Acción correctiva» escribe lo que se hizo para resolver la falla.</p>
+          </TourScene>
+          <TourScene
+            heading="Acción preventiva"
+            clip={3}
+            area={{ left: 6.2, top: 15, width: 87.4, height: 28 }}
+            placement="bottom"
+          >
+            <p>En «Acción preventiva» escribe lo que evitará que vuelva a ocurrir.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el estado"
+            clip={4}
+            area={{ left: 6.2, top: 40.2, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Cambia «Estado» a «Resuelto» porque el problema ya se atendió. La lista también ofrece «Cancelado», para descartar el registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio sin guardar"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 38.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto naranja indica «No guardado»: el estado anterior se conserva hasta que guardes.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={5}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Resuelto»"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 38.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El aviso «Guardado» confirma el cambio y el punto de estado deja de ser naranja: el registro quedó «Resuelto».</p>
+          </TourScene>
+          <TourScene heading="No conformidad resuelta">
+            <p>La falla quedó atendida: el registro conserva sus acciones y su nuevo estado, y sigue en la lista para consultarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

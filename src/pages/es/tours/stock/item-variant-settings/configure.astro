@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Configurar qué copian las variantes de su plantilla'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-variant-settings/configure'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo configurar en Datarraya los campos que las variantes copian de su plantilla."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Variantes con sus propias reglas" clip={0}>
+            <p>Laura quiere decidir qué datos de la plantilla de un artículo heredan sus variantes. Mira cómo lo ajusta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la configuración"
+            clip={1}
+            area={{ left: 27, top: 87.9, width: 19.7, height: 3.9 }}
+            placement="top"
+          >
+            <p>En Almacén, abre «Inicio» y, en la tarjeta «Configuración», selecciona «Configuraciones de Variante de Artículo».</p>
+          </TourScene>
+          <TourScene
+            heading="Campos que se copian"
+            clip={2}
+            area={{ left: 23.9, top: 21.3, width: 51.7, height: 29.2 }}
+            placement="bottom"
+          >
+            <p>La tabla «Copiar Campos a Variante» lista los campos de la plantilla que cada variante toma. Se ven en el orden en que están guardados.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un campo"
+            clip={3}
+            area={{ left: 23.9, top: 46.1, width: 51.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Añadir fila» y elige el campo en «Nombre de Campo». Aquí se agrega «Descripción», que aún no estaba en la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Casilla de nombres de atributo"
+            clip={4}
+            area={{ left: 23.8, top: 19, width: 26.4, height: 13.2 }}
+            placement="bottom"
+          >
+            <p>Marca «Permitir Cambiar el Nombre del Valor del Atributo» para poder renombrar valores de atributo. Las otras dos casillas funcionan igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los ajustes"
+            clip={5}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, los cambios no se aplican.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las variantes nuevas y las que se actualicen seguirán estas opciones.</p>
+          </TourScene>
+          <TourScene heading="Configuración lista">
+            <p>La tabla y la casilla quedaron guardadas. Puedes volver a esta pantalla cuando quieras cambiarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Variantes con sus propias reglas" clip={0}>
+            <p>Laura, desde el celular, quiere decidir qué datos de la plantilla de un artículo heredan sus variantes. Mira cómo lo ajusta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la configuración"
+            clip={1}
+            area={{ left: 5.1, top: 79.7, width: 64.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En Almacén, toca «Inicio» y, en la tarjeta «Configuración», toca «Configuraciones de Variante de Artículo».</p>
+          </TourScene>
+          <TourScene
+            heading="Campos que se copian"
+            clip={2}
+            area={{ left: 6.4, top: 18.2, width: 86.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>La tabla «Copiar Campos a Variante» lista los campos de la plantilla que cada variante toma.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un campo"
+            clip={3}
+            area={{ left: 6.4, top: 46.6, width: 86.9, height: 6.7 }}
+            placement="top"
+          >
+            <p>Toca «Añadir fila» y elige el campo en «Nombre de Campo». Aquí se agrega «Descripción», que aún no estaba en la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Casilla de nombres de atributo"
+            clip={4}
+            area={{ left: 6.2, top: 16.5, width: 87.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Marca «Permitir Cambiar el Nombre del Valor del Atributo» para poder renombrar valores de atributo. Las otras dos casillas funcionan igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los ajustes"
+            clip={5}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, los cambios no se aplican.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las variantes nuevas y las que se actualicen seguirán estas opciones.</p>
+          </TourScene>
+          <TourScene heading="Configuración lista">
+            <p>La tabla y la casilla quedaron guardadas. Puedes volver a esta pantalla cuando quieras cambiarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

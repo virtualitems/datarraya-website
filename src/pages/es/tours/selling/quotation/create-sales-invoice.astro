@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Facturar varias cotizaciones a la vez'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/quotation/create-sales-invoice'
+const CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear facturas de venta de varias cotizaciones a la vez en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Tres cotizaciones por facturar" clip={0}>
+            <p>Mauricio tiene tres cotizaciones abiertas de clientes distintos. Mira cómo las factura todas de una vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 4.6, top: 18.6, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra lateral, selecciona «Cotización». Se abre la lista de cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra las abiertas"
+            clip={3}
+            area={{ left: 75.6, top: 7.8, width: 9.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Filtrar», agrega el campo «Estado» y escoge «Abrir». Así solo ves las cotizaciones pendientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las cotizaciones"
+            clip={4}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 18.8 }}
+            placement="top"
+          >
+            <p>Marca la casilla de cada cotización que quieras facturar. Aquí son tres clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Factura de Venta"
+            clip={5}
+            area={{ left: 79.8, top: 10, width: 18.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Acciones» y escoge «Factura de Venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuántas se crean"
+            clip={6}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>El diálogo dice cuántos documentos se van a crear. Si no confirmas, no se crea ninguno.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={7}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 24.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Si». El aviso confirma que se inició un trabajo en segundo plano para crear las facturas.</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas en borrador"
+            clip={8}
+            area={{ left: 22.7, top: 23.8, width: 76, height: 18.8 }}
+            placement="top"
+          >
+            <p>Cierra el aviso y abre «Factura de Venta». Las nuevas facturas aparecen como borradores.</p>
+          </TourScene>
+          <TourScene
+            heading="Selecciona las nuevas"
+            clip={9}
+            area={{ left: 22.7, top: 23.8, width: 76, height: 18.8 }}
+            placement="top"
+          >
+            <p>Revisa el cliente y el importe de cada borrador. Marca las tres facturas nuevas cuando los datos sean correctos.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={10}
+            area={{ left: 89.5, top: 0.6, width: 9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con las tres marcadas, abre «Acciones», escoge «Validar» y confirma. Las facturas pasan a estado «Impagado».</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas validadas"
+            clip={11}
+            area={{ left: 22.7, top: 23.8, width: 76, height: 18.8 }}
+            placement="top"
+          >
+            <p>La lista muestra las tres facturas en «Impagado»: ya quedaron listas para el cobro.</p>
+          </TourScene>
+          <TourScene heading="Tres facturas en un paso">
+            <p>Ninguna cotización se factura una por una: el lote completo queda creado y validado desde la misma lista.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Tres cotizaciones por facturar" clip={0}>
+            <p>Mauricio tiene tres cotizaciones abiertas de clientes distintos. Mira cómo las factura todas de una vez desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú"
+            clip={1}
+            area={{ left: 45.9, top: 1.2, width: 7.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca la flecha junto al título «Ventas» para abrir sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 0, top: 0.2, width: 36.1, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca «Cotización». Se abre la lista de cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra las abiertas"
+            clip={3}
+            area={{ left: 63.6, top: 7, width: 19, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el icono de filtro, agrega el campo «Estado» y escoge «Abrir». Así solo ves las pendientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las cotizaciones"
+            clip={4}
+            area={{ left: 2.6, top: 82.6, width: 97.4, height: 17.4 }}
+            placement="top"
+          >
+            <p>Marca la casilla de cada cotización que quieras facturar. Aquí son tres clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Factura de Venta"
+            clip={5}
+            area={{ left: 2.6, top: 39, width: 94.9, height: 6.6 }}
+            placement="top"
+          >
+            <p>Abre las acciones y toca «Factura de Venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuántas se crean"
+            clip={6}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>El diálogo dice cuántos documentos se van a crear. Si no confirmas, no se crea ninguno.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={7}
+            area={{ left: 4.6, top: 7.7, width: 90.8, height: 14 }}
+            placement="bottom"
+          >
+            <p>Toca «Si». El aviso confirma que se inició un trabajo en segundo plano para crear las facturas.</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas en borrador"
+            clip={8}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="top"
+          >
+            <p>Cierra el aviso, abre el menú y toca «Factura de Venta». Las nuevas facturas aparecen como borradores.</p>
+          </TourScene>
+          <TourScene
+            heading="Selecciona las nuevas"
+            clip={9}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="top"
+          >
+            <p>Revisa el cliente y el importe de cada borrador. Marca las tres facturas nuevas cuando los datos sean correctos.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={10}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con las tres marcadas, abre «Acciones», toca «Validar» y confirma. Las facturas pasan a estado «Impagado».</p>
+          </TourScene>
+          <TourScene
+            heading="Facturas validadas"
+            clip={11}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="top"
+          >
+            <p>Las tres facturas muestran «Impagado»: ya quedaron listas para el cobro.</p>
+          </TourScene>
+          <TourScene heading="Tres facturas en un paso">
+            <p>Ninguna cotización se factura una por una: el lote completo queda creado y validado desde la misma lista.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

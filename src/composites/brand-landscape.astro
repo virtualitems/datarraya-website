@@ -1,0 +1,89 @@
+---
+import landscape from '../assets/cast-net-landscape.jpg?url'
+---
+
+<figure id="landscape" aria-label="Pesca artesanal con atarraya"
+  class="parallax relative isolate overflow-hidden bg-ink">
+  <div class="parallax-image absolute inset-0 -z-10">
+    <img src={landscape}
+      alt="Un pescador abre su atarraya sobre un lago tranquilo al amanecer."
+      width="2400"
+      height="1602"
+      loading="lazy"
+      decoding="async"
+      class="size-full object-cover object-[center_70%] saturate-[0.8]" />
+  </div>
+  <div aria-hidden="true" class="landscape-tint pointer-events-none absolute inset-0 -z-10"></div>
+  <figcaption class="absolute inset-x-0 bottom-0 px-5 pb-4 text-right text-xs text-white/50 lg:px-10">
+    <a href="https://www.pexels.com/photo/fisherman-throwing-a-net-at-sunrise-8365662/"
+      class="rounded-sm underline-offset-4 hover:underline">
+      Fotografía de Chanwit Wanset · Pexels
+    </a>
+  </figcaption>
+</figure>
+
+<script>
+  const LANDSCAPE = document.querySelector<HTMLElement>('#landscape')
+
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  let pendingFrame: number | null = null
+
+  /** Update the image position based on the landscape's passage through the viewport. */
+  function updateParallax(): void {
+    pendingFrame = null
+
+    if (LANDSCAPE === null || REDUCED_MOTION.matches === true) {
+      return
+    }
+
+    const { top, height } = LANDSCAPE.getBoundingClientRect()
+    const viewportHeight = window.innerHeight
+    const progress = (viewportHeight - top) / (viewportHeight + height)
+    const boundedProgress = Math.max(0, Math.min(1, progress))
+    const offset = boundedProgress * 2 - 1
+
+    LANDSCAPE.style.setProperty('--parallax-offset', String(offset))
+  } //:: updateParallax
+
+  /** Schedule at most one position update per animation frame. */
+  function scheduleParallax(): void {
+    if (pendingFrame !== null || REDUCED_MOTION.matches === true) {
+      return
+    }
+
+    pendingFrame = window.requestAnimationFrame(updateParallax)
+  } //:: scheduleParallax
+
+  if (LANDSCAPE !== null) {
+    window.addEventListener('scroll', scheduleParallax, { passive: true })
+    window.addEventListener('resize', scheduleParallax)
+    REDUCED_MOTION.addEventListener('change', scheduleParallax)
+    scheduleParallax()
+  }
+</script>
+
+<style>
+  .parallax {
+    --landscape-height: clamp(13rem, 24vw, 21rem);
+    --parallax-distance: calc(var(--landscape-height) / 2);
+    height: var(--landscape-height);
+    scroll-margin-top: max(0px, calc(55svh - var(--landscape-height) / 2 - 6rem));
+  }
+
+  .landscape-tint {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-brand) 16%, transparent),
+      transparent 48%,
+      color-mix(in srgb, var(--color-ink) 45%, transparent)
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-image {
+      inset-block: calc(-1 * var(--parallax-distance));
+      transform: translateY(calc(var(--parallax-distance) * var(--parallax-offset, 0)));
+    }
+  }
+</style>

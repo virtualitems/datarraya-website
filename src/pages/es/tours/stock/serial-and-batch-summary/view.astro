@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los números de serie y lotes usados'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/serial-and-batch-summary/view'
+const CLIP_COUNT = 4
+const MOBILE_CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los números de serie y lotes que usaron los documentos."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué lotes se movieron" clip={0}>
+            <p>Laura necesita saber qué lotes del adhesivo de contacto se movieron y con qué documentos. Mira cómo lo consulta en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio». Ahí están los informes agrupados por tema.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 12.2, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de serie y lote», selecciona «Resumen de serie y lote».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con la «Compañía» y las fechas «Desde la fecha» y «Hasta la fecha» ya puestas. Cámbialas si necesitas otro período.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros para acotar"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 12.2 }}
+            placement="bottom"
+          >
+            <p>Para acotar, usa «Elemento», «Almacén», «Tipo de Comprobante», «Comprobante No.», «Número de serie» o «Lote Nro.».</p>
+          </TourScene>
+          <TourScene
+            heading="Un solo elemento"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir el elemento ADH-830, el informe se actualiza solo y deja únicamente sus movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento de cada fila"
+            clip={3}
+            area={{ left: 51.3, top: 20.7, width: 23, height: 25.1 }}
+            placement="top"
+          >
+            <p>«Tipo de Comprobante» y «Comprobante No.» indican el documento que movió cada lote.</p>
+          </TourScene>
+          <TourScene
+            heading="Lote y cantidad"
+            clip={4}
+            area={{ left: 59.8, top: 20.7, width: 19.8, height: 25.1 }}
+            placement="top"
+          >
+            <p>«Lote Nro.» muestra el número y «Cant.» la cantidad: positiva cuando entra y negativa cuando sale.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué lotes se movieron y con qué documentos. Consultar el informe no modifica nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué lotes se movieron" clip={0}>
+            <p>Laura necesita saber qué lotes del adhesivo de contacto se movieron y con qué documentos. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo, «Almacén», y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 40, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de serie y lote», toca «Resumen de serie y lote».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con la «Compañía» y las fechas «Desde la fecha» y «Hasta la fecha» ya puestas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros para acotar"
+            clip={3}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 32.9 }}
+            placement="top"
+          >
+            <p>Para acotar, usa «Elemento», «Almacén», «Tipo de Comprobante», «Comprobante No.», «Número de serie» o «Lote Nro.».</p>
+          </TourScene>
+          <TourScene
+            heading="Un solo elemento"
+            clip={4}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Al elegir el elemento ADH-830, el informe se actualiza solo y deja únicamente sus movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento de cada fila"
+            clip={5}
+            area={{ left: 11.8, top: 18.2, width: 75.4, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Tipo de Comprobante» y «Comprobante No.» indican el documento que movió cada lote.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad de cada fila"
+            clip={6}
+            area={{ left: 1.5, top: 18.2, width: 34.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha, «Cant.» es positiva cuando el lote entra y negativa cuando sale. «Lote Nro.» queda a su izquierda.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué lotes se movieron y con qué documentos. Consultar el informe no modifica nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

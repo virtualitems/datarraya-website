@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un grupo de parámetros de inspección de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/quality-inspection-parameter-group/create'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya un grupo de parámetros de inspección de calidad."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un grupo para la pintura" clip={0}>
+            <p>En el taller van a revisar los acabados de pintura y necesitan reunir esos parámetros en un grupo. Mira cómo Laura lo crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el tipo de documento"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 25.5, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda y escribe «Grupo de parámetros de inspección de calidad». Elige la sugerencia «Lista».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el formulario de alta"
+            clip={2}
+            area={{ left: 65.4, top: 0.6, width: 33.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona «Agregar Grupo de parámetros de inspección de calidad». Si el botón no aparece, falta el permiso de crear.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del grupo"
+            clip={3}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre un cuadro con un solo campo obligatorio. Escribe el «Nombre del grupo de parámetros».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el grupo"
+            clip={3}
+            area={{ left: 65.1, top: 27.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, el grupo no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de guardado"
+            clip={4}
+            area={{ left: 70.5, top: 91.4, width: 28.4, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» con el nombre confirma que el grupo quedó creado.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo en la lista"
+            clip={4}
+            area={{ left: 22.7, top: 17.6, width: 76, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>El cuadro se cierra y el grupo nuevo aparece al comienzo de la lista.</p>
+          </TourScene>
+          <TourScene heading="Listo para usar">
+            <p>Ya puedes elegir este grupo al registrar un parámetro de inspección de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un grupo para los empaques" clip={0}>
+            <p>En la fábrica van a revisar la resistencia de los empaques y necesitan un grupo para esos parámetros. Mira cómo Laura lo crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el tipo de documento"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 83.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior y escribe «Grupo de parámetros de inspección de calidad». Toca la sugerencia «Lista».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el formulario de alta"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca «Agregar». Si el botón no aparece, falta el permiso de crear.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del grupo"
+            clip={3}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Se abre un cuadro con un solo campo obligatorio. Escribe el «Nombre del grupo de parámetros».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el grupo"
+            clip={3}
+            area={{ left: 49.5, top: 93.6, width: 47.9, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, el grupo no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de guardado"
+            clip={4}
+            area={{ left: 0.5, top: 90.5, width: 99, height: 8.8 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» con el nombre confirma que el grupo quedó creado.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo en la lista"
+            clip={4}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>El cuadro se cierra y el grupo nuevo aparece al comienzo de la lista.</p>
+          </TourScene>
+          <TourScene heading="Listo para usar">
+            <p>Ya puedes elegir este grupo al registrar un parámetro de inspección de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

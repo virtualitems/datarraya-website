@@ -1,0 +1,190 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Reabrir una orden de compra cerrada'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order/re-open'
+const CLIP_COUNT = 6
+const CLIP_COUNT_MOBILE = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo reabrir una orden de compra cerrada para seguir recibiéndola y facturándola en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés cerró una orden de compra y el proveedor ahora sí entregará el resto. Mira cómo la reabre en Datarraya para volver a recibirla y facturarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden «POO-OC-0001», en estado «Cerrado». Selecciónala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden cerrada"
+            clip={4}
+            area={{ left: 21.5, top: 0.3, width: 45.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El encabezado muestra «Cerrado» junto al proveedor. La cabecera solo tiene «Estado» y «Cancelar»: no hay «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Estado»"
+            clip={4}
+            area={{ left: 74.8, top: 0.6, width: 7.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre el menú «Estado». Si sales del formulario sin elegir una opción, la orden no cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Re-Abrir la orden"
+            clip={5}
+            area={{ left: 75.3, top: 5.8, width: 12.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El menú solo ofrece «Re-Abrir». Selecciónala; no pide confirmación.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para recibir y pagar»"
+            clip={6}
+            area={{ left: 21.5, top: 0.3, width: 32.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La orden deja de estar «Cerrado» y pasa a «Para recibir y pagar», en naranja, porque aún no se recibió ni se facturó nada. No sale ningún aviso: el cambio de estado es la confirmación.</p>
+          </TourScene>
+          <TourScene heading="Orden abierta de nuevo">
+            <p>La orden volvió a su etapa de recepción y facturación, y la cantidad pendiente se espera otra vez.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés cerró una orden de compra y el proveedor ahora sí entregará el resto. Mira cómo la reabre desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden «POO-OC-0002». Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden cerrada"
+            clip={4}
+            area={{ left: 0, top: 0.2, width: 65.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>El punto de estado verde junto al título indica que la orden está «Cerrado».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «⋯»"
+            clip={4}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la cabecera, toca «⋯». Si sales del formulario sin elegir una opción, la orden no cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir «Estado»"
+            clip={5}
+            area={{ left: 10.8, top: 5, width: 62.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el menú, toca «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="Re-Abrir la orden"
+            clip={6}
+            area={{ left: 56.9, top: 5.7, width: 41, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El submenú solo ofrece «Re-Abrir». Tócala; no pide confirmación.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para recibir y pagar»"
+            clip={7}
+            area={{ left: 0, top: 0.2, width: 65.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>El punto pasa a naranja: la orden deja de estar «Cerrado» y queda en «Para recibir y pagar». No sale ningún aviso: el cambio de estado es la confirmación.</p>
+          </TourScene>
+          <TourScene heading="Orden abierta de nuevo">
+            <p>La orden volvió a su etapa de recepción y facturación, y la cantidad pendiente se espera otra vez.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

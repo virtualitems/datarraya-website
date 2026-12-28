@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Mover las existencias de un lote a otro almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/batch/move'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo mover las existencias de un lote a otro almacén en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un lote por mover" clip={0}>
+            <p>Mariana Restrepo tiene un lote de esmalte en la bodega principal y debe pasarlo a otra bodega. Mira cómo lo hace desde el lote.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Lote Nro.»"
+            clip={1}
+            area={{ left: 7.1, top: 52.9, width: 14.6, height: 12.1 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén abre la sección «Serie y lote» de la barra lateral y elige «Lote Nro.» para ver la lista de lotes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el lote"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 17.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Busca el lote por su ID y ábrelo. El formulario del lote muestra su nombre arriba.</p>
+          </TourScene>
+          <TourScene
+            heading="Niveles de stock"
+            clip={2}
+            area={{ left: 22.7, top: 38.1, width: 54.2, height: 7.5 }}
+            placement="bottom"
+          >
+            <p>En «Niveles de Stock» el lote aparece en la bodega que tiene sus existencias, con la cantidad y los botones «Mover» y «División».</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa «Mover»"
+            clip={3}
+            area={{ left: 50.4, top: 38.1, width: 5.3, height: 5.4 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Mover» en la fila de la bodega de la que salen las mercancías. Se abre el cuadro «Seleccionar Almacén Objetivo».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={4}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Para Almacén» elige la bodega de destino. Si cierras el cuadro sin confirmar, no se mueve nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de stock creada"
+            clip={5}
+            area={{ left: 66.7, top: 88.9, width: 32.2, height: 10.3 }}
+            placement="top"
+          >
+            <p>Al confirmar con «Mover», el aviso dice que se creó la entrada de stock que transfiere la cantidad completa de esa bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias en el destino"
+            clip={5}
+            area={{ left: 22.7, top: 38.1, width: 54.2, height: 5.4 }}
+            placement="bottom"
+          >
+            <p>Los niveles de stock del lote ahora muestran la misma cantidad en la bodega de destino.</p>
+          </TourScene>
+          <TourScene heading="Lote en su nueva bodega">
+            <p>Las existencias del lote quedaron en el almacén elegido y ya puedes usarlas desde allí.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un lote por mover" clip={0}>
+            <p>Mariana Restrepo tiene un lote de esmalte en la bodega principal y debe pasarlo a otra bodega, desde el celular. Mira cómo lo hace desde el lote.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Lote Nro.»"
+            clip={1}
+            area={{ left: 10.8, top: 83.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo, abre la sección «Serie y lote» y toca «Lote Nro.» para ver la lista de lotes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el lote"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 37.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Busca el lote por su ID y tócalo. El formulario del lote muestra su nombre arriba.</p>
+          </TourScene>
+          <TourScene
+            heading="Niveles de stock"
+            clip={2}
+            area={{ left: 2.3, top: 61, width: 95.1, height: 9.9 }}
+            placement="top"
+          >
+            <p>En «Niveles de Stock» el lote aparece en la bodega que tiene sus existencias, con la cantidad y los botones «Mover» y «División».</p>
+          </TourScene>
+          <TourScene
+            heading="Toca «Mover»"
+            clip={3}
+            area={{ left: 6.2, top: 66.4, width: 17.5, height: 4.6 }}
+            placement="top"
+          >
+            <p>Toca «Mover» en la fila de la bodega de la que salen las mercancías. Se abre el cuadro «Seleccionar Almacén Objetivo».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={4}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Para Almacén» elige la bodega de destino. Si cierras el cuadro sin confirmar, no se mueve nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de stock creada"
+            clip={5}
+            area={{ left: 0.5, top: 90.5, width: 99, height: 8.8 }}
+            placement="top"
+          >
+            <p>Al confirmar con «Mover», el aviso dice que se creó la entrada de stock que transfiere la cantidad completa de esa bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias en el destino"
+            clip={5}
+            area={{ left: 2.3, top: 61, width: 95.1, height: 9.9 }}
+            placement="top"
+          >
+            <p>Los niveles de stock del lote ahora muestran la misma cantidad en la bodega de destino.</p>
+          </TourScene>
+          <TourScene heading="Lote en su nueva bodega">
+            <p>Las existencias del lote quedaron en el almacén elegido y ya puedes usarlas desde allí.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

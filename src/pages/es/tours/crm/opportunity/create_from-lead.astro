@@ -1,0 +1,293 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Abrir una oportunidad desde una iniciativa'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/opportunity/create_from-lead'
+const CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo abrir una oportunidad desde una iniciativa interesada en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una iniciativa interesada" clip={0}>
+            <p>Una persona de ventas tiene una iniciativa interesada y quiere abrirle una oportunidad. Mira cómo lo hace en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe «Iniciativa»"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Iniciativa» y elige «Lista Iniciativa».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la iniciativa"
+            clip={3}
+            area={{ left: 22.7, top: 63.6, width: 77.3, height: 7.4 }}
+            placement="top"
+          >
+            <p>Busca la fila de la iniciativa interesada y ábrela.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Crear»"
+            clip={4}
+            area={{ left: 68.4, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con la iniciativa abierta, despliega «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Oportunidad»"
+            clip={5}
+            area={{ left: 68.9, top: 10, width: 12.5, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Oportunidad». Si la opción no aparece, pide el permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="La ventana «Crear Oportunidad»"
+            clip={6}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>Datarraya propone crear también el prospecto, con el nombre de la organización de la iniciativa. Déjalo marcado.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma con «Crear»"
+            clip={6}
+            area={{ left: 66.4, top: 33.3, width: 5.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Crear» en la ventana. Etapa, fecha y monto se completan en la oportunidad que se abre enseguida.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad enlazada a la iniciativa"
+            clip={7}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 19.2 }}
+            placement="right"
+          >
+            <p>Se abre una oportunidad nueva que ya viene de la iniciativa: «Oportunidad desde» e «Iniciativa» están llenos.</p>
+          </TourScene>
+          <TourScene
+            heading="Aún sin guardar"
+            clip={7}
+            area={{ left: 45.5, top: 1.1, width: 7.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«No guardado» indica que la oportunidad todavía no existe: falta guardarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Etapa de ventas"
+            clip={8}
+            area={{ left: 73, top: 14.9, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>Elige la etapa de ventas en «Etapa de Ventas», por ejemplo «Propuesta / Presupuesto».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de cierre prevista"
+            clip={9}
+            area={{ left: 73, top: 24.7, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>Abre «Fecha de cierre prevista» y elige en el calendario el día en que esperas cerrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Monto de la oportunidad"
+            clip={10}
+            area={{ left: 73, top: 81.9, width: 22, height: 9.3 }}
+            placement="top"
+          >
+            <p>Escribe el valor en «Monto de Oportunidad». La plataforma lo expresa en pesos colombianos (COP).</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la oportunidad"
+            clip={11}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Si sales antes, la oportunidad no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Guardado»"
+            clip={11}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la oportunidad quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={11}
+            area={{ left: 53.4, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La oportunidad queda en estado «Abrir», con su número propio y enlazada a la iniciativa.</p>
+          </TourScene>
+          <TourScene heading="Oportunidad creada">
+            <p>Ya tienes la oportunidad abierta para tu iniciativa. Desde ella puedes seguir con la cotización.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una iniciativa interesada" clip={0}>
+            <p>Una persona de ventas tiene una iniciativa interesada y quiere abrirle una oportunidad desde el celular. Mira cómo lo hace en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe «Iniciativa»"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 28.1, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Iniciativa» y toca «Lista Iniciativa».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la iniciativa"
+            clip={3}
+            area={{ left: 2.6, top: 44.8, width: 97.4, height: 8.8 }}
+            placement="top"
+          >
+            <p>Toca la fila de la iniciativa interesada para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú «⋯»"
+            clip={4}
+            area={{ left: 66.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con la iniciativa abierta, toca «⋯» y abre «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Oportunidad»"
+            clip={5}
+            area={{ left: 2.1, top: 9.2, width: 41, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Oportunidad». Si la opción no aparece, pide el permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="La ventana «Crear Oportunidad»"
+            clip={6}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 13 }}
+            placement="bottom"
+          >
+            <p>Datarraya propone crear también el prospecto, con el nombre de la organización de la iniciativa. Déjalo marcado.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma con «Crear»"
+            clip={6}
+            area={{ left: 78.1, top: 26.2, width: 17.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Crear». Etapa, fecha y monto se completan en la oportunidad que se abre enseguida.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad enlazada a la iniciativa"
+            clip={7}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Se abre una oportunidad nueva que ya viene de la iniciativa: «Oportunidad desde» e «Iniciativa» están llenos.</p>
+          </TourScene>
+          <TourScene
+            heading="Aún sin guardar"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja indica «No guardado»: la oportunidad todavía no existe, falta guardarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Etapa de ventas"
+            clip={8}
+            area={{ left: 6.2, top: 30.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige la etapa en «Etapa de Ventas», por ejemplo «Propuesta / Presupuesto».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de cierre prevista"
+            clip={9}
+            area={{ left: 6.2, top: 30.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Fecha de cierre prevista» y elige en el calendario el día en que esperas cerrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Monto de la oportunidad"
+            clip={10}
+            area={{ left: 6.2, top: 84.6, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe el valor en «Monto de Oportunidad». La plataforma lo expresa en pesos colombianos (COP).</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la oportunidad"
+            clip={11}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales antes, la oportunidad no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Guardado»"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la oportunidad quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={11}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo es el estado «Abrir»: la oportunidad ya tiene su número propio y sigue enlazada a la iniciativa.</p>
+          </TourScene>
+          <TourScene heading="Oportunidad creada">
+            <p>Ya tienes la oportunidad abierta para tu iniciativa. Desde ella puedes seguir con la cotización.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

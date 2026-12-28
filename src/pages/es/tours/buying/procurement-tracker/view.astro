@@ -1,0 +1,278 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Seguir las compras desde la solicitud hasta el recibo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/procurement-tracker/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo seguir las compras desde la solicitud de material hasta el recibo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Seguimiento de compras" clip={0}>
+            <p>Tu equipo pide materiales y necesitas saber qué pasó con cada pedido. Mira cómo el rastreador de compras lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras» y elige «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 68.2, width: 12.5, height: 3.9 }}
+            placement="right"
+          >
+            <p>En la lista de informes, selecciona «Rastreador de compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 12.7 }}
+            placement="bottom"
+          >
+            <p>Los filtros muestran solo su valor: la compañía, «Centro de costos» y «Proyecto» (vacíos, en gris), las dos fechas del año actual y la casilla «Show Completed Orders». Ninguno es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Cada línea del informe"
+            clip={2}
+            area={{ left: 26.7, top: 17, width: 34, height: 20.6 }}
+            placement="right"
+          >
+            <p>Cada línea es un elemento pedido: la fecha y el número de su solicitud de material, el centro de costos, el proyecto y el sitio solicitante.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de fijar el periodo"
+            clip={2}
+            area={{ left: 60.1, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Las dos fechas muestran todo el año. Cámbialas para ver solo un periodo: primero la de inicio y luego la de fin.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo fijado"
+            clip={3}
+            area={{ left: 25.3, top: 17, width: 34, height: 29.7 }}
+            placement="right"
+          >
+            <p>El informe se actualiza solo y queda con las solicitudes de octubre: una sin orden de compra, una orden creada sin solicitud y dos solicitudes con orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado, orden y proveedor"
+            clip={4}
+            area={{ left: 34.4, top: 17, width: 45, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla ves el estado, la fecha y el número de la «Orden de compra (OC)» y el proveedor. La solicitud sin orden deja esas columnas vacías.</p>
+          </TourScene>
+          <TourScene
+            heading="Costos y entregas"
+            clip={5}
+            area={{ left: 31.5, top: 17, width: 67, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están el costo estimado y el real, los montos de la orden y la fecha prevista de entrega. La fecha de entrega real aparece cuando se recibe la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de incluir los completados"
+            clip={5}
+            area={{ left: 85.1, top: 8.6, width: 12.2, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Sin marcar, el informe oculta los pedidos cerrados o completados. Marca «Show Completed Orders» (la etiqueta sale sin traducir) para verlos.</p>
+          </TourScene>
+          <TourScene
+            heading="Con los pedidos completados"
+            clip={6}
+            area={{ left: 75.5, top: 17, width: 23, height: 20.6 }}
+            placement="left"
+          >
+            <p>Aparece la solicitud cuya orden ya se recibió y se facturó, con su fecha prevista y la fecha de entrega real del recibo.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el centro de costos"
+            clip={6}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Para ver solo un área, elige un valor en «Centro de costos». «Proyecto» funciona igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Centro de costos elegido"
+            clip={7}
+            area={{ left: 47.3, top: 17, width: 23, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las líneas de ese centro de costos; la que tiene proyecto lo muestra en su columna.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de cambiar el periodo"
+            clip={7}
+            area={{ left: 60.1, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Si eliges fechas sin compras, el informe lo dice. Primero cambia la fecha de fin y luego la de inicio.</p>
+          </TourScene>
+          <TourScene
+            heading="Un periodo sin compras"
+            clip={8}
+            area={{ left: 55.3, top: 50.1, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ninguna compra coincide con los filtros. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene heading="Compras bajo control">
+            <p>Ya puedes seguir cada solicitud hasta su orden, su proveedor y su recibo, con el periodo y los filtros que necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Seguimiento de compras" clip={0}>
+            <p>Desde el celular, quieres saber qué pasó con cada pedido de tu equipo. Mira cómo el rastreador de compras lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir la hoja de módulos, elige «Compras» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 48.4, width: 40.9, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la lista de informes, toca «Rastreador de compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 37.5 }}
+            placement="bottom"
+          >
+            <p>Los filtros muestran solo su valor: la compañía, «Centro de costos» y «Proyecto» (vacíos, en gris), las dos fechas del año actual y la casilla «Show Completed Orders».</p>
+          </TourScene>
+          <TourScene
+            heading="Cada línea del informe"
+            clip={4}
+            area={{ left: 15.4, top: 30.5, width: 75.4, height: 13.7 }}
+            placement="bottom"
+          >
+            <p>Cada línea es un elemento pedido: la fecha y el número de su solicitud de material. Desliza la tabla para ver el resto.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de fijar el periodo"
+            clip={5}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Las dos fechas muestran todo el año. Cámbialas para ver solo un periodo: primero la de inicio y luego la de fin.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo fijado"
+            clip={6}
+            area={{ left: 11, top: 18.2, width: 75.4, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza solo y queda con las solicitudes de octubre: una sin orden de compra, una orden creada sin solicitud y dos solicitudes con orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado, orden y proveedor"
+            clip={7}
+            area={{ left: 40.8, top: 18.2, width: 59.2, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla para ver el estado y la fecha de la orden de compra. La solicitud sin orden deja esas columnas vacías.</p>
+          </TourScene>
+          <TourScene
+            heading="Costos y entregas"
+            clip={8}
+            area={{ left: 22.3, top: 18.2, width: 75.4, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Al final están la fecha prevista de entrega y la de entrega real, que aparece cuando se recibe la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de incluir los completados"
+            clip={9}
+            area={{ left: 2.3, top: 35.8, width: 50.1, height: 4.1 }}
+            placement="bottom"
+          >
+            <p>Sin marcar, el informe oculta los pedidos cerrados o completados. Toca «Show Completed Orders» (la etiqueta sale sin traducir) para verlos.</p>
+          </TourScene>
+          <TourScene
+            heading="Con los pedidos completados"
+            clip={10}
+            area={{ left: 22.3, top: 18.3, width: 75.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Aparece la solicitud cuya orden ya se recibió, con su fecha prevista y la fecha de entrega real del recibo.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el centro de costos"
+            clip={11}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para ver solo un área, elige un valor en «Centro de costos». «Proyecto» funciona igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Centro de costos elegido"
+            clip={12}
+            area={{ left: 40.8, top: 18.2, width: 59.2, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las líneas de ese centro de costos; la que tiene proyecto lo muestra en su columna.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de cambiar el periodo"
+            clip={13}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Si eliges fechas sin compras, el informe lo dice. Primero cambia la fecha de fin y luego la de inicio.</p>
+          </TourScene>
+          <TourScene
+            heading="Un periodo sin compras"
+            clip={14}
+            area={{ left: 32.5, top: 53.4, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ninguna compra coincide con los filtros. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene heading="Compras bajo control">
+            <p>Ya puedes seguir cada solicitud hasta su orden, su proveedor y su recibo, con el periodo y los filtros que necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

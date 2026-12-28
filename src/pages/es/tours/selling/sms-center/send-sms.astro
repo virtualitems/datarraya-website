@@ -1,0 +1,278 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Enviar un mensaje SMS a un grupo de contactos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sms-center/send-sms'
+const DESKTOP_CLIP_COUNT = 10
+const MOBILE_CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo enviar un mensaje SMS a un grupo de contactos desde el Centro SMS en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Avisar a un grupo por mensaje de texto" clip={0}>
+            <p>Hay que avisar a varios contactos a la vez, por ejemplo a los de un cliente. Mira cómo se arma la lista de números y se envía un SMS desde el Centro SMS.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra de módulos"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos pulsa «Buscar» para encontrar cualquier pantalla por su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando», todavía vacío. Escribe «Centro SMS».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el Centro SMS"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>El primer resultado es «Centro SMS». Elígelo para abrir la pantalla. Solo la abre quien tiene el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige a quién enviar"
+            clip={4}
+            area={{ left: 23.8, top: 7.6, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Enviar a» eliges el grupo: contactos, clientes, proveedores, socios de ventas, oportunidades abiertas, empleados activos o vendedores. Elige «Todos Contactos de Clientes».</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo elegido"
+            clip={5}
+            area={{ left: 23.8, top: 7.6, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>El grupo quedó elegido y la pantalla muestra los campos que le corresponden.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo «Cliente»"
+            clip={5}
+            area={{ left: 23.8, top: 17.5, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>Apareció «Cliente», que acota el grupo a un solo cliente. Escribe el nombre y elígelo; si lo dejas vacío se incluyen los contactos de todos los clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={6}
+            area={{ left: 23.8, top: 17.5, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>El cliente quedó elegido y la lista de receptores se armará solo con sus contactos.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear la lista"
+            clip={6}
+            area={{ left: 23.8, top: 27.4, width: 15.8, height: 5.4 }}
+            placement="right"
+          >
+            <p>Pulsa «Crear Lista de Receptores» para que Datarraya llene la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de receptores"
+            clip={7}
+            area={{ left: 23.8, top: 37.1, width: 25.2, height: 43.3 }}
+            placement="right"
+          >
+            <p>«Lista de receptores» muestra una línea por persona, con su nombre y su número móvil. Solo entran los contactos que tienen número móvil. Revisa los números antes de seguir.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el mensaje"
+            clip={7}
+            area={{ left: 50.4, top: 7.6, width: 25.2, height: 53.4 }}
+            placement="left"
+          >
+            <p>«Mensaje» está vacío y es obligatorio. Haz clic y escribe el texto que recibirán los contactos.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje y contadores"
+            clip={8}
+            area={{ left: 50.4, top: 61.6, width: 25.2, height: 19.2 }}
+            placement="left"
+          >
+            <p>«Total Caracteres» y «Total Mensage(s)» se calculan solos: un mensaje de más de 160 caracteres se divide en varios envíos.</p>
+          </TourScene>
+          <TourScene
+            heading="Enviar el mensaje"
+            clip={8}
+            area={{ left: 50.4, top: 81.3, width: 12.7, height: 5.4 }}
+            placement="left"
+          >
+            <p>Pulsa «Enviar mensaje SMS». Un SMS enviado no se puede recuperar, y si sales antes de pulsar el botón no se envía nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de la pasarela"
+            clip={9}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Aquí aparece «Por favor, actualizar la configuración SMS»: la plataforma no tiene configurada una pasarela de SMS y el mensaje no salió. Pide al administrador que complete la configuración de SMS.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje sin enviar"
+            clip={10}
+            area={{ left: 50.4, top: 81.3, width: 12.7, height: 5.4 }}
+            placement="left"
+          >
+            <p>Cerraste el aviso y el mensaje sigue escrito, sin enviar. Con la pasarela configurada, «Enviar mensaje SMS» lo envía a todos los números de la lista.</p>
+          </TourScene>
+          <TourScene heading="Listo para enviar de verdad">
+            <p>Cuando la pasarela de SMS esté configurada, repite este recorrido para avisar a cualquier grupo de contactos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Avisar a un grupo por mensaje de texto" clip={0}>
+            <p>Desde el celular hay que avisar a varios contactos a la vez, por ejemplo a los de un cliente. Mira cómo se arma la lista de números y se envía un SMS desde el Centro SMS.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra inferior"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Buscar» para encontrar cualquier pantalla por su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 2.6, top: 44.4, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando», todavía vacío. Toca el cuadro y escribe «Centro SMS».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el Centro SMS"
+            clip={3}
+            area={{ left: 10.8, top: 60.3, width: 83.6, height: 3.7 }}
+            placement="top"
+          >
+            <p>El resultado con el icono de documento es «Centro SMS». Tócalo para abrir la pantalla. Solo la abre quien tiene el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige a quién enviar"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Enviar a» eliges el grupo: contactos, clientes, proveedores, socios de ventas, oportunidades abiertas, empleados activos o vendedores. Elige «Todos Contactos de Clientes».</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo elegido"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El grupo quedó elegido y la pantalla muestra los campos que le corresponden.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo «Cliente»"
+            clip={5}
+            area={{ left: 6.2, top: 14.9, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Apareció «Cliente», que acota el grupo a un solo cliente. Escribe el nombre y elígelo; si lo dejas vacío se incluyen los contactos de todos los clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={6}
+            area={{ left: 6.2, top: 14.9, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El cliente quedó elegido y la lista de receptores se armará solo con sus contactos.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear la lista"
+            clip={6}
+            area={{ left: 6.2, top: 23.3, width: 51.8, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Crear Lista de Receptores» para que Datarraya llene la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de receptores"
+            clip={7}
+            area={{ left: 17.9, top: 31.7, width: 82.1, height: 3.1 }}
+            placement="bottom"
+          >
+            <p>«Lista de receptores» muestra una línea por persona, con su nombre y su número móvil. Solo entran los contactos que tienen número móvil. Revisa los números antes de seguir.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el mensaje"
+            clip={8}
+            area={{ left: 6.2, top: 13.1, width: 87.4, height: 37 }}
+            placement="bottom"
+          >
+            <p>«Mensaje» está vacío y es obligatorio. Toca el cuadro y escribe el texto que recibirán los contactos.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje y contadores"
+            clip={9}
+            area={{ left: 6.2, top: 23, width: 87.4, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Total Caracteres» y «Total Mensage(s)» se calculan solos: un mensaje de más de 160 caracteres se divide en varios envíos.</p>
+          </TourScene>
+          <TourScene
+            heading="Enviar el mensaje"
+            clip={9}
+            area={{ left: 6.2, top: 39.8, width: 41.6, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Enviar mensaje SMS». Un SMS enviado no se puede recuperar, y si sales antes de tocar el botón no se envía nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de la pasarela"
+            clip={10}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>Aquí aparece «Por favor, actualizar la configuración SMS»: la plataforma no tiene configurada una pasarela de SMS y el mensaje no salió. Pide al administrador que complete la configuración de SMS.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje sin enviar"
+            clip={11}
+            area={{ left: 6.2, top: 39.8, width: 41.6, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Cerraste el aviso y el mensaje sigue escrito, sin enviar. Con la pasarela configurada, «Enviar mensaje SMS» lo envía a todos los números de la lista.</p>
+          </TourScene>
+          <TourScene heading="Listo para enviar de verdad">
+            <p>Cuando la pasarela de SMS esté configurada, repite este recorrido para avisar a cualquier grupo de contactos desde el celular.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

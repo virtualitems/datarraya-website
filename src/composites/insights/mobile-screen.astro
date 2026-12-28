@@ -1,0 +1,26 @@
+---
+// A view as the phone shows it: header with back and content.
+interface Props {
+  title: string
+  label: string
+  actions?: boolean
+}
+
+const { title, label, actions = false } = Astro.props
+---
+
+<svg viewBox="0 0 360 548" role="img" aria-label={label} class="block h-auto w-full" font-size="14" fill="#171717">
+  <rect width="360" height="548" fill="#fff" />
+  <path d="m24 18-8 8 8 8" fill="none" stroke="#171717" stroke-width="1.6" />
+  <text x="40" y="31" font-size="16" font-weight="600">{title}</text>
+  {actions && (
+    <g>
+      <rect x="276" y="11" width="32" height="30" rx="8" fill="#fff" stroke="#e5e5e5" />
+      <path d="M286 26a6 6 0 1 0 2-4.5m-2-2.500v4h4" fill="none" stroke="#171717" stroke-width="1.4" />
+      <rect x="316" y="11" width="32" height="30" rx="8" fill="#fff" stroke="#e5e5e5" />
+      <path d="M325 26h.1M332 26h.1M339 26h.1" stroke="#171717" stroke-width="3" stroke-linecap="round" />
+    </g>
+  )}
+  <path d="M0 52H360" stroke="#e5e5e5" />
+  <slot />
+</svg>

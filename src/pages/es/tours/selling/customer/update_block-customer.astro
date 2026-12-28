@@ -1,0 +1,260 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Bloquear a un cliente hasta una fecha'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer/update_block-customer'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo bloquear a un cliente hasta una fecha en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Diana, de ventas, debe frenar los pedidos y las facturas nuevas de un cliente hasta una fecha. Mira cómo lo bloquea en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú del módulo, selecciona «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en «Identificador»: la lista queda con ese cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona el cliente para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Configuración"
+            clip={4}
+            area={{ left: 69.6, top: 5.8, width: 8.4, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la ficha, abre la pestaña «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Bloquear cliente"
+            clip={5}
+            area={{ left: 21.5, top: 29.7, width: 56.6, height: 15.5 }}
+            placement="bottom"
+          >
+            <p>Más abajo está la sección «Bloquear cliente». El cliente aún no tiene bloqueo.</p>
+          </TourScene>
+          <TourScene
+            heading="Marcar la casilla"
+            clip={5}
+            area={{ left: 23.8, top: 37.8, width: 26.4, height: 5.1 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla «Bloquear cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de lanzamiento"
+            clip={6}
+            area={{ left: 23.8, top: 43.4, width: 26.4, height: 15.6 }}
+            placement="right"
+          >
+            <p>Al marcarla aparece «Fecha de lanzamiento». Si el bloqueo es temporal, escribe el día en que termina; déjala vacía para bloquear sin fecha de fin.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={7}
+            area={{ left: 23.8, top: 43.4, width: 26.4, height: 15.6 }}
+            placement="right"
+          >
+            <p>La fecha 31-01-2027 queda en el campo. Ese día el cliente ya queda libre.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={7}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Si sales del formulario antes, no se bloquea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el bloqueo ya está en uso.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado En Espera"
+            clip={8}
+            area={{ left: 47.3, top: 1.1, width: 6.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado del cliente junto al título cambia a «En Espera».</p>
+          </TourScene>
+          <TourScene
+            heading="Bloqueo guardado"
+            clip={9}
+            area={{ left: 21.5, top: 29.7, width: 56.6, height: 31.7 }}
+            placement="bottom"
+          >
+            <p>La casilla y la fecha quedan guardadas. El bloqueo dura hasta esa fecha o hasta que desmarques la casilla y guardes.</p>
+          </TourScene>
+          <TourScene heading="Cliente bloqueado">
+            <p>Mientras dure el bloqueo, Datarraya rechaza al guardar órdenes de venta, notas de entrega y facturas de venta de ese cliente. Las cotizaciones y las devoluciones no se rechazan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Diana, de ventas, debe frenar los pedidos y las facturas nuevas de un cliente hasta una fecha. Mira cómo lo bloquea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 44.6, top: 47.5, width: 13.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el menú del módulo, toca «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en el filtro: la lista queda con ese cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca el cliente para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Configuración"
+            clip={4}
+            area={{ left: 73.6, top: 5, width: 26.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la ficha, desliza las pestañas y abre «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección Bloquear cliente"
+            clip={5}
+            area={{ left: 0, top: 13.5, width: 100, height: 13.4 }}
+            placement="bottom"
+          >
+            <p>Más abajo está la sección «Bloquear cliente». El cliente aún no tiene bloqueo.</p>
+          </TourScene>
+          <TourScene
+            heading="Marcar la casilla"
+            clip={5}
+            area={{ left: 6.2, top: 20.4, width: 87.4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla «Bloquear cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de lanzamiento"
+            clip={6}
+            area={{ left: 6.2, top: 25.4, width: 87.4, height: 13.3 }}
+            placement="bottom"
+          >
+            <p>Al marcarla aparece «Fecha de lanzamiento». Si el bloqueo es temporal, escribe el día en que termina; déjala vacía para bloquear sin fecha de fin.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={7}
+            area={{ left: 6.2, top: 25.4, width: 87.4, height: 13.3 }}
+            placement="bottom"
+          >
+            <p>La fecha 31-01-2027 queda en el campo. Ese día el cliente ya queda libre.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={7}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales del formulario antes, no se bloquea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el bloqueo ya está en uso.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado En Espera"
+            clip={8}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto junto al título cambia de color: el cliente está «En Espera».</p>
+          </TourScene>
+          <TourScene
+            heading="Bloqueo guardado"
+            clip={9}
+            area={{ left: 0, top: 13.5, width: 100, height: 27.3 }}
+            placement="bottom"
+          >
+            <p>La casilla y la fecha quedan guardadas. El bloqueo dura hasta esa fecha o hasta que desmarques la casilla y guardes.</p>
+          </TourScene>
+          <TourScene heading="Cliente bloqueado">
+            <p>Mientras dure el bloqueo, Datarraya rechaza al guardar órdenes de venta, notas de entrega y facturas de venta de ese cliente. Las cotizaciones y las devoluciones no se rechazan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

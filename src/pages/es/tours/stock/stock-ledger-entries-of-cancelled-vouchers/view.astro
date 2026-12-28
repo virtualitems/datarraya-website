@@ -1,0 +1,193 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Encontrar movimientos de stock de comprobantes cancelados'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ledger-entries-of-cancelled-vouchers/view'
+const CLIP_COUNT = 3
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo encontrar los movimientos de stock que siguen activos aunque su comprobante esté cancelado en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Movimientos que quedaron activos" clip={0}>
+            <p>
+              Laura, de Almacén, quiere saber si alguna entrada de stock cancelada dejó movimientos activos en el
+              libro. Mira cómo Datarraya la ayuda a encontrarlos.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda del módulo Almacén, selecciona el botón «Buscar» (la lupa).</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre del informe"
+            clip={1}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «Stock Ledger Entries of Cancelled Vouchers» en el cuadro de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 21.6, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona la sugerencia «Informe» con ese nombre para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía ya elegida en el filtro «Compañía». Puedes cambiarla si manejas varias.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por movimiento"
+            clip={2}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 11.1 }}
+            placement="bottom"
+          >
+            <p>
+              Cada fila es un movimiento del libro que sigue activo aunque su comprobante esté cancelado. Aquí
+              aparecen dos, de una entrada de inventario. Consultarlos no corrige nada.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Elige el período"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe las fechas en «Desde la fecha» y «Hasta la fecha» para ver solo ese período.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota la búsqueda"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige «Tipo de Comprobante», «Código del Producto» y «Almacén» para dejar solo lo que buscas.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese movimiento"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Con los filtros puestos queda una sola fila: el movimiento de ese producto en ese almacén.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué movimientos quedaron activos tras una cancelación. Repite la consulta con otros filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Movimientos que quedaron activos" clip={0}>
+            <p>
+              Laura, de Almacén, quiere saber desde el celular si alguna entrada de stock cancelada dejó
+              movimientos activos en el libro. Mira cómo Datarraya la ayuda a encontrarlos.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre del informe"
+            clip={1}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Stock Ledger Entries of Cancelled Vouchers» en el cuadro de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 25.2, top: 22.4, width: 74.8, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca la sugerencia «Informe» con ese nombre para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía ya elegida en el filtro «Compañía». Puedes cambiarla si manejas varias.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por movimiento"
+            clip={2}
+            area={{ left: 2.3, top: 48.7, width: 97.7, height: 9.5 }}
+            placement="top"
+          >
+            <p>
+              Cada fila es un movimiento del libro que sigue activo aunque su comprobante esté cancelado. Aquí
+              aparecen dos. Desliza la tabla para ver el resto de columnas. Consultarlos no corrige nada.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Elige el período"
+            clip={3}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Escribe las fechas en «Desde la fecha» y «Hasta la fecha» para ver solo ese período.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota la búsqueda"
+            clip={3}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>Elige «Tipo de Comprobante», «Código del Producto» y «Almacén» para dejar solo lo que buscas.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese movimiento"
+            clip={3}
+            area={{ left: 2.3, top: 48.7, width: 97.7, height: 5.6 }}
+            placement="top"
+          >
+            <p>Con los filtros puestos queda una sola fila: el movimiento de ese producto en ese almacén.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué movimientos quedaron activos tras una cancelación. Repite la consulta con otros filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

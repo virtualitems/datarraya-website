@@ -1,0 +1,372 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Dar acceso al portal a las personas de un proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier/update_portal-users'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo dar acceso al portal a las personas de un proveedor en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Una persona con el rol «System Manager» quiere que alguien de un proveedor vea sus solicitudes de cotización en el portal. Mira cómo la agrega al proveedor y qué pasa con su cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú del módulo, selecciona «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del proveedor en «Identificador»: la lista queda con ese proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona el proveedor para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Usuario del Portal"
+            clip={3}
+            area={{ left: 46.8, top: 5.8, width: 10.4, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la ficha, abre la pestaña «Usuario del Portal».</p>
+          </TourScene>
+          <TourScene
+            heading="Usuarios del portal"
+            clip={4}
+            area={{ left: 23.8, top: 14.7, width: 51.9, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>La tabla «Usuarios del Portal del Proveedor» está vacía: el proveedor aún no tiene personas con acceso.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={4}
+            area={{ left: 23.8, top: 30, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Añadir fila» para agregar a una persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo Usuario"
+            clip={5}
+            area={{ left: 29.5, top: 23.1, width: 43.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Usuario» en la fila nueva y escribe el nombre o el correo de la persona; elige su cuenta de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario elegido"
+            clip={6}
+            area={{ left: 23.8, top: 14.7, width: 51.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el correo de la persona elegida. Solo se ofrecen cuentas que ya existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={6}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar»: mientras no guardes, la persona no queda agregada.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor guardado"
+            clip={7}
+            area={{ left: 66.7, top: 91.4, width: 32.2, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el proveedor quedó con su usuario del portal. Guardar no envía ningún correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso del rol Supplier"
+            clip={7}
+            area={{ left: 66.7, top: 81.7, width: 32.2, height: 10.3 }}
+            placement="top"
+          >
+            <p>Como quien guarda tiene el rol «System Manager», Datarraya agrega solo el rol «Supplier» a la cuenta y lo avisa. Quien no lo tiene ve en su lugar un aviso que pide agregar ese rol a la cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario guardado"
+            clip={7}
+            area={{ left: 23.8, top: 14.7, width: 51.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>La fila queda guardada en la tabla del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la búsqueda"
+            clip={8}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Para comprobar la cuenta, selecciona «Buscar» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={9}
+            area={{ left: 27.8, top: 4.3, width: 44.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando». Escribe «Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista Usuario"
+            clip={10}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados, selecciona «Lista Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de usuarios"
+            clip={11}
+            area={{ left: 18.2, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista de usuarios abre con los habilitados. Escribe el correo de la persona en «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la cuenta"
+            clip={12}
+            area={{ left: 18.2, top: 17.6, width: 80.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista queda con esa cuenta. Selecciónala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Roles y Permisos"
+            clip={13}
+            area={{ left: 31.1, top: 6, width: 9.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la ficha del usuario, abre la pestaña «Roles y Permisos».</p>
+          </TourScene>
+          <TourScene
+            heading="Rol Supplier agregado"
+            clip={14}
+            area={{ left: 47.6, top: 81.4, width: 27, height: 4.7 }}
+            placement="top"
+          >
+            <p>La casilla del rol «Supplier» (en pantalla «Proveedor») aparece marcada: la cuenta ya lo tiene sin que nadie lo haya marcado a mano.</p>
+          </TourScene>
+          <TourScene heading="Acceso al portal">
+            <p>Con el rol «Supplier», esa persona entra al portal, ve las solicitudes de cotización de este proveedor y puede responderlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Una persona con el rol «System Manager» quiere que alguien de un proveedor vea sus solicitudes de cotización en el portal. Mira cómo la agrega desde el celular y qué pasa con su cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el menú del módulo, toca «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del proveedor en el filtro: la lista queda con ese proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca el proveedor para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Usuario del Portal"
+            clip={3}
+            area={{ left: 32.5, top: 5, width: 34.6, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la ficha, abre la pestaña «Usuario del Portal».</p>
+          </TourScene>
+          <TourScene
+            heading="Usuarios del portal"
+            clip={4}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 18.6 }}
+            placement="bottom"
+          >
+            <p>La tabla «Usuarios del Portal del Proveedor» está vacía: el proveedor aún no tiene personas con acceso.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={4}
+            area={{ left: 6.2, top: 25.6, width: 27.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» para agregar a una persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo Usuario"
+            clip={5}
+            area={{ left: 25.6, top: 19.7, width: 60, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Usuario» en la fila nueva y escribe el nombre o el correo de la persona; elige su cuenta de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario elegido"
+            clip={6}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el correo de la persona elegida. Solo se ofrecen cuentas que ya existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={6}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»: mientras no guardes, la persona no queda agregada.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor guardado"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el proveedor quedó con su usuario del portal. Guardar no envía ningún correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso del rol Supplier"
+            clip={7}
+            area={{ left: 0.5, top: 84.4, width: 99, height: 8.8 }}
+            placement="top"
+          >
+            <p>Como quien guarda tiene el rol «System Manager», Datarraya agrega solo el rol «Supplier» a la cuenta y lo avisa. Quien no lo tiene ve en su lugar un aviso que pide agregar ese rol a la cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Usuario guardado"
+            clip={7}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La fila queda guardada en la tabla del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la búsqueda"
+            clip={8}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Para comprobar la cuenta, vuelve a la lista con la flecha y toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={9}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando». Escribe «Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista Usuario"
+            clip={10}
+            area={{ left: 10.8, top: 22.4, width: 26.8, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados, toca «Lista Usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de usuarios"
+            clip={11}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista de usuarios abre con los habilitados. Escribe el correo de la persona en el filtro.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la cuenta"
+            clip={12}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>La lista queda con esa cuenta. Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Roles y Permisos"
+            clip={13}
+            area={{ left: 44.5, top: 5.1, width: 32.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la ficha del usuario, abre la pestaña «Roles y Permisos».</p>
+          </TourScene>
+          <TourScene
+            heading="Rol Supplier agregado"
+            clip={14}
+            area={{ left: 9.7, top: 30.1, width: 80.3, height: 4 }}
+            placement="bottom"
+          >
+            <p>La casilla del rol «Supplier» (en pantalla «Proveedor») aparece marcada: la cuenta ya lo tiene sin que nadie lo haya marcado a mano.</p>
+          </TourScene>
+          <TourScene heading="Acceso al portal">
+            <p>Con el rol «Supplier», esa persona entra al portal, ve las solicitudes de cotización de este proveedor y puede responderlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

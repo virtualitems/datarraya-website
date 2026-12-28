@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar dos listas de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-comparison-tool/view'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar dos listas de materiales en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Dos versiones de un producto" clip={0}>
+            <p>Un estante tiene dos listas de materiales y quieres saber en qué se diferencian. Mira cómo el jefe de producción las compara sin modificar ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos, selecciona la lupa «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={2}
+            area={{ left: 31.3, top: 11.7, width: 25.4, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Escribe «Herramienta de comparación de lista de materiales» en «Buscar o escribir un comando» y elige la opción «Abrir» con Enter.</p>
+          </TourScene>
+          <TourScene
+            heading="La página vacía"
+            clip={3}
+            area={{ left: 23.8, top: 9.9, width: 73.5, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>La página abre con los campos «LdM 1» y «LdM 2» vacíos y sin ningún mensaje: no muestra nada hasta que elijas las dos listas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la primera lista"
+            clip={3}
+            area={{ left: 23.8, top: 9.9, width: 36.1, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Selecciona la primera lista de materiales en «LdM 1».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la segunda lista"
+            clip={4}
+            area={{ left: 61.3, top: 9.9, width: 36.1, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Selecciona la segunda en «LdM 2». En cuanto eliges la segunda, la página calcula la comparación.</p>
+          </TourScene>
+          <TourScene
+            heading="Valores cambiados"
+            clip={5}
+            area={{ left: 23.8, top: 25, width: 73.5, height: 16 }}
+            placement="bottom"
+          >
+            <p>«Valores cambiados» tiene una fila por campo de la lista que difiere: el nombre del campo, su valor en «LdM 1» y su valor en «LdM 2». Aquí cambian los costos y cuál es la predeterminada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios en componentes"
+            clip={6}
+            area={{ left: 23.8, top: 13, width: 73.5, height: 22 }}
+            placement="bottom"
+          >
+            <p>«Cambios en Components» lista los componentes que están en las dos listas pero con otros valores: el código del producto, el campo, el valor en cada lista. Aquí la cantidad pasa de 4 a 6.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas agregadas"
+            clip={7}
+            area={{ left: 23.8, top: 13.2, width: 73.5, height: 23.4 }}
+            placement="bottom"
+          >
+            <p>«Filas agregadas en Components» muestra los componentes que solo tiene «LdM 2», con su cantidad, unidad, tarifa e importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas eliminadas"
+            clip={8}
+            area={{ left: 23.8, top: 60.7, width: 73.5, height: 18.1 }}
+            placement="top"
+          >
+            <p>«Filas eliminadas en Components» muestra los que solo tiene «LdM 1» y ya no están en la otra.</p>
+          </TourScene>
+          <TourScene heading="Diferencias a la vista">
+            <p>Ya sabes qué cambió de una lista a la otra. Comparar no modifica ninguna de las dos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Dos versiones de un producto" clip={0}>
+            <p>Un estante tiene dos listas de materiales y quieres saber en qué se diferencian. Mira cómo el jefe de producción las compara desde el celular, sin modificar ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={2}
+            area={{ left: 19.9, top: 22.4, width: 80.1, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca el campo, escribe «Herramienta de comparación de lista de materiales» y toca la opción «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="La página vacía"
+            clip={3}
+            area={{ left: 6.2, top: 8.4, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>La página abre con «LdM 1» y «LdM 2» vacíos y sin ningún mensaje: no muestra nada hasta que elijas las dos listas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la primera lista"
+            clip={3}
+            area={{ left: 6.2, top: 8.4, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «LdM 1» y elige la primera lista de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la segunda lista"
+            clip={4}
+            area={{ left: 6.2, top: 16.8, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «LdM 2» y elige la segunda. En cuanto la eliges, la página calcula la comparación.</p>
+          </TourScene>
+          <TourScene
+            heading="Valores cambiados"
+            clip={5}
+            area={{ left: 6.2, top: 29.7, width: 87.7, height: 14 }}
+            placement="bottom"
+          >
+            <p>«Valores cambiados» tiene una fila por campo que difiere, con su valor en cada lista. Aquí cambian los costos y cuál es la predeterminada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios en componentes"
+            clip={6}
+            area={{ left: 6.2, top: 11.1, width: 93.8, height: 43.9 }}
+            placement="bottom"
+          >
+            <p>«Cambios en Components» lista los componentes presentes en las dos con otros valores. Aquí la cantidad pasa de 4 a 6.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas agregadas"
+            clip={7}
+            area={{ left: 6.2, top: 11.2, width: 87.7, height: 25 }}
+            placement="bottom"
+          >
+            <p>«Filas agregadas en Components» muestra los componentes que solo tiene «LdM 2».</p>
+          </TourScene>
+          <TourScene
+            heading="Filas eliminadas"
+            clip={8}
+            area={{ left: 6.2, top: 35.7, width: 87.7, height: 18 }}
+            placement="bottom"
+          >
+            <p>«Filas eliminadas en Components» muestra los que solo tiene «LdM 1».</p>
+          </TourScene>
+          <TourScene heading="Diferencias a la vista">
+            <p>Ya sabes qué cambió de una lista a la otra. Comparar no modifica ninguna de las dos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

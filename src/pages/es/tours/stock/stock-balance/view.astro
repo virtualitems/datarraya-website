@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el balance de inventarios'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-balance/view'
+const DESKTOP_CLIPS = 7
+const MOBILE_CLIPS = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya el stock de apertura, los movimientos y el saldo de cierre por producto y almacén."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Cuánto hay en cada almacén" clip={0}>
+            <p>Laura necesita saber con cuánto stock empezó el mes un adhesivo, qué entró y salió, y con cuánto cerró. Mira cómo lo consulta en el balance de inventarios.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén, selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 11.6, height: 3.9 }}
+            placement="right"
+          >
+            <p>En «Reportes de Stock» selecciona «Balance de Inventarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y las fechas «Desde la fecha» y «Hasta la fecha». Cámbialas para elegir el período.</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo período"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe la fecha inicial. Al cambiar un filtro, el informe anterior deja de mostrarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe en segundo plano"
+            clip={3}
+            area={{ left: 83.8, top: 0.6, width: 14.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Este informe se calcula en segundo plano: con los filtros listos aparece «Generar Nuevo Informe».</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por producto"
+            clip={4}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Productos» elige el artículo. También puedes acotar por grupo de productos, almacenes o tipo de almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Más detalle"
+            clip={5}
+            area={{ left: 85.1, top: 14.7, width: 13.4, height: 11.3 }}
+            placement="left"
+          >
+            <p>Marca «Mostrar datos de envejecimiento de stock» para sumar columnas de antigüedad. Otras casillas agregan atributos de variantes, productos sin existencias o stock por dimensión.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe en cola"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Generar Nuevo Informe», el aviso «En cola» confirma que se está calculando; el resultado aparece solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Balance por almacén"
+            clip={6}
+            area={{ left: 22.7, top: 45.8, width: 77.3, height: 11.1 }}
+            placement="top"
+          >
+            <p>Cada fila es el producto en un almacén, con su balance y el valor del balance. La última fila suma el total.</p>
+          </TourScene>
+          <TourScene
+            heading="Apertura, entradas y salidas"
+            clip={7}
+            area={{ left: 29.2, top: 36, width: 42.8, height: 16 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla ves la cantidad y el valor de apertura, lo que entró y lo que salió en el período.</p>
+          </TourScene>
+          <TourScene heading="Balance consultado">
+            <p>Consultar el balance no modifica nada: puedes repetirlo con otras fechas o filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Cuánto hay en cada almacén" clip={0}>
+            <p>Laura necesita saber con cuánto stock empezó el mes un adhesivo, qué entró y salió, y con cuánto cerró. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 38.1, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Reportes de Stock» toca «Balance de Inventarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y las fechas «Desde la fecha» y «Hasta la fecha». Cámbialas para elegir el período.</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo período"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe la fecha inicial. Al cambiar un filtro, el informe anterior deja de mostrarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe en segundo plano"
+            clip={4}
+            area={{ left: 49.5, top: 0.5, width: 48.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Este informe se calcula en segundo plano: con los filtros listos aparece «Generar Nuevo Informe».</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por producto"
+            clip={5}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>En «Productos» elige el artículo. También puedes acotar por grupo de productos, almacenes o tipo de almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Más detalle"
+            clip={6}
+            area={{ left: 2.3, top: 30.1, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Marca «Mostrar datos de envejecimiento de stock» para sumar columnas de antigüedad. Otras casillas agregan atributos de variantes, productos sin existencias o stock por dimensión.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe en cola"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Generar Nuevo Informe»: el aviso «En cola» confirma que se está calculando; el resultado aparece solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Balance por almacén"
+            clip={7}
+            area={{ left: 2.3, top: 47.2, width: 97.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es el producto en un almacén, con su balance y el valor del balance.</p>
+          </TourScene>
+          <TourScene
+            heading="Apertura, entradas y salidas"
+            clip={8}
+            area={{ left: 2.3, top: 38.9, width: 97.7, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: verás la cantidad y el valor de apertura, lo que entró y lo que salió en el período.</p>
+          </TourScene>
+          <TourScene heading="Balance consultado">
+            <p>Consultar el balance no modifica nada: puedes repetirlo con otras fechas o filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el precio y el stock de los artículos para un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer-wise-item-price/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el precio de venta y el stock disponible de los artículos para un cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué precio paga cada cliente" clip={0}>
+            <p>Antes de cotizar, quien vende quiere saber a qué precio se le vende un artículo a un cliente y cuánto hay en stock. Mira cómo Datarraya lo muestra en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe de precios"
+            clip={2}
+            area={{ left: 49.9, top: 57.4, width: 19.8, height: 3.9 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» está «Precio del artículo sabio para el cliente». Selecciónalo para abrir el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Sin cliente no hay tabla"
+            clip={3}
+            area={{ left: 53, top: 43.1, width: 15.1, height: 4.6 }}
+            placement="top"
+          >
+            <p>El informe abre vacío y avisa «Por favor, defina los filtros»: no muestra ningún precio hasta que elijas un cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Cliente"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro «Cliente» es obligatorio y aparece marcado en rojo mientras está vacío. Elige el cliente al que le vas a vender.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir el cliente, el informe calcula en el momento el precio de cada artículo de venta según la lista de precios de ese cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio y stock disponible"
+            clip={4}
+            area={{ left: 54, top: 14, width: 23.1, height: 29.7 }}
+            placement="left"
+          >
+            <p>Cada fila es un artículo. «Precio de venta» es lo que paga este cliente y «Stock disponible» suma lo que hay en todas las bodegas; queda en blanco si no hay existencias. «$ 0,00» indica que el artículo no tiene precio en la lista del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Elemento"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro «Elemento» es opcional. Déjalo vacío para ver todos los artículos o elige uno para ver solo ese.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento elegido"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro muestra el elemento elegido y el informe se vuelve a calcular solo para ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="El precio de este cliente"
+            clip={5}
+            area={{ left: 25.2, top: 14, width: 60, height: 16 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el precio que tiene este cliente, que puede ser un precio fijado solo para él, la lista de precios de donde sale y el stock disponible.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué precio tiene cada artículo para un cliente y cuánto stock hay. El informe no cambia datos: cambia el cliente o el elemento cuando necesites otra consulta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué precio paga cada cliente" clip={0}>
+            <p>Antes de cotizar, quien vende quiere saber a qué precio se le vende un artículo a un cliente y cuánto hay en stock. Mira cómo Datarraya lo muestra desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y, en la hoja, toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja cambia a las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe de precios"
+            clip={3}
+            area={{ left: 5.1, top: 48.3, width: 65, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» toca «Precio del artículo sabio para el cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin cliente no hay tabla"
+            clip={4}
+            area={{ left: 25.2, top: 49.8, width: 49.5, height: 3.9 }}
+            placement="top"
+          >
+            <p>El informe abre vacío y avisa «Por favor, defina los filtros»: no muestra ningún precio hasta que elijas un cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Cliente"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El filtro «Cliente» es obligatorio y aparece marcado en rojo mientras está vacío. Toca el campo y elige el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={5}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Al elegir el cliente, el informe calcula el precio de cada artículo de venta según la lista de precios de ese cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Elemento"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El filtro «Elemento» es opcional. Déjalo vacío para ver todos los artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio y stock disponible"
+            clip={6}
+            area={{ left: 7.7, top: 17.7, width: 75.7, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hacia la izquierda. «Precio de venta» es lo que paga este cliente y «Stock disponible» suma lo que hay en todas las bodegas; queda en blanco si no hay existencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento elegido"
+            clip={7}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Elemento» y elige un artículo. El informe se vuelve a calcular solo para él.</p>
+          </TourScene>
+          <TourScene
+            heading="La fila del elemento"
+            clip={7}
+            area={{ left: 10.5, top: 17.7, width: 41.8, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el artículo elegido. Desliza la tabla para ver su precio para este cliente y su stock.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué precio tiene cada artículo para un cliente y cuánto stock hay. El informe no cambia datos: cambia el cliente o el elemento cuando necesites otra consulta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

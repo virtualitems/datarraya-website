@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Fijar el final de vida útil y la garantía de un elemento'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/update_end-of-life'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo fijar el final de vida útil y la garantía de un elemento en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cambia la vida del producto" clip={0}>
+            <p>El archivador de palanca oficio saldrá de catálogo a mediados de 2028 y se vende con un año de garantía. Mira cómo Laura registra esas fechas en el elemento.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el elemento"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 29.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Elemento» y selecciona el archivador. Se abre la ficha del elemento.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Inventario"
+            clip={2}
+            area={{ left: 49.7, top: 6, width: 6, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Inventario»: ahí está la «Configuración de Inventario».</p>
+          </TourScene>
+          <TourScene
+            heading="Final de vida útil"
+            clip={3}
+            area={{ left: 23.8, top: 65.2, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>Escribe en «Final de vida útil» la fecha desde la cual el elemento ya no debe usarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Período de garantía"
+            clip={3}
+            area={{ left: 50.5, top: 65.2, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>En «Período de garantía (en días)» anota cuántos días cubre la garantía.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento guardado"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que los cambios quedaron registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas registradas"
+            clip={4}
+            area={{ left: 23.8, top: 65.2, width: 51.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>La fecha de fin de vida y los días de garantía quedan guardados en la ficha.</p>
+          </TourScene>
+          <TourScene heading="Elemento al día">
+            <p>Ya puedes consultar cuándo termina la vida útil del archivador y cuánto dura su garantía.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Cambia la vida del producto" clip={0}>
+            <p>El cuaderno universitario de 100 hojas saldrá de catálogo a mediados de 2028 y se vende con un año de garantía. Mira cómo Laura registra esas fechas desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el elemento"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Elemento» toca el cuaderno. Se abre su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Inventario"
+            clip={2}
+            area={{ left: 16.3, top: 5.1, width: 19.7, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Inventario»: ahí está la «Configuración de Inventario».</p>
+          </TourScene>
+          <TourScene
+            heading="Final de vida útil"
+            clip={3}
+            area={{ left: 6.2, top: 64, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe en «Final de vida útil» la fecha desde la cual el elemento ya no debe usarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Período de garantía"
+            clip={3}
+            area={{ left: 6.2, top: 80.9, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>En «Período de garantía (en días)» anota cuántos días cubre la garantía.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que los cambios quedaron registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas registradas"
+            clip={4}
+            area={{ left: 6.2, top: 64, width: 87.4, height: 24.8 }}
+            placement="top"
+          >
+            <p>La fecha de fin de vida y los días de garantía quedan guardados en la ficha.</p>
+          </TourScene>
+          <TourScene heading="Elemento al día">
+            <p>Ya puedes consultar cuándo termina la vida útil del cuaderno y cuánto dura su garantía.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

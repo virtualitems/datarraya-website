@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Reabrir una oportunidad de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/opportunity/reopen'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo reabrir una oportunidad de venta cerrada en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una oportunidad cerrada" clip={0}>
+            <p>Distribuciones Mayoristas del Pacífico volvió a pedir cotización y su oportunidad estaba cerrada. Mira cómo Diana la reabre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos elige «Buscar», escribe «Oportunidad» y selecciona «Lista Oportunidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra la lista"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para dar con la oportunidad entre muchas, escribe su identificador en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la oportunidad"
+            clip={2}
+            area={{ left: 22.7, top: 23.8, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista queda con una sola fila y su estado es «Cerrado». Selecciónala para abrir la oportunidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cerrado»"
+            clip={3}
+            area={{ left: 58.9, top: 1.1, width: 5.6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Junto al título, «Cerrado» indica que la oportunidad ya no está abierta.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Reabrir»"
+            clip={3}
+            area={{ left: 77.1, top: 0.6, width: 6.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Como la oportunidad no está abierta, la barra superior ofrece «Reabrir». Selecciónalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad guardada"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cambio ya quedó registrado; no hace falta guardar aparte.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={4}
+            area={{ left: 58.9, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La oportunidad volvió a «Abrir» y el botón de la barra ahora es «Cerrar».</p>
+          </TourScene>
+          <TourScene heading="Oportunidad abierta">
+            <p>La oportunidad está otra vez abierta y Diana puede seguir su venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una oportunidad cerrada" clip={0}>
+            <p>Papelería Escolar El Faro volvió a pedir cotización y su oportunidad estaba cerrada. Mira cómo Diana la reabre desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Buscar», escribe «Oportunidad» y toca «Lista Oportunidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra la lista"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para dar con la oportunidad entre muchas, escribe su identificador en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la oportunidad"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>La lista queda con una sola fila y su estado es «Cerrado». Tócala para abrir la oportunidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cerrado»"
+            clip={3}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto verde junto al título es el estado «Cerrado»: la oportunidad ya no está abierta.</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Reabrir»"
+            clip={3}
+            area={{ left: 31, top: 0.5, width: 45.6, height: 12.1 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯». Como la oportunidad no está abierta, el menú ofrece «Reabrir». Tócalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad guardada"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cambio ya quedó registrado; no hace falta guardar aparte.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={4}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto cambió a rojo: la oportunidad volvió a «Abrir».</p>
+          </TourScene>
+          <TourScene heading="Oportunidad abierta">
+            <p>La oportunidad está otra vez abierta y Diana puede seguir su venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

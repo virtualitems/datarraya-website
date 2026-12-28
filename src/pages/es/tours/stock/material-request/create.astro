@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Pedir materiales para la bodega'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/material-request/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo solicitar en Datarraya la compra de los materiales que necesita una bodega."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Hacen falta insumos" clip={0}>
+            <p>La Bodega Principal necesita resmas de papel y cuadernos antes de fin de año. Mira cómo Laura los pide.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la solicitud"
+            clip={1}
+            area={{ left: 75.8, top: 0.8, width: 22.7, height: 5 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Solicitud de Materiales» y selecciona «Agregar Solicitud de Materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Propósito y fechas"
+            clip={2}
+            area={{ left: 26.1, top: 14.9, width: 68.9, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Deja «Compra» como propósito, revisa la fecha de la transacción e indica para cuándo se necesita el material.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega que lo necesita"
+            clip={3}
+            area={{ left: 61.3, top: 52.6, width: 33.8, height: 9.3 }}
+            placement="top"
+          >
+            <p>En «Establecer Almacén» elige la bodega. Las líneas de productos la toman de aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos pedidos"
+            clip={4}
+            area={{ left: 26.3, top: 68.2, width: 68.6, height: 17.9 }}
+            placement="top"
+          >
+            <p>Escoge cada producto y su cantidad. La fecha, la bodega y la unidad de medida se completan solas.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud guardada"
+            clip={5}
+            area={{ left: 76.3, top: 91.7, width: 22.5, height: 7.2 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la solicitud quedó registrada como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa antes de validar"
+            clip={5}
+            area={{ left: 24, top: 73.6, width: 51.5, height: 17.9 }}
+            placement="top"
+          >
+            <p>Comprueba los productos y las cantidades: es exactamente lo que se va a pedir.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={6}
+            area={{ left: 76.3, top: 91.7, width: 22.5, height: 7.2 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso «Validado» dice que todo salió bien: la solicitud ya es oficial.</p>
+          </TourScene>
+          <TourScene
+            heading="Pendiente de compra"
+            clip={6}
+            area={{ left: 61.1, top: 1.4, width: 5.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>El estado «Pendiente» es el esperado: la solicitud está abierta y todavía no se ha ordenado la compra.</p>
+          </TourScene>
+          <TourScene
+            heading="El siguiente documento"
+            clip={7}
+            area={{ left: 75.8, top: 0.8, width: 16.7, height: 19.4 }}
+            placement="left"
+          >
+            <p>El botón «Crear» ofrece los documentos que atienden la solicitud según su propósito, como la orden de compra.</p>
+          </TourScene>
+          <TourScene heading="Material solicitado">
+            <p>El pedido quedó registrado con productos, cantidades, bodega y fecha, listo para que Compras lo atienda.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Hacen falta insumos" clip={0}>
+            <p>La Bodega Principal necesita resmas de papel y cuadernos antes de fin de año. Mira cómo Laura los pide desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la solicitud"
+            clip={1}
+            area={{ left: 63.5, top: 0.7, width: 34.1, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>En «Solicitud de Materiales» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Propósito y fechas"
+            clip={2}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>Deja «Compra» como propósito, revisa la fecha de la transacción e indica para cuándo se necesita el material.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega que lo necesita"
+            clip={3}
+            area={{ left: 6.2, top: 70.1, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>En «Establecer Almacén» elige la bodega. Las líneas de productos la toman de aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos pedidos"
+            clip={4}
+            area={{ left: 6.7, top: 79, width: 86.7, height: 15.4 }}
+            placement="top"
+          >
+            <p>Escoge cada producto y desliza la tabla para anotar la cantidad. La bodega y la unidad se completan solas.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud guardada"
+            clip={5}
+            area={{ left: 1, top: 92.9, width: 97.9, height: 6.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la solicitud quedó registrada como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa antes de validar"
+            clip={5}
+            area={{ left: 6.7, top: 48.3, width: 86.4, height: 15.4 }}
+            placement="top"
+          >
+            <p>Comprueba que estén los productos que se van a pedir. Desliza la tabla para ver el resto de cada fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={6}
+            area={{ left: 1, top: 92.9, width: 97.9, height: 6.2 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso «Validado» dice que todo salió bien: la solicitud ya es oficial.</p>
+          </TourScene>
+          <TourScene
+            heading="Pendiente de compra"
+            clip={6}
+            area={{ left: 39.3, top: 0.7, width: 9.7, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Pendiente». Es lo esperado: la solicitud está abierta y falta ordenar la compra.</p>
+          </TourScene>
+          <TourScene
+            heading="El siguiente documento"
+            clip={7}
+            area={{ left: 45.9, top: 9.5, width: 51, height: 11.4 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Crear» están los documentos que atienden la solicitud, como la orden de compra.</p>
+          </TourScene>
+          <TourScene heading="Material solicitado">
+            <p>El pedido quedó registrado con productos, cantidades, bodega y fecha, listo para que Compras lo atienda.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

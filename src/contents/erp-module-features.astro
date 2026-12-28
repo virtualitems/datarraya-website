@@ -1,0 +1,23 @@
+---
+import Icon from './line-icon.astro'
+import type { ERP_MODULES } from '../composites/erp-modules'
+
+interface Props {
+  module: (typeof ERP_MODULES)[number]
+}
+
+const { module } = Astro.props
+---
+
+<p class="mt-1 text-dark-muted">{module.description}</p>
+<ul class="mt-4 grid gap-3 lg:grid-cols-3" role="list">
+  {module.features.map((feature) => (
+    <li class="rounded-xl border border-white/15 bg-white/5 p-4">
+      <h4 class="flex items-center gap-2 font-semibold">
+        <Icon name={module.icon} class="size-5 shrink-0 text-brand-light" />
+        {feature.title}
+      </h4>
+      <p class="mt-2 text-sm/6 text-dark-muted">{feature.description}</p>
+    </li>
+  ))}
+</ul>

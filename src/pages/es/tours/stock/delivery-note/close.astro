@@ -1,0 +1,107 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cerrar una nota de entrega sin facturar el saldo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/delivery-note/close'
+const CLIP_COUNT = 2
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cerrar en Datarraya una nota de entrega cuyo saldo no se facturará."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene
+            heading="Saldo que no se facturará"
+            clip={0}
+          >
+            <p>Distribuciones Farallones entregó cuadernos a Papelería El Cedro Dorado, pero el resto del pedido ya no se va a facturar. Mira cómo Laura cierra la nota de entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la nota pendiente"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 36.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En «Nota de entrega», abre la nota validada que aún tiene saldo por facturar. Su estado es «Por facturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la nota"
+            clip={2}
+            area={{ left: 74.9, top: 0.6, width: 7.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre el menú «Estado» y selecciona «Cerrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cerrado»"
+            clip={2}
+            area={{ left: 54.1, top: 1.1, width: 5.6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambia a «Cerrado» y la entrega deja de aparecer como pendiente de factura. El inventario que movió no cambia.</p>
+          </TourScene>
+          <TourScene heading="Nota cerrada">
+            <p>Si más adelante necesitas facturarla, ábrela de nuevo y selecciona «Reabrir» en «Estado».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene
+            heading="Saldo que no se facturará"
+            clip={0}
+          >
+            <p>Distribuciones Farallones entregó cuadernos a Librería Andina Norte, pero el resto del pedido ya no se va a facturar. Mira cómo Laura cierra la nota de entrega desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la nota pendiente"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Nota de entrega», toca la nota validada que aún tiene saldo por facturar. El punto naranja indica «Por facturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la nota"
+            clip={2}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», elige «Estado» y luego «Cerrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Cerrado»"
+            clip={2}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto pasa a verde: la nota quedó «Cerrada» y ya no aparece como pendiente de factura. El inventario que movió no cambia.</p>
+          </TourScene>
+          <TourScene heading="Nota cerrada">
+            <p>Si más adelante necesitas facturarla, ábrela de nuevo y elige «Reabrir» en «Estado».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

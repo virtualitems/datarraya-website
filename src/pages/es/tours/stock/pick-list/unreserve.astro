@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Liberar el stock reservado de una lista de selección'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/pick-list/unreserve'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo liberar en Datarraya el stock reservado de una lista de selección."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido en preparación" clip={0}>
+            <p>Laura tiene una lista de selección con stock reservado para un cliente, pero el despacho se cambió. Mira cómo libera esa reserva.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Almacén"
+            clip={1}
+            area={{ left: 0.4, top: 40.8, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona el módulo «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Herramientas"
+            clip={2}
+            area={{ left: 7.1, top: 48.7, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral abre la sección «Herramientas».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de selección"
+            clip={3}
+            area={{ left: 22.7, top: 63.2, width: 75.9, height: 7.4 }}
+            placement="top"
+          >
+            <p>Selecciona «Lista de selección». Aquí aparecen todas las listas; abre la que tiene la reserva.</p>
+          </TourScene>
+          <TourScene
+            heading="La lista con reserva"
+            clip={4}
+            area={{ left: 69.5, top: 1.5, width: 10.6, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Ya estás en la lista. El menú «Reservas de stock» de la cabecera es el que controla la reserva.</p>
+          </TourScene>
+          <TourScene
+            heading="Anular reserva"
+            clip={5}
+            area={{ left: 69.3, top: 5.8, width: 14.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre «Reservas de stock». Como la lista tiene stock reservado, ofrece «Anular reserva».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la pregunta"
+            clip={6}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si estás seguro: el stock reservado se liberará. Selecciona «Sí» para continuar.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva anulada"
+            clip={7}
+            area={{ left: 68.9, top: 91.4, width: 30, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Entradas de reserva de stock canceladas» confirma que las cantidades quedaron libres para otros documentos.</p>
+          </TourScene>
+          <TourScene
+            heading="Ahora se puede reservar"
+            clip={8}
+            area={{ left: 69.3, top: 5.8, width: 12.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El menú ya no ofrece «Anular reserva», sino «Reservar»: la lista no tiene stock reservado.</p>
+          </TourScene>
+          <TourScene heading="Stock liberado">
+            <p>Las cantidades vuelven a estar disponibles para otros pedidos, sin tocar la lista de selección.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido en preparación" clip={0}>
+            <p>Laura tiene una lista de selección con stock reservado para un cliente, pero el despacho se cambió. Mira cómo libera esa reserva desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Almacén"
+            clip={1}
+            area={{ left: 74.8, top: 21.4, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y elige «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Herramientas"
+            clip={2}
+            area={{ left: 10.8, top: 78.4, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>Abre «Herramientas» en el menú del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de selección"
+            clip={3}
+            area={{ left: 2.6, top: 66.8, width: 97.4, height: 8.8 }}
+            placement="top"
+          >
+            <p>Toca «Lista de selección» y abre la que tiene la reserva.</p>
+          </TourScene>
+          <TourScene
+            heading="La lista con reserva"
+            clip={4}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Las acciones de la lista están en el menú «⋯» de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Anular reserva"
+            clip={5}
+            area={{ left: 50.3, top: 12.8, width: 47.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Reservas de stock» aparece «Anular reserva», porque la lista tiene stock reservado.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la pregunta"
+            clip={6}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.9 }}
+            placement="bottom"
+          >
+            <p>Datarraya avisa que el stock reservado se liberará. Toca «Sí» para continuar.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva anulada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Entradas de reserva de stock canceladas» confirma que las cantidades quedaron libres.</p>
+          </TourScene>
+          <TourScene
+            heading="Ahora se puede reservar"
+            clip={8}
+            area={{ left: 56.9, top: 12.8, width: 41, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El menú ya no ofrece «Anular reserva», sino «Reservar»: la lista no tiene stock reservado.</p>
+          </TourScene>
+          <TourScene heading="Stock liberado">
+            <p>Las cantidades vuelven a estar disponibles para otros pedidos, sin tocar la lista de selección.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

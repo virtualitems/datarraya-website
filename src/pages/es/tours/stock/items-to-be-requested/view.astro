@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los artículos que conviene solicitar'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/items-to-be-requested/view'
+const CLIP_COUNT_DESKTOP = 3
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los artículos que conviene solicitar."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Qué conviene pedir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber de qué artículos conviene hacer una solicitud porque el stock no alcanza. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» abierto, selecciona «Inicio» en la barra lateral. Ahí aparece la lista de informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 72.7, top: 21.4, width: 11.6, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de movimientos», selecciona «Solicitud de Productos» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadros bajo los títulos"
+            clip={2}
+            area={{ left: 26, top: 10.8, width: 19.8, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>El informe no tiene filtros arriba. Los cuadros bajo los títulos de las columnas sirven para reducir las filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={2}
+            area={{ left: 26, top: 6, width: 19.8, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo en un almacén cuyo stock pide una solicitud. Consultar no crea ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad proyectada"
+            clip={2}
+            area={{ left: 73.4, top: 6, width: 8, height: 25.1 }}
+            placement="left"
+          >
+            <p>«Proyectado» suma lo que hay y lo que viene, y resta lo reservado. Los valores negativos son lo que falta por pedir.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por almacén"
+            clip={3}
+            area={{ left: 35.5, top: 10.8, width: 10.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Escribe «Bodega Principal» en el cuadro bajo «Almacén». La tabla se reduce mientras escribes.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo esa bodega"
+            clip={3}
+            area={{ left: 26, top: 6, width: 19.8, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Quedan solo los artículos de esa bodega. Si ninguna fila coincidiera, la tabla diría «No hay datos».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro texto en cualquier columna cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Qué conviene pedir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde el celular de qué artículos conviene hacer una solicitud porque el stock no alcanza. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» de la cabecera y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 38.1, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de movimientos», toca «Solicitud de Productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadros bajo los títulos"
+            clip={3}
+            area={{ left: 13.3, top: 9.2, width: 65.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>El informe no tiene filtros arriba. Los cuadros bajo los títulos de las columnas sirven para reducir las filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={3}
+            area={{ left: 13.3, top: 5.1, width: 65.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo en un almacén cuyo stock pide una solicitud. Consultar no crea ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad proyectada"
+            clip={4}
+            area={{ left: 71.3, top: 5.1, width: 26.4, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hasta «Proyectado»: los valores negativos son lo que falta por pedir.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por almacén"
+            clip={5}
+            area={{ left: 44.4, top: 9.2, width: 34.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Escribe «Bodega Principal» en el cuadro bajo «Almacén». La tabla se reduce mientras escribes.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo esa bodega"
+            clip={5}
+            area={{ left: 13.3, top: 5.1, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Quedan solo los artículos de esa bodega. Si ninguna fila coincidiera, la tabla diría «No hay datos».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro texto en cualquier columna cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

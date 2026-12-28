@@ -1,0 +1,150 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el saldo de existencias de cada almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/warehouse-wise-stock-balance/view'
+const DESKTOP_CLIP_COUNT = 3
+const MOBILE_CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el saldo de existencias de cada almacén en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Saldo por almacén" clip={0}>
+            <p>Quieres saber cuánto valen las existencias de cada almacén. Mira cómo Datarraya lo muestra en un informe en forma de árbol.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» abierto, elige «Inicio» en la barra lateral para ver los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 16.3, height: 3.9 }}
+            placement="right"
+          >
+            <p>En la tarjeta «Reportes de Stock», abre «Saldo de existencias en almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="La compañía"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con tu compañía ya elegida. La casilla «Mostrar Almacenes Deshabilitados» decide si salen también los almacenes que ya no se usan.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacenes en árbol"
+            clip={2}
+            area={{ left: 22.7, top: 26.7, width: 31.9, height: 24.9 }}
+            placement="right"
+          >
+            <p>Los almacenes aparecen como un árbol: el grupo «Todas las Bodegas» encabeza a los almacenes que cuelgan de él.</p>
+          </TourScene>
+          <TourScene
+            heading="Balance de Inventarios"
+            clip={2}
+            area={{ left: 41.8, top: 17, width: 12.7, height: 34.3 }}
+            placement="right"
+          >
+            <p>La columna «Balance de Inventarios» muestra el valor de las existencias de cada almacén. El grupo suma los almacenes que tiene debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacenes deshabilitados"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 35.3, height: 15.2 }}
+            placement="bottom"
+          >
+            <p>Al marcar la casilla, el informe se recalcula y añade la columna «¿Almacén deshabilitado?».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto valen las existencias de cada almacén y de cada grupo. Consultar el informe no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Saldo por almacén" clip={0}>
+            <p>Desde el celular quieres saber cuánto valen las existencias de cada almacén. Mira cómo Datarraya lo muestra en un informe en forma de árbol.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo «Almacén» y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 53.6, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Reportes de Stock», toca «Saldo de existencias en almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="La compañía"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 11.2 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con tu compañía ya elegida. La casilla «Mostrar Almacenes Deshabilitados» decide si salen también los almacenes que ya no se usan.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacenes en árbol"
+            clip={3}
+            area={{ left: 2.3, top: 26.7, width: 97.7, height: 21.2 }}
+            placement="bottom"
+          >
+            <p>Los almacenes aparecen como un árbol: el grupo «Todas las Bodegas» encabeza a los almacenes que cuelgan de él.</p>
+          </TourScene>
+          <TourScene
+            heading="Balance de Inventarios"
+            clip={3}
+            area={{ left: 65.1, top: 18.4, width: 34.9, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>La columna «Balance de Inventarios» muestra el valor de cada almacén. El grupo suma los almacenes que tiene debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacenes deshabilitados"
+            clip={4}
+            area={{ left: 43.1, top: 18.4, width: 54.6, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Al marcar la casilla, el informe se recalcula y, al deslizar la tabla, aparece la columna «¿Almacén deshabilitado?».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto valen las existencias de cada almacén y de cada grupo. Consultar el informe no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

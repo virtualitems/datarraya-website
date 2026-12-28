@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Actualizar los elementos de una orden de venta confirmada'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/update_items'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo actualizar los elementos de una orden de venta confirmada en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido por ajustar" clip={0}>
+            <p>Agroinsumos del Valle del Cauca S.A.S. pidió más archivadores y 10 grapadoras sobre una orden ya confirmada. Mira cómo Diana actualiza los elementos sin crear otra orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={1}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Ventas, la barra izquierda tiene la opción «Orden de venta (OV)». Selecciónala para ver las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 22.7, top: 76, width: 77.3, height: 7.4 }}
+            placement="top"
+          >
+            <p>Busca la orden del cliente en la lista y ábrela. «Para entregar y facturar» indica que sigue confirmada y con entregas pendientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Actualizar elementos»"
+            clip={3}
+            area={{ left: 41, top: 0.6, width: 13.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la cabecera de la orden pulsa «Actualizar elementos». El botón no aparece si la orden está cerrada o ya se entregó por completo.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana de elementos"
+            clip={4}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>La ventana muestra una fila por cada producto de la orden, con almacén, fecha de entrega, cantidad y precio. Cerrarla sin pulsar «Actualizar» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios en las filas"
+            clip={5}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 24.6 }}
+            placement="bottom"
+          >
+            <p>La cantidad del archivador pasó de 20 a 30 y se agregó una fila con la grapadora, 10 unidades a $ 18.900,00.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los cambios"
+            clip={5}
+            area={{ left: 86.2, top: 51.4, width: 7.6, height: 5.6 }}
+            placement="top"
+          >
+            <p>Pulsa «Actualizar» para aplicar los cambios a la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden actualizada"
+            clip={6}
+            area={{ left: 23.8, top: 35.3, width: 51.9, height: 44.6 }}
+            placement="top"
+          >
+            <p>La orden conserva su número y muestra tres filas. La cantidad total es 100 y el total pasó de $ 418.000,00 a $ 732.000,00.</p>
+          </TourScene>
+          <TourScene heading="Orden al día">
+            <p>El cliente tiene en la misma orden lo que pidió, y las entregas y la factura se harán con las cantidades nuevas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido por ajustar" clip={0}>
+            <p>Taller Metalmecánico Los Cedros S.A.S. pidió más archivadores y 10 grapadoras sobre una orden ya confirmada. Mira cómo Diana actualiza los elementos desde el celular, sin crear otra orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={1}
+            area={{ left: 10.8, top: 73.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Ventas» de la cabecera. En la hoja que se abre, toca «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 2.6, top: 30.1, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>Busca la orden del cliente en la lista y tócala.</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Actualizar elementos»"
+            clip={3}
+            area={{ left: 13.6, top: 0.5, width: 61.5, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Actualizar elementos». La opción no aparece si la orden está cerrada o ya se entregó por completo.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana de elementos"
+            clip={4}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>La ventana lista los productos de la orden. Cerrarla sin tocar «Actualizar» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios en las filas"
+            clip={5}
+            area={{ left: 4.6, top: 12.3, width: 95.4, height: 21.1 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de una fila para cambiar su cantidad: el archivador pasó de 20 a 30. Con «Añadir fila» se agregó la grapadora, 10 unidades a $ 18.900,00.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los cambios"
+            clip={5}
+            area={{ left: 70.6, top: 41.6, width: 24.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Actualizar» para aplicar los cambios a la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden actualizada"
+            clip={6}
+            area={{ left: 6.2, top: 30, width: 87.4, height: 46.6 }}
+            placement="top"
+          >
+            <p>La orden conserva su número y muestra tres filas. La cantidad total es 100 y el total pasó de $ 418.000,00 a $ 732.000,00.</p>
+          </TourScene>
+          <TourScene heading="Orden al día">
+            <p>El cliente tiene en la misma orden lo que pidió, y las entregas y la factura se harán con las cantidades nuevas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Desactivar una lista de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom/update_is-active'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo desactivar una lista de materiales en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una lista que ya no se usa" clip={0}>
+            <p>La lista de materiales de una mesa de centro quedó obsoleta y no debe usarse en nuevas órdenes. Mira cómo la desactiva Andrés, de producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista «LdM»"
+            clip={1}
+            area={{ left: 7.1, top: 19.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo, selecciona «LdM» para ver las listas de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro por identificador"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Como la lista puede tener muchas filas, escribe el identificador de la LdM en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="La LdM validada"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La fila muestra la LdM con su casilla «Está Activo» marcada. Ábrela con un clic en su identificador.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Predeterminado»"
+            clip={3}
+            area={{ left: 42.3, top: 1.1, width: 9.4, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El formulario abre la LdM validada. El estado «Predeterminado» indica que está en uso.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña de configuración"
+            clip={3}
+            area={{ left: 37.8, top: 6, width: 12.5, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Configuración de LdM», donde están las casillas que activan o desactivan la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas marcadas"
+            clip={4}
+            area={{ left: 23.8, top: 14.9, width: 25.2, height: 10.7 }}
+            placement="right"
+          >
+            <p>«Está Activo» permite usar la LdM y «Es por defecto» la propone al crear órdenes de trabajo. Ambas están marcadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas desmarcadas"
+            clip={5}
+            area={{ left: 23.8, top: 14.9, width: 25.2, height: 10.7 }}
+            placement="right"
+          >
+            <p>Para desactivarla, desmarca «Está Activo» y también «Es por defecto». El formulario queda como «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Actualizar»"
+            clip={5}
+            area={{ left: 89, top: 0.6, width: 9.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Actualizar»: si sales del formulario antes, la LdM conserva su estado anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Validado»"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma que Datarraya guardó el cambio.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «No activo»"
+            clip={6}
+            area={{ left: 42.3, top: 1.1, width: 6.4, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El formulario conserva el nuevo estado: «No activo». La LdM ya no se ofrece para nuevas órdenes.</p>
+          </TourScene>
+          <TourScene heading="Lista desactivada">
+            <p>La lista de materiales quedó desactivada. Si otra LdM la enlaza, Datarraya rechaza el cambio con un mensaje que no nombra esa lista; si la usa una LdM de subcontratación activa, el mensaje nombra esa LdM de subcontratación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una lista que ya no se usa" clip={0}>
+            <p>Desde el celular, Andrés, de producción, desactiva la lista de materiales de una mesa de centro que ya no debe usarse. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista «LdM»"
+            clip={1}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «LdM» para ver las listas de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro por identificador"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el identificador de la LdM en el filtro «Identificador» para encontrarla entre las demás.</p>
+          </TourScene>
+          <TourScene
+            heading="La LdM validada"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 96.5, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>La fila muestra la LdM con el estado «Predeterminado». Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Predeterminado»"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto verde junto al título indica que la LdM validada está en uso.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña de configuración"
+            clip={3}
+            area={{ left: 52.1, top: 5.1, width: 41.2, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Configuración de LdM», donde están las casillas que activan o desactivan la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas marcadas"
+            clip={4}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 9.6 }}
+            placement="bottom"
+          >
+            <p>«Está Activo» permite usar la LdM y «Es por defecto» la propone al crear órdenes de trabajo. Ambas están marcadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Casillas desmarcadas"
+            clip={5}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 9.6 }}
+            placement="bottom"
+          >
+            <p>Desmarca «Está Activo» y también «Es por defecto». El punto naranja indica que falta guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Actualizar»"
+            clip={5}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la cabecera, el botón «Actualizar»: si sales antes, la LdM conserva su estado anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Validado»"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma que Datarraya guardó el cambio.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «No activo»"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto gris junto al título muestra el nuevo estado: «No activo». La LdM ya no se ofrece para nuevas órdenes.</p>
+          </TourScene>
+          <TourScene heading="Lista desactivada">
+            <p>La lista de materiales quedó desactivada. Si otra LdM la enlaza, Datarraya rechaza el cambio con un mensaje que no nombra esa lista; si la usa una LdM de subcontratación activa, el mensaje nombra esa LdM de subcontratación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

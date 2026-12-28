@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Recibir mercancía ya facturada'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/purchase-receipt/create_from-purchase-invoice'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo recibir en Datarraya la mercancía que ya está en una factura de compra."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó la factura" clip={0}>
+            <p>Suministros Yumbo facturó resmas y cuadernos que todavía no están en la bodega. Mira cómo Laura registra su llegada desde la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el recibo"
+            clip={1}
+            area={{ left: 78.1, top: 0.6, width: 20.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Recibo de compra» y selecciona «Agregar Recibo de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proveedor"
+            clip={2}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige el proveedor que emitió la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la factura"
+            clip={3}
+            area={{ left: 19.6, top: 52.6, width: 60.8, height: 6.9 }}
+            placement="top"
+          >
+            <p>En «Obtener artículos de» selecciona «Factura de Compra». Marca la factura cuyos productos llegaron.</p>
+          </TourScene>
+          <TourScene
+            heading="Trae los productos"
+            clip={3}
+            area={{ left: 69, top: 93.2, width: 11.5, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Obtener artículos» para pasar al recibo las líneas de la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos de la factura"
+            clip={4}
+            area={{ left: 26.1, top: 33.8, width: 68.9, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>La tabla se llena sola con los productos, las cantidades y los precios de la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa lo recibido"
+            clip={4}
+            area={{ left: 26.2, top: 38.4, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Comprueba que la cantidad aceptada coincida con lo que llegó y que cada línea tenga su almacén aceptado.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo guardado"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el recibo quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={6}
+            area={{ left: 66.7, top: 80.6, width: 32.2, height: 18.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso indica que la mercancía ya entró al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={6}
+            area={{ left: 50.5, top: 1.1, width: 7.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Completado» en verde es lo esperado: la factura ya estaba hecha, así que no queda nada por facturar.</p>
+          </TourScene>
+          <TourScene
+            heading="Ligado a la factura"
+            clip={7}
+            area={{ left: 23.8, top: 18.8, width: 16.3, height: 7.2 }}
+            placement="right"
+          >
+            <p>En la pestaña «Conexiones», «Factura de Compra» muestra que el recibo quedó ligado a la factura.</p>
+          </TourScene>
+          <TourScene heading="Mercancía recibida">
+            <p>El inventario quedó al día sin repetir la factura: lo facturado y lo recibido ya están ligados.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó la factura" clip={0}>
+            <p>Suministros Yumbo facturó resmas y cuadernos que todavía no están en la bodega. Mira cómo Laura registra su llegada desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el recibo"
+            clip={1}
+            area={{ left: 63, top: 0.5, width: 34.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proveedor"
+            clip={2}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige el proveedor que emitió la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la factura"
+            clip={3}
+            area={{ left: 4.9, top: 52.9, width: 90.3, height: 5.9 }}
+            placement="top"
+          >
+            <p>En «⋯ → Obtener artículos de» toca «Factura de Compra». Marca la factura cuyos productos llegaron.</p>
+          </TourScene>
+          <TourScene
+            heading="Trae los productos"
+            clip={3}
+            area={{ left: 57.8, top: 94.2, width: 37.6, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Obtener artículos» para pasar al recibo las líneas de la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos de la factura"
+            clip={4}
+            area={{ left: 6.2, top: 28.9, width: 87.7, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>La tabla se llena sola con los productos y las cantidades de la factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa lo recibido"
+            clip={4}
+            area={{ left: 6.4, top: 32.8, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>Comprueba que la cantidad aceptada coincida con lo que llegó. Toca el lápiz de la fila para ver su almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo guardado"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el recibo quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={6}
+            area={{ left: 0.5, top: 83.4, width: 99, height: 15.9 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso indica que la mercancía ya entró al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto verde significa «Completado». Es lo esperado: la factura ya estaba hecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Ligado a la factura"
+            clip={7}
+            area={{ left: 6.2, top: 16, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Conexiones», «Factura de Compra» muestra que el recibo quedó ligado a la factura.</p>
+          </TourScene>
+          <TourScene heading="Mercancía recibida">
+            <p>El inventario quedó al día sin repetir la factura: lo facturado y lo recibido ya están ligados.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

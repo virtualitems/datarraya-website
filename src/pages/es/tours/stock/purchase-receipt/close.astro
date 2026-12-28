@@ -1,0 +1,101 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cerrar un recibo de compra sin facturar su saldo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/purchase-receipt/close'
+const CLIP_COUNT = 3
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cerrar en Datarraya un recibo de compra cuyo saldo no se va a facturar."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Saldo sin facturar" clip={0}>
+            <p>Laura revisa en Almacén un recibo de compra de Cartones Nogalverde que ya está validado, pero cuyo saldo no se va a facturar. Mira cómo lo cierra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el recibo"
+            clip={1}
+            area={{ left: 52.2, top: 1.1, width: 7.3, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra», abre el recibo validado. Su estado «Por facturar», en naranja, indica que aún espera una factura.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Estado»"
+            clip={2}
+            area={{ left: 74.1, top: 0.6, width: 14.2, height: 11.7 }}
+            placement="left"
+          >
+            <p>Abre el menú «Estado» y selecciona «Cerrar». Esta opción aparece solo mientras el recibo sigue abierto.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo cerrado"
+            clip={3}
+            area={{ left: 52.3, top: 1.1, width: 5.6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambia a «Cerrado», en verde: el recibo deja de aparecer como pendiente de factura y el inventario recibido no se modifica.</p>
+          </TourScene>
+          <TourScene heading="Saldo cerrado">
+            <p>Para volver a facturarlo, abre de nuevo el recibo y selecciona «Reabrir» en «Estado».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Saldo sin facturar" clip={0}>
+            <p>Laura revisa desde el celular un recibo de compra de Cartones Nogalverde que ya está validado, pero cuyo saldo no se va a facturar. Mira cómo lo cierra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el recibo"
+            clip={1}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Toca el recibo de compra validado. El punto naranja junto al título indica que está «Por facturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Estado»"
+            clip={2}
+            area={{ left: 18.5, top: 12.1, width: 81, height: 6.2 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», elige «Estado» y toca «Cerrar». Esta opción aparece solo mientras el recibo sigue abierto.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo cerrado"
+            clip={3}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto cambia a verde: el recibo está «Cerrado», deja de aparecer como pendiente de factura y el inventario recibido no se modifica.</p>
+          </TourScene>
+          <TourScene heading="Saldo cerrado">
+            <p>Para volver a facturarlo, abre de nuevo el recibo y elige «Reabrir» en «Estado».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

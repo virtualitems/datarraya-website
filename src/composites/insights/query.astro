@@ -1,0 +1,73 @@
+---
+// Query builder: result table and the list of operations.
+const COLUMNS = [
+  { label: 'Fecha', x: 204, anchor: 'start' },
+  { label: 'Línea', x: 310, anchor: 'start' },
+  { label: 'Precio', x: 492, anchor: 'end' },
+  { label: 'Flete', x: 564, anchor: 'end' },
+  { label: 'Total', x: 650, anchor: 'end' }
+] as const
+
+const ROWS = [
+  ['2026-03-27', 'Abarrotes', '53.980', '2.310', '56.290'],
+  ['2026-03-29', 'Aseo', '39.900', '1.540', '41.440'],
+  ['2026-04-02', 'Bebidas', '52.990', '2.230', '55.220'],
+  ['2026-04-08', 'Abarrotes', '27.900', '930', '28.830'],
+  ['2026-04-14', 'Otros', '154.900', '1.520', '156.420'],
+  ['2026-04-22', 'Aseo', '109.900', '1.310', '111.210'],
+  ['2026-05-03', 'Abarrotes', '25.000', '1.410', '26.410'],
+  ['2026-05-11', 'Bebidas', '55.300', '1.180', '56.480'],
+  ['2026-05-19', 'Abarrotes', '29.990', '780', '30.770'],
+  ['2026-06-04', 'Aseo', '159.900', '2.600', '162.500'],
+  ['2026-06-12', 'Otros', '399.900', '2.170', '402.070'],
+  ['2026-06-21', 'Bebidas', '120.000', '1.660', '121.660'],
+  ['2026-06-28', 'Abarrotes', '85.000', '2.010', '87.010']
+] as const
+
+const OPERATIONS = [
+  { verb: 'Calcular', tag: 'Total' },
+  { verb: 'Filtrar', tag: 'Estado' },
+  { verb: 'Unir', tag: 'Detalle' },
+  { verb: 'Elegir', tag: 'Pedidos' }
+] as const
+---
+
+<circle cx="198" cy="72" r="4" fill="#4fa36a" />
+<text x="210" y="77" fill="#737373">Actualizado hace un momento</text>
+<rect x="575" y="59" width="87" height="28" rx="8" fill="#fff" stroke="#e5e5e5" />
+<path d="m589 68 9 5-9 5Z" fill="none" stroke="#171717" />
+<text x="605" y="78">Ejecutar</text>
+
+<rect x="192" y="98" width="470" height="500" rx="10" fill="none" stroke="#e5e5e5" />
+{COLUMNS.map((column) => (
+  <text x={column.x} y="121" text-anchor={column.anchor} font-weight="500">{column.label}</text>
+))}
+{ROWS.map((row, index) => (
+  <g>
+    <path d={`M192 ${132 + index * 32}H662`} stroke="#ededed" />
+    {row.map((value, cell) => (
+      <text x={COLUMNS[cell].x} y={153 + index * 32} text-anchor={COLUMNS[cell].anchor} font-size="13">{value}</text>
+    ))}
+  </g>
+))}
+<path d="M192 564H662" stroke="#e5e5e5" />
+<text x="204" y="586" fill="#737373" font-size="13">Mostrando 100 registros</text>
+
+<text x="684" y="77" font-weight="600">Detalles</text>
+<text x="684" y="108" fill="#737373" font-size="12">Nombre de la consulta</text>
+<rect x="684" y="118" width="200" height="30" rx="8" fill="#f3f3f3" />
+<text x="696" y="138" font-size="13">Pedidos pendientes</text>
+<path d="M684 168H884" stroke="#e5e5e5" />
+<text x="684" y="196" font-weight="600">Operaciones</text>
+<rect x="684" y="210" width="150" height="28" rx="8" fill="#fff" stroke="#e5e5e5" />
+<text x="698" y="229" font-size="13">+ Agregar operación</text>
+<path d="M696 238V384" stroke="#e5e5e5" />
+{OPERATIONS.map((operation, index) => (
+  <g>
+    <rect x="684" y={250 + index * 42} width="24" height="24" rx="6" fill="#fff" stroke="#e5e5e5" />
+    <text x="696" y={267 + index * 42} text-anchor="middle" font-size="12" fill="#525252">{index + 1}</text>
+    <text x="718" y={267 + index * 42} font-size="13">{operation.verb}</text>
+    <rect x="784" y={251 + index * 42} width="72" height="22" rx="6" fill="#fdf6f2" stroke="#f3e0d5" />
+    <text x="820" y={266 + index * 42} text-anchor="middle" font-size="12" fill="#a5492a">{operation.tag}</text>
+  </g>
+))}

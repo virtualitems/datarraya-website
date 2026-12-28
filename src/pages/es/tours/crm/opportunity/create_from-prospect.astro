@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Abrir una oportunidad para un prospecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/opportunity/create_from-prospect'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo abrir en Datarraya una oportunidad para un prospecto."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un prospecto con interés" clip={0}>
+            <p>Transportes Intermunicipales Sultana quiere comprar y Diana ya lo tiene como prospecto. Mira cómo abre una oportunidad a su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista de prospectos"
+            clip={1}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos, escribe «Prospecto» y elige «Lista Prospecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el prospecto"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Filtra la lista por el nombre de la empresa y abre su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Ficha del prospecto"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 34.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La ficha del prospecto se abre con su resumen.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={4}
+            area={{ left: 82.5, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="left"
+          >
+            <p>Abre el menú «Crear» de la ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Oportunidad"
+            clip={4}
+            area={{ left: 83, top: 10, width: 12.5, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Oportunidad». Si la opción no aparece, falta el permiso y debes pedirlo al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="El prospecto ya viene"
+            clip={5}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 19.2 }}
+            placement="right"
+          >
+            <p>La oportunidad nueva se abre con el prospecto como tercero, sin que lo escribas.</p>
+          </TourScene>
+          <TourScene
+            heading="Etapa y fecha de cierre"
+            clip={6}
+            area={{ left: 73, top: 14.9, width: 22, height: 19.2 }}
+            placement="left"
+          >
+            <p>Elige la etapa de ventas y la fecha de cierre prevista.</p>
+          </TourScene>
+          <TourScene
+            heading="Monto de la oportunidad"
+            clip={7}
+            area={{ left: 73, top: 81.9, width: 22, height: 9.3 }}
+            placement="top"
+          >
+            <p>Escribe el monto esperado de la venta; la plataforma lo muestra con el formato de la moneda.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la oportunidad"
+            clip={7}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales antes del formulario, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad guardada"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la oportunidad quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={8}
+            area={{ left: 22.7, top: 0.3, width: 39.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La oportunidad lleva el nombre del prospecto y queda en estado «Abrir», que es lo esperado: sigue en curso.</p>
+          </TourScene>
+          <TourScene heading="Oportunidad creada">
+            <p>Ya puedes darle seguimiento a la oportunidad del prospecto.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un prospecto con interés" clip={0}>
+            <p>Almacenes La Ceiba del Valle quiere comprar y Diana ya lo tiene como prospecto. Mira cómo abre una oportunidad desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista de prospectos"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 30.1, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Prospecto» y toca «Lista Prospecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el prospecto"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 96.5, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>Filtra la lista por el nombre de la empresa y toca su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Ficha del prospecto"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre la ficha del prospecto con su resumen.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={4}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y luego «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Oportunidad"
+            clip={4}
+            area={{ left: 9.5, top: 9.2, width: 41, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Oportunidad». Si la opción no aparece, falta el permiso y debes pedirlo al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="El prospecto ya viene"
+            clip={5}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>La oportunidad nueva se abre con el prospecto como tercero, sin que lo escribas.</p>
+          </TourScene>
+          <TourScene
+            heading="Etapa y fecha de cierre"
+            clip={6}
+            area={{ left: 6.2, top: 30.1, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige la etapa de ventas y la fecha de cierre prevista.</p>
+          </TourScene>
+          <TourScene
+            heading="Monto de la oportunidad"
+            clip={7}
+            area={{ left: 6.2, top: 84.6, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe el monto esperado de la venta; la plataforma lo muestra con el formato de la moneda.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la oportunidad"
+            clip={7}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales antes del formulario, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad guardada"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la oportunidad quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={8}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La oportunidad lleva el nombre del prospecto; su punto de estado indica que sigue abierta.</p>
+          </TourScene>
+          <TourScene heading="Oportunidad creada">
+            <p>Ya puedes darle seguimiento a la oportunidad del prospecto.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

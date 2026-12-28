@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Buscar lotes con existencias negativas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/negative-batch-report/view'
+const CLIP_COUNT_DESKTOP = 5
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo encontrar en Datarraya los lotes cuya cantidad quedó por debajo de cero."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Lotes en negativo" clip={0}>
+            <p>Laura necesita saber si algún lote quedó con cantidad negativa en un almacén. Mira cómo lo revisa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral para ver los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 49.9, top: 45.4, width: 13.4, height: 3.9 }}
+            placement="left"
+          >
+            <p>Entre los informes de auditoría, selecciona «Informe de lotes negativos».</p>
+          </TourScene>
+          <TourScene
+            heading="El informe abre"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con los filtros «Compañía», «Código del Producto» y «Almacén». La compañía ya viene elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Limita por producto"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un «Código del Producto» para revisar solo los lotes de ese producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Limita por almacén"
+            clip={4}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un «Almacén» para revisar solo ese lugar.</p>
+          </TourScene>
+          <TourScene
+            heading="Genera el informe"
+            clip={4}
+            area={{ left: 83.8, top: 0.6, width: 14.7, height: 5.6 }}
+            placement="left"
+          >
+            <p>Es un informe en segundo plano: pulsa «Generar Nuevo Informe» para que Datarraya lo calcule con esos filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={5}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>Al terminar, el informe se muestra solo. «Nada para mostrar» es lo esperado: ningún lote quedó por debajo de cero con esos filtros.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Puedes repetir la consulta con otro producto o almacén; ver el informe no corrige ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Lotes en negativo" clip={0}>
+            <p>Laura necesita saber desde el celular si algún lote quedó con cantidad negativa en un almacén. Mira cómo lo revisa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título «Almacén» y, en la hoja del módulo, elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 44, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de auditoría, toca «Informe de lotes negativos».</p>
+          </TourScene>
+          <TourScene
+            heading="El informe abre"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe abre con los filtros «Compañía», «Código del Producto» y «Almacén». La compañía ya viene elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Limita por producto"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige un «Código del Producto» para revisar solo los lotes de ese producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Limita por almacén"
+            clip={5}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige un «Almacén» para revisar solo ese lugar.</p>
+          </TourScene>
+          <TourScene
+            heading="Genera el informe"
+            clip={5}
+            area={{ left: 49.5, top: 0.5, width: 48.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Es un informe en segundo plano: toca «Generar Nuevo Informe» para que Datarraya lo calcule con esos filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={6}
+            area={{ left: 32.5, top: 59, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Al terminar, el informe se muestra solo. «Nada para mostrar» es lo esperado: ningún lote quedó por debajo de cero con esos filtros.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Puedes repetir la consulta con otro producto o almacén; ver el informe no corrige ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

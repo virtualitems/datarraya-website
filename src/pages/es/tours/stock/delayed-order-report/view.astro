@@ -1,0 +1,205 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los pedidos entregados con retraso'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/delayed-order-report/view'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los pedidos de venta entregados o facturados después de la fecha prometida."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedidos con retraso" clip={0}>
+            <p>Laura quiere saber qué pedidos de venta se entregaron o se facturaron después de la fecha prometida al cliente. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral para ver los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 72.7, top: 21.4, width: 14.5, height: 3.9 }}
+            placement="left"
+          >
+            <p>Entre los informes de movimientos, selecciona «Informe de pedido retrasado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y el período del mes. Puedes cambiar la compañía y las fechas «Desde la fecha» y «Hasta la fecha»; la tabla se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha prometida y real"
+            clip={2}
+            area={{ left: 59.8, top: 20.7, width: 16.7, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un pedido con la fecha prometida y la fecha en que realmente se facturó.</p>
+          </TourScene>
+          <TourScene
+            heading="Días de retraso"
+            clip={2}
+            area={{ left: 83.5, top: 20.7, width: 8.8, height: 20.6 }}
+            placement="left"
+          >
+            <p>La plataforma calcula los días de retraso entre las dos fechas. Consultar no modifica ningún documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega o factura"
+            clip={3}
+            area={{ left: 35.1, top: 14.7, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista sin etiqueta decide qué se mide. Elige «Nota de entrega» para medir el retraso de las entregas en lugar del de las facturas.</p>
+          </TourScene>
+          <TourScene
+            heading="Notas de entrega"
+            clip={3}
+            area={{ left: 25.3, top: 20.7, width: 24.5, height: 25.1 }}
+            placement="right"
+          >
+            <p>Ahora cada fila es una nota de entrega tardía, con su cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por cliente"
+            clip={4}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe un cliente en «Cliente» y elígelo de la lista para acotar el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese cliente"
+            clip={4}
+            area={{ left: 25.2, top: 20.7, width: 24.5, height: 20.6 }}
+            placement="right"
+          >
+            <p>La tabla queda con las entregas tardías de ese cliente.</p>
+          </TourScene>
+          <TourScene heading="Retrasos a la vista">
+            <p>Puedes repetir la consulta con otro período, otro cliente o la medición por facturas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={7} />
+          <TourScene heading="Pedidos con retraso" clip={0}>
+            <p>Laura quiere saber qué pedidos de venta se entregaron o se facturaron después de la fecha prometida al cliente. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y elige «Inicio» para ver los informes de Almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 47.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de movimientos, toca «Informe de pedido retrasado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y el período del mes. Puedes cambiarlos y la tabla se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedidos de la tabla"
+            clip={3}
+            area={{ left: 10.8, top: 51.8, width: 80.5, height: 17.5 }}
+            placement="top"
+          >
+            <p>Cada fila es un pedido facturado con retraso. La tabla es ancha: desliza hacia la izquierda para ver el resto.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha prometida y real"
+            clip={4}
+            area={{ left: 11.5, top: 51.8, width: 54.9, height: 17.5 }}
+            placement="top"
+          >
+            <p>Aquí están la fecha prometida y la fecha real de cada pedido, con el importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Días de retraso"
+            clip={5}
+            area={{ left: 1.5, top: 51.8, width: 29, height: 17.5 }}
+            placement="top"
+          >
+            <p>Más a la derecha, la plataforma calcula los días de retraso. Consultar no modifica ningún documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega o factura"
+            clip={6}
+            area={{ left: 2.3, top: 46.7, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>La lista sin etiqueta decide qué se mide. Elige «Nota de entrega» para medir el retraso de las entregas.</p>
+          </TourScene>
+          <TourScene
+            heading="Notas de entrega"
+            clip={6}
+            area={{ left: 11, top: 51.8, width: 80.5, height: 21.4 }}
+            placement="top"
+          >
+            <p>Ahora cada fila es una nota de entrega tardía, con su cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por cliente"
+            clip={7}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Cliente» y elige uno de la lista para acotar el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese cliente"
+            clip={7}
+            area={{ left: 10.8, top: 51.8, width: 80.5, height: 17.5 }}
+            placement="top"
+          >
+            <p>La tabla queda con las entregas tardías de ese cliente.</p>
+          </TourScene>
+          <TourScene heading="Retrasos a la vista">
+            <p>Puedes repetir la consulta con otro período, otro cliente o la medición por facturas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

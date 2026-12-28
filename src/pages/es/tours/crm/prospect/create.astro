@@ -1,0 +1,357 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un prospecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/prospect/create'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar un prospecto con sus iniciativas y oportunidades en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una organización por seguir" clip={0}>
+            <p>Ortopedia Integral Zona Franca es una organización a la que Marcela quiere dar seguimiento. Mira cómo la registra como prospecto, con sus iniciativas y oportunidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista de Prospecto"
+            clip={1}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En «Buscar», en la barra izquierda de módulos, escribe «Prospecto» y elige su lista. Aquí aparecen los prospectos ya registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Prospecto"
+            clip={1}
+            area={{ left: 84.5, top: 0.6, width: 14, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Agregar Prospecto» para abrir un formulario vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario sin guardar"
+            clip={2}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>«No guardado» indica que el formulario todavía no se ha registrado. Los datos del prospecto van en la pestaña «Resumen».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de compañía"
+            clip={3}
+            area={{ left: 26.1, top: 14.9, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe el nombre de la organización que sigues como prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={4}
+            area={{ left: 73, top: 44.4, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>Datarraya ya propone tu empresa, Distribuciones Farallones S.A.S. Comprueba que sea la correcta.</p>
+          </TourScene>
+          <TourScene
+            heading="Categoría de Cliente"
+            clip={5}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige el grupo al que pertenece la organización, por ejemplo «Comercial».</p>
+          </TourScene>
+          <TourScene
+            heading="Industria"
+            clip={6}
+            area={{ left: 49.6, top: 24.7, width: 22, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige el sector en el que trabaja la organización.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorio"
+            clip={7}
+            area={{ left: 49.6, top: 34.6, width: 22, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige el territorio donde se encuentra la organización.</p>
+          </TourScene>
+          <TourScene
+            heading="Propietario del prospecto"
+            clip={8}
+            area={{ left: 73, top: 14.9, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>Elige a la persona que dará seguimiento al prospecto. Aquí queda Marcela Ortiz.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Clientes potenciales"
+            clip={9}
+            area={{ left: 43.1, top: 6, width: 11.4, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre «Clientes potenciales» para agregar las iniciativas que pertenecen al prospecto. La tabla empieza sin filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir fila de iniciativas"
+            clip={9}
+            area={{ left: 26.1, top: 29.3, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Añadir fila» y elige en «Iniciativa» la que pertenece al prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciativa elegida"
+            clip={10}
+            area={{ left: 26.2, top: 22.4, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Datarraya completa el nombre, el correo, el propietario y el estado de la iniciativa. Repite el proceso con cada una que corresponda.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Oportunidades"
+            clip={11}
+            area={{ left: 55.9, top: 6, width: 8.6, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre «Oportunidades» para agregar las del prospecto. La tabla también empieza sin filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir fila de oportunidades"
+            clip={11}
+            area={{ left: 26.1, top: 30.1, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Añadir fila» y elige en «Oportunidad» la que corresponde al prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad elegida"
+            clip={12}
+            area={{ left: 26.2, top: 23.2, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Datarraya trae el importe, la fase, la probabilidad y la fecha de cierre de la oportunidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el prospecto"
+            clip={12}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar» para registrar el prospecto. Si sales del formulario antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={13}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el prospecto quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Prospecto registrado"
+            clip={13}
+            area={{ left: 22.7, top: 0.3, width: 30.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título ya muestra el nombre de la compañía y el «No guardado» desapareció.</p>
+          </TourScene>
+          <TourScene
+            heading="Actividades y Comentarios"
+            clip={14}
+            area={{ left: 65.8, top: 6, width: 15.8, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Con el prospecto guardado aparecen «Actividades», para tareas, eventos y correos, y «Comentarios», para tus notas.</p>
+          </TourScene>
+          <TourScene heading="Prospecto en seguimiento">
+            <p>Ya puedes crear desde este prospecto un cliente o una oportunidad cuando la negociación avance.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una organización por seguir" clip={0}>
+            <p>Cumbres Quindianas Distribuciones es una organización a la que Marcela quiere dar seguimiento. Mira cómo la registra como prospecto desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista de Prospecto"
+            clip={1}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Prospecto» y elige «Lista Prospecto». Aquí aparecen los prospectos ya registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Prospecto"
+            clip={1}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir un formulario vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario sin guardar"
+            clip={2}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>El punto naranja junto al título indica que el formulario todavía no se ha registrado. Los datos van en la pestaña «Resumen».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de compañía"
+            clip={3}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre de la organización que sigues como prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={4}
+            area={{ left: 6.2, top: 90.3, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Datarraya ya propone tu empresa, Distribuciones Farallones S.A.S. Comprueba que sea la correcta.</p>
+          </TourScene>
+          <TourScene
+            heading="Categoría de Cliente"
+            clip={5}
+            area={{ left: 6.2, top: 14.6, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca el grupo al que pertenece la organización, por ejemplo «Comercial».</p>
+          </TourScene>
+          <TourScene
+            heading="Industria"
+            clip={6}
+            area={{ left: 6.2, top: 48.2, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca el sector en el que trabaja la organización.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorio"
+            clip={7}
+            area={{ left: 6.2, top: 56.6, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca el territorio donde se encuentra la organización.</p>
+          </TourScene>
+          <TourScene
+            heading="Propietario del prospecto"
+            clip={8}
+            area={{ left: 6.2, top: 65, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca a la persona que dará seguimiento al prospecto. Aquí queda Marcela Ortiz.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Clientes potenciales"
+            clip={9}
+            area={{ left: 64.3, top: 5.1, width: 35.7, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Abre «Clientes potenciales» para agregar las iniciativas que pertenecen al prospecto. La tabla empieza sin filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir fila de iniciativas"
+            clip={9}
+            area={{ left: 6.2, top: 25, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» y elige en «Iniciativa» la que pertenece al prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciativa elegida"
+            clip={10}
+            area={{ left: 6.4, top: 19.1, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya completa el nombre, el correo y los demás datos de la iniciativa. Repite el proceso con cada una que corresponda.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Oportunidades"
+            clip={11}
+            area={{ left: 69.5, top: 5.1, width: 28.1, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Abre «Oportunidades» para agregar las del prospecto. La tabla también empieza sin filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir fila de oportunidades"
+            clip={11}
+            area={{ left: 6.2, top: 25.7, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» y elige en «Oportunidad» la que corresponde al prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad elegida"
+            clip={12}
+            area={{ left: 6.4, top: 19.8, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya trae el importe, la fase, la probabilidad y la fecha de cierre de la oportunidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el prospecto"
+            clip={12}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar» para registrar el prospecto. Si sales del formulario antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={13}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el prospecto quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Prospecto registrado"
+            clip={13}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título ya muestra el nombre de la compañía y el punto naranja desapareció.</p>
+          </TourScene>
+          <TourScene
+            heading="Actividades y Comentarios"
+            clip={14}
+            area={{ left: 49.4, top: 5.1, width: 50.6, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Con el prospecto guardado aparecen «Actividades», para tareas, eventos y correos, y «Comentarios», para tus notas.</p>
+          </TourScene>
+          <TourScene heading="Prospecto en seguimiento">
+            <p>Ya puedes crear desde este prospecto un cliente o una oportunidad cuando la negociación avance.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

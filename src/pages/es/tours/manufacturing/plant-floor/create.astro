@@ -1,0 +1,277 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una planta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/plant-floor/create'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una planta con su compañía y su almacén en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere registrar una planta nueva con su almacén. Solo ese rol puede crearla. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Configuración"
+            clip={1}
+            area={{ left: 7.1, top: 52.9, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, abre la sección «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir Planta"
+            clip={2}
+            area={{ left: 7.1, top: 69.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Planta» en esa sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la planta"
+            clip={3}
+            area={{ left: 86.5, top: 0.6, width: 12, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de plantas, selecciona «Agregar Planta».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 23.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario con la marca «No guardado»: la planta todavía no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del piso"
+            clip={5}
+            area={{ left: 26.1, top: 9.2, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe en «Nombre del Piso» un nombre que ninguna otra planta use.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={6}
+            area={{ left: 26.1, top: 19, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Compañía» ya trae la compañía predeterminada; elígela en la lista o cambia a otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén vacío"
+            clip={6}
+            area={{ left: 26.1, top: 28.9, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Almacén» sigue vacío: ahí va el almacén que atiende la planta.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén elegido"
+            clip={7}
+            area={{ left: 26.1, top: 28.9, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige el almacén en la lista. Solo ofrece almacenes de esa compañía que no sean de grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la planta"
+            clip={7}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar»: hasta entonces no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Planta guardada"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la planta quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Título de la planta"
+            clip={8}
+            area={{ left: 22.7, top: 0.3, width: 19.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título ya muestra el nombre de la planta, sin la marca «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestañas de la planta"
+            clip={8}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La planta guardada tiene las pestañas «Estación de trabajo», «Resumen de Existencia» y «Piso».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Piso"
+            clip={9}
+            area={{ left: 26.1, top: 14.9, width: 34.9, height: 19.2 }}
+            placement="right"
+          >
+            <p>En «Piso» quedan la compañía y el almacén, que ya no se pueden cambiar.</p>
+          </TourScene>
+          <TourScene heading="Planta lista">
+            <p>La planta ya se puede elegir en las estaciones de trabajo, y «Estación de trabajo» mostrará sus máquinas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés, administrador del sistema, quiere registrar desde el celular una planta nueva con su almacén. Solo ese rol puede crearla. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Configuración"
+            clip={1}
+            area={{ left: 10.8, top: 93.8, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca la sección «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir Planta"
+            clip={2}
+            area={{ left: 10.8, top: 93.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Planta» en esa sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la planta"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista de plantas, toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario marcado como «No guardado»: la planta todavía no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del piso"
+            clip={5}
+            area={{ left: 6.2, top: 7.8, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Nombre del Piso» un nombre que ninguna otra planta use.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={6}
+            area={{ left: 6.2, top: 16.2, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Compañía» ya trae la compañía predeterminada; elígela en la lista o cambia a otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén vacío"
+            clip={6}
+            area={{ left: 6.2, top: 24.6, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Almacén» sigue vacío: ahí va el almacén que atiende la planta.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén elegido"
+            clip={7}
+            area={{ left: 6.2, top: 24.6, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige el almacén en la lista. Solo ofrece almacenes de esa compañía que no sean de grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la planta"
+            clip={7}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»: hasta entonces no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Planta guardada"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la planta quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Título de la planta"
+            clip={8}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título ya muestra el nombre de la planta, sin la marca «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestañas de la planta"
+            clip={8}
+            area={{ left: 0, top: 5.1, width: 100, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Las pestañas «Estación de trabajo», «Resumen de Existencia» y «Piso» se deslizan de lado.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Piso"
+            clip={9}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En «Piso» quedan la compañía y el almacén, que ya no se pueden cambiar.</p>
+          </TourScene>
+          <TourScene heading="Planta lista">
+            <p>La planta ya se puede elegir en las estaciones de trabajo, y «Estación de trabajo» mostrará sus máquinas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

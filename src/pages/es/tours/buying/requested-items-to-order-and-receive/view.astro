@@ -1,0 +1,278 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Ver qué falta por ordenar y recibir de lo solicitado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/requested-items-to-order-and-receive/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo ver qué falta por ordenar y recibir de lo solicitado en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Lo solicitado y lo pendiente" clip={0}>
+            <p>Compras pidió material y necesitas saber cuánto falta por ordenar a un proveedor y cuánto por recibir. Mira cómo el informe lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras» y elige «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 49.9, top: 46.7, width: 18.2, height: 6.6 }}
+            placement="top"
+          >
+            <p>En la lista de informes, selecciona «Artículos solicitados para ordenar y recibir».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 15.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía y las fechas del último mes: «Compañía», «Desde la fecha» y «Hasta la fecha» son obligatorias. «Solicitud de Materiales» y «Elemento» están vacíos, y la casilla «Agrupar por solicitud de material» sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de fijar el periodo"
+            clip={2}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Las fechas filtran por la fecha de la solicitud. Para ver septiembre, cambia «Desde la fecha» y luego «Hasta la fecha»; el informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por elemento"
+            clip={3}
+            area={{ left: 22.6, top: 22.5, width: 76, height: 31 }}
+            placement="bottom"
+          >
+            <p>El gráfico apila, por elemento, la cantidad a solicitar, la ordenada, la recibida y la que falta por recibir.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitudes del periodo"
+            clip={3}
+            area={{ left: 25.2, top: 62.5, width: 35.6, height: 34.3 }}
+            placement="top"
+          >
+            <p>Cada fila es un elemento de una solicitud de material de septiembre que aún no se recibe completa. Al final, la fila «Total» suma las cantidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Lo solicitado"
+            clip={4}
+            area={{ left: 34.4, top: 62.5, width: 23, height: 34.3 }}
+            placement="top"
+          >
+            <p>«Cant.» es la cantidad solicitada y «Cantidad en stock UdM» la misma cantidad en la unidad del almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedido, recibido y pendiente"
+            clip={5}
+            area={{ left: 51.9, top: 62.5, width: 38.8, height: 34.3 }}
+            placement="top"
+          >
+            <p>«Cant. ordenada» y «Cant. Recibida» muestran lo ordenado y lo recibido. «Cant. a Recibir» es lo que falta recibir y «Cant. a Solicitar», lo que aún no está en una orden de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el elemento"
+            clip={5}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Para ver un solo elemento, escribe en «Elemento» y elígelo de la lista. «Solicitud de Materiales» hace lo mismo con una solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento elegido"
+            clip={6}
+            area={{ left: 25.2, top: 62.5, width: 35.6, height: 20.6 }}
+            placement="top"
+          >
+            <p>Con «PAP-001» quedan dos filas, de dos solicitudes distintas, y el gráfico muestra solo ese elemento.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de agrupar"
+            clip={6}
+            area={{ left: 85.1, top: 8.6, width: 12.2, height: 10.1 }}
+            placement="left"
+          >
+            <p>Marca «Agrupar por solicitud de material» para ver una sola fila por solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por solicitud"
+            clip={7}
+            area={{ left: 25.3, top: 62.5, width: 74.7, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla queda con cuatro filas, una por solicitud, sin las columnas del elemento. La tercera suma sus dos elementos: 150 solicitados.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de cambiar el periodo"
+            clip={7}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Para un periodo posterior al actual, cambia primero «Hasta la fecha»: si «Desde la fecha» queda después de la fecha final, Datarraya muestra un mensaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Un periodo sin solicitudes"
+            clip={8}
+            area={{ left: 55.3, top: 52.9, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ninguna solicitud del periodo tiene cantidades pendientes.</p>
+          </TourScene>
+          <TourScene heading="Pendientes bajo control">
+            <p>Ya puedes consultar en cualquier momento qué falta por ordenar y recibir. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Lo solicitado y lo pendiente" clip={0}>
+            <p>Compras pidió material y necesitas saber cuánto falta por ordenar a un proveedor y cuánto por recibir. Mira cómo el informe lo muestra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir los módulos, elige «Compras» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 48.4, width: 71.1, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la lista de informes, toca «Artículos solicitados para ordenar y recibir».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 37.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía y las fechas del último mes: «Compañía», «Desde la fecha» y «Hasta la fecha» son obligatorias. «Solicitud de Materiales» y «Elemento» están vacíos.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de fijar el periodo"
+            clip={3}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Las fechas filtran por la fecha de la solicitud. Para ver septiembre, cambia «Desde la fecha» y luego «Hasta la fecha»; el informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Gráfico por elemento"
+            clip={4}
+            area={{ left: 2.1, top: 32.6, width: 95.9, height: 34.6 }}
+            placement="top"
+          >
+            <p>El gráfico apila, por elemento, la cantidad a solicitar, la ordenada, la recibida y la que falta por recibir.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitudes del periodo"
+            clip={5}
+            area={{ left: 10.8, top: 18.3, width: 41.8, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un elemento de una solicitud de material de septiembre que aún no se recibe completa.</p>
+          </TourScene>
+          <TourScene
+            heading="Lo solicitado"
+            clip={6}
+            area={{ left: 40.8, top: 18.3, width: 39.2, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Cant.» es la cantidad solicitada, con la misma cantidad en la unidad del almacén a su lado.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedido, recibido y pendiente"
+            clip={7}
+            area={{ left: 40.8, top: 18.3, width: 34.1, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>Sigue deslizando: «Cant. ordenada» y «Cant. Recibida» muestran lo ordenado y lo recibido; más a la derecha están «Cant. a Recibir» y «Cant. a Solicitar», lo que falta.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de elegir el elemento"
+            clip={8}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para ver un solo elemento, toca «Elemento» y elígelo de la lista. «Solicitud de Materiales» hace lo mismo con una solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento elegido"
+            clip={9}
+            area={{ left: 10.8, top: 18.2, width: 41.8, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Con «PAP-001» quedan dos filas, de dos solicitudes distintas, y el gráfico muestra solo ese elemento.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de agrupar"
+            clip={10}
+            area={{ left: 2.3, top: 35.8, width: 62.7, height: 4.1 }}
+            placement="bottom"
+          >
+            <p>Marca «Agrupar por solicitud de material» para ver una sola fila por solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por solicitud"
+            clip={11}
+            area={{ left: 40.8, top: 18.3, width: 39.2, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>La tabla queda con una fila por solicitud. La tercera suma sus dos elementos: 150 solicitados.</p>
+          </TourScene>
+          <TourScene
+            heading="Antes de cambiar el periodo"
+            clip={12}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Para un periodo posterior al actual, cambia primero «Hasta la fecha»: si «Desde la fecha» queda después de la fecha final, Datarraya muestra un mensaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Un periodo sin solicitudes"
+            clip={13}
+            area={{ left: 32.5, top: 53.4, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ninguna solicitud del periodo tiene cantidades pendientes.</p>
+          </TourScene>
+          <TourScene heading="Pendientes bajo control">
+            <p>Ya puedes consultar en cualquier momento qué falta por ordenar y recibir. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

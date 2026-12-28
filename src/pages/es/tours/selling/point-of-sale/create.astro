@@ -1,0 +1,437 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Vender y cobrar en el punto de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/point-of-sale/create'
+const CLIP_COUNT = 18
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo vender y cobrar en el punto de venta de Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Vender en el punto de venta" clip={0}>
+            <p>Una vendedora atiende a un cliente en el mostrador y necesita cobrarle en el momento. Mira cómo lo hace con el punto de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Buscar» para encontrar una pantalla por su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando», todavía vacío. Escribe «Point Of Sale», que es como la plataforma nombra la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Point Of Sale»"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados aparece «Abrir Point Of Sale». Selecciónalo para abrir la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de apertura"
+            clip={4}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>Como no hay una caja abierta, la página pide crear la entrada de apertura. La compañía ya viene elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Perfil de PdV"
+            clip={4}
+            area={{ left: 28.3, top: 23.3, width: 43.4, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige en «Perfil de PdV» el perfil que tienes asignado.</p>
+          </TourScene>
+          <TourScene
+            heading="Formas de pago del perfil"
+            clip={5}
+            area={{ left: 28.3, top: 33.2, width: 43.4, height: 21.9 }}
+            placement="right"
+          >
+            <p>Al elegir el perfil, la tabla «Detalles del saldo inicial» se llena con sus formas de pago. Falta el importe con el que abres la caja.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe de apertura"
+            clip={6}
+            area={{ left: 52.3, top: 41.5, width: 19.3, height: 7.6 }}
+            placement="right"
+          >
+            <p>Escribe el efectivo con el que abres la caja en «Importe de apertura».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la apertura"
+            clip={6}
+            area={{ left: 65.8, top: 58.9, width: 5.9, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Validar» para abrir la caja.</p>
+          </TourScene>
+          <TourScene
+            heading="Pantalla del punto de venta"
+            clip={7}
+            area={{ left: 61.4, top: 7.7, width: 37.4, height: 10.4 }}
+            placement="left"
+          >
+            <p>La caja queda abierta y aparece la pantalla de venta: productos a la izquierda; cliente y carrito a la derecha. Escribe el nombre del cliente y elígelo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={8}
+            area={{ left: 61.4, top: 7.7, width: 37.4, height: 12.5 }}
+            placement="left"
+          >
+            <p>El cliente queda en la parte superior del carrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un producto"
+            clip={8}
+            area={{ left: 33.3, top: 18.2, width: 12.8, height: 28.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona la tarjeta de un producto para agregarlo al carrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto en el carrito"
+            clip={9}
+            area={{ left: 62.9, top: 33.8, width: 33.5, height: 8.1 }}
+            placement="left"
+          >
+            <p>El producto entra al carrito con cantidad 1 y su importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca por código"
+            clip={10}
+            area={{ left: 24.7, top: 10.5, width: 21.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>También puedes buscar un producto con su código, su serie o su código de barras. Escribe «PVE-CUA» en el campo y pulsa Enter.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo producto"
+            clip={11}
+            area={{ left: 62.9, top: 33.8, width: 33.5, height: 14.6 }}
+            placement="left"
+          >
+            <p>La búsqueda agregó «Cuaderno rayado 100 hojas» al carrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia la cantidad"
+            clip={11}
+            area={{ left: 62.9, top: 33.8, width: 33.5, height: 8.1 }}
+            placement="left"
+          >
+            <p>Selecciona una línea del carrito para ajustar su cantidad: elige «Cantidad» en el teclado numérico y escribe 3.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad nueva"
+            clip={12}
+            area={{ left: 62.9, top: 33.8, width: 33.5, height: 9.4 }}
+            placement="left"
+          >
+            <p>La línea muestra 3 unidades y el carrito recalcula el total.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedido"
+            clip={13}
+            area={{ left: 63.5, top: 87.7, width: 33.2, height: 6.9 }}
+            placement="left"
+          >
+            <p>Cuando el carrito está listo, selecciona «Pedido» para pasar al cobro.</p>
+          </TourScene>
+          <TourScene
+            heading="Método de pago"
+            clip={14}
+            area={{ left: 44.5, top: 16.5, width: 24.9, height: 9 }}
+            placement="bottom"
+          >
+            <p>La pantalla de cobro propone el total en la forma de pago del perfil. El aviso «Guardado» solo indica que el pedido quedó como borrador. Si el cliente paga otro importe, escríbelo con el teclado numérico.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe recibido"
+            clip={15}
+            area={{ left: 44.1, top: 76.3, width: 53.1, height: 12.5 }}
+            placement="top"
+          >
+            <p>Tras escribir el importe recibido, la plataforma calcula el «Importe de Cambio».</p>
+          </TourScene>
+          <TourScene
+            heading="Pedido completo"
+            clip={15}
+            area={{ left: 44.1, top: 88.5, width: 53.1, height: 6.9 }}
+            placement="top"
+          >
+            <p>Selecciona «Pedido completo» para terminar la venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={16}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si valida la factura de forma definitiva. Selecciona «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Factura validada"
+            clip={17}
+            area={{ left: 33.6, top: 10.4, width: 36.6, height: 12.5 }}
+            placement="bottom"
+          >
+            <p>La factura de venta del punto de venta queda validada y pagada. Abajo puedes imprimir el recibo o enviarlo por correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nueva factura"
+            clip={17}
+            area={{ left: 89.3, top: 1.3, width: 8.5, height: 4 }}
+            placement="bottom"
+          >
+            <p>Para la siguiente venta selecciona «Nueva factura».</p>
+          </TourScene>
+          <TourScene
+            heading="Siguiente venta"
+            clip={18}
+            area={{ left: 61.4, top: 7.7, width: 37.4, height: 10.4 }}
+            placement="left"
+          >
+            <p>La pantalla queda vacía y lista para atender al siguiente cliente.</p>
+          </TourScene>
+          <TourScene heading="Venta cobrada">
+            <p>Ya vendiste y cobraste en el punto de venta: la factura quedó validada y el stock se descontó.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Vender en el punto de venta" clip={0}>
+            <p>Lo mismo desde el celular: atiende a un cliente en el mostrador y cóbrale en el momento con el punto de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior para encontrar una pantalla por su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el campo de búsqueda, todavía vacío. Escribe «Point Of Sale», que es como la plataforma nombra la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Point Of Sale»"
+            clip={3}
+            area={{ left: 10.8, top: 22.4, width: 36.2, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados aparece «Abrir Point Of Sale». Tócalo para abrir la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de apertura"
+            clip={4}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 57.9 }}
+            placement="bottom"
+          >
+            <p>Como no hay una caja abierta, la página pide crear la entrada de apertura. La compañía ya viene elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Perfil de PdV"
+            clip={4}
+            area={{ left: 4.6, top: 21.3, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Perfil de PdV» y elige el perfil que tienes asignado.</p>
+          </TourScene>
+          <TourScene
+            heading="Formas de pago del perfil"
+            clip={5}
+            area={{ left: 4.6, top: 29.7, width: 90.8, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Al elegir el perfil, la tabla «Detalles del saldo inicial» se llena con sus formas de pago. Falta el importe con el que abres la caja.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe de apertura"
+            clip={6}
+            area={{ left: 57.8, top: 36.8, width: 37.1, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Escribe el efectivo con el que abres la caja en «Importe de apertura».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la apertura"
+            clip={6}
+            area={{ left: 76.2, top: 51.7, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para abrir la caja.</p>
+          </TourScene>
+          <TourScene
+            heading="Pantalla del punto de venta"
+            clip={7}
+            area={{ left: 0, top: 45.6, width: 100, height: 8.9 }}
+            placement="top"
+          >
+            <p>La caja queda abierta y aparece la pantalla de venta: productos arriba; cliente y carrito abajo. Escribe el nombre del cliente y elígelo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={8}
+            area={{ left: 0, top: 72.3, width: 100, height: 10.7 }}
+            placement="top"
+          >
+            <p>El cliente queda sobre el carrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un producto"
+            clip={8}
+            area={{ left: 4.6, top: 17.2, width: 44.4, height: 24.4 }}
+            placement="bottom"
+          >
+            <p>Toca la tarjeta de un producto para agregarlo al carrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto en el carrito"
+            clip={9}
+            area={{ left: 4.6, top: 46.6, width: 88.3, height: 6.9 }}
+            placement="top"
+          >
+            <p>El producto entra al carrito con cantidad 1 y su importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca por código"
+            clip={10}
+            area={{ left: 37, top: 9.4, width: 33.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>También puedes buscar un producto con su código, su serie o su código de barras. Escribe «PVE-CUA» en el campo y pulsa Enter.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo producto"
+            clip={11}
+            area={{ left: 4.6, top: 46.6, width: 88.3, height: 12.4 }}
+            placement="top"
+          >
+            <p>La búsqueda agregó «Cuaderno rayado 100 hojas» al carrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia la cantidad"
+            clip={11}
+            area={{ left: 4.6, top: 46.6, width: 88.3, height: 6.9 }}
+            placement="top"
+          >
+            <p>Toca una línea del carrito para ajustar su cantidad: elige «Cantidad» en el teclado numérico y escribe 3.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad nueva"
+            clip={12}
+            area={{ left: 4.6, top: 46, width: 88.3, height: 8.1 }}
+            placement="top"
+          >
+            <p>La línea muestra 3 unidades y el carrito recalcula el total.</p>
+          </TourScene>
+          <TourScene
+            heading="Pedido"
+            clip={13}
+            area={{ left: 6.4, top: 84, width: 87.2, height: 5.9 }}
+            placement="top"
+          >
+            <p>Cuando el carrito está listo, toca «Pedido» para pasar al cobro.</p>
+          </TourScene>
+          <TourScene
+            heading="Método de pago"
+            clip={14}
+            area={{ left: 5.9, top: 46.2, width: 40, height: 7.7 }}
+            placement="bottom"
+          >
+            <p>La pantalla de cobro propone el total en la forma de pago del perfil. El aviso «Guardado» solo indica que el pedido quedó como borrador. Si el cliente paga otro importe, escríbelo con el teclado numérico.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe recibido"
+            clip={15}
+            area={{ left: 4.6, top: 68.9, width: 90.8, height: 16.5 }}
+            placement="top"
+          >
+            <p>Tras escribir el importe recibido, la plataforma calcula el «Importe de Cambio».</p>
+          </TourScene>
+          <TourScene
+            heading="Pedido completo"
+            clip={15}
+            area={{ left: 4.6, top: 85.2, width: 90.8, height: 5.9 }}
+            placement="top"
+          >
+            <p>Toca «Pedido completo» para terminar la venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={16}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si valida la factura de forma definitiva. Toca «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Factura validada"
+            clip={17}
+            area={{ left: 4.6, top: 7.9, width: 90.8, height: 14.6 }}
+            placement="bottom"
+          >
+            <p>La factura de venta del punto de venta queda validada y pagada. Abajo puedes imprimir el recibo o enviarlo por correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nueva factura"
+            clip={17}
+            area={{ left: 67.5, top: 1.1, width: 27.9, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Para la siguiente venta toca «Nueva factura».</p>
+          </TourScene>
+          <TourScene
+            heading="Siguiente venta"
+            clip={18}
+            area={{ left: 0, top: 45.6, width: 100, height: 8.9 }}
+            placement="top"
+          >
+            <p>La pantalla queda vacía y lista para atender al siguiente cliente.</p>
+          </TourScene>
+          <TourScene heading="Venta cobrada">
+            <p>Ya vendiste y cobraste en el punto de venta: la factura quedó validada y el stock se descontó.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

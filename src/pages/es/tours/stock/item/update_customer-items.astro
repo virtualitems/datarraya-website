@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar el código de un cliente para un producto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/update_customer-items'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya el código que un cliente usa para un producto."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un código para cada cliente" clip={0}>
+            <p>Comercial Monteverde nombra a la regla plástica con su propio código, MON-4471. Mira cómo Laura lo deja registrado en el producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Elemento"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Elemento» en la barra lateral para ver la lista de productos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el producto"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 26.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Filtra la lista por el nombre y abre el producto. Aquí es «Regla Plástica 30 cm».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Ventas"
+            clip={3}
+            area={{ left: 23.8, top: 42.1, width: 51.9, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Ventas», la sección «Datos de Cliente» guarda los códigos de referencia. Todavía no tiene filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y código"
+            clip={4}
+            area={{ left: 23.9, top: 50.5, width: 51.7, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Añadir fila», elige el cliente y escribe el «Código de referencia». La categoría del cliente se completa sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto guardado"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el cambio quedó registrado en el producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Código registrado"
+            clip={5}
+            area={{ left: 23.8, top: 42.1, width: 51.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>La fila queda guardada con el cliente y su código. Las ventas a ese cliente ya muestran la referencia.</p>
+          </TourScene>
+          <TourScene heading="Código listo">
+            <p>Cada vez que vendas este producto a Comercial Monteverde, el documento llevará el código que ellos usan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un código para cada cliente" clip={0}>
+            <p>Comercial Monteverde nombra al resaltador amarillo con su propio código, MON-4472. Mira cómo Laura lo deja registrado en el producto desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Elemento"
+            clip={1}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Almacén» y elige «Elemento» en el menú para ver la lista de productos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el producto"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el producto en la lista. Aquí es «Resaltador Amarillo Punta Gruesa».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Ventas"
+            clip={3}
+            area={{ left: 6.2, top: 42.6, width: 87.4, height: 18.6 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Ventas». La sección «Datos de Cliente» todavía no tiene filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y código"
+            clip={4}
+            area={{ left: 8.5, top: 4.3, width: 83.1, height: 49.2 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» y elige el cliente. En el cuadro de la fila escribe el «Código de referencia»; la categoría se completa sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto guardado"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Cierra la fila y toca «Guardar»: el aviso «Guardado» confirma que el cambio quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Código registrado"
+            clip={5}
+            area={{ left: 6.2, top: 42.6, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La fila queda guardada con el cliente. Las ventas a ese cliente ya muestran el código.</p>
+          </TourScene>
+          <TourScene heading="Código listo">
+            <p>Cada vez que vendas este producto a Comercial Monteverde, el documento llevará el código que ellos usan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

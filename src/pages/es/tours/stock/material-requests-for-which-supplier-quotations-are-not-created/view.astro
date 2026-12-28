@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las solicitudes de material sin presupuesto de proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/material-requests-for-which-supplier-quotations-are-not-created/view'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las solicitudes de material de compra que aún no tienen presupuesto de proveedor."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="¿Qué falta por cotizar?" clip={0}>
+            <p>Laura, de compras en Distribuciones Farallones, quiere ver qué solicitudes de material siguen sin presupuesto de proveedor. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 38.1, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda, escribe el nombre del informe y elige la sugerencia «Informe Solicitudes de Material para los que no hay Presupuestos de Proveedor creados».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por solicitud"
+            clip={2}
+            area={{ left: 26, top: 6, width: 35.6, height: 16 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una solicitud de material de compra enviada que aún no tiene presupuesto: su número, la fecha, el código del producto y la cantidad. Más a la derecha están el nombre, la descripción y la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por columna"
+            clip={3}
+            area={{ left: 43.9, top: 12.2, width: 9.2, height: 4.2 }}
+            placement="bottom"
+          >
+            <p>Escribe parte de un valor en la caja bajo el título de una columna, por ejemplo «ARC» bajo «Código del Producto».</p>
+          </TourScene>
+          <TourScene
+            heading="Quedan las coincidencias"
+            clip={3}
+            area={{ left: 26, top: 6, width: 35.6, height: 16 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra solo las filas que contienen ese texto. Consultar no modifica ninguna solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una solicitud"
+            clip={3}
+            area={{ left: 26.6, top: 17.1, width: 13.7, height: 4 }}
+            placement="bottom"
+          >
+            <p>Selecciona el número de la solicitud para abrirla y seguir con su compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud abierta"
+            clip={4}
+            area={{ left: 53.6, top: 5.8, width: 46.4, height: 7.5 }}
+            placement="bottom"
+          >
+            <p>La solicitud se abre en un panel a la derecha, con su estado «Pendiente». El informe sigue detrás, tal como lo dejaste.</p>
+          </TourScene>
+          <TourScene heading="Pendientes a la vista">
+            <p>Ya puedes ver qué solicitudes de compra faltan por cotizar, acotarlas y abrir la que necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="¿Qué falta por cotizar?" clip={0}>
+            <p>Laura, de compras en Distribuciones Farallones, quiere ver desde el celular qué solicitudes de material siguen sin presupuesto de proveedor. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 25.2, top: 22.4, width: 74.8, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe el nombre del informe y toca la sugerencia «Informe Solicitudes de Material para los que no hay Presupuestos de Proveedor creados».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por solicitud"
+            clip={2}
+            area={{ left: 13.3, top: 5.1, width: 86.7, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una solicitud de material de compra enviada que aún no tiene presupuesto. Desliza la tabla para ver la cantidad, el nombre, la descripción y la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por columna"
+            clip={3}
+            area={{ left: 72.1, top: 10.4, width: 27.9, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Escribe parte de un valor en la caja bajo el título de una columna, por ejemplo «ARC» bajo «Código del Producto».</p>
+          </TourScene>
+          <TourScene
+            heading="Quedan las coincidencias"
+            clip={3}
+            area={{ left: 8.7, top: 5.1, width: 91.3, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra solo las filas que contienen ese texto. Consultar no modifica ninguna solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una solicitud"
+            clip={3}
+            area={{ left: 10.5, top: 14.6, width: 44.8, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca el número de la solicitud para abrirla y seguir con su compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud abierta"
+            clip={4}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>La solicitud se abre en su formulario, con un punto de color junto al título que indica su estado. Usa la flecha para volver al informe.</p>
+          </TourScene>
+          <TourScene heading="Pendientes a la vista">
+            <p>Ya puedes ver qué solicitudes de compra faltan por cotizar, acotarlas y abrir la que necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

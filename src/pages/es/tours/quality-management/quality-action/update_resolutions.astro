@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Actualizar las resoluciones de una acción de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/quality-action/update_resolutions'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo actualizar las resoluciones de una acción de calidad en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una resolución que cerrar" clip={0}>
+            <p>Las resoluciones de una acción de calidad cambian a medida que el equipo avanza. Mira cómo Sofía Herrera, jefa de calidad, actualiza una fila de «Resoluciones» en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la acción"
+            clip={0}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la lista «Acción de calidad», abre la acción que quieres seguir.</p>
+          </TourScene>
+          <TourScene
+            heading="La acción abierta"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 26.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra el número de la acción y su estado, aquí «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Sus resoluciones"
+            clip={2}
+            area={{ left: 23.9, top: 37.8, width: 51.7, height: 20 }}
+            placement="top"
+          >
+            <p>La tabla «Resoluciones» lista cada problema con su resolución, su estado y su responsable.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una fila"
+            clip={3}
+            area={{ left: 16.7, top: 6.1, width: 11.1, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Abre la fila que cambió con el lápiz. Se abre «Editando fila #1» con todos sus campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia la resolución"
+            clip={4}
+            area={{ left: 16.7, top: 41.5, width: 65.4, height: 20 }}
+            placement="top"
+          >
+            <p>Escribe en «Resolución» el trabajo hecho: aquí «Reempacar el lote y ajustar la selladora».</p>
+          </TourScene>
+          <TourScene
+            heading="Responsable y fecha"
+            clip={5}
+            area={{ left: 16.7, top: 64, width: 33.2, height: 19.2 }}
+            placement="top"
+          >
+            <p>Cambia el «Responsable» a lucia.herrera@example.com y la fecha de «Finalización por» a 31-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={6}
+            area={{ left: 16.7, top: 54.2, width: 33.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>Pon el «Estado» de la fila en «Completado», porque ese trabajo ya terminó.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios sin guardar"
+            clip={7}
+            area={{ left: 45.2, top: 1.1, width: 8.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Cierra la fila: la acción queda marcada «No guardado» y la tabla ya muestra «Completado» en la fila 1.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la acción"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar»; si sales antes, se conservan los valores anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la acción"
+            clip={8}
+            area={{ left: 45.2, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Aparece «Guardado» y la acción sigue en «Abrir» porque la fila 2 todavía está en «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Completa la otra fila"
+            clip={9}
+            area={{ left: 45.2, top: 1.1, width: 7.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Abre la fila 2, ponla en «Completado» y guarda. Con todas las filas completadas, la acción pasa a «Completado».</p>
+          </TourScene>
+          <TourScene heading="Acción al día">
+            <p>Ya sabes cómo cambiar una resolución, su responsable, su fecha y su estado, y cómo el estado de la acción sigue a sus filas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una resolución que cerrar" clip={0}>
+            <p>Las resoluciones de una acción de calidad cambian a medida que el equipo avanza. Mira cómo Sofía Herrera, jefa de calidad, actualiza una fila de «Resoluciones» desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la acción"
+            clip={0}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca la acción que quieres seguir en la lista «Acción de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="La acción abierta"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra el número de la acción y su estado, un punto rojo mientras sigue en «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Sus resoluciones"
+            clip={2}
+            area={{ left: 6.4, top: 44.3, width: 86.9, height: 17.2 }}
+            placement="top"
+          >
+            <p>Desliza hasta la tabla «Resoluciones»: cada fila trae un problema, su resolución, su estado y su responsable.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una fila"
+            clip={3}
+            area={{ left: 16.2, top: 5.9, width: 36.3, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la fila que cambió. Se abre «Editando fila #1» con todos sus campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia la resolución"
+            clip={4}
+            area={{ left: 16.2, top: 35.6, width: 67.7, height: 20 }}
+            placement="top"
+          >
+            <p>Escribe en «Resolución» el trabajo hecho: aquí «Reempacar el lote y ajustar la selladora».</p>
+          </TourScene>
+          <TourScene
+            heading="Responsable y fecha"
+            clip={5}
+            area={{ left: 16.2, top: 72.1, width: 67.7, height: 16.4 }}
+            placement="top"
+          >
+            <p>Cambia el «Responsable» a lucia.herrera@example.com y la fecha de «Finalización por» a 31-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={6}
+            area={{ left: 16.2, top: 63.6, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Pon el «Estado» de la fila en «Completado», porque ese trabajo ya terminó.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios sin guardar"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Cierra la fila: la acción queda con el punto naranja de «No guardado» y la tabla ya muestra «Completado» en la fila 1.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la acción"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»; si sales antes, se conservan los valores anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la acción"
+            clip={8}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Aparece «Guardado» y el punto rojo indica que la acción sigue en «Abrir», porque la fila 2 todavía está en «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Completa la otra fila"
+            clip={9}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Abre la fila 2, ponla en «Completado» y guarda. Con todas las filas completadas, el punto se vuelve verde: «Completado».</p>
+          </TourScene>
+          <TourScene heading="Acción al día">
+            <p>Ya sabes cómo cambiar una resolución, su responsable, su fecha y su estado, y cómo el estado de la acción sigue a sus filas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

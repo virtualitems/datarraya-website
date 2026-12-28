@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un componente operativo de puesto de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/workstation-operating-component/create'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un componente operativo de puesto de trabajo con su cuenta de gastos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Costos de un puesto de trabajo" clip={0}>
+            <p>Andrés necesita un nuevo tipo de costo para sus puestos de trabajo y la cuenta de gastos donde se contabiliza. Mira cómo crea el componente operativo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos, selecciona la lupa «Buscar» desde el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre de la lista"
+            clip={2}
+            area={{ left: 28.7, top: 11.7, width: 25.4, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Escribe «Componente operativo del puesto de trabajo» y elige «Lista Componente operativo del puesto de trabajo» con Enter.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un componente"
+            clip={3}
+            area={{ left: 66, top: 0.6, width: 32.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los componentes que ya existen. Selecciona «Agregar Componente operativo del puesto de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 67.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre directamente el formulario vacío, marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del componente"
+            clip={5}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del costo en «Component Name», por ejemplo «WOC-Lubricante de corte 1».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por compañía"
+            clip={6}
+            area={{ left: 31.8, top: 27.6, width: 30.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Con «Añadir fila» en «Cuenta de gastos de componentes» aparece la fila con tu compañía ya escrita en «Compañía».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta de costos"
+            clip={7}
+            area={{ left: 61.7, top: 27.6, width: 30.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En «Cuenta de costos» elige la cuenta de gastos de esa compañía donde se contabiliza el costo.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el componente"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar»; mientras no lo hagas, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Componente guardado"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el componente quedó creado.</p>
+          </TourScene>
+          <TourScene
+            heading="Ya se puede elegir"
+            clip={9}
+            area={{ left: 22.7, top: 0.3, width: 46.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título ya no dice «No guardado»: el componente puede elegirse en los costos de operación de puestos y tipos de puesto de trabajo.</p>
+          </TourScene>
+          <TourScene heading="Costo listo">
+            <p>Ya existe el componente con su cuenta de gastos. Repite el proceso con cada tipo de costo y cada compañía.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Costos de un puesto de trabajo" clip={0}>
+            <p>Andrés necesita un nuevo tipo de costo para sus puestos de trabajo y la cuenta de gastos donde se contabiliza. Mira cómo crea el componente operativo desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Desde el módulo «Manufactura», toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre de la lista"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 83.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Componente operativo del puesto de trabajo» y toca «Lista Componente operativo del puesto de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un componente"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los componentes que ya existen. Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre directamente el formulario vacío; el punto de color junto al título indica que no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del componente"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del costo en «Component Name», por ejemplo «WOC-Lubricante de corte 2».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por compañía"
+            clip={6}
+            area={{ left: 25.6, top: 23.6, width: 39, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Con «Añadir fila» aparece la fila con tu compañía ya escrita en «Compañía».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta de costos"
+            clip={7}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la fila y elige en «Cuenta de costos» la cuenta de gastos de esa compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el componente"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»; mientras no lo hagas, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Componente guardado"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el componente quedó creado.</p>
+          </TourScene>
+          <TourScene
+            heading="Ya se puede elegir"
+            clip={9}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Ya aparece con su nombre, sin punto de «no guardado»: puede elegirse en los costos de operación de puestos y tipos de puesto de trabajo.</p>
+          </TourScene>
+          <TourScene heading="Costo listo">
+            <p>Ya existe el componente con su cuenta de gastos. Repite el proceso con cada tipo de costo y cada compañía.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

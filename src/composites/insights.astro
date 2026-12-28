@@ -1,0 +1,41 @@
+---
+import Icon from '../contents/line-icon.astro'
+import DesktopCarousel from './insights/desktop-carousel.astro'
+import MobileCarousel from './insights/mobile-carousel.astro'
+
+// Self-service analytics, presented apart from the ERP and the assistant.
+const FEATURES = [
+  { icon: 'grid', title: 'Tú decides qué ver', text: 'Ventas, cartera, inventario o lo que quieras medir.' },
+  { icon: 'arrowUpRight', title: 'Se entiende rápido', text: 'Los gráficos muestran qué sube y qué baja.' },
+  { icon: 'link', title: 'Todo en un lugar', text: 'El ERP y tus hojas de cálculo, juntos.' },
+  { icon: 'clipboard', title: 'Uno para cada área', text: 'Cada equipo crea el tablero que necesita.' }
+] as const
+---
+
+<section id="dashboards" aria-labelledby="cases-title" class="section-space">
+  <div class="page-shell grid items-center gap-9 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
+    <div class="order-last min-w-0 lg:order-first">
+      <MobileCarousel class="sm:hidden" />
+      <DesktopCarousel class="hidden sm:block" />
+    </div>
+    <div>
+      <h2 id="cases-title" class="section-title">
+        Inteligencia de negocio y visualización de datos a tu manera
+      </h2>
+      <p class="mt-4 text-lg/7 text-muted">
+        Crea tus propios tableros, elige qué cifras mostrar en ellos y modifícalos cuando cambien tus productos, sedes o metas.
+      </p>
+      <dl class="mt-7 divide-y divide-divider">
+        {FEATURES.map((feature) => (
+          <div class="flex gap-4 py-4 first:pt-0 last:pb-0">
+            <Icon name={feature.icon} class="mt-1 size-6 shrink-0 text-brand-strong" />
+            <div>
+              <dt class="text-lg font-semibold">{feature.title}</dt>
+              <dd class="mt-1 text-base/6 text-muted">{feature.text}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,261 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una reunión de calidad con su agenda'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/quality-meeting/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una reunión de calidad con su agenda en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una reunión por preparar" clip={0}>
+            <p>Antes de reunir al equipo hay que dejar escrito de qué se hablará. Mira cómo Daniela Ortiz, jefa de calidad, crea una reunión de calidad con su agenda en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Reuniones y comentarios»"
+            clip={1}
+            area={{ left: 7.1, top: 40.4, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo, selecciona la sección «Reuniones y comentarios» para ver sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Reunión de calidad»"
+            clip={2}
+            area={{ left: 7.1, top: 44.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Reunión de calidad». Se abre la lista de reuniones.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la reunión"
+            clip={2}
+            area={{ left: 79.8, top: 0.6, width: 18.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona «Agregar Reunión de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 39.1, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío marcado «No guardado»: todavía no se creó nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Deja «Estado» en «Abrir». El formulario no tiene campo para la fecha de la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade un tema"
+            clip={5}
+            area={{ left: 26.1, top: 34.6, width: 7.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la tabla «Agenda» selecciona «Añadir fila»: cada fila es un tema de la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el tema"
+            clip={5}
+            area={{ left: 31.8, top: 27.6, width: 60.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En «Agenda» escribe el tema: «Seguimiento de no conformidades abiertas».</p>
+          </TourScene>
+          <TourScene
+            heading="Otro tema"
+            clip={6}
+            area={{ left: 26.2, top: 27.6, width: 68.8, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>Repite con otra fila para el segundo tema: «Plan de capacitación en control de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la reunión"
+            clip={7}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, salir del formulario no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Reunión guardada"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la reunión ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Número de la reunión"
+            clip={7}
+            area={{ left: 22.7, top: 0.3, width: 32.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya le da un número que empieza con «QA-MEET-» seguido de la fecha de creación.</p>
+          </TourScene>
+          <TourScene
+            heading="Sigue abierta"
+            clip={7}
+            area={{ left: 51.2, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Abrir» indica que la reunión está pendiente de realizarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Temas guardados"
+            clip={7}
+            area={{ left: 23.9, top: 27.6, width: 51.7, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>Los dos temas siguen en la tabla «Agenda», listos para la reunión.</p>
+          </TourScene>
+          <TourScene heading="Reunión de calidad creada">
+            <p>La reunión ya tiene número y agenda. Puedes crear otra con sus propios temas cuando la necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una reunión por preparar" clip={0}>
+            <p>Antes de reunir al equipo hay que dejar escrito de qué se hablará. Mira cómo Daniela Ortiz, jefa de calidad, crea desde el celular una reunión de calidad con su agenda en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Reuniones y comentarios»"
+            clip={1}
+            area={{ left: 10.8, top: 78.9, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Calidad» de la pantalla y, en la hoja que se abre, toca la sección «Reuniones y comentarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Reunión de calidad»"
+            clip={2}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Reunión de calidad» en la hoja. Se abre la lista de reuniones.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la reunión"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío con el punto naranja de «No guardado»: todavía no se creó nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Deja «Estado» en «Abrir». El formulario no tiene campo para la fecha de la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade un tema"
+            clip={5}
+            area={{ left: 6.2, top: 29.7, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la tabla «Agenda» toca «Añadir fila»: cada fila es un tema de la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el tema"
+            clip={5}
+            area={{ left: 6.4, top: 23.6, width: 93.6, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>Toca la fila, abre su ficha con el lápiz y escribe en «Agenda» el tema: «Quejas por cajas golpeadas en el transporte».</p>
+          </TourScene>
+          <TourScene
+            heading="Otro tema"
+            clip={6}
+            area={{ left: 6.4, top: 23.6, width: 93.6, height: 12 }}
+            placement="bottom"
+          >
+            <p>Repite con otra fila para el segundo tema: «Capacitación sobre limpieza de la línea 1».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la reunión"
+            clip={7}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, salir del formulario no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Reunión guardada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la reunión ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Número de la reunión"
+            clip={7}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya le da un número que empieza con «QA-MEET-» seguido de la fecha de creación.</p>
+          </TourScene>
+          <TourScene
+            heading="Sigue abierta"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto junto al número es el estado «Abrir»: la reunión está pendiente de realizarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Temas guardados"
+            clip={7}
+            area={{ left: 6.4, top: 23.6, width: 93.6, height: 12 }}
+            placement="bottom"
+          >
+            <p>Los dos temas siguen en la tabla «Agenda», listos para la reunión.</p>
+          </TourScene>
+          <TourScene heading="Reunión de calidad creada">
+            <p>La reunión ya tiene número y agenda. Puedes crear otra con sus propios temas cuando la necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

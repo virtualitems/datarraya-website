@@ -1,0 +1,132 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el avance de un cierre de período'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/accounts/process-period-closing-voucher/view'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar y reanudar el procesamiento de un cierre de período en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cierre en proceso" clip={0}>
+            <p>Distribuciones Farallones cerró enero y Datarraya está calculando los saldos día por día. Mira cómo Natalia, la contadora, revisa en qué va el proceso.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el proceso"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 16, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Abre la búsqueda, escribe «Procesar cierre de período» y elige su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado del proceso"
+            clip={2}
+            area={{ left: 23.8, top: 36.7, width: 26.4, height: 9.3 }}
+            placement="right"
+          >
+            <p>Abre el registro y lee el «Estado». Aquí está en pausa: la barra verde muestra cuánto avanzó.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y saldos normales"
+            clip={3}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 34.4 }}
+            placement="left"
+          >
+            <p>En «Saldos normales» están los saldos de cierre calculados hasta ahora y cada fecha por procesar, con su tipo de reporte y su estado.</p>
+          </TourScene>
+          <TourScene
+            heading="Saldos de apertura"
+            clip={4}
+            area={{ left: 23.9, top: 18.8, width: 51.7, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>En «Saldos de apertura» ves las fechas del balance que ya se procesaron y las que faltan.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón según el estado"
+            clip={5}
+            area={{ left: 75.4, top: 0.6, width: 7.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el proceso en pausa aparece «Reanudar». Con el proceso en cola verías «Iniciar» y en ejecución, «Pausa». Si sales sin pulsarlos, nada cambia.</p>
+          </TourScene>
+          <TourScene heading="Todo a la vista">
+            <p>Ya sabes en qué punto va el cierre y qué botón usar para continuarlo cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cierre en proceso" clip={0}>
+            <p>Distribuciones Farallones cerró enero y Datarraya está calculando los saldos día por día. Mira cómo Natalia, la contadora, revisa en qué va el proceso desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el proceso"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 57.4, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar», escribe «Procesar cierre de período» y elige su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado del proceso"
+            clip={2}
+            area={{ left: 6.2, top: 31.3, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Abre el registro y lee el «Estado». Aquí está en pausa: la barra verde muestra cuánto avanzó.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y saldos normales"
+            clip={3}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 29.4 }}
+            placement="bottom"
+          >
+            <p>En «Saldos normales» están los saldos de cierre calculados hasta ahora y las fechas por procesar. Desliza la tabla para ver su estado.</p>
+          </TourScene>
+          <TourScene
+            heading="Saldos de apertura"
+            clip={4}
+            area={{ left: 6.4, top: 16, width: 86.9, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>En «Saldos de apertura» ves las fechas del balance que ya se procesaron y las que faltan.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón según el estado"
+            clip={5}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el proceso en pausa, el menú «⋯» muestra «Reanudar». En cola verías «Iniciar» y en ejecución, «Pausa». Si sales sin tocarlos, nada cambia.</p>
+          </TourScene>
+          <TourScene heading="Todo a la vista">
+            <p>Ya sabes en qué punto va el cierre y qué opción usar para continuarlo cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

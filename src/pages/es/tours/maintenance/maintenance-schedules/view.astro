@@ -1,0 +1,174 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las fechas de mantenimiento planificadas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/maintenance/maintenance-schedules/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar las fechas de mantenimiento planificadas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué mantenimientos vienen" clip={0}>
+            <p>Marcela coordina el servicio técnico y necesita ver qué mantenimientos están planificados, para qué cliente y con qué técnico. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={0}
+            area={{ left: 0.4, top: 61.9, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Calidad"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral ya es la de Calidad. Selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 27, top: 33.2, width: 15.2, height: 3.9 }}
+            placement="right"
+          >
+            <p>En «Informes de calidad» selecciona «Programas de Mantenimiento».</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas planificadas"
+            clip={3}
+            area={{ left: 25.5, top: 6, width: 19.8, height: 16 }}
+            placement="right"
+          >
+            <p>El informe no tiene filtros y ya lista todas las fechas planificadas, una por fila, con su fecha y su artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en una columna"
+            clip={3}
+            area={{ left: 72.7, top: 10.8, width: 10.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Para acotar, usa el cuadro que está bajo el título de cada columna. Haz clic en el de «Cliente» y escribe el nombre o parte de él.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas del cliente"
+            clip={4}
+            area={{ left: 25.5, top: 6, width: 19.8, height: 43.5 }}
+            placement="right"
+          >
+            <p>La tabla queda solo con las fechas de los clientes que coinciden, ordenadas por fecha, cada una con su artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Técnico y cliente"
+            clip={4}
+            area={{ left: 63.3, top: 6, width: 19.8, height: 43.5 }}
+            placement="bottom"
+          >
+            <p>Junto a cada fecha ves la persona de ventas que atiende el mantenimiento y el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={5}
+            area={{ left: 78.7, top: 6, width: 10.4, height: 43.5 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla a la derecha, «Orden de venta (OV)» muestra la orden de la que viene cada calendario.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué mantenimientos hay por hacer y dónde. Para saber si una visita ya se hizo, abre el calendario de mantenimiento y mira el estado de cada fecha. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué mantenimientos vienen" clip={0}>
+            <p>Marcela coordina el servicio técnico y necesita ver qué mantenimientos están planificados, para qué cliente y con qué técnico. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={1}
+            area={{ left: 77.9, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y, en la hoja, toca «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Calidad"
+            clip={2}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja ya es la de Calidad. Toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 40.9, width: 49.9, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de calidad» toca «Programas de Mantenimiento».</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas planificadas"
+            clip={4}
+            area={{ left: 11.5, top: 5.1, width: 65.1, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>El informe no tiene filtros y ya lista todas las fechas planificadas, una por fila, con su fecha y su artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en una columna"
+            clip={5}
+            area={{ left: 44.6, top: 9.2, width: 34.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hasta «Cliente». Para acotar, toca el cuadro bajo el título de la columna y escribe el nombre o parte de él.</p>
+          </TourScene>
+          <TourScene
+            heading="Técnico y cliente"
+            clip={6}
+            area={{ left: 13.6, top: 5.1, width: 65.1, height: 37.1 }}
+            placement="bottom"
+          >
+            <p>La tabla queda solo con las fechas de los clientes que coinciden. Ves la persona de ventas que atiende cada mantenimiento y el cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={7}
+            area={{ left: 32.6, top: 5.1, width: 34.1, height: 37.1 }}
+            placement="bottom"
+          >
+            <p>Al final de la tabla, «Orden de venta (OV)» muestra la orden de la que viene cada calendario.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué mantenimientos hay por hacer y dónde. Para saber si una visita ya se hizo, abre el calendario de mantenimiento y mira el estado de cada fecha. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Elegir el método de valoración de un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/update_valuation-method'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo elegir en Datarraya el método de valoración de un artículo."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Otro método de valoración" clip={0}>
+            <p>La papelería quiere valorar sus cuadernos por FIFO. Mira cómo Laura cambia el método en la ficha del artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Elemento"
+            clip={1}
+            area={{ left: 4.6, top: 14.4, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén, selecciona «Elemento» en la barra lateral para ver la lista de artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el artículo"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 32.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Haz clic en el artículo que quieres cambiar. Se abre su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Inventario"
+            clip={3}
+            area={{ left: 23.8, top: 37.9, width: 25.2, height: 18.5 }}
+            placement="right"
+          >
+            <p>Entra en la pestaña «Inventario». El «Método de Valoración» está vacío, así que el artículo usa el de la configuración de stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el método"
+            clip={4}
+            area={{ left: 23.8, top: 37.9, width: 25.2, height: 18.5 }}
+            placement="right"
+          >
+            <p>Abre la lista y elige «FIFO». Las otras opciones son «Precio medio variable» y «LIFO».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={5}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Hasta entonces el artículo conserva el método anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio guardado"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el artículo ya se valora con el nuevo método.</p>
+          </TourScene>
+          <TourScene heading="Método de valoración elegido">
+            <p>Los movimientos de stock de este artículo se valoran ahora con FIFO.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Otro método de valoración" clip={0}>
+            <p>La papelería quiere valorar sus cuadernos por FIFO. Mira cómo Laura cambia el método desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Elemento"
+            clip={1}
+            area={{ left: 0, top: 0.2, width: 33.7, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca el título del módulo y elige «Elemento» para ver la lista de artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el artículo"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el artículo que quieres cambiar. Se abre su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Inventario"
+            clip={3}
+            area={{ left: 6.2, top: 32.3, width: 87.4, height: 15.8 }}
+            placement="bottom"
+          >
+            <p>Entra en la pestaña «Inventario». El «Método de Valoración» está vacío, así que el artículo usa el de la configuración de stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el método"
+            clip={4}
+            area={{ left: 6.2, top: 32.3, width: 87.4, height: 15.8 }}
+            placement="bottom"
+          >
+            <p>Abre la lista y elige «FIFO». Las otras opciones son «Precio medio variable» y «LIFO».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={5}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Hasta entonces el artículo conserva el método anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio guardado"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el artículo ya se valora con el nuevo método.</p>
+          </TourScene>
+          <TourScene heading="Método de valoración elegido">
+            <p>Los movimientos de stock de este artículo se valoran ahora con FIFO.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

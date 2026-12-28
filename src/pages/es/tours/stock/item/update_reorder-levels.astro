@@ -1,0 +1,157 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Definir los niveles de reorden de un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/update_reorder-levels'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo definir en Datarraya los niveles de reorden y el stock de seguridad de un artículo."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Avisar antes de quedarse sin papel" clip={0}>
+            <p>Los sobres manila se agotan sin aviso. Mira cómo Laura define cuándo y cuánto reponer de cada artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el artículo"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 31.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Elemento» y entra al artículo que se mantiene en stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Ordenar automáticamente"
+            clip={2}
+            area={{ left: 22.7, top: 48.8, width: 54.2, height: 33 }}
+            placement="top"
+          >
+            <p>En la pestaña «Inventario», abre la sección «Ordenar Automáticamente». Aquí va una fila por cada bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por bodega"
+            clip={3}
+            area={{ left: 23.9, top: 69.3, width: 51.7, height: 7.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Añadir fila», elige la bodega e indica el nivel mínimo de stock y la cantidad que se pide al reponer.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos de compra"
+            clip={4}
+            area={{ left: 23.8, top: 18.5, width: 51.9, height: 34.5 }}
+            placement="right"
+          >
+            <p>En la pestaña «Compras», anota la cantidad mínima de la orden, el stock de seguridad y el plazo de ejecución en días.</p>
+          </TourScene>
+          <TourScene
+            heading="Niveles guardados"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que los niveles quedaron registrados en el artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo habilitado"
+            clip={5}
+            area={{ left: 47.5, top: 1.1, width: 6.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Habilitado» es lo esperado: el artículo sigue activo y ahora lleva sus niveles de reorden.</p>
+          </TourScene>
+          <TourScene heading="Reposición definida">
+            <p>Cuando se active la creación automática de solicitudes en los ajustes de stock, Datarraya las generará al bajar del nivel mínimo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Avisar antes de quedarse sin papel" clip={0}>
+            <p>Las cajas de clips se agotan sin aviso. Mira cómo Laura define cuándo y cuánto reponer, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el artículo"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En Almacén, toca «Elemento» y entra al artículo que se mantiene en stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Ordenar automáticamente"
+            clip={2}
+            area={{ left: 2.3, top: 53.8, width: 95.1, height: 30.5 }}
+            placement="top"
+          >
+            <p>En la pestaña «Inventario», abre la sección «Ordenar Automáticamente». Aquí va una fila por cada bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por bodega"
+            clip={3}
+            area={{ left: 6.4, top: 73.6, width: 93.6, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Añadir fila», elige la bodega e indica el nivel mínimo de stock y la cantidad que se pide al reponer. La tabla se desliza a un lado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y stock de seguridad"
+            clip={4}
+            area={{ left: 6.2, top: 24.2, width: 87.4, height: 16.5 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Compras», anota la cantidad mínima de la orden y el stock de seguridad.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo de ejecución"
+            clip={4}
+            area={{ left: 6.2, top: 57.4, width: 87.4, height: 4.9 }}
+            placement="top"
+          >
+            <p>Escribe el tiempo estimado que tarda el proveedor en enviar el pedido.</p>
+          </TourScene>
+          <TourScene
+            heading="Niveles guardados"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que los niveles quedaron registrados en el artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo habilitado"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul es el estado «Habilitado»: el artículo sigue activo y ahora lleva sus niveles de reorden.</p>
+          </TourScene>
+          <TourScene heading="Reposición definida">
+            <p>Cuando se active la creación automática de solicitudes en los ajustes de stock, Datarraya las generará al bajar del nivel mínimo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

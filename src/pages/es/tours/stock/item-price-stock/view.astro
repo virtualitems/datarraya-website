@@ -1,0 +1,158 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar precios y existencias de un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-price-stock/view'
+const CLIP_COUNT_DESKTOP = 4
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los precios de un artículo junto a sus existencias."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Antes de cotizar" clip={0}>
+            <p>Laura quiere saber cuántas resmas de papel hay y a qué precio se compran y se venden. Mira cómo lo consulta en un solo informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral para ver los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de artículos"
+            clip={1}
+            area={{ left: 27, top: 21.3, width: 12.9, height: 3.9 }}
+            placement="right"
+          >
+            <p>En la tarjeta «Informes de artículos» selecciona «Artículo Stock de Precios».</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias por almacén"
+            clip={2}
+            area={{ left: 52.9, top: 14, width: 19.8, height: 48.1 }}
+            placement="left"
+          >
+            <p>El informe abre con una fila por artículo y almacén, con su «Stock disponible». Consultarlo no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un elemento"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «PAP-001» en el filtro «Elemento» y elige la sugerencia. El informe se limita a ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por almacén"
+            clip={3}
+            area={{ left: 52.6, top: 14, width: 19.8, height: 34.3 }}
+            placement="left"
+          >
+            <p>La resma carta tiene existencias en cinco almacenes. Cada cantidad es lo disponible en ese almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Precios de compra y venta"
+            clip={4}
+            area={{ left: 37.5, top: 42.1, width: 38.8, height: 10.8 }}
+            placement="top"
+          >
+            <p>Al desplazar la tabla ves los precios: una fila con «Lista de venta» trae el precio de venta y una con «Lista de compra», el de compra.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto hay de un artículo y a qué precio se compra y se vende, sin abrir cada registro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Antes de cotizar" clip={0}>
+            <p>Laura quiere saber cuántas resmas de papel hay y a qué precio se compran y se venden. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo Almacén y, en el menú, toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de artículos"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 42.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la tarjeta «Informes de artículos» toca «Artículo Stock de Precios».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por almacén"
+            clip={3}
+            area={{ left: 13.6, top: 12, width: 65.1, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>El informe abre con una fila por artículo y almacén. Consultarlo no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un elemento"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «PAP-001» en el filtro «Elemento» y elige la sugerencia. El informe se limita a ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas del artículo"
+            clip={4}
+            area={{ left: 12.6, top: 12, width: 65.1, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las filas de la resma carta, una por cada almacén y lista de precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Stock disponible"
+            clip={5}
+            area={{ left: 33.8, top: 12, width: 65.1, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Almacén» y «Stock disponible» muestran cuánto hay en cada almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Precios de compra y venta"
+            clip={6}
+            area={{ left: 14.1, top: 12, width: 85.9, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Sigue deslizando: las filas con «Lista de venta» traen el precio de venta y las de «Lista de compra», el de compra.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes cuánto hay de un artículo y a qué precio se compra y se vende, sin abrir cada registro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

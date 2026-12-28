@@ -1,0 +1,277 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un cliente potencial'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/lead/create'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar un cliente potencial en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó un cliente nuevo" clip={0}>
+            <p>Ferretería El Cedro pidió información por teléfono. Mira cómo Isabel la registra como iniciativa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista de Iniciativa"
+            clip={1}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En «Buscar» escribe «Iniciativa» y elige su lista. Aquí aparecen las iniciativas ya registradas.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Iniciativa"
+            clip={1}
+            area={{ left: 85.1, top: 0.6, width: 13.4, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Agregar Iniciativa» para abrir un formulario vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario sin guardar"
+            clip={2}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>«No guardado» indica que el formulario todavía no se ha registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer Nombre"
+            clip={3}
+            area={{ left: 26.1, top: 28.9, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe el nombre de la persona de contacto.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la Organización"
+            clip={4}
+            area={{ left: 26.1, top: 47.8, width: 22, height: 9.3 }}
+            placement="top"
+          >
+            <p>Escribe el nombre de la empresa. Basta con el nombre de la persona o con el de la organización.</p>
+          </TourScene>
+          <TourScene
+            heading="Correo electrónico"
+            clip={5}
+            area={{ left: 26.1, top: 19.9, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe el correo de contacto del cliente potencial.</p>
+          </TourScene>
+          <TourScene
+            heading="Nº Móvil"
+            clip={5}
+            area={{ left: 49.6, top: 19.9, width: 22, height: 9.3 }}
+            placement="top"
+          >
+            <p>Escribe el número móvil. El campo «Teléfono» sirve igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Propietario de la iniciativa"
+            clip={6}
+            area={{ left: 73, top: 9.2, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>Elige la persona que dará seguimiento al cliente. Aquí queda Isabel Restrepo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado"
+            clip={6}
+            area={{ left: 73, top: 19, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>Elige «Abrir»: la iniciativa queda en seguimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorio"
+            clip={7}
+            area={{ left: 73, top: 47.8, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>Elige «Colombia» como territorio del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la calificación"
+            clip={8}
+            area={{ left: 26.1, top: 91.5, width: 33.8, height: 8.5 }}
+            placement="top"
+          >
+            <p>En la sección «Calificación», elige «En Proceso» mientras se evalúa al cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la iniciativa"
+            clip={9}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Guardar» para registrar la iniciativa.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la iniciativa quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado al guardar"
+            clip={9}
+            area={{ left: 41.5, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Abrir» junto al nombre muestra el estado que elegiste.</p>
+          </TourScene>
+          <TourScene heading="Iniciativa registrada">
+            <p>Desde esta iniciativa puedes crear un cliente, una oportunidad, una cotización o un prospecto. Pestañas como Actividades y Notas guardan el seguimiento.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó un cliente nuevo" clip={0}>
+            <p>Ferretería La Aurora pidió información por teléfono. Mira cómo Isabel la registra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista de Iniciativa"
+            clip={1}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar», escribe «Iniciativa» y elige su lista. Aquí aparecen las iniciativas ya registradas.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Iniciativa"
+            clip={1}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir un formulario vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario sin guardar"
+            clip={2}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>El punto naranja junto al título indica que el formulario todavía no se ha registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer Nombre"
+            clip={3}
+            area={{ left: 6.2, top: 24.6, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre de la persona de contacto.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la Organización"
+            clip={4}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre de la empresa. Basta con el nombre de la persona o con el de la organización.</p>
+          </TourScene>
+          <TourScene
+            heading="Correo electrónico"
+            clip={5}
+            area={{ left: 6.2, top: 6.2, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el correo de contacto del cliente potencial.</p>
+          </TourScene>
+          <TourScene
+            heading="Nº Móvil"
+            clip={5}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el número móvil. El campo «Teléfono» sirve igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Propietario de la iniciativa"
+            clip={6}
+            area={{ left: 6.2, top: 17.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca la persona que dará seguimiento al cliente. Aquí queda Isabel Restrepo.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado"
+            clip={6}
+            area={{ left: 6.2, top: 25.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Abrir»: la iniciativa queda en seguimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorio"
+            clip={7}
+            area={{ left: 6.2, top: 63.9, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca «Colombia» como territorio del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la calificación"
+            clip={8}
+            area={{ left: 6.2, top: 67.8, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>En la sección «Calificación», toca «En Proceso» mientras se evalúa al cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la iniciativa"
+            clip={9}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar» para registrar la iniciativa.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la iniciativa quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado al guardar"
+            clip={9}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto junto al nombre indica el estado que elegiste.</p>
+          </TourScene>
+          <TourScene heading="Iniciativa registrada">
+            <p>Desde esta iniciativa puedes crear un cliente, una oportunidad, una cotización o un prospecto. Las pestañas Actividades y Notas guardan el seguimiento.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

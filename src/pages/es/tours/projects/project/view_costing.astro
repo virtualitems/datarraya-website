@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los costos, la facturación y el margen de un proyecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project/view_costing'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los costos, la facturación y el margen de un proyecto."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto con sus cifras" clip={0}>
+            <p>«Construcción del centro de acopio de Funza» ya tiene horas aprobadas, compras, ventas y facturas. Mira dónde se leen sus costos y su margen.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 38.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos» elige «Proyecto» y abre «Construcción del centro de acopio de Funza».</p>
+          </TourScene>
+          <TourScene
+            heading="Porcentaje completado"
+            clip={2}
+            area={{ left: 50.5, top: 44.4, width: 25.2, height: 9.3 }}
+            placement="left"
+          >
+            <p>En la pestaña «Detalles», «% Completado» muestra el avance del proyecto: 50 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas reales"
+            clip={3}
+            area={{ left: 50.5, top: 82.2, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>En la misma pestaña, el campo de horas reales suma las horas de los partes de horas aprobados: 16.</p>
+          </TourScene>
+          <TourScene
+            heading="Costo estimado"
+            clip={4}
+            area={{ left: 25.2, top: 46, width: 14.6, height: 24.8 }}
+            placement="right"
+          >
+            <p>Abre la pestaña «Presupuesto». El costo estimado es $ 9.000.000; el tablero indica que se ha usado el 22 % y que restan $ 7.010.750.</p>
+          </TourScene>
+          <TourScene
+            heading="Costos reales"
+            clip={5}
+            area={{ left: 23.8, top: 26.9, width: 25.2, height: 25 }}
+            placement="bottom"
+          >
+            <p>Abre la sección «Cálculo de Costos y Facturación». Aquí están los costos de los partes de horas, $ 650.000, y de las compras, $ 1.250.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventas y material"
+            clip={5}
+            area={{ left: 50.5, top: 26.9, width: 25.2, height: 38.9 }}
+            placement="left"
+          >
+            <p>A la derecha: ventas $ 6.400.000, facturable $ 1.180.000, facturado $ 3.200.000 y material consumido $ 89.250.</p>
+          </TourScene>
+          <TourScene
+            heading="Margen bruto"
+            clip={6}
+            area={{ left: 23.8, top: 53.2, width: 51.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Abre la sección «Margen»: el margen bruto es $ 1.210.750, equivalente al 37,636 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos de origen"
+            clip={7}
+            area={{ left: 23.8, top: 20.1, width: 51.9, height: 26.3 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Conexiones»: registros de horas, órdenes y facturas de venta y facturas de compra sostienen las cifras. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Consulta terminada">
+            <p>Ya sabes dónde leer el avance, los costos, la facturación y el margen de un proyecto. Si las cifras no están al día, actualízalas desde el menú «Acciones».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto con sus cifras" clip={0}>
+            <p>«Construcción del centro de acopio de Mosquera» ya tiene horas aprobadas, compras, ventas y facturas. Mira dónde se leen desde el celular sus costos y su margen.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Proyecto» toca «Construcción del centro de acopio de Mosquera» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Porcentaje completado"
+            clip={2}
+            area={{ left: 6.2, top: 71.6, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>En la pestaña «Detalles», «% Completado» muestra el avance del proyecto: 50 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Horas reales"
+            clip={3}
+            area={{ left: 6.2, top: 30.1, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Más abajo, el campo de horas reales suma las horas de los partes de horas aprobados: 16.</p>
+          </TourScene>
+          <TourScene
+            heading="Costo estimado"
+            clip={4}
+            area={{ left: 10.5, top: 55.4, width: 48, height: 21.2 }}
+            placement="top"
+          >
+            <p>Toca la pestaña «Presupuesto». El costo estimado es $ 9.000.000; el tablero indica que se ha usado el 22 % y que restan $ 7.010.750.</p>
+          </TourScene>
+          <TourScene
+            heading="Costos reales"
+            clip={5}
+            area={{ left: 6.2, top: 23, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Abre la sección «Cálculo de Costos y Facturación». Aquí están los costos de los partes de horas, $ 650.000, y de las compras, $ 1.250.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventas y material"
+            clip={5}
+            area={{ left: 6.2, top: 42.3, width: 87.4, height: 33.2 }}
+            placement="top"
+          >
+            <p>Más abajo: ventas $ 6.400.000, facturable $ 1.180.000, facturado $ 3.200.000 y material consumido $ 89.250.</p>
+          </TourScene>
+          <TourScene
+            heading="Margen bruto"
+            clip={6}
+            area={{ left: 6.2, top: 42.6, width: 87.4, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Abre la sección «Margen»: el margen bruto es $ 1.210.750, equivalente al 37,636 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos de origen"
+            clip={7}
+            area={{ left: 6.2, top: 23, width: 67.2, height: 17.8 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Conexiones»: las órdenes y facturas de venta, con los registros de horas y las facturas de compra, sostienen las cifras. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Consulta terminada">
+            <p>Ya sabes dónde leer el avance, los costos, la facturación y el margen de un proyecto. Si las cifras no están al día, actualízalas desde el menú «Acciones».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

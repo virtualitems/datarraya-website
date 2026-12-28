@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un tipo de socio de ventas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-partner-type/create'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un tipo para clasificar a los socios de ventas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Clasificar a los socios de ventas" clip={0}>
+            <p>Para clasificar a tus socios de ventas hace falta un tipo nuevo. Mira cómo se crea en unos pasos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En el módulo «Ventas», selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre de la lista"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Buscar o escribir un comando» escribe «Tipo de Socio de Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la lista"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados, selecciona «Lista Tipo de Socio de Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa «Agregar»"
+            clip={4}
+            area={{ left: 76.8, top: 0.6, width: 21.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los tipos que ya existen. Selecciona «Agregar Tipo de Socio de Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={5}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre una ventana corta con un solo campo obligatorio: «Tipo de Socio de Ventas». Ahí escribirás el nombre del tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={5}
+            area={{ left: 28.3, top: 27.6, width: 16.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Editar formulario completo» abre la misma pantalla en grande; para un solo campo basta esta ventana.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo escrito"
+            clip={6}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El texto escrito es también el nombre del registro, por eso no puede repetir el de otro tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa «Guardar»"
+            clip={6}
+            area={{ left: 65, top: 27.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales de la ventana antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de guardado"
+            clip={7}
+            area={{ left: 71.9, top: 91.4, width: 27, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» con el nombre del tipo confirma que ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="El tipo en la lista"
+            clip={8}
+            area={{ left: 22.7, top: 17.6, width: 76, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>El tipo nuevo aparece en la primera fila de la lista y ya puede elegirse en el campo «Tipo de socio» de un socio de ventas.</p>
+          </TourScene>
+          <TourScene heading="Tipo creado">
+            <p>Ya puedes clasificar a tus socios de ventas con el tipo nuevo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Clasificar a los socios de ventas" clip={0}>
+            <p>Para clasificar a tus socios de ventas hace falta un tipo nuevo. Mira cómo se crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>En el módulo «Ventas», toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre de la lista"
+            clip={2}
+            area={{ left: 2.6, top: 44.4, width: 94.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>En «Buscar o escribir un comando» escribe «Tipo de Socio de Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la lista"
+            clip={3}
+            area={{ left: 10.8, top: 60.3, width: 57.2, height: 3.7 }}
+            placement="top"
+          >
+            <p>Entre los resultados, toca «Lista Tipo de Socio de Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa «Agregar»"
+            clip={4}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los tipos que ya existen. Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana corta"
+            clip={5}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Se abre una hoja corta con un solo campo obligatorio: «Tipo de Socio de Ventas». Ahí escribirás el nombre del tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={5}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>«Editar formulario completo» abre la misma pantalla en grande; para un solo campo basta esta hoja.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo escrito"
+            clip={6}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>El texto escrito es también el nombre del registro, por eso no puede repetir el de otro tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa «Guardar»"
+            clip={6}
+            area={{ left: 49.5, top: 93.6, width: 47.9, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». Si sales de la hoja antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de guardado"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Se ha guardado» con el nombre del tipo confirma que ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="El tipo en la lista"
+            clip={8}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>El tipo nuevo aparece en la primera fila de la lista y ya puede elegirse en el campo «Tipo de socio» de un socio de ventas.</p>
+          </TourScene>
+          <TourScene heading="Tipo creado">
+            <p>Ya puedes clasificar a tus socios de ventas con el tipo nuevo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

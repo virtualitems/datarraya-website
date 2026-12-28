@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Liberar las existencias reservadas de una orden de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/unreserve'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo liberar en Datarraya las existencias reservadas de una orden de venta."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Reserva por liberar" clip={0}>
+            <p>Sastrería Fina Corbatín aplazó su pedido y sus existencias siguen reservadas. Mira cómo Valentina las libera para que otras órdenes puedan usarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes de venta"
+            clip={1}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Ventas, selecciona «Orden de venta (OV)» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra la orden"
+            clip={2}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Hay muchas órdenes, así que filtra la lista por cliente. Abre la orden con un clic en su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas de stock"
+            clip={3}
+            area={{ left: 54.2, top: 0.6, width: 13.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Ya en la orden, abre el menú «Reservas de stock».</p>
+          </TourScene>
+          <TourScene
+            heading="Anular reserva"
+            clip={4}
+            area={{ left: 54.2, top: 0.6, width: 15, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Anular reserva». Esta opción solo aparece cuando la orden tiene existencias reservadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas actuales"
+            clip={5}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>La ventana «Anulación de reserva de stock» lista cada reserva de la orden con su producto, su bodega y su cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las reservas"
+            clip={6}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>Marca las reservas que quieres liberar; cada una libera su cantidad completa. Si cierras la ventana, no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Anula la reserva"
+            clip={6}
+            area={{ left: 78.9, top: 41.4, width: 14.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Anular reserva de stock» para liberar lo marcado.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva anulada"
+            clip={7}
+            area={{ left: 68.9, top: 91.4, width: 30, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Entradas de reserva de stock canceladas» confirma que las existencias quedaron libres.</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias liberadas"
+            clip={8}
+            area={{ left: 54.2, top: 0.6, width: 13.9, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>El menú «Reservas de stock» vuelve a ofrecer «Reservar»: ya no queda nada apartado para esta orden.</p>
+          </TourScene>
+          <TourScene heading="Existencias disponibles">
+            <p>Las cantidades liberadas ya están disponibles para otras órdenes de venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Reserva por liberar" clip={0}>
+            <p>Laboratorio Dental Sonrisa Plena aplazó su pedido y sus existencias siguen reservadas. Mira cómo Valentina las libera desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes de venta"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo y elige «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra la orden"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>Filtra la lista por identificador y toca la orden para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas de stock"
+            clip={3}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la orden, toca «⋯» para abrir las acciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Anular reserva"
+            clip={4}
+            area={{ left: 13.6, top: 8.5, width: 84.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Abre «Reservas de stock» y toca «Anular reserva». Esta opción solo aparece si hay existencias reservadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas actuales"
+            clip={5}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>La ventana lista cada reserva de la orden con su producto, su bodega y su cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las reservas"
+            clip={6}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>Marca las reservas que quieres liberar; cada una libera su cantidad completa. Si cierras la ventana, no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Anula la reserva"
+            clip={6}
+            area={{ left: 46.8, top: 33.1, width: 48.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Anular reserva de stock» para liberar lo marcado.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva anulada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Entradas de reserva de stock canceladas» confirma que las existencias quedaron libres.</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias liberadas"
+            clip={8}
+            area={{ left: 13.6, top: 8.5, width: 84.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>En «Reservas de stock» ahora solo aparece «Reservar»: no queda nada apartado para esta orden.</p>
+          </TourScene>
+          <TourScene heading="Existencias disponibles">
+            <p>Las cantidades liberadas ya están disponibles para otras órdenes de venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

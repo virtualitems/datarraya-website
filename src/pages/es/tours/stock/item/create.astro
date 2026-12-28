@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un producto en el catálogo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/create'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya un producto nuevo con su precio de venta."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un producto nuevo" clip={0}>
+            <p>La empresa empieza a vender resmas tamaño oficio. Mira cómo Daniela las registra en el catálogo.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el producto"
+            clip={1}
+            area={{ left: 82.9, top: 0.8, width: 15.6, height: 5 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Elemento» y selecciona «Agregar Elemento».</p>
+          </TourScene>
+          <TourScene
+            heading="Datos básicos"
+            clip={2}
+            area={{ left: 25.8, top: 14.3, width: 34.4, height: 40 }}
+            placement="right"
+          >
+            <p>Elige «Editar formulario completo». Escribe el código y el nombre, y escoge el grupo. La unidad de medida ya viene puesta.</p>
+          </TourScene>
+          <TourScene
+            heading="Se compra y se vende"
+            clip={2}
+            area={{ left: 26, top: 57, width: 69.2, height: 11.2 }}
+            placement="bottom"
+          >
+            <p>«Permitir Ventas», «Permitir Compra» y, más arriba, «Mantener Stock» vienen marcados: es mercancía que se inventaría.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio de venta"
+            clip={3}
+            area={{ left: 26, top: 58.7, width: 34.1, height: 13.3 }}
+            placement="right"
+          >
+            <p>Anota el «Precio de venta estándar». El precio se crea solo al guardar el producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega y lista de precios"
+            clip={4}
+            area={{ left: 26.1, top: 15.8, width: 68.9, height: 19.3 }}
+            placement="bottom"
+          >
+            <p>En «Contabilidad», selecciona «Añadir fila». La compañía aparece sola; elige la bodega y la lista de precios por defecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={5}
+            area={{ left: 66.7, top: 81.7, width: 32.2, height: 17.5 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», dos avisos confirman que todo salió bien: se guardó el producto y se creó su precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para usar"
+            clip={5}
+            area={{ left: 29.4, top: 1.1, width: 18.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El formulario toma el nombre del producto y el estado «Habilitado» indica que ya se puede usar en documentos.</p>
+          </TourScene>
+          <TourScene
+            heading="El precio, en su lista"
+            clip={6}
+            area={{ left: 23.7, top: 16.2, width: 52.2, height: 23 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Precios» ves los $ 23.500 en la lista de venta.</p>
+          </TourScene>
+          <TourScene heading="Producto en el catálogo">
+            <p>Se registra una sola vez y queda disponible para comprarlo, venderlo e inventariarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un producto nuevo" clip={0}>
+            <p>La empresa empieza a vender cinta de empaque. Mira cómo Daniela la registra en el catálogo desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el producto"
+            clip={1}
+            area={{ left: 63.5, top: 0.7, width: 33.6, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>En «Elemento» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Datos básicos"
+            clip={2}
+            area={{ left: 5.1, top: 12.2, width: 89.7, height: 34.1 }}
+            placement="bottom"
+          >
+            <p>Toca «Editar formulario completo». Escribe el código y el nombre, y escoge el grupo. La unidad de medida ya viene puesta.</p>
+          </TourScene>
+          <TourScene
+            heading="Se compra y se vende"
+            clip={2}
+            area={{ left: 5.6, top: 70.8, width: 88.7, height: 23.2 }}
+            placement="top"
+          >
+            <p>«Permitir Ventas», «Permitir Compra» y, más arriba, «Mantener Stock» vienen marcados: es mercancía que se inventaría.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio de venta"
+            clip={3}
+            area={{ left: 5.6, top: 59.5, width: 88.7, height: 13.8 }}
+            placement="top"
+          >
+            <p>Baja hasta «Precio de venta estándar» y anótalo. El precio se crea solo al guardar el producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega y lista de precios"
+            clip={4}
+            area={{ left: 15.6, top: 13.6, width: 68.7, height: 25.2 }}
+            placement="bottom"
+          >
+            <p>En «Contabilidad» toca «Añadir fila» y el lápiz. La compañía aparece sola; elige la bodega y la lista de precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={5}
+            area={{ left: 0.5, top: 84.4, width: 99, height: 14.9 }}
+            placement="top"
+          >
+            <p>Cierra la fila y toca «Guardar»: dos avisos confirman que se guardó el producto y se creó su precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para usar"
+            clip={5}
+            area={{ left: 10.5, top: 0.9, width: 38, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul junto al nombre significa «Habilitado»: ya se puede usar en documentos.</p>
+          </TourScene>
+          <TourScene
+            heading="El precio, en su lista"
+            clip={6}
+            area={{ left: 5.6, top: 13, width: 88.5, height: 23 }}
+            placement="bottom"
+          >
+            <p>En «Precios», al deslizar la tabla ves los $ 4.800 en la lista de venta.</p>
+          </TourScene>
+          <TourScene heading="Producto en el catálogo">
+            <p>Se registra una sola vez y queda disponible para comprarlo, venderlo e inventariarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,42 @@
+---
+// Analytics screens as seen on a computer; the figures are samples.
+import Carousel from './carousel.astro'
+import Chart from './chart.astro'
+import Dashboard from './dashboard.astro'
+import Join from './join.astro'
+import Photo from './photo.astro'
+import Query from './query.astro'
+import Screen from './screen.astro'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+
+const SLIDES = ['Información al alcance de todos', 'Tú decides qué ver', 'Se entiende rápido', 'Todo en un lugar', 'Uno para cada área'] as const
+---
+
+<Carousel titles={SLIDES} class={className}>
+  <Photo />
+  <div data-slide class="w-full shrink-0 snap-center">
+    <Screen active="Análisis de ventas" label="Tablero con indicadores, ventas por mes, pedidos por estado y una tabla.">
+      <Dashboard />
+    </Screen>
+  </div>
+  <div data-slide class="w-full shrink-0 snap-center">
+    <Screen active="Ventas por mes" label="Editor de gráficos con las ventas por mes y las opciones de cada tipo de gráfico.">
+      <Chart />
+    </Screen>
+  </div>
+  <div data-slide class="w-full shrink-0 snap-center">
+    <Screen active="Pedidos pendientes" label="Unión de los datos del ERP con las metas de una hoja de cálculo.">
+      <Join />
+    </Screen>
+  </div>
+  <div data-slide class="w-full shrink-0 snap-center">
+    <Screen active="Pedidos pendientes" label="Resultados de una consulta junto a los pasos para llegar a ellos.">
+      <Query />
+    </Screen>
+  </div>
+</Carousel>

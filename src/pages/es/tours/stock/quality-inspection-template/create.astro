@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una plantilla de inspección de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/quality-inspection-template/create'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya una plantilla con los parámetros de una inspección de calidad."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué revisar al recibir" clip={0}>
+            <p>Laura recibe lámina galvanizada y quiere que cada inspección revise lo mismo. Mira cómo define una plantilla con sus parámetros y límites.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las plantillas"
+            clip={1}
+            area={{ left: 27, top: 76.7, width: 21.5, height: 5.2 }}
+            placement="top"
+          >
+            <p>En Almacén, en «Inicio», abre «Plantilla de Inspección de Calidad», dentro de «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una plantilla"
+            clip={2}
+            area={{ left: 72.2, top: 0.6, width: 26.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Plantilla de Inspección de Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la plantilla"
+            clip={3}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe un nombre que indique qué se inspecciona. Después podrás elegirlo en un producto o en una inspección.</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetro de texto"
+            clip={4}
+            area={{ left: 31.8, top: 25.8, width: 12.6, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En la primera fila de la tabla, elige el «Parámetro» que vas a revisar.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterio de aceptación"
+            clip={4}
+            area={{ left: 43.4, top: 25.8, width: 25.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Para un resultado de texto, desmarca «Numérico» y escribe los «Criterios de Aceptación».</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetro numérico"
+            clip={5}
+            area={{ left: 31.8, top: 31.9, width: 12.6, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Con «Añadir fila» agregas otra línea. Elige el parámetro; «Numérico» ya viene marcado.</p>
+          </TourScene>
+          <TourScene
+            heading="Valores mínimo y máximo"
+            clip={5}
+            area={{ left: 68.3, top: 31.9, width: 24.3, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el «Valor mínimo» y el «Valor Máximo» que debe tener la medición para aprobar.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la plantilla quedó creada, con su nombre en el título.</p>
+          </TourScene>
+          <TourScene heading="Plantilla lista">
+            <p>Ya puedes elegir la plantilla en un producto o en una inspección, y cada revisión usará los mismos parámetros.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué revisar al empacar" clip={0}>
+            <p>Laura prepara el empaque final y quiere que cada inspección revise lo mismo. Mira cómo define una plantilla con sus parámetros desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las plantillas"
+            clip={1}
+            area={{ left: 5.1, top: 63.4, width: 89.7, height: 4.4 }}
+            placement="top"
+          >
+            <p>En «Inicio» de Almacén, baja hasta «Configuración» y toca «Plantilla de Inspección de Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una plantilla"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la plantilla"
+            clip={3}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe un nombre que indique qué se inspecciona. Después podrás elegirlo en un producto o en una inspección.</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetro de texto"
+            clip={4}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la primera fila y elige el «Parámetro» que vas a revisar.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterio de aceptación"
+            clip={4}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 13 }}
+            placement="bottom"
+          >
+            <p>Para un resultado de texto, desmarca «Numérico» y escribe los «Criterios de Aceptación».</p>
+          </TourScene>
+          <TourScene
+            heading="Parámetro numérico"
+            clip={5}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Cierra la fila, toca «Añadir fila» y abre la nueva con el lápiz. Elige el parámetro; «Numérico» ya viene marcado.</p>
+          </TourScene>
+          <TourScene
+            heading="Valores mínimo y máximo"
+            clip={5}
+            area={{ left: 16.2, top: 26, width: 67.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el «Valor mínimo» y el «Valor Máximo» que debe tener la medición para aprobar.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la plantilla quedó creada, con su nombre en el título.</p>
+          </TourScene>
+          <TourScene heading="Plantilla lista">
+            <p>Ya puedes elegir la plantilla en un producto o en una inspección, y cada revisión usará los mismos parámetros.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

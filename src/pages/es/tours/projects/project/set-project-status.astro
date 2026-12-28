@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+// Two lines at most.
+const TITLE = 'Completar o cancelar un proyecto con sus tareas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project/set-project-status'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo completar o cancelar un proyecto junto con sus tareas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto por cerrar" clip={0}>
+            <p>Sofía, de Distribuciones Farallones, terminó el montaje del local de Fontibón y quiere cerrar el proyecto con todas sus tareas de una vez. Mira cómo lo hace en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 29.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos», en «Proyecto», abre el proyecto que quieres cerrar. Su nombre aparece en el título.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas del proyecto"
+            clip={2}
+            area={{ left: 23.8, top: 56.5, width: 16.4, height: 7.2 }}
+            placement="right"
+          >
+            <p>En la pestaña «Conexiones», «Tarea» muestra cuántas tareas tiene el proyecto. Esta acción las cambia todas.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={3}
+            area={{ left: 67.4, top: 0.6, width: 20.5, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Acciones» y luego «Establecer el estado del proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro del estado"
+            clip={4}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Establecer el estado del proyecto», que pide el «Estado». Si lo cierras, nada cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el estado"
+            clip={5}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Estado» elige «Completado» o «Cancelado». Aquí se elige «Completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Establecer el estado"
+            clip={5}
+            area={{ left: 51.5, top: 27.6, width: 20.2, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Establecer el estado del proyecto» dentro del cuadro.</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de confirmación"
+            clip={6}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 10.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres poner el proyecto y todas sus tareas en el estado «Completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={6}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Si». Datarraya cambia el estado de cada tarea según sus dependencias y después el del proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto completado"
+            clip={7}
+            area={{ left: 22.7, top: 0.3, width: 33.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título del proyecto muestra el estado nuevo, «Completado», en verde.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas completadas"
+            clip={8}
+            area={{ left: 40, top: 25.8, width: 10.5, height: 26.3 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Tareas», todas las tareas del proyecto quedaron en «Completado».</p>
+          </TourScene>
+          <TourScene heading="Proyecto cerrado">
+            <p>El proyecto y sus tareas ya están completados. Para cancelarlos, elige «Cancelado» en el mismo cuadro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto por cerrar" clip={0}>
+            <p>Sofía, de Distribuciones Farallones, terminó el montaje del local de Engativá y quiere cerrar el proyecto con todas sus tareas de una vez. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos», en «Proyecto», toca el proyecto que quieres cerrar. Su nombre aparece en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas del proyecto"
+            clip={2}
+            area={{ left: 6.2, top: 50.5, width: 67.2, height: 6.1 }}
+            placement="top"
+          >
+            <p>En la pestaña «Conexiones», «Tarea» muestra cuántas tareas tiene el proyecto. Esta acción las cambia todas.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={3}
+            area={{ left: 2.1, top: 12.8, width: 65.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Acciones» y después «Establecer el estado del proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro del estado"
+            clip={4}
+            area={{ left: 4.6, top: 12.9, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Establecer el estado del proyecto», que pide el «Estado». Si lo cierras, nada cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el estado"
+            clip={5}
+            area={{ left: 4.6, top: 12.9, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Estado» elige «Completado» o «Cancelado». Aquí se elige «Completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Establecer el estado"
+            clip={5}
+            area={{ left: 29.2, top: 25, width: 66.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Establecer el estado del proyecto» dentro del cuadro.</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de confirmación"
+            clip={6}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 11.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres poner el proyecto y todas sus tareas en el estado «Completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={6}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si». Datarraya cambia el estado de cada tarea según sus dependencias y después el del proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Proyecto completado"
+            clip={7}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la cabecera, el punto verde junto al nombre indica el estado nuevo, «Completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas completadas"
+            clip={8}
+            area={{ left: 59.2, top: 22, width: 34.6, height: 22.5 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Tareas», todas las tareas del proyecto quedaron en «Completado».</p>
+          </TourScene>
+          <TourScene heading="Proyecto cerrado">
+            <p>El proyecto y sus tareas ya están completados. Para cancelarlos, elige «Cancelado» en el mismo cuadro.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

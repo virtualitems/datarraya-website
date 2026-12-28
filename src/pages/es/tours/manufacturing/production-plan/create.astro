@@ -1,0 +1,341 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un plan de producción'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/production-plan/create'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un plan de producción a partir de órdenes de venta en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se prepara" clip={0}>
+            <p>Andrés, de producción, debe planear la fabricación de las órdenes de venta de un cliente. Mira cómo crea el plan de producción en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura»: el menú lateral cambia a sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Plan de Producción"
+            clip={2}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, selecciona «Plan de Producción». Aparece la lista de los planes que ya existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo plan"
+            clip={2}
+            area={{ left: 79.5, top: 0.6, width: 19, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Plan de Producción» para empezar un plan nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 39.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y origen"
+            clip={4}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>«Compañía» ya trae Distribuciones Farallones S.A.S. En «Obtener artículos de» elige «Orden de venta (OV)»: aparecen los filtros de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtrar por cliente"
+            clip={5}
+            area={{ left: 26.1, top: 26.9, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Cliente» elige «Mobiliario Andino Tres S.A.S.» para acotar la búsqueda a sus órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar órdenes"
+            clip={6}
+            area={{ left: 26.1, top: 15.8, width: 15.9, height: 5.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Obtener ordenes de venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes encontradas"
+            clip={6}
+            area={{ left: 26.1, top: 21.7, width: 68.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>La tabla «Ordenes de venta» lista la orden SAL-ORD-2026-00177 del cliente. Podrías quitar las órdenes que no quieras planear.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener productos"
+            clip={7}
+            area={{ left: 26.1, top: 15.9, width: 18.3, height: 5.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Obtener productos terminados».</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de montaje"
+            clip={7}
+            area={{ left: 26.1, top: 25.3, width: 68.9, height: 20.5 }}
+            placement="bottom"
+          >
+            <p>«Artículos de montaje» trae una fila por producto: PLN-SIL-301 (12) y PLN-LIB-301 (8). Revisa lista de materiales, cantidad, almacén y fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de materias primas"
+            clip={8}
+            area={{ left: 61.3, top: 44.8, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>En «Para el almacén» elige «Plan Materia Prima - DFS», donde se planean las materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener materias primas"
+            clip={9}
+            area={{ left: 61.3, top: 54.6, width: 20.8, height: 5.4 }}
+            placement="left"
+          >
+            <p>Selecciona «Obtener artículos sólo para compra», porque no se mueve material entre almacenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas"
+            clip={9}
+            area={{ left: 26.1, top: 74.5, width: 68.9, height: 25.5 }}
+            placement="top"
+          >
+            <p>«Materias primas» muestra los artículos y las cantidades que necesita el plan, como 24 de PLN-TAB-301 y 24 de PLN-TEL-301.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el plan"
+            clip={10}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con las tablas revisadas, selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan guardado"
+            clip={11}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el plan, que queda en estado «Borrador» mientras no lo valides.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={11}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar» para enviar el plan.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={12}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validar permanentemente el plan: confirma con «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan validado"
+            clip={13}
+            area={{ left: 49.8, top: 0.6, width: 32.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El plan queda validado en estado «No iniciado» y el botón «Crear» permite generar las órdenes de trabajo y las solicitudes de material.</p>
+          </TourScene>
+          <TourScene heading="Plan listo">
+            <p>Ya tienes el plan de producción validado y listo para crear las órdenes de trabajo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se prepara" clip={0}>
+            <p>Andrés, de producción, debe planear la fabricación de las órdenes de venta de un cliente. Mira cómo crea el plan de producción desde el celular en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura»: aparece su menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Plan de Producción"
+            clip={2}
+            area={{ left: 2.8, top: 0.7, width: 36.4, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Plan de Producción» en el menú. Aparece la lista de los planes que ya existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo plan"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para empezar un plan nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío; el punto naranja indica que aún no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y origen"
+            clip={4}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Compañía» ya trae Distribuciones Farallones S.A.S. En «Obtener artículos de» elige «Orden de venta (OV)»: aparecen los filtros de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtrar por cliente"
+            clip={5}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Cliente» elige «Mobiliario Andino Dos S.A.S.» para acotar la búsqueda a sus órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar órdenes"
+            clip={6}
+            area={{ left: 6.2, top: 13.5, width: 52.2, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener ordenes de venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes encontradas"
+            clip={6}
+            area={{ left: 6.2, top: 18.5, width: 87.7, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La tabla «Ordenes de venta» lista la orden del cliente. Podrías quitar las órdenes que no quieras planear.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener productos"
+            clip={7}
+            area={{ left: 6.2, top: 13.5, width: 60, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener productos terminados».</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de montaje"
+            clip={7}
+            area={{ left: 6.2, top: 21.5, width: 87.7, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>«Artículos de montaje» se llena con una fila por producto: PLN-LIB-301 y PLN-SIL-301. Revisa su lista de materiales, la cantidad planificada, el almacén y la fecha prevista de inicio.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de materias primas"
+            clip={8}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Para el almacén» elige «Plan Materia Prima - DFS», donde se planean las materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener materias primas"
+            clip={9}
+            area={{ left: 6.2, top: 54.7, width: 68.3, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener artículos sólo para compra», porque no se mueve material entre almacenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas"
+            clip={9}
+            area={{ left: 6.2, top: 71.7, width: 87.7, height: 28.3 }}
+            placement="top"
+          >
+            <p>«Materias primas» muestra los artículos y las cantidades que necesita el plan.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el plan"
+            clip={10}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con las tablas revisadas, toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan guardado"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el plan, que queda en «Borrador» mientras no lo valides.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={11}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para enviar el plan.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={12}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validar permanentemente el plan: confirma con «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan validado"
+            clip={13}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» confirma que el plan quedó enviado; sus botones permiten crear las órdenes de trabajo y las solicitudes de material.</p>
+          </TourScene>
+          <TourScene heading="Plan listo">
+            <p>Ya tienes el plan de producción validado y listo para crear las órdenes de trabajo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

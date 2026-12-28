@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los artículos emitidos contra órdenes de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/issued-items-against-work-order/view'
+const DESKTOP_CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar los artículos emitidos contra órdenes de trabajo, con sus devoluciones, en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Materiales que salieron a producción" clip={0}>
+            <p>Quieres saber qué materiales se entregaron a cada orden de trabajo y cuáles se devolvieron. Mira cómo el jefe de producción lo consulta en un informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 51.4, width: 17.9, height: 6.6 }}
+            placement="top"
+          >
+            <p>Entre los informes de producción, selecciona «Artículos Emitidos contra Orden de Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por línea emitida"
+            clip={2}
+            area={{ left: 26.8, top: 6, width: 66.3, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un material emitido a una orden: «Orden de trabajo», «Fecha de emisión», «Código del Producto», «Cant.», «UdM» e «Importe».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por orden"
+            clip={3}
+            area={{ left: 26.8, top: 6, width: 10.4, height: 20.6 }}
+            placement="right"
+          >
+            <p>Escribe parte del número en la caja bajo «Orden de trabajo». La tabla se acota sola a las líneas de esa orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Una devolución"
+            clip={3}
+            area={{ left: 26.8, top: 20.3, width: 66.3, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>La fila con «Cant.» e «Importe» negativos es un material devuelto a la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacenes y entrada de inventario"
+            clip={4}
+            area={{ left: 28.2, top: 6, width: 38.8, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla ves los almacenes de origen y de destino, el producto terminado y la entrada de inventario de cada línea.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una orden"
+            clip={5}
+            area={{ left: 26.8, top: 15.7, width: 10.4, height: 6.3 }}
+            placement="right"
+          >
+            <p>Selecciona el número de una orden de trabajo en la primera columna.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la orden"
+            clip={6}
+            area={{ left: 53.6, top: 5.8, width: 46.4, height: 7.5 }}
+            placement="left"
+          >
+            <p>Un panel lateral muestra la orden de trabajo con su estado, sin salir del informe.</p>
+          </TourScene>
+          <TourScene heading="Consulta sin cambios">
+            <p>Ya puedes revisar qué se emitió y qué se devolvió en cada orden. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Materiales que salieron a producción" clip={0}>
+            <p>Quieres saber qué materiales se entregaron a cada orden de trabajo y cuáles se devolvieron. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla, abre el módulo «Manufactura» y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 71.8, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Artículos Emitidos contra Orden de Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por línea emitida"
+            clip={3}
+            area={{ left: 15.9, top: 5.1, width: 70.3, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un material emitido a una orden. Primero ves «Orden de trabajo» y «Fecha de emisión»; el resto de las columnas está a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por orden"
+            clip={4}
+            area={{ left: 15.9, top: 5.1, width: 34.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del número en la caja bajo «Orden de trabajo». La tabla se acota sola a las líneas de esa orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Una devolución"
+            clip={5}
+            area={{ left: 19.5, top: 5.1, width: 80.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: la fila con «Cant.» e «Importe» negativos es un material devuelto a la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacenes y entrada de inventario"
+            clip={6}
+            area={{ left: 20.5, top: 5.1, width: 79.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están los almacenes de origen y de destino, el producto terminado y la entrada de inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una orden"
+            clip={7}
+            area={{ left: 15.9, top: 13.4, width: 34.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Desliza de vuelta y toca el número de una orden de trabajo en la primera columna.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la orden"
+            clip={8}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>En el celular se abre el formulario completo de la orden de trabajo.</p>
+          </TourScene>
+          <TourScene heading="Consulta sin cambios">
+            <p>Ya puedes revisar qué se emitió y qué se devolvió en cada orden. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

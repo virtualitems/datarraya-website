@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Seguir los movimientos de un número de serie'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/serial-no-ledger/view'
+const CLIP_COUNT_DESKTOP = 4
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo seguir en Datarraya los movimientos de un número de serie."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Por dónde pasó esta impresora?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber cuándo entró y cuándo salió una impresora de etiquetas por su número de serie. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» en la barra izquierda, selecciona «Inicio» en el panel lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de serie y lote"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 16.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de serie y lote, selecciona «Número de serie del libro mayor».</p>
+          </TourScene>
+          <TourScene
+            heading="Falta el producto"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Código del Producto» es obligatorio: mientras esté vacío, el informe pide «Por favor, defina los filtros».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el producto"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige el producto con números de serie. El informe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del producto"
+            clip={3}
+            area={{ left: 25.2, top: 23.8, width: 67, height: 24.6 }}
+            placement="top"
+          >
+            <p>Cada fila es un movimiento de una serie, con su fecha, el documento que lo hizo y el almacén. Aquí se ven las cuatro entradas y una salida.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la serie"
+            clip={4}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un «Número de serie» del producto. El almacén es opcional y sirve para acotar más.</p>
+          </TourScene>
+          <TourScene
+            heading="Los movimientos de la serie"
+            clip={4}
+            area={{ left: 25.2, top: 23.8, width: 67, height: 10.8 }}
+            placement="top"
+          >
+            <p>La tabla queda con los movimientos de esa serie: su entrada y su salida, cada una con su documento y su almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha y hora de corte"
+            clip={4}
+            area={{ left: 60.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«A la fecha» y «Hora de Contabilización» marcan el momento hasta el que se cuentan los movimientos. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro producto o con otra serie cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Por dónde pasó esta impresora?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde el celular cuándo entró y cuándo salió una impresora de etiquetas por su número de serie. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo para abrir la hoja y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de serie y lote"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 52.8, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de serie y lote, toca «Número de serie del libro mayor».</p>
+          </TourScene>
+          <TourScene
+            heading="Falta el producto"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Código del Producto» es obligatorio: mientras esté vacío, el informe pide «Por favor, defina los filtros».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el producto"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige el producto con números de serie. El informe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del producto"
+            clip={4}
+            area={{ left: 10.8, top: 43, width: 89.2, height: 21 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un movimiento de una serie. Aquí se ven las cuatro entradas y una salida, con su fecha y su hora.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la serie"
+            clip={5}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige un «Número de serie» del producto. El almacén es opcional y sirve para acotar más.</p>
+          </TourScene>
+          <TourScene
+            heading="Los movimientos de la serie"
+            clip={5}
+            area={{ left: 39.7, top: 43, width: 60.3, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>La tabla queda con los movimientos de esa serie. Desliza la tabla para ver el documento de cada uno.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha y hora de corte"
+            clip={5}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>«A la fecha» y «Hora de Contabilización» marcan el momento hasta el que se cuentan los movimientos. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro producto o con otra serie cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

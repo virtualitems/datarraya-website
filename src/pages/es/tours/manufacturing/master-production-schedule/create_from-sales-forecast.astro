@@ -1,0 +1,309 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un programa maestro desde una previsión de ventas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/master-production-schedule/create_from-sales-forecast'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un programa maestro de producción a partir de una previsión de ventas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Del pronóstico al programa" clip={0}>
+            <p>Aprende a crear un programa maestro de producción a partir de una previsión de ventas ya validada. Mira cómo se hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace de las previsiones"
+            clip={2}
+            area={{ left: 27, top: 85.9, width: 10.5, height: 3.9 }}
+            placement="top"
+          >
+            <p>En «Inicio», dentro de la tarjeta «Planificación», selecciona «Previsión de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Previsión validada"
+            clip={3}
+            area={{ left: 22.7, top: 74.6, width: 75.9, height: 7.4 }}
+            placement="top"
+          >
+            <p>Abre la previsión validada: la lista la muestra en estado «Planificado».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Planificado"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 29.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La previsión validada abre en estado «Planificado»: aún no tiene programa.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear MPS"
+            clip={5}
+            area={{ left: 74.7, top: 0.6, width: 8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Crear MPS».</p>
+          </TourScene>
+          <TourScene
+            heading="Programa nuevo sin guardar"
+            clip={6}
+            area={{ left: 22.7, top: 0.3, width: 56.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre un programa maestro nuevo, marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={7}
+            area={{ left: 26.1, top: 24.7, width: 68.9, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>«Compañía», «Desde la fecha» y «Hasta la fecha» llegan llenas desde la previsión.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos y almacén"
+            clip={7}
+            area={{ left: 26.1, top: 46.3, width: 68.9, height: 18.5 }}
+            placement="top"
+          >
+            <p>«Seleccionar articulos» y «Almacén Padre» también vienen de la previsión.</p>
+          </TourScene>
+          <TourScene
+            heading="Previsión de ventas"
+            clip={8}
+            area={{ left: 26.1, top: 88.7, width: 34.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>En la pestaña «Demanda», «Previsión de ventas» ya muestra la previsión de origen.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={9}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Programa guardado"
+            clip={10}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el programa.</p>
+          </TourScene>
+          <TourScene
+            heading="Número del programa"
+            clip={10}
+            area={{ left: 22.7, top: 0.3, width: 32.1, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El programa ya tiene su número en el título.</p>
+          </TourScene>
+          <TourScene
+            heading="Referencia conservada"
+            clip={11}
+            area={{ left: 23.8, top: 53.2, width: 26.4, height: 9.3 }}
+            placement="top"
+          >
+            <p>El programa guardado conserva la referencia en «Previsión de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Previsión con programa"
+            clip={12}
+            area={{ left: 22.7, top: 0.3, width: 31.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Al abrir la previsión, su estado es «MPS generado» y ya no ofrece «Crear MPS».</p>
+          </TourScene>
+          <TourScene
+            heading="Ver MRP"
+            clip={13}
+            area={{ left: 76.3, top: 0.6, width: 6.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>De vuelta en el programa, selecciona «Ver MRP».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe de necesidades"
+            clip={14}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el informe de planificación de necesidades de materiales con el programa y el almacén ya elegidos.</p>
+          </TourScene>
+          <TourScene heading="Programa listo">
+            <p>Ya tienes el programa maestro de esta previsión y puedes revisar los materiales que necesitas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Del pronóstico al programa" clip={0}>
+            <p>Aprende a crear, desde el celular, un programa maestro de producción a partir de una previsión de ventas ya validada. Mira cómo se hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace de las previsiones"
+            clip={2}
+            area={{ left: 5.1, top: 58.5, width: 34.6, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Inicio» y, en la tarjeta «Planificación», toca «Previsión de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Previsión validada"
+            clip={3}
+            area={{ left: 2.6, top: 45.6, width: 97.4, height: 8.7 }}
+            placement="top"
+          >
+            <p>Toca la previsión validada para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Planificado"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La previsión abre con su punto de estado: aún no tiene programa.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear MPS"
+            clip={5}
+            area={{ left: 15.4, top: 5, width: 58.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Crear MPS».</p>
+          </TourScene>
+          <TourScene
+            heading="Programa nuevo sin guardar"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre un programa nuevo con un punto naranja: aún no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={7}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>«Compañía», «Desde la fecha» y «Hasta la fecha» llegan llenas desde la previsión.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos y almacén"
+            clip={7}
+            area={{ left: 6.2, top: 56.3, width: 87.7, height: 30.7 }}
+            placement="top"
+          >
+            <p>«Seleccionar articulos» y «Almacén Padre» también vienen de la previsión.</p>
+          </TourScene>
+          <TourScene
+            heading="Previsión de ventas"
+            clip={8}
+            area={{ left: 6.2, top: 90.3, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca la pestaña «Demanda»: «Previsión de ventas» ya muestra la previsión de origen.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={9}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Programa guardado"
+            clip={10}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el programa.</p>
+          </TourScene>
+          <TourScene
+            heading="Número del programa"
+            clip={10}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El programa ya tiene su número en el título.</p>
+          </TourScene>
+          <TourScene
+            heading="Referencia conservada"
+            clip={11}
+            area={{ left: 6.2, top: 60.1, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>El programa guardado conserva la referencia en «Previsión de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Previsión con programa"
+            clip={12}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La previsión muestra su punto de estado «MPS generado» y ya no ofrece «Crear MPS».</p>
+          </TourScene>
+          <TourScene
+            heading="Ver MRP"
+            clip={13}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>De vuelta en el programa, toca «⋯» y elige «Ver MRP».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe de necesidades"
+            clip={14}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Se abre el informe de planificación de necesidades de materiales con el programa y el almacén ya elegidos.</p>
+          </TourScene>
+          <TourScene heading="Programa listo">
+            <p>Ya tienes el programa maestro de esta previsión y puedes revisar los materiales que necesitas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

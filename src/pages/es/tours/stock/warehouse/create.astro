@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una bodega'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/warehouse/create'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una bodega en Datarraya y ubicarla en el árbol de almacenes."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una bodega nueva" clip={0}>
+            <p>Distribuciones Farallones va a guardar mercancía en Palmira. Mira cómo Laura crea esa bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige dónde quedará"
+            clip={1}
+            area={{ left: 28.8, top: 26.1, width: 20.2, height: 26.6 }}
+            placement="right"
+          >
+            <p>En Almacén, abre «Almacén» y selecciona «Todas las Bodegas»: la bodega nueva quedará dentro de este grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Ponle nombre"
+            clip={2}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Almacén» y escribe el nombre de la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo y compañía"
+            clip={2}
+            area={{ left: 28.3, top: 23.3, width: 43.4, height: 17.8 }}
+            placement="bottom"
+          >
+            <p>Deja «Es un grupo» sin marcar, porque esta bodega guardará existencias. La compañía ya viene puesta.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega creada"
+            clip={3}
+            area={{ left: 30.9, top: 39.1, width: 17, height: 5 }}
+            placement="right"
+          >
+            <p>Al seleccionar «Crear», «Bodega Palmira - DFS» aparece en el árbol: quedó creada. DFS es la sigla de la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="En el grupo correcto"
+            clip={4}
+            area={{ left: 23.8, top: 29.6, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>El lápiz abre su ficha. «Almacén Padre» muestra «Todas las Bodegas», el grupo que elegiste.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista para usar"
+            clip={4}
+            area={{ left: 43.1, top: 1.1, width: 6.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Habilitado» indica que ya puedes elegirla en recibos, traslados y entregas.</p>
+          </TourScene>
+          <TourScene heading="Bodega en marcha">
+            <p>Palmira ya tiene su propio inventario: lo que entre o salga de allí se controla por separado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una bodega nueva" clip={0}>
+            <p>Distribuciones Farallones va a guardar mercancía en Tuluá. Mira cómo Laura crea esa bodega desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige dónde quedará"
+            clip={1}
+            area={{ left: 11.2, top: 32.4, width: 72.1, height: 34.1 }}
+            placement="bottom"
+          >
+            <p>En «Árbol Almacén» toca «Todas las Bodegas»: la bodega nueva quedará dentro de este grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Ponle nombre"
+            clip={2}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» y escribe el nombre de la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo y compañía"
+            clip={2}
+            area={{ left: 4.6, top: 17.5, width: 90.8, height: 17.9 }}
+            placement="bottom"
+          >
+            <p>Deja «Es un grupo» sin marcar, porque esta bodega guardará existencias. La compañía ya viene puesta.</p>
+          </TourScene>
+          <TourScene
+            heading="Bodega creada"
+            clip={3}
+            area={{ left: 17.9, top: 58.7, width: 52.3, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Al tocar «Crear», «Bodega Tuluá - DFS» aparece en el árbol: quedó creada. DFS es la sigla de la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="En el grupo correcto"
+            clip={4}
+            area={{ left: 6.2, top: 41.8, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>El lápiz abre su ficha. «Almacén Padre» muestra «Todas las Bodegas», el grupo que elegiste.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista para usar"
+            clip={4}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul significa «Habilitado»: ya puedes elegirla en recibos, traslados y entregas.</p>
+          </TourScene>
+          <TourScene heading="Bodega en marcha">
+            <p>Tuluá ya tiene su propio inventario: lo que entre o salga de allí se controla por separado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

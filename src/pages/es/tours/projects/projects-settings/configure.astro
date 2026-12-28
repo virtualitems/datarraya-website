@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Configurar los ajustes de Proyectos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/projects-settings/configure'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo configurar los ajustes de Proyectos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Ajustes de Proyectos" clip={0}>
+            <p>Valentina administra la plataforma y quiere definir cómo se registran las horas y cómo se facturan. Mira cómo cambia los ajustes de Proyectos.</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración de Proyectos"
+            clip={1}
+            area={{ left: 7.1, top: 61.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda ya está el módulo «Proyectos». Abre la sección «Configuración» y selecciona «Configuración de Proyectos».</p>
+          </TourScene>
+          <TourScene
+            heading="El formulario"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 18.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario «Configuración de Proyectos». Solo lo ven las personas con el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Superposición de tiempo"
+            clip={3}
+            area={{ left: 23.8, top: 14, width: 26.4, height: 13.1 }}
+            placement="right"
+          >
+            <p>Marca «Ignorar Superposición de Tiempo del Usuario» o «Ignorar la Superposición de Tiempo del Empleado» solo si la misma persona puede registrar dos trabajos a la vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Hojas de tiempo en la factura"
+            clip={4}
+            area={{ left: 23.8, top: 27.6, width: 26.4, height: 13.7 }}
+            placement="right"
+          >
+            <p>Marca «Obtener Hoja de Tiempo en Factura de Venta» para que, al elegir un proyecto en una factura de venta, se traigan sus hojas de tiempo.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={5}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales del formulario antes, los ajustes anteriores se conservan.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las reglas nuevas ya se aplican a las hojas de tiempo y a las facturas.</p>
+          </TourScene>
+          <TourScene heading="Ajustes listos">
+            <p>Los ajustes de Proyectos quedaron guardados y rigen desde ahora.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Ajustes de Proyectos" clip={0}>
+            <p>Valentina administra la plataforma y quiere definir cómo se registran las horas y cómo se facturan. Mira cómo cambia los ajustes de Proyectos desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración de Proyectos"
+            clip={1}
+            area={{ left: 10.8, top: 93.8, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Abre el módulo «Proyectos» desde el título de la pantalla, abre «Configuración» y toca «Configuración de Proyectos».</p>
+          </TourScene>
+          <TourScene
+            heading="El formulario"
+            clip={2}
+            area={{ left: 2.3, top: 0.5, width: 35.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario «Configuración de Proyectos». Solo lo ven las personas con el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Superposición de tiempo"
+            clip={3}
+            area={{ left: 6.2, top: 12, width: 87.4, height: 11.4 }}
+            placement="bottom"
+          >
+            <p>Marca «Ignorar Superposición de Tiempo del Usuario» o «Ignorar la Superposición de Tiempo del Empleado» solo si la misma persona puede registrar dos trabajos a la vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Hojas de tiempo en la factura"
+            clip={4}
+            area={{ left: 6.2, top: 23.8, width: 87.4, height: 12 }}
+            placement="bottom"
+          >
+            <p>Marca «Obtener Hoja de Tiempo en Factura de Venta» para que, al elegir un proyecto en una factura de venta, se traigan sus hojas de tiempo.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={5}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales del formulario antes, los ajustes anteriores se conservan.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las reglas nuevas ya se aplican a las hojas de tiempo y a las facturas.</p>
+          </TourScene>
+          <TourScene heading="Ajustes listos">
+            <p>Los ajustes de Proyectos quedaron guardados y rigen desde ahora.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

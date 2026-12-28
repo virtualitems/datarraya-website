@@ -1,0 +1,326 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Configurar las reglas de compra'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/buying-settings/configure'
+const CLIP_COUNT = 10
+const CLIP_COUNT_MOBILE = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo configurar las reglas y los valores predeterminados de compra en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés Camacho quiere dejar fijas las reglas con las que su empresa compra. Mira cómo lo hace en «Configuración de Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Configuración»"
+            clip={1}
+            area={{ left: 4.6, top: 51.9, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «Configuración» para desplegar sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la configuración"
+            clip={2}
+            area={{ left: 6.3, top: 64.4, width: 15.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>La sección se despliega. Selecciona «Configuración de Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestañas de reglas"
+            clip={3}
+            area={{ left: 22.7, top: 6, width: 9.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La pantalla agrupa las reglas en pestañas. Se abre en «Predeterminados»; «Configuración de Subcontratación», «Solicitud de Cotización» y «Numeración de documentos» se usan solo si trabajas esos procesos.</p>
+          </TourScene>
+          <TourScene
+            heading="Valores del proveedor"
+            clip={3}
+            area={{ left: 23.8, top: 21.3, width: 51.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Ordenar proveedores por» define cómo se nombran los proveedores nuevos. Elige en «Grupo de Proveedores Predeterminado» el grupo que Datarraya propone al crear uno.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo elegido"
+            clip={4}
+            area={{ left: 50.5, top: 21.3, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Distribuidor» queda como grupo predeterminado. La marca «No guardado» avisa de que el cambio aún no está en uso.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Precios»"
+            clip={4}
+            area={{ left: 33.9, top: 6, width: 4.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Precios».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de precios y tarifa"
+            clip={5}
+            area={{ left: 23.8, top: 14.9, width: 26.4, height: 30.7 }}
+            placement="right"
+          >
+            <p>En «Precios» elige la «Lista de precios por defecto» y marca «Mantener la misma tarifa durante todo el ciclo de compras» si quieres vigilar los cambios de tarifa.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifa vigilada"
+            clip={6}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 30.7 }}
+            placement="bottom"
+          >
+            <p>Con la casilla marcada aparece «Acción si no se mantiene la misma tarifa»: «Detener» frena la transacción y «Advertir» solo avisa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Transacciones»"
+            clip={6}
+            area={{ left: 40.2, top: 6, width: 18.2, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Configuración de Transacciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos requeridos"
+            clip={7}
+            area={{ left: 23.8, top: 14.9, width: 25.2, height: 25 }}
+            placement="right"
+          >
+            <p>Estas dos listas deciden si crear una factura de compra exige antes un pedido o un recibo de compra. Aquí quedan en «No».</p>
+          </TourScene>
+          <TourScene
+            heading="Tolerancia de sobrepedido"
+            clip={7}
+            area={{ left: 23.8, top: 53.2, width: 25.2, height: 27.2 }}
+            placement="right"
+          >
+            <p>«Tolerancia de sobrepedido (%)» indica cuánto más se puede pedir que lo solicitado. Escribe 10: de 100 unidades se piden hasta 110.</p>
+          </TourScene>
+          <TourScene
+            heading="Tolerancia fijada"
+            clip={8}
+            area={{ left: 23.8, top: 53.2, width: 25.2, height: 27.2 }}
+            placement="right"
+          >
+            <p>El campo queda en «10,000».</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos repetidos"
+            clip={8}
+            area={{ left: 50.5, top: 14.9, width: 25.2, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Marca «Permitir añadir el artículo varias veces en una transacción» si un documento puede repetir un artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Casilla marcada"
+            clip={9}
+            area={{ left: 50.5, top: 14.9, width: 25.2, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La casilla queda marcada. Más abajo, la sección «Líneas de artículo con cantidad cero» permite documentos con cantidad cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={9}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales de la pantalla antes, se conserva la configuración anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración guardada"
+            clip={10}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las reglas ya están en uso para los documentos nuevos o modificados.</p>
+          </TourScene>
+          <TourScene heading="Compras con tus reglas">
+            <p>Los pedidos, recibos y facturas de compra ya siguen estas reglas. Vuelve a esta pantalla cuando necesites cambiarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés Camacho quiere dejar fijas las reglas con las que su empresa compra. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Configuración»"
+            clip={1}
+            area={{ left: 10.8, top: 93.8, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Configuración» para desplegar sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la configuración"
+            clip={2}
+            area={{ left: 10.8, top: 93.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La sección se despliega. Toca «Configuración de Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestañas de reglas"
+            clip={3}
+            area={{ left: 2.3, top: 5.1, width: 32.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Las reglas están en pestañas que se deslizan hacia los lados. Se abre en «Predeterminados»; «Configuración de Subcontratación», «Solicitud de Cotización» y «Numeración de documentos» se usan solo si trabajas esos procesos.</p>
+          </TourScene>
+          <TourScene
+            heading="Valores del proveedor"
+            clip={3}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Ordenar proveedores por» define cómo se nombran los proveedores nuevos. Elige en «Grupo de Proveedores Predeterminado» el grupo que se propone al crear uno.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo elegido"
+            clip={4}
+            area={{ left: 6.2, top: 26.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Distribuidor» queda como grupo predeterminado. El punto naranja junto al título avisa de que aún falta guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Precios»"
+            clip={4}
+            area={{ left: 39.3, top: 5.1, width: 16.1, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Precios».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de precios y tarifa"
+            clip={5}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 26.1 }}
+            placement="bottom"
+          >
+            <p>En «Precios» elige la «Lista de precios por defecto» y marca «Mantener la misma tarifa durante todo el ciclo de compras» si quieres vigilar los cambios de tarifa.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifa vigilada"
+            clip={6}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 39 }}
+            placement="bottom"
+          >
+            <p>Con la casilla marcada aparece «Acción si no se mantiene la misma tarifa»: «Detener» frena la transacción y «Advertir» solo avisa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Transacciones»"
+            clip={6}
+            area={{ left: 41.6, top: 5.1, width: 58.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Configuración de Transacciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos requeridos"
+            clip={7}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 21.3 }}
+            placement="bottom"
+          >
+            <p>Estas dos listas deciden si crear una factura de compra exige antes un pedido o un recibo de compra. Aquí quedan en «No».</p>
+          </TourScene>
+          <TourScene
+            heading="Tolerancia de sobrepedido"
+            clip={8}
+            area={{ left: 6.2, top: 18.2, width: 87.4, height: 20.7 }}
+            placement="bottom"
+          >
+            <p>«Tolerancia de sobrepedido (%)» indica cuánto más se puede pedir que lo solicitado. Escribe 10: de 100 unidades se piden hasta 110.</p>
+          </TourScene>
+          <TourScene
+            heading="Tolerancia fijada"
+            clip={9}
+            area={{ left: 6.2, top: 18.2, width: 87.4, height: 20.7 }}
+            placement="bottom"
+          >
+            <p>El campo queda en «10,000».</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos repetidos"
+            clip={9}
+            area={{ left: 6.2, top: 39.5, width: 87.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Permitir añadir el artículo varias veces en una transacción» si un documento puede repetir un artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Casilla marcada"
+            clip={10}
+            area={{ left: 6.2, top: 39.5, width: 87.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>La casilla queda marcada. Más abajo, la sección «Líneas de artículo con cantidad cero» permite documentos con cantidad cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={10}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales de la pantalla antes, se conserva la configuración anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración guardada"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que las reglas ya están en uso para los documentos nuevos o modificados.</p>
+          </TourScene>
+          <TourScene heading="Compras con tus reglas">
+            <p>Los pedidos, recibos y facturas de compra ya siguen estas reglas. Vuelve a esta pantalla cuando necesites cambiarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

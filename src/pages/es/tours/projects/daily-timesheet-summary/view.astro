@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las horas registradas cada día'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/daily-timesheet-summary/view'
+const DESKTOP_CLIPS = 3
+const MOBILE_CLIPS = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las horas que el equipo registró en un día."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Las horas del día" clip={0}>
+            <p>Clara, de Distribuciones Farallones, quiere saber quién trabajó hoy, cuánto y en qué proyecto. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Proyectos» y, en el panel lateral, «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de proyectos"
+            clip={1}
+            area={{ left: 27, top: 81, width: 13.3, height: 3.9 }}
+            placement="right"
+          >
+            <p>En la lista «Informes de proyectos» está «Resumen Diario de Horas». Selecciónalo.</p>
+          </TourScene>
+          <TourScene
+            heading="El período"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con «Desde la fecha» y «Hasta la fecha» en el día de hoy, 22-12-2026. Cambia las fechas para consultar otro período.</p>
+          </TourScene>
+          <TourScene
+            heading="Las columnas"
+            clip={2}
+            area={{ left: 22.7, top: 14, width: 75.9, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un registro de horas. Las columnas muestran el «Registro de Horas», el «Empleado», cuándo empieza y termina, las «Horas» y el «Tipo de actividad». Al desplazar la tabla aparecen la «Tarea», el «Proyecto» y el «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="Un registro por fila"
+            clip={2}
+            area={{ left: 22.7, top: 28.3, width: 77.3, height: 11.1 }}
+            placement="bottom"
+          >
+            <p>Por ejemplo, Clara Mendoza tiene dos registros: 1,5 horas de «Planning» y 3 horas de «Execution».</p>
+          </TourScene>
+          <TourScene
+            heading="Otro período"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe 05-01-2026 en «Desde la fecha» y 11-01-2026 en «Hasta la fecha». El informe se actualiza solo y no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="«Nada para mostrar»"
+            clip={3}
+            area={{ left: 55.3, top: 31.3, width: 10.7, height: 28.3 }}
+            placement="left"
+          >
+            <p>«Nada para mostrar» significa que ningún registro de horas empezó en ese período. No es un error.</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes ver las horas registradas en un día o en un período, con su empleado, su tarea y su proyecto. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Las horas del día" clip={0}>
+            <p>Clara, de Distribuciones Farallones, quiere saber quién trabajó hoy, cuánto y en qué proyecto. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir el módulo «Proyectos» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de proyectos"
+            clip={2}
+            area={{ left: 5.1, top: 76.6, width: 43.6, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la lista «Informes de proyectos» toca «Resumen Diario de Horas».</p>
+          </TourScene>
+          <TourScene
+            heading="El período"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre con «Desde la fecha» y «Hasta la fecha» en el día de hoy, 22-12-2026. Cambia las fechas para consultar otro período.</p>
+          </TourScene>
+          <TourScene
+            heading="Un registro por fila"
+            clip={3}
+            area={{ left: 2.3, top: 17.7, width: 97.7, height: 37.3 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un registro de horas: su «Registro de Horas», el «Empleado» y su nombre. Por ejemplo, Clara Mendoza y Tomás Beltrán tienen cada uno dos filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Desliza la tabla"
+            clip={4}
+            area={{ left: 0, top: 17.7, width: 100, height: 37.3 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla aparecen la «Tarea», el «Proyecto» y el «Estado» de cada registro. Más a la izquierda quedan las horas y el tipo de actividad.</p>
+          </TourScene>
+          <TourScene
+            heading="Otro período"
+            clip={5}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Escribe 05-01-2026 en «Desde la fecha» y 11-01-2026 en «Hasta la fecha». El informe se actualiza solo y no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="«Nada para mostrar»"
+            clip={5}
+            area={{ left: 32.5, top: 39.7, width: 35, height: 24.2 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ningún registro de horas empezó en ese período. No es un error.</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes ver las horas registradas en un día o en un período, con su empleado, su tarea y su proyecto. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

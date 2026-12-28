@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear solicitudes de materiales automáticas por nivel de reorden'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/material-request/create_from-reorder-levels'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear solicitudes de materiales automáticas a partir de los niveles de reorden en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Que el stock avise solo" clip={0}>
+            <p>Mariana quiere que Datarraya cree una solicitud de materiales cuando un artículo llegue a su nivel de reorden. Mira cómo lo activa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre los ajustes de inventario"
+            clip={1}
+            area={{ left: 7.1, top: 82, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, abre la sección «Configuración» de la barra lateral y selecciona «Configuración de inventarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud automática"
+            clip={2}
+            area={{ left: 23.8, top: 21.3, width: 26.4, height: 27.6 }}
+            placement="right"
+          >
+            <p>En la pestaña «Planificación de stock», marca la opción que crea una solicitud de materiales cuando el stock llega al nivel de reaprovisionamiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso por correo, si quieres"
+            clip={2}
+            area={{ left: 23.8, top: 49.5, width: 26.4, height: 16.1 }}
+            placement="right"
+          >
+            <p>La segunda opción es opcional: avisa por correo cuando se crea una solicitud automática.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajuste guardado"
+            clip={3}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la opción ya está activa; sin guardar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Niveles en cada artículo"
+            clip={4}
+            area={{ left: 22.7, top: 35.3, width: 54.2, height: 34.1 }}
+            placement="bottom"
+          >
+            <p>En cada artículo, pestaña «Inventario», despliega «Ordenar Automáticamente»: debe haber una fila con la bodega y sus niveles.</p>
+          </TourScene>
+          <TourScene heading="Reabastecimiento automático">
+            <p>Una vez al día Datarraya revisa los niveles y, si un artículo llegó al suyo, la solicitud aparece en «Solicitud de Materiales».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Que el stock avise solo" clip={0}>
+            <p>Mariana quiere que Datarraya cree una solicitud de materiales cuando un artículo llegue a su nivel de reorden. Mira cómo lo activa desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre los ajustes de inventario"
+            clip={1}
+            area={{ left: 2.3, top: 0.5, width: 35.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el título, elige el módulo Almacén, abre «Configuración» y toca «Configuración de inventarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud automática"
+            clip={2}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 23.6 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Planificación de stock», marca la opción que crea una solicitud de materiales al llegar al nivel de reaprovisionamiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso por correo, si quieres"
+            clip={2}
+            area={{ left: 6.2, top: 42.2, width: 87.4, height: 13.7 }}
+            placement="bottom"
+          >
+            <p>La segunda opción es opcional: avisa por correo cuando se crea una solicitud automática.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajuste guardado"
+            clip={3}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la opción ya está activa.</p>
+          </TourScene>
+          <TourScene
+            heading="Niveles en cada artículo"
+            clip={4}
+            area={{ left: 2.3, top: 30.1, width: 95.1, height: 31.5 }}
+            placement="bottom"
+          >
+            <p>En el artículo, pestaña «Inventario», despliega «Ordenar Automáticamente» y revisa la fila.</p>
+          </TourScene>
+          <TourScene heading="Reabastecimiento automático">
+            <p>Una vez al día Datarraya revisa los niveles y, si un artículo llegó al suyo, la solicitud aparece en «Solicitud de Materiales».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

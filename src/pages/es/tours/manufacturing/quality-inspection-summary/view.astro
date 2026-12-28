@@ -1,0 +1,254 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el resumen de las inspecciones de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/quality-inspection-summary/view'
+const CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 12
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el resumen de las inspecciones de calidad de Manufactura en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cómo va la calidad" clip={0}>
+            <p>Como responsable de calidad necesitas saber cuántas inspecciones salieron aceptadas y cuáles rechazadas. Mira cómo Datarraya lo resume en un solo informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Manufactura» abierto, selecciona «Inicio» en la barra lateral para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 71.8, width: 17.8, height: 3.9 }}
+            placement="right"
+          >
+            <p>Entre los informes de calidad de la lista, selecciona «Resumen de inspección de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="El período del informe"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» y «Hasta la fecha» son obligatorias y vienen con los últimos doce meses hasta hoy. Puedes cambiarlas; el informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Rechazadas y aceptadas"
+            clip={2}
+            area={{ left: 52.5, top: 19, width: 18, height: 28 }}
+            placement="right"
+          >
+            <p>El gráfico cuenta las inspecciones del período: el número del centro es el total, y el color separa las «Rechazado» de las «Aceptado», con su leyenda debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Las columnas de la tabla"
+            clip={2}
+            area={{ left: 25.3, top: 56.8, width: 66.3, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada fila es una inspección: su número, la fecha del reporte, el estado, el código y el nombre del producto, el tamaño de muestra y el tipo de inspección.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento e inspector"
+            clip={3}
+            area={{ left: 66.9, top: 56.8, width: 31.6, height: 25.1 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla aparecen el tipo y el nombre del documento al que pertenece la inspección y quién la hizo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una inspección"
+            clip={4}
+            area={{ left: 25.3, top: 66.5, width: 8.8, height: 6.3 }}
+            placement="top"
+          >
+            <p>Selecciona el número de una inspección para ver su detalle sin salir del informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la inspección"
+            clip={5}
+            area={{ left: 53.6, top: 5.8, width: 46.4, height: 7.5 }}
+            placement="left"
+          >
+            <p>El detalle de la inspección se abre en un panel lateral, con su estado «Validado». Ciérralo para volver al informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un estado"
+            clip={6}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver solo un tipo de resultado, elige «Rechazado» o «Aceptado» en «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las rechazadas"
+            clip={7}
+            area={{ left: 25.2, top: 56.8, width: 58.4, height: 16 }}
+            placement="top"
+          >
+            <p>El gráfico pasa a 100 % «Rechazado» y la tabla deja una sola inspección. La columna «Estado» desaparece porque el filtro ya lo dice.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={7}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Código del Producto» deja solo las inspecciones de ese producto; «Inspeccionado por» hace lo mismo con la persona que inspeccionó.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={8}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>Con un producto sin inspecciones rechazadas el informe dice «Nada para mostrar»: ninguna inspección coincide con los filtros.</p>
+          </TourScene>
+          <TourScene heading="Calidad a la vista">
+            <p>Ya puedes revisar cuántas inspecciones pasaron y cuáles no, sin modificar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cómo va la calidad" clip={0}>
+            <p>Como responsable de calidad necesitas saber cuántas inspecciones salieron aceptadas y cuáles rechazadas. Mira cómo Datarraya lo resume en un solo informe, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Manufactura» y elige «Inicio» en la hoja del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 58.5, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de la lista, toca «Resumen de inspección de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="El período del informe"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» y «Hasta la fecha» son obligatorias y vienen con los últimos doce meses hasta hoy. Los filtros van uno bajo otro.</p>
+          </TourScene>
+          <TourScene
+            heading="Rechazadas y aceptadas"
+            clip={4}
+            area={{ left: 2.1, top: 18.2, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico cuenta las inspecciones del período: en el centro el total, y debajo cuántas están «Rechazado» y cuántas «Aceptado».</p>
+          </TourScene>
+          <TourScene
+            heading="Las columnas de la tabla"
+            clip={5}
+            area={{ left: 11, top: 18.2, width: 89, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una inspección. Primero ves su número, la fecha del reporte y el estado.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y muestra"
+            clip={6}
+            area={{ left: 0, top: 18.2, width: 66.9, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: aparecen el nombre del producto, el tamaño de muestra y el tipo de inspección.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento e inspector"
+            clip={7}
+            area={{ left: 0, top: 18.2, width: 97.7, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Al final están el nombre del documento al que pertenece la inspección y quién la hizo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una inspección"
+            clip={8}
+            area={{ left: 11, top: 26.5, width: 29, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Toca el número de una inspección para ver su detalle.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la inspección"
+            clip={9}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>En el celular el detalle se abre en su propia pantalla. La flecha de la izquierda te devuelve al informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un estado"
+            clip={10}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para ver solo un tipo de resultado, toca «Estado» y elige «Rechazado» o «Aceptado».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las rechazadas"
+            clip={11}
+            area={{ left: 2.1, top: 36.4, width: 95.9, height: 34.6 }}
+            placement="top"
+          >
+            <p>El gráfico pasa a 100 % «Rechazado» y la tabla deja una sola inspección.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={11}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Código del Producto» deja solo las inspecciones de ese producto; «Inspeccionado por» hace lo mismo con la persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={12}
+            area={{ left: 32.5, top: 70.3, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Con un producto sin inspecciones rechazadas el informe dice «Nada para mostrar»: ninguna inspección coincide.</p>
+          </TourScene>
+          <TourScene heading="Calidad a la vista">
+            <p>Ya puedes revisar cuántas inspecciones pasaron y cuáles no, sin modificar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

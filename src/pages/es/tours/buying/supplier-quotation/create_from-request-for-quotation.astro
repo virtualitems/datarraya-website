@@ -1,0 +1,389 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar la respuesta de un proveedor a una solicitud de cotización'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-quotation/create_from-request-for-quotation'
+const CLIP_COUNT = 16
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar la respuesta de un proveedor a una solicitud de cotización en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, ya envió una solicitud de cotización y un proveedor le respondió con sus precios. Mira cómo registra esa respuesta como un presupuesto de proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las solicitudes"
+            clip={1}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, selecciona «Solicitud de Cotización».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la solicitud"
+            clip={2}
+            area={{ left: 22.7, top: 63.5, width: 75.9, height: 7.4 }}
+            placement="top"
+          >
+            <p>En la lista aparecen las solicitudes ya validadas. Abre la que el proveedor respondió.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud validada"
+            clip={3}
+            area={{ left: 49.9, top: 1.1, width: 6.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La solicitud está en estado «Validado»: solo así permite crear el presupuesto del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Crear"
+            clip={3}
+            area={{ left: 58.6, top: 1.5, width: 3.9, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona el botón «Crear» de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={4}
+            area={{ left: 59, top: 6.7, width: 15.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En el menú, selecciona «Presupuesto de Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana de proveedor"
+            clip={5}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre «Crear presupuesto de proveedor». Elige en «Proveedor» quién respondió; la lista ofrece los proveedores de la solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={6}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Papelera del Pacífico S.A.S.» queda escrito en el campo «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Crear el presupuesto"
+            clip={6}
+            area={{ left: 66.4, top: 27.6, width: 5.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Crear». Si cierras la ventana, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto nuevo"
+            clip={7}
+            area={{ left: 26.1, top: 24.7, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El presupuesto nuevo se abre «No guardado» y ya trae al proveedor elegido.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de la solicitud"
+            clip={8}
+            area={{ left: 26.1, top: 33.9, width: 68.9, height: 18.5 }}
+            placement="top"
+          >
+            <p>La tabla «Productos» trae los artículos y las cantidades de la solicitud. El «Precio» llega con un valor sugerido que puedes cambiar.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio de cada artículo"
+            clip={9}
+            area={{ left: 58.6, top: 38.5, width: 10.9, height: 13.8 }}
+            placement="top"
+          >
+            <p>Escribe en «Precio» lo que el proveedor ofrece por cada artículo: 16.500 y 8.700. El importe y el total se recalculan solos.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={10}
+            area={{ left: 61.3, top: 34.6, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Válida hasta» escribe hasta cuándo respeta el proveedor sus precios. El campo ya trae una fecha 30 días adelante.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos"
+            clip={11}
+            area={{ left: 26.1, top: 14.9, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos», la «Plantilla de Términos» «Condiciones de entrega en Cali» llena el texto de las condiciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={11}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto guardado"
+            clip={12}
+            area={{ left: 50.1, top: 1.1, width: 6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El presupuesto queda en «Borrador» y ya tiene número. Todavía no cuenta como respuesta del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={12}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={13}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validas el documento de forma permanente. Responde «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto validado"
+            clip={14}
+            area={{ left: 54.4, top: 1.1, width: 6.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambia a «Validado»: el presupuesto ya es la respuesta formal del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Vínculo en la solicitud"
+            clip={15}
+            area={{ left: 23.8, top: 8.9, width: 16.3, height: 9.9 }}
+            placement="right"
+          >
+            <p>Al volver a la solicitud, aparece el vínculo «Presupuesto de Proveedor» con el número de presupuestos creados.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor que cotizó"
+            clip={16}
+            area={{ left: 16.7, top: 34.8, width: 32.6, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Al abrir la fila del proveedor con su lápiz, «Estado de la Cotización» dice «Recibido»: esa respuesta ya quedó registrada.</p>
+          </TourScene>
+          <TourScene heading="Respuesta registrada">
+            <p>El presupuesto del proveedor está validado y la solicitud muestra que ese proveedor respondió.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, ya envió una solicitud de cotización y un proveedor le respondió con sus precios. Mira cómo registra esa respuesta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las solicitudes"
+            clip={1}
+            area={{ left: 10.8, top: 59, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Solicitud de Cotización».</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la solicitud"
+            clip={2}
+            area={{ left: 2.6, top: 77.7, width: 97.4, height: 8.7 }}
+            placement="top"
+          >
+            <p>La lista muestra las solicitudes ya validadas. Toca la que el proveedor respondió.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud validada"
+            clip={3}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica que la solicitud está «Validado»: solo así permite crear el presupuesto del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el menú"
+            clip={3}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={4}
+            area={{ left: 46.2, top: 6.4, width: 49.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En el submenú, toca «Presupuesto de Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana de proveedor"
+            clip={5}
+            area={{ left: 4.6, top: 12.9, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre «Crear presupuesto de proveedor». Elige en «Proveedor» quién respondió; la lista ofrece los proveedores de la solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={6}
+            area={{ left: 4.6, top: 12.9, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Papelera del Pacífico S.A.S.» queda escrito en el campo «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Crear el presupuesto"
+            clip={6}
+            area={{ left: 78.1, top: 25, width: 17.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Crear». Si cierras la ventana, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto nuevo"
+            clip={7}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El presupuesto nuevo se abre sin guardar (punto naranja) y ya trae al proveedor elegido.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de la solicitud"
+            clip={8}
+            area={{ left: 6.2, top: 28.9, width: 87.7, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» trae los artículos y las cantidades de la solicitud. El «Precio» llega con un valor sugerido que puedes cambiar.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio de cada artículo"
+            clip={9}
+            area={{ left: 50.1, top: 32.8, width: 30, height: 11.8 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de cada fila y escribe el «Precio» que ofrece el proveedor: 16.500 y 8.700. Desliza la tabla para verlos.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={10}
+            area={{ left: 6.2, top: 46, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Válida hasta» escribe hasta cuándo respeta el proveedor sus precios. El campo ya trae una fecha 30 días adelante.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos"
+            clip={11}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos», la «Plantilla de Términos» «Condiciones de entrega en Cali» llena el texto de las condiciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={11}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto guardado"
+            clip={12}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo indica «Borrador»: el presupuesto ya tiene número, pero todavía no cuenta como respuesta del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={12}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={13}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validas el documento de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto validado"
+            clip={14}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica «Validado»: el presupuesto ya es la respuesta formal del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Vínculo en la solicitud"
+            clip={15}
+            area={{ left: 6.2, top: 7.6, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>De vuelta en la solicitud, con la flecha de regreso, aparece el vínculo «Presupuesto de Proveedor» con el número de presupuestos creados.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor que cotizó"
+            clip={16}
+            area={{ left: 16.2, top: 30.4, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Al abrir la fila del proveedor con su lápiz, «Estado de la Cotización» dice «Recibido»: esa respuesta ya quedó registrada.</p>
+          </TourScene>
+          <TourScene heading="Respuesta registrada">
+            <p>El presupuesto del proveedor está validado y la solicitud muestra que ese proveedor respondió.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

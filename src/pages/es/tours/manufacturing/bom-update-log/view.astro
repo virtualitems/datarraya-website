@@ -1,0 +1,261 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el registro de actualización de listas de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-update-log/view'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el registro de actualización de listas de materiales en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Seguir una actualización de listas" clip={0}>
+            <p>Se lanzó un cambio en las listas de materiales y necesitas saber si ya terminó. Mira cómo el registro de actualización te lo dice.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección «Herramientas»"
+            clip={1}
+            area={{ left: 7.1, top: 48.7, width: 14.6, height: 7.9 }}
+            placement="right"
+          >
+            <p>Abre la sección «Herramientas» de la barra lateral y selecciona «Herramienta de actualización de Lista de Materiales (BOM)».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón del registro"
+            clip={2}
+            area={{ left: 69.6, top: 0.6, width: 29, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Ver registro de actualización de lista de materiales» para abrir la lista de actualizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de actualizaciones"
+            clip={3}
+            area={{ left: 22.7, top: 13.5, width: 77.3, height: 5.8 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una actualización, con su estado, su tipo y, si fue una sustitución, la lista de materiales actual y la nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de cada actualización"
+            clip={4}
+            area={{ left: 37.7, top: 19.2, width: 7.7, height: 10.1 }}
+            placement="right"
+          >
+            <p>El color del estado se lee de un vistazo: «Falló» en rojo y «Completado» en verde.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una sustitución"
+            clip={4}
+            area={{ left: 22.7, top: 46.1, width: 77.3, height: 7.4 }}
+            placement="top"
+          >
+            <p>Elige una actualización de tipo «Sustituir la Lista de Materiales (BOM)» para abrir su registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo y listas"
+            clip={5}
+            area={{ left: 23.8, top: 7.6, width: 51.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>El tipo dice que fue una sustitución y el registro muestra la lista de materiales actual y la nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={5}
+            area={{ left: 68, top: 1.1, width: 7.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Completado» significa que las listas ya se actualizaron. Si dijera «En cola» o «En Progreso», recarga la página más tarde.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una actualización de costos"
+            clip={6}
+            area={{ left: 22.7, top: 23.3, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Vuelve a la lista y elige una de tipo «Actualizar costos».</p>
+          </TourScene>
+          <TourScene
+            heading="Actualización de costos"
+            clip={7}
+            area={{ left: 23.8, top: 7.6, width: 26.4, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Una actualización de costos solo muestra su tipo y su estado, sin lista actual ni nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una actualización fallida"
+            clip={8}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Vuelve a la lista y abre la que está en rojo con el estado «Falló».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Falló»"
+            clip={9}
+            area={{ left: 67.7, top: 1.1, width: 4.3, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Falló» indica que la actualización se detuvo antes de terminar.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro de errores"
+            clip={9}
+            area={{ left: 50.4, top: 27.4, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Registro de Errores» nombra el registro con la razón del fallo; solo un administrador del sistema puede abrirlo.</p>
+          </TourScene>
+          <TourScene heading="Seguimiento terminado">
+            <p>Ya sabes cómo revisar si una actualización de listas de materiales terminó, sigue en curso o falló, sin cambiar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Seguir una actualización de listas" clip={0}>
+            <p>Desde el celular, comprueba si un cambio en las listas de materiales ya terminó con el registro de actualización.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 75, top: 22.6, width: 22.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Sección «Herramientas»"
+            clip={1}
+            area={{ left: 10.8, top: 78.9, width: 86.7, height: 8.3 }}
+            placement="top"
+          >
+            <p>Abre «Herramientas» y toca «Herramienta de actualización de Lista de Materiales (BOM)».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón del registro"
+            clip={2}
+            area={{ left: 4.1, top: 5.7, width: 90.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Ver registro de actualización de lista de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de actualizaciones"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 16 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una actualización, con su identificador y su tipo: «Sustituir la Lista de Materiales (BOM)» o «Actualizar costos».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de cada actualización"
+            clip={4}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 16 }}
+            placement="bottom"
+          >
+            <p>La lista del celular no muestra el estado: se lee al abrir cada registro.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una sustitución"
+            clip={4}
+            area={{ left: 2.6, top: 51.8, width: 97.4, height: 8.7 }}
+            placement="top"
+          >
+            <p>Toca una actualización de tipo «Sustituir la Lista de Materiales (BOM)».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo y listas"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.4, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>El tipo dice que fue una sustitución y el registro muestra la lista de materiales actual y la nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Completado»"
+            clip={5}
+            area={{ left: 6.2, top: 14.9, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Completado» significa que las listas ya se actualizaron. Si dijera «En cola» o «En Progreso», recarga la página más tarde.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una actualización de costos"
+            clip={6}
+            area={{ left: 2.6, top: 22.7, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Vuelve a la lista con la flecha y toca una de tipo «Actualizar costos».</p>
+          </TourScene>
+          <TourScene
+            heading="Actualización de costos"
+            clip={7}
+            area={{ left: 6.2, top: 6.5, width: 87.4, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Una actualización de costos solo muestra su tipo y su estado, sin lista actual ni nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una actualización fallida"
+            clip={8}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Vuelve a la lista y toca la primera, la que terminó con el estado «Falló».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Falló»"
+            clip={9}
+            area={{ left: 6.2, top: 14.9, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Falló» indica que la actualización se detuvo antes de terminar.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro de errores"
+            clip={9}
+            area={{ left: 6.2, top: 40.2, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Registro de Errores» nombra el registro con la razón del fallo; solo un administrador del sistema puede abrirlo.</p>
+          </TourScene>
+          <TourScene heading="Seguimiento terminado">
+            <p>Ya sabes cómo revisar si una actualización de listas de materiales terminó, sigue en curso o falló, sin cambiar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

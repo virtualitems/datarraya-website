@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Preparar una lista de selección desde una solicitud de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/pick-list/create_from-material-request'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo preparar en Datarraya una lista de selección a partir de una solicitud de materiales."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que alistar un traslado" clip={0}>
+            <p>Laura tiene una solicitud de materiales validada para trasladar resmas de papel. Mira cómo prepara la lista de selección para sacarlas de la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las solicitudes"
+            clip={1}
+            area={{ left: 4.6, top: 22.8, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Solicitud de Materiales» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la solicitud"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 44.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Abre la solicitud validada. Su propósito es «Transferencia de material» y el estado, «Pendiente».</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la lista"
+            clip={3}
+            area={{ left: 76, top: 5.8, width: 22.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Crear», selecciona «Lista de selección».</p>
+          </TourScene>
+          <TourScene
+            heading="Productos solicitados"
+            clip={4}
+            area={{ left: 26.1, top: 77.1, width: 68.9, height: 22.9 }}
+            placement="top"
+          >
+            <p>La lista se abre con los productos y las cantidades de la solicitud. Aún dice «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Ubicaciones"
+            clip={5}
+            area={{ left: 61.3, top: 39.6, width: 19.4, height: 5.4 }}
+            placement="left"
+          >
+            <p>Selecciona «Obtener ubicaciones de artículos»: Datarraya asigna la bodega de donde sale cada producto y revisa las cantidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que la lista quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 49.2, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» es lo esperado: falta validarla para confirmarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista validada"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma con «Sí». El aviso «Validado» indica que la lista ya está confirmada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={7}
+            area={{ left: 49.2, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Abrir» es el esperado: la lista está lista para mover la mercancía.</p>
+          </TourScene>
+          <TourScene heading="Lista de selección lista">
+            <p>Con la lista validada, ya puedes mover los productos con una entrada de inventario.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que alistar un traslado" clip={0}>
+            <p>Laura tiene una solicitud de materiales validada para trasladar resmas de papel. Mira cómo prepara la lista de selección desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las solicitudes"
+            clip={1}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Almacén ⌄» arriba y elige «Solicitud de Materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la solicitud"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Abre la solicitud validada. Su propósito es «Transferencia de material» y el punto naranja indica «Pendiente».</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la lista"
+            clip={3}
+            area={{ left: 24.4, top: 9.2, width: 73.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Crear» y elige «Lista de selección».</p>
+          </TourScene>
+          <TourScene
+            heading="Productos solicitados"
+            clip={4}
+            area={{ left: 6.2, top: 75.6, width: 87.7, height: 24.1 }}
+            placement="top"
+          >
+            <p>La lista se abre con los productos y las cantidades de la solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Ubicaciones"
+            clip={5}
+            area={{ left: 6.2, top: 34.8, width: 63.6, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener ubicaciones de artículos»: Datarraya asigna la bodega de cada producto y revisa las cantidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que la lista quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo significa «Borrador». Es lo esperado: falta validarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista validada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma con «Sí». El aviso «Validado» indica que la lista ya está confirmada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Abrir». Es lo esperado: la lista está lista para mover la mercancía.</p>
+          </TourScene>
+          <TourScene heading="Lista de selección lista">
+            <p>Con la lista validada, ya puedes mover los productos con una entrada de inventario.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

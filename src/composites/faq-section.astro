@@ -1,0 +1,72 @@
+---
+import Icon from '../contents/line-icon.astro'
+
+const QUESTIONS = [
+  {
+    question: '¿Qué es Datarraya y para quién está pensado?',
+    answer: 'Datarraya reúne un ERP completo y un asistente de inteligencia artificial que responde preguntas y orienta a tu equipo en su trabajo diario. Es ideal para distribuidoras, comercios y fábricas que manejan inventario.\n\nNuestro nombre une data y atarraya, inspirado en las tradiciones pesqueras de Colombia para reunir la información que está en distintos lugares y aprovecharla. En el logo, la D evoca la atarraya al abrirse, el pescador representa a quien usa los datos para decidir y los cubos son esos datos, agrupados como un cardumen listo para capturar.'
+  },
+  {
+    question: '¿Cómo empiezo?',
+    answer: 'Solicita una demostración y elige el plan que se ajuste a tu operación. Con el primer pago mensual activamos tu plataforma y te acompañamos para que tu equipo empiece a usarla.'
+  },
+  {
+    question: '¿Puedo traer la información que tengo en Excel o en otro sistema?',
+    answer: 'Sí. Puedes importar tus datos al ERP, por ejemplo clientes, proveedores y productos. Si prefieres que nos encarguemos, ofrecemos el servicio de migración.'
+  },
+  {
+    question: '¿Tengo que instalar o mantener servidores?',
+    answer: 'No. Datarraya funciona en la nube: nosotros nos encargamos del alojamiento, el mantenimiento, las actualizaciones y las copias de seguridad. Tu equipo entra desde el navegador, en computador o celular.'
+  },
+  {
+    question: '¿Cómo se protege mi información?',
+    answer: 'Los datos de tu empresa se mantienen separados de los de otros clientes, la conexión es cifrada, hacemos copias de seguridad automáticas y cada persona ve solo lo que sus permisos le permiten.'
+  },
+  {
+    question: '¿Cómo ayuda el asistente a mi equipo?',
+    answer: 'Encuentra registros y documentos, explica los procedimientos y enseña a usar el sistema, respetando los permisos de cada persona. Tu equipo mantiene el control de cada operación.'
+  },
+  {
+    question: '¿Qué soporte recibo?',
+    answer: 'Soporte técnico remoto en días hábiles, documentación y sesiones de orientación. El tiempo objetivo de primera respuesta es de 1 día hábil en Starter y 4 horas hábiles en Standard.'
+  },
+  {
+    question: '¿Cómo puedo conocer el producto?',
+    answer: 'Solicita una demostración gratuita. Revisamos las necesidades de tu empresa y te mostramos cómo Datarraya puede ayudarte.'
+  }
+]
+---
+
+<section id="faq" aria-labelledby="faq-title" class="section-space bg-white">
+  <div class="page-shell grid items-start gap-9 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+    <div class="max-w-md">
+      <p class="eyebrow">Antes de decidir</p>
+      <h2 id="faq-title" class="section-title mt-3">
+        Preguntas frecuentes
+      </h2>
+      <p class="mt-5 text-base/7 text-muted">
+        Descubre cómo Datarraya ayuda a tu equipo y lo fácil que es empezar.
+      </p>
+      <a href="#demo" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold
+        text-brand-strong hover:underline">
+        Hablemos de tu caso <Icon name="arrowRight" class="size-4" />
+      </a>
+    </div>
+    <div class="divide-y divide-divider border-y border-divider">
+      {QUESTIONS.map((question, index) => (
+        <details name="faq" open={index === 0} class="group">
+          <summary class="flex min-h-15 list-none items-center justify-between gap-4
+            py-4 text-left text-sm font-semibold text-ink lg:text-base">
+            <span>{question.question}</span>
+            <span class="text-brand-strong">
+              <Icon name="plus" class="size-5 shrink-0 group-open:hidden" />
+              <Icon name="minus" class="hidden size-5 shrink-0 group-open:block" />
+            </span>
+          </summary>
+          <p class="max-w-2xl pr-4 pb-5 text-sm/7 whitespace-pre-line text-muted
+            lg:text-base/7">{question.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

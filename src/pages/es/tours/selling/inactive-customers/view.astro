@@ -1,0 +1,230 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Encontrar los clientes que dejaron de comprar'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/inactive-customers/view'
+const DESKTOP_CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo encontrar en Datarraya los clientes que llevan tiempo sin comprar."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Clientes que dejaron de comprar" clip={0}>
+            <p>Quien vende quiere saber a qué clientes hace tiempo que no les vende nada. Mira cómo Datarraya los lista en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 49.9, top: 48.1, width: 9.6, height: 3.9 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» está «Clientes Inactivos». Selecciónalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Días desde el último pedido"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>El primer filtro, «Días desde el último pedido», empieza en 60: el informe lista los clientes cuyo último pedido tiene 60 días o más. Debe ser mayor que cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué cuenta como pedido"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>El filtro «Doctype» elige qué se cuenta: «Orden de venta» (el valor inicial) o «Factura de Venta». El informe mira solo los documentos validados.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia los días"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>Escribe 30 en «Días desde el último pedido» para exigir menos tiempo sin comprar y ver qué clientes entran.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra otro cliente"
+            clip={4}
+            area={{ left: 25.3, top: 14, width: 61.6, height: 43.5 }}
+            placement="bottom"
+          >
+            <p>El informe se recalcula con 30 días y la tabla pasa a siete clientes: entran los que compraron hace entre 30 y 60 días.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la columna Cliente"
+            clip={4}
+            area={{ left: 25.3, top: 18.9, width: 10.4, height: 6.3 }}
+            placement="right"
+          >
+            <p>El informe suma los clientes de toda la compañía y la tabla puede ser larga. Escribe parte del nombre en la casilla bajo «Cliente» para quedarte con las filas que te interesan.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes inactivos propios"
+            clip={5}
+            area={{ left: 25.3, top: 14, width: 61.6, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Al escribir «INA-» quedan tres clientes. Cada fila trae su territorio, su categoría, cuántas órdenes tiene y cuánto suman.</p>
+          </TourScene>
+          <TourScene
+            heading="Último pedido y días"
+            clip={6}
+            area={{ left: 74, top: 14, width: 24.5, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Al final de la tabla, «Last Orden Date» muestra la fecha del último pedido y «Days Since Last Orden» los días que han pasado desde entonces (esas dos etiquetas aparecen sin traducir).</p>
+          </TourScene>
+          <TourScene
+            heading="Qué muestran las filas"
+            clip={6}
+            area={{ left: 74, top: 23.8, width: 24.5, height: 15.4 }}
+            placement="bottom"
+          >
+            <p>Los tres clientes llevan 300, 120 y 40 días sin pedir, todos por encima de 30. El cliente que compró hace 5 días no aparece.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo muestra datos: verlo no cambia nada. Cambia los días o el «Doctype» cuando quieras otra mirada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Clientes que dejaron de comprar" clip={0}>
+            <p>Quien vende quiere saber a qué clientes hace tiempo que no les vende nada. Mira cómo Datarraya los lista desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el nombre del módulo, arriba, y en la hoja que se abre toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 48.4, width: 31.5, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» toca «Clientes Inactivos».</p>
+          </TourScene>
+          <TourScene
+            heading="Días desde el último pedido"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Días desde el último pedido» empieza en 60: el informe lista los clientes cuyo último pedido tiene 60 días o más.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué cuenta como pedido"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Doctype» elige qué se cuenta: «Orden de venta» (el valor inicial) o «Factura de Venta».</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia los días"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Días desde el último pedido» y escribe 30 para exigir menos tiempo sin comprar y ver qué clientes entran.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra otro cliente"
+            clip={5}
+            area={{ left: 11, top: 17.7, width: 34.1, height: 37.1 }}
+            placement="bottom"
+          >
+            <p>Con 30 días la tabla pasa a siete clientes: entran los que compraron hace entre 30 y 60 días.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la columna Cliente"
+            clip={5}
+            area={{ left: 11, top: 18.2, width: 34.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>La tabla puede ser larga. Toca la casilla bajo «Cliente» y escribe parte del nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes inactivos propios"
+            clip={6}
+            area={{ left: 11, top: 14.1, width: 34.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Al escribir «INA-» quedan tres clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Último pedido y días"
+            clip={7}
+            area={{ left: 17.2, top: 14.1, width: 80.5, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hasta el final: «Last Orden Date» es la fecha del último pedido y «Days Since Last Orden» los días transcurridos (sin traducir).</p>
+          </TourScene>
+          <TourScene
+            heading="Qué muestran las filas"
+            clip={7}
+            area={{ left: 17.2, top: 22.4, width: 80.5, height: 13.2 }}
+            placement="bottom"
+          >
+            <p>Los tres clientes llevan 300, 120 y 40 días sin pedir, todos por encima de 30.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo muestra datos: verlo no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

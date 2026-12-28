@@ -1,0 +1,238 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las fechas de entrega programadas de una orden de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/delivery-schedule-item/view'
+const DESKTOP_CLIP_COUNT = 7
+const MOBILE_CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las fechas, cantidades y almacenes de las entregas programadas de una orden de venta."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Entregas en varias partes" clip={0}>
+            <p>Una orden de venta puede entregarse en varias fechas. Mira cómo Datarraya reúne cada parte programada en una lista de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra de módulos"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Con el módulo «Ventas» abierto, selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Buscar o escribir un comando». Escribe en él «Artículo del programa de entregas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la lista"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>La búsqueda sugiere «Lista Artículo del programa de entregas». Selecciónala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Una parte por fila"
+            clip={4}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una entrega programada de un producto de una orden de venta. La lista no tiene botón «Agregar»: el programa se crea desde la orden de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué dice cada columna"
+            clip={4}
+            area={{ left: 22.7, top: 13.5, width: 75.9, height: 5.8 }}
+            placement="bottom"
+          >
+            <p>Cada fila muestra el «Código del Producto», la «Fecha de entrega», la «Cant.» y la «UdM» de esa parte.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros de la lista"
+            clip={4}
+            area={{ left: 22.7, top: 6.7, width: 64.5, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Para ver un solo producto escribe su código en «Código del Producto». Para ver las partes de una orden usa «Filtrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la orden de venta"
+            clip={5}
+            area={{ left: 44.5, top: 12.2, width: 42.7, height: 14.7 }}
+            placement="bottom"
+          >
+            <p>«Filtrar» abre una condición nueva. Elige el campo «Orden de venta (OV)» y escribe o elige el número de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Partes de la orden"
+            clip={6}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 30.1 }}
+            placement="bottom"
+          >
+            <p>La lista queda con las entregas de esa orden: un mismo producto aparece varias veces cuando se entrega en fechas distintas.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una parte"
+            clip={6}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>El almacén no sale en la lista. Selecciona una fila para abrir esa parte.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén y fecha"
+            clip={7}
+            area={{ left: 23.8, top: 7.6, width: 51.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>El registro muestra el «Almacén» desde el que sale esa parte y su «Fecha de entrega». Los campos son de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de origen"
+            clip={7}
+            area={{ left: 50.4, top: 17.5, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Orden de venta (OV)» indica la orden a la que pertenece la entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad de la parte"
+            clip={7}
+            area={{ left: 23.8, top: 39, width: 25.2, height: 19.2 }}
+            placement="right"
+          >
+            <p>«Cant.» y «UdM» dicen cuánto se entrega en esa fecha. La suma de las partes de un producto no supera la cantidad de la orden.</p>
+          </TourScene>
+          <TourScene heading="Solo consulta">
+            <p>El programa de entregas se cambia desde la orden de venta. Esta lista solo sirve para consultarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Entregas en varias partes" clip={0}>
+            <p>Una orden de venta puede entregarse en varias fechas. Mira cómo Datarraya reúne cada parte programada en una lista de solo lectura, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra inferior"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Con el módulo «Ventas» abierto, toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el cuadro y escribe «Artículo del programa de entregas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la lista"
+            clip={3}
+            area={{ left: 10.8, top: 22.4, width: 74.1, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Entre las sugerencias, toca «Lista Artículo del programa de entregas».</p>
+          </TourScene>
+          <TourScene
+            heading="Una parte por fila"
+            clip={4}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una entrega programada de un producto. En el celular ves el código, la cantidad y la unidad; la fecha y el almacén se leen al abrir la fila. La lista no tiene botón «Agregar»: el programa se crea desde la orden de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros de la lista"
+            clip={4}
+            area={{ left: 79.2, top: 7, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el botón de filtros para ver las partes de una orden de venta o de un producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la orden de venta"
+            clip={5}
+            area={{ left: 2.6, top: 66.1, width: 94.9, height: 25.5 }}
+            placement="top"
+          >
+            <p>Con «Add filter» se abre un filtro nuevo. Elige el campo «Orden de venta (OV)» y escribe o elige el número de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Partes de la orden"
+            clip={6}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 38 }}
+            placement="bottom"
+          >
+            <p>Toca «Listo» y «Aplicar»: la lista queda con las entregas de esa orden. Un mismo producto aparece varias veces cuando se entrega en fechas distintas.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una parte"
+            clip={6}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca una fila para abrir esa parte.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén y fecha"
+            clip={7}
+            area={{ left: 6.2, top: 14.9, width: 87.4, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>El registro muestra el «Almacén» desde el que sale esa parte y su «Fecha de entrega». Los campos son de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de origen"
+            clip={7}
+            area={{ left: 6.2, top: 31.8, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Orden de venta (OV)» indica la orden a la que pertenece la entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad de la parte"
+            clip={8}
+            area={{ left: 6.2, top: 30.1, width: 87.4, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Cant.» y «UdM» dicen cuánto se entrega en esa fecha. La suma de las partes de un producto no supera la cantidad de la orden.</p>
+          </TourScene>
+          <TourScene heading="Solo consulta">
+            <p>El programa de entregas se cambia desde la orden de venta. Esta lista solo sirve para consultarlo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,222 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar la comisión de los socios de ventas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-partner-commission-summary/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya la comisión que ganan los socios de ventas por sus órdenes."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Comisiones de los socios" clip={0}>
+            <p>Quien gestiona las ventas quiere saber cuánto debe pagar de comisión a cada socio de ventas por las órdenes que le trajo. Mira cómo Datarraya lo muestra en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 72.7, top: 46.8, width: 19, height: 6.6 }}
+            placement="left"
+          >
+            <p>En «Informes del equipo de ventas», selecciona «Resumen de la comisión del socio de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 63.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe ya trae tu compañía y el último mes, de «Desde la fecha» a «Hasta la fecha». Cámbialos si necesitas otro período.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de documento"
+            clip={3}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Este selector, que no lleva etiqueta, decide qué documentos se cuentan: órdenes de venta (la opción inicial), notas de entrega, facturas de venta o facturas de punto de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y territorio"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 12.2 }}
+            placement="bottom"
+          >
+            <p>«Cliente» y «Territorio» acotan las órdenes que se suman. Déjalos vacíos para ver todas.</p>
+          </TourScene>
+          <TourScene
+            heading="Socio de ventas"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro «Socio de ventas» está vacío: la tabla muestra a todos los socios. Elige uno para ver solo sus órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un socio"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 52.4, height: 28.6 }}
+            placement="right"
+          >
+            <p>Al elegir el socio, la tabla queda con una orden por fila: su cliente, su territorio, su fecha y el socio que la trajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe, tasa y comisión"
+            clip={5}
+            area={{ left: 59.8, top: 20.7, width: 38.8, height: 16 }}
+            placement="left"
+          >
+            <p>«Importe» es el total neto de la orden. Datarraya aplica la tasa de «Comisión de ventas %» y calcula «Comisión Total».</p>
+          </TourScene>
+          <TourScene
+            heading="Fila Total"
+            clip={5}
+            area={{ left: 59.8, top: 35, width: 38.8, height: 6.3 }}
+            placement="left"
+          >
+            <p>La fila «Total» suma los importes y las comisiones de las órdenes mostradas. Es la cifra por pagar al socio en este período.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otras fechas, otro tipo de documento o cualquier socio. El informe solo lee datos y no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Comisiones de los socios" clip={0}>
+            <p>Quien gestiona las ventas quiere saber cuánto debe pagar de comisión a cada socio de ventas. Mira cómo Datarraya lo muestra desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo, arriba a la izquierda, y en la hoja toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 48.3, width: 73.8, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes del equipo de ventas», toca «Resumen de la comisión del socio de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={4}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Arriba está tu compañía; «Desde la fecha» y «Hasta la fecha» ya traen el último mes. Cámbialas si necesitas otro período.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de documento"
+            clip={4}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Este selector, que no lleva etiqueta, decide qué documentos se cuentan: órdenes de venta (la opción inicial), notas de entrega o facturas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y territorio"
+            clip={4}
+            area={{ left: 2.3, top: 35.3, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>«Cliente» y «Territorio» acotan las órdenes que se suman. Déjalos vacíos para ver todas.</p>
+          </TourScene>
+          <TourScene
+            heading="Socio de ventas"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Socio de ventas» está vacío: la tabla muestra a todos. Toca el filtro y elige un socio.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un socio"
+            clip={5}
+            area={{ left: 10.5, top: 18.2, width: 39.2, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>La tabla queda con la orden de ese socio, una orden por fila. Desliza la tabla para ver el resto de columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe de la orden"
+            clip={6}
+            area={{ left: 10.5, top: 18.2, width: 34.1, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>«Importe» es el total neto de la orden, la base sobre la que se calcula la comisión.</p>
+          </TourScene>
+          <TourScene
+            heading="Tasa de comisión"
+            clip={7}
+            area={{ left: 37.7, top: 18.2, width: 29, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>«Comisión de ventas %» es la tasa que se aplicó a la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Comisión total"
+            clip={7}
+            area={{ left: 63.6, top: 18.2, width: 34.1, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>«Comisión Total» es la tasa aplicada al importe: lo que corresponde pagar al socio por esta orden.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otras fechas, otro tipo de documento o cualquier socio. El informe solo lee datos y no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

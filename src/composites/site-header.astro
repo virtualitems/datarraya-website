@@ -1,0 +1,107 @@
+---
+import Icon from '../contents/line-icon.astro'
+import { NAVIGATION } from './navigation'
+
+interface Props {
+  /** Address of the home page, when the header is shown on another page. */
+  home?: string
+}
+
+const { home = '' } = Astro.props
+
+// Section links travel to the home page; the link to the current page stays in this tab.
+const LINKS = NAVIGATION.map((link) => {
+  const current = link.href.startsWith('#') === false && Astro.url.pathname.startsWith(link.href)
+
+  return {
+    label: link.label,
+    href: link.href.startsWith('#') ? `${home}${link.href}` : link.href,
+    target: current ? undefined : link.target,
+    current: current ? 'page' as const : undefined
+  }
+})
+---
+
+<a
+  href="#main-content"
+  class="sr-only z-50 bg-white px-4 py-3 font-semibold focus:not-sr-only focus:fixed
+    focus:top-3 focus:left-3"
+>
+  Ir al contenido principal
+</a>
+<header class="sticky top-0 z-30 border-b border-divider bg-white">
+  <nav aria-label="Navegación principal" class="page-shell flex h-17 items-center gap-2 lg:gap-4">
+    <a href={import.meta.env.BASE_URL} aria-label="Datarraya, inicio" class="block shrink-0">
+      <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Datarraya" width="645" height="177"
+        class="-ml-1 block h-auto w-24 lg:w-49">
+    </a>
+    <div class="mx-auto hidden items-center gap-4 lg:flex">
+      {LINKS.map((link) => (
+        <a href={link.href} target={link.target} aria-current={link.current}
+          class="inline-flex min-h-11 items-center text-sm font-medium text-muted
+            hover:text-brand-strong aria-[current=page]:text-brand-strong">
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <a href={`${home}#demo`} class="button-primary ml-auto min-h-10 shrink-0 px-3 py-2 text-sm lg:px-4 lg:text-base">
+      Empezar ya <Icon name="arrowUpRight" class="size-4" />
+    </a>
+    <details class="group relative lg:hidden">
+      <summary
+        class="flex size-11 list-none items-center justify-center rounded-lg
+          border border-divider text-ink hover:bg-surface"
+      >
+        <span class="sr-only">Menú de navegación</span>
+        <Icon name="menu" class="size-5 group-open:hidden" />
+        <Icon name="close" class="hidden size-5 group-open:block" />
+      </summary>
+      <div class="absolute top-14 right-0 max-h-[calc(100dvh-5rem)] w-[min(85vw,20rem)] overflow-y-auto rounded-xl border
+        border-divider bg-white p-3 shadow-xl">
+        {LINKS.map((link) => (
+          <a href={link.href} target={link.target} aria-current={link.current}
+            class="block rounded-lg px-4 py-3 text-sm font-medium hover:bg-brand-soft">
+            {link.label}
+          </a>
+        ))}
+        <a href={`${home}#demo`} class="button-primary mt-2 w-full">Empezar ya</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<script>
+  const MOBILE_MENU = document.querySelector<HTMLDetailsElement>('header details')
+
+  /**
+   * Close the mobile navigation when a link is selected or a pointer leaves the menu.
+   * @param event Click event within the document.
+   */
+  function handleNavigationClick(event: MouseEvent): void {
+    if (MOBILE_MENU === null || event.target instanceof Element === false) {
+      return
+    }
+
+    if (MOBILE_MENU.contains(event.target) === false || event.target.closest('a') !== null) {
+      MOBILE_MENU.open = false
+    }
+  } //:: handleNavigationClick
+
+  /**
+   * Close the mobile navigation with Escape and return focus to its trigger.
+   * @param event Keyboard event within the navigation.
+   */
+  function handleNavigationKeydown(event: KeyboardEvent): void {
+    if (MOBILE_MENU === null || MOBILE_MENU.open === false || event.key !== 'Escape') {
+      return
+    }
+
+    MOBILE_MENU.open = false
+    MOBILE_MENU.querySelector('summary')?.focus()
+  } //:: handleNavigationKeydown
+
+  if (MOBILE_MENU !== null) {
+    document.addEventListener('click', handleNavigationClick)
+    MOBILE_MENU.addEventListener('keydown', handleNavigationKeydown)
+  }
+</script>

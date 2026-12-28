@@ -1,0 +1,469 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Hacer un pedido a un proveedor desde su ficha'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order/create_from-supplier'
+const CLIP_COUNT = 20
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una orden de compra desde la ficha de un proveedor en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, necesita pedir guantes de nitrilo a Insumos Industriales del Valle. Mira cómo crea la orden de compra desde la ficha de ese proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, selecciona «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchos proveedores. Escribe el nombre del proveedor en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Queda una sola fila. Selecciona «Insumos Industriales del Valle S.A.S.» para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor abierto"
+            clip={4}
+            area={{ left: 21.5, top: 0.3, width: 59.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Esta es la ficha del proveedor, con su estado «Activo». Desde aquí se abre el menú «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de compra (OC)"
+            clip={5}
+            area={{ left: 74, top: 5.8, width: 16.4, height: 5.6 }}
+            placement="left"
+          >
+            <p>Con «Crear» abierto, selecciona «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden con el proveedor"
+            clip={6}
+            area={{ left: 26.1, top: 1.1, width: 38, height: 32.9 }}
+            placement="bottom"
+          >
+            <p>Se abre una orden nueva, «No guardado», con el campo «Proveedor» ya lleno. Falta agregar lo que se va a comprar.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir un artículo"
+            clip={7}
+            area={{ left: 26.1, top: 45, width: 7.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» está vacía. Pulsa «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Fila nueva"
+            clip={8}
+            area={{ left: 31.8, top: 38.1, width: 9.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Se agregó la fila 1. En la columna «Código del Producto» se elige el artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Código del artículo"
+            clip={9}
+            area={{ left: 31.8, top: 38.1, width: 9.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en la celda, escribe POSUP-001 y elige el artículo de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo elegido"
+            clip={10}
+            area={{ left: 31.8, top: 38.1, width: 39.7, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya llena la unidad «Unidad», el precio de la lista de compra ($ 24.500) y el almacén de destino del artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Requerido para"
+            clip={10}
+            area={{ left: 40.8, top: 38.1, width: 9.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>«Requerido para» es obligatorio en cada fila. Haz clic en la celda y escribe la fecha en que necesitas la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={11}
+            area={{ left: 40.8, top: 38.1, width: 9.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La fila queda con la fecha 28-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad"
+            clip={11}
+            area={{ left: 49.8, top: 38.1, width: 6.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La cantidad llega en 1. Haz clic en la celda «Cantidad» y escribe cuántas unidades pides.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad escrita"
+            clip={12}
+            area={{ left: 49.8, top: 38.1, width: 6.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Ahora son 50 unidades. La cantidad total y el total de la orden se recalculan.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifa"
+            clip={12}
+            area={{ left: 61.5, top: 38.1, width: 9.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>El precio viene de la lista de compra, pero se puede corregir. Haz clic en la celda «Precio» y escribe la tarifa acordada con el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifa cambiada"
+            clip={13}
+            area={{ left: 61.5, top: 38.1, width: 19, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Con 50 unidades a $ 23.800 el importe de la fila es $ 1.190.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de destino"
+            clip={14}
+            area={{ left: 79.5, top: 38.1, width: 13.1, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La columna «Almacén de destino» muestra «Bodega Principal - DFS», el almacén del artículo. Si necesitas otro, cámbialo aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de impuestos"
+            clip={15}
+            area={{ left: 26.1, top: 28.3, width: 22, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Más abajo está «Plantilla de impuestos (compras)», vacía. Elige la plantilla que corresponde a la compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos aplicados"
+            clip={16}
+            area={{ left: 26.1, top: 28.3, width: 68.8, height: 27.6 }}
+            placement="bottom"
+          >
+            <p>Con «IVA 19 %» la tabla de impuestos suma $ 226.100 sobre el importe de $ 1.190.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales"
+            clip={17}
+            area={{ left: 26.1, top: 36.7, width: 68.9, height: 27.4 }}
+            placement="top"
+          >
+            <p>Los totales quedan calculados: impuestos de $ 226.100 y total de $ 1.416.100.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={17}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La orden sigue «No guardado»: pulsa «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={18}
+            area={{ left: 50.1, top: 1.1, width: 6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambia a «Borrador»: la orden ya existe, pero todavía no compromete la compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={18}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para comprometer el pedido, pulsa «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={19}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Datarraya pregunta si validar la orden. Pulsa «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={20}
+            area={{ left: 41.9, top: 1.1, width: 10.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Para recibir y pagar» indica que el pedido quedó hecho y está a la espera de la mercancía y de la factura.</p>
+          </TourScene>
+          <TourScene heading="Pedido hecho">
+            <p>La orden de compra quedó validada para el proveedor. Ya puedes repetir el pedido a otro proveedor desde su ficha.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, necesita pedir guantes de nitrilo a Insumos Industriales del Valle. Mira cómo crea la orden de compra desde la ficha del proveedor, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y, en la hoja de módulos, el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el filtro «Identificador» y escribe el nombre del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Queda una sola fila. Toca «Insumos Industriales del Valle S.A.S.» para abrir su ficha.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor abierto"
+            clip={4}
+            area={{ left: 0, top: 0.2, width: 97.7, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Esta es la ficha del proveedor, con el punto verde de «Activo». Las acciones están en el menú «⋯».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de compra (OC)"
+            clip={5}
+            area={{ left: 2.1, top: 9.2, width: 53.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «⋯» abre «Crear» y toca «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden con el proveedor"
+            clip={6}
+            area={{ left: 6.2, top: 0.9, width: 87.7, height: 28.1 }}
+            placement="bottom"
+          >
+            <p>Se abre una orden nueva, con el punto naranja de «No guardado» y el campo «Proveedor» ya lleno.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir un artículo"
+            clip={7}
+            area={{ left: 6.2, top: 41.9, width: 24.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>La tabla «Productos» está vacía. Toca «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Fila nueva"
+            clip={8}
+            area={{ left: 85.1, top: 37.7, width: 6.2, height: 3 }}
+            placement="top"
+          >
+            <p>Se agregó la fila 1. Toca el lápiz para editarla en una ventana.</p>
+          </TourScene>
+          <TourScene
+            heading="Código del artículo"
+            clip={9}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la ventana «Editando fila #1», toca «Código del Producto», escribe POSUP-001 y elige el artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo elegido"
+            clip={10}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Datarraya llena el nombre «Guantes de nitrilo caja x100»; la unidad, la tarifa de la lista y el almacén se llenan más abajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Requerido para"
+            clip={10}
+            area={{ left: 16.2, top: 30.7, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Requerido para» es obligatorio en cada fila. Toca el campo y escribe la fecha en que necesitas la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={11}
+            area={{ left: 16.2, top: 30.7, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El campo queda con la fecha 28-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad"
+            clip={11}
+            area={{ left: 16.2, top: 61.4, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La cantidad llega en 1. Toca «Cantidad» y escribe cuántas unidades pides.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad escrita"
+            clip={12}
+            area={{ left: 16.2, top: 31.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Ahora son 50 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifa"
+            clip={12}
+            area={{ left: 16.2, top: 84.1, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Precio» viene de la lista de compra, pero se puede corregir. Toca el campo y escribe la tarifa acordada con el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarifa cambiada"
+            clip={13}
+            area={{ left: 16.2, top: 84.2, width: 67.7, height: 15.8 }}
+            placement="top"
+          >
+            <p>Con 50 unidades a $ 23.800 el importe de la fila es $ 1.190.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de destino"
+            clip={14}
+            area={{ left: 16.2, top: 47.5, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Almacén de destino» muestra «Bodega Principal - DFS», el almacén del artículo. Si necesitas otro, cámbialo aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de impuestos"
+            clip={15}
+            area={{ left: 6.2, top: 30.2, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se cerró la ventana de la fila. Más abajo está «Plantilla de impuestos (compras)», vacía: toca el campo y elige la plantilla de la compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos aplicados"
+            clip={16}
+            area={{ left: 6.2, top: 30.2, width: 87.7, height: 40.5 }}
+            placement="bottom"
+          >
+            <p>Con «IVA 19 %» la tabla de impuestos suma $ 226.100 sobre el importe de $ 1.190.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales"
+            clip={17}
+            area={{ left: 6.2, top: 49, width: 87.7, height: 23.3 }}
+            placement="top"
+          >
+            <p>Los totales quedan calculados: impuestos de $ 226.100 y total de $ 1.416.100.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={17}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La orden sigue sin guardar: toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={18}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto cambia a «Borrador»: la orden ya existe, pero todavía no compromete la compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={18}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para comprometer el pedido, toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={19}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validar la orden. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={20}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El estado «Para recibir y pagar» indica que el pedido quedó hecho y está a la espera de la mercancía y de la factura.</p>
+          </TourScene>
+          <TourScene heading="Pedido hecho">
+            <p>La orden de compra quedó validada para el proveedor. Ya puedes repetir el pedido a otro proveedor desde su ficha.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

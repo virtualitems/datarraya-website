@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Asignar una cuenta contable a un almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/warehouse/update_account'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo asignar una cuenta contable a un almacén en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una bodega sin cuenta propia" clip={0}>
+            <p>Laura Gómez, de contabilidad, quiere que el valor del inventario de una bodega quede en su propia cuenta. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la bodega"
+            clip={1}
+            area={{ left: 31.8, top: 43.8, width: 12.7, height: 4.4 }}
+            placement="right"
+          >
+            <p>En Almacén, abre el grupo «Todas las Bodegas» y localiza la bodega que vas a cambiar.</p>
+          </TourScene>
+          <TourScene
+            heading="El campo Cuenta"
+            clip={2}
+            area={{ left: 50.4, top: 7.6, width: 25.2, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>Al abrir la bodega, «Cuenta» está vacío: sin una cuenta propia se usa la del almacén padre o la de la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la cuenta"
+            clip={3}
+            area={{ left: 50.4, top: 7.6, width: 25.2, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>Elige la cuenta de inventario de la misma compañía. El formulario queda marcado como «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={4}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar»: hasta entonces la bodega conserva su cuenta anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio guardado"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la bodega ya tiene su cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú Vista"
+            clip={5}
+            area={{ left: 76.9, top: 10, width: 14.2, height: 5.6 }}
+            placement="left"
+          >
+            <p>En «Vista» está «Balance general», que abre el libro de contabilidad de la cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos de la cuenta"
+            clip={6}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El libro se abre filtrado por la cuenta elegida. Con inventario perpetuo, los movimientos de la bodega se registrarán aquí.</p>
+          </TourScene>
+          <TourScene heading="Bodega con su cuenta">
+            <p>Ya puedes repetir el cambio con otras bodegas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una bodega sin cuenta propia" clip={0}>
+            <p>Laura Gómez, de contabilidad, quiere que el valor del inventario de una bodega quede en su propia cuenta. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la bodega"
+            clip={1}
+            area={{ left: 21, top: 51.4, width: 46.2, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, abre el grupo «Todas las Bodegas» y localiza la bodega que vas a cambiar.</p>
+          </TourScene>
+          <TourScene
+            heading="El campo Cuenta"
+            clip={2}
+            area={{ left: 6.2, top: 23.9, width: 87.4, height: 15.8 }}
+            placement="bottom"
+          >
+            <p>Al abrir la bodega, «Cuenta» está vacío: sin una cuenta propia se usa la del almacén padre o la de la compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la cuenta"
+            clip={3}
+            area={{ left: 6.2, top: 23.9, width: 87.4, height: 15.8 }}
+            placement="bottom"
+          >
+            <p>Toca «Cuenta» y elige la cuenta de inventario de la misma compañía. El formulario queda sin guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={4}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»: hasta entonces la bodega conserva su cuenta anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la bodega ya tiene su cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú Vista"
+            clip={5}
+            area={{ left: 2.1, top: 16.4, width: 46.7, height: 4.7 }}
+            placement="left"
+          >
+            <p>Toca «⋯», luego «Vista»: ahí está «Balance general», que abre el libro de contabilidad de la cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos de la cuenta"
+            clip={6}
+            area={{ left: 44.4, top: 12, width: 49.5, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>El libro se abre filtrado por la cuenta elegida: la columna «Cuenta» la muestra. Con inventario perpetuo, los movimientos de la bodega se registrarán aquí.</p>
+          </TourScene>
+          <TourScene heading="Bodega con su cuenta">
+            <p>Ya puedes repetir el cambio con otras bodegas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

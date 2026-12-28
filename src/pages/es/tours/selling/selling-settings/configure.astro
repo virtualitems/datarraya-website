@@ -1,0 +1,389 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Configurar las reglas y valores predeterminados de ventas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/selling-settings/configure'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo configurar las reglas y valores predeterminados de ventas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Ajustar las reglas de venta" clip={0}>
+            <p>Una persona de ventas quiere decidir cómo funcionan las ventas en toda la empresa: precios, documentos requeridos y comisiones. Mira cómo se hace en «Configuración de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra de módulos"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos pulsa «Buscar» para encontrar cualquier pantalla por su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando», todavía vacío. Escribe «Configuración de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la pantalla"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados aparece «Configuración de ventas». Selecciónala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestañas de la configuración"
+            clip={4}
+            area={{ left: 21.5, top: 6, width: 56.6, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La pantalla se reparte en pestañas: «Valores predeterminados del cliente», «Precios», «Transacción», «Funciones avanzadas», «Subcontratación entrante» y «Numeración de documentos».</p>
+          </TourScene>
+          <TourScene
+            heading="Valores del cliente"
+            clip={4}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>En la primera pestaña eliges cómo se nombra a los clientes y la categoría y el territorio que se asignan por defecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Precios»"
+            clip={4}
+            area={{ left: 43.8, top: 6, width: 4.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Precios».</p>
+          </TourScene>
+          <TourScene
+            heading="Precios"
+            clip={5}
+            area={{ left: 23.8, top: 14.9, width: 26.4, height: 74.4 }}
+            placement="right"
+          >
+            <p>Aquí fijas la lista de precios por defecto y reglas como mantener la misma tarifa en todo el ciclo de ventas o validar el precio frente a la tarifa de compra o de valoración.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Transacción»"
+            clip={5}
+            area={{ left: 50.1, top: 6, width: 7.5, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Transacción».</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos requeridos"
+            clip={6}
+            area={{ left: 23.8, top: 21.3, width: 25.2, height: 25 }}
+            placement="right"
+          >
+            <p>Decide si para facturar se exige antes una orden de venta o una nota de entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad cero y proforma"
+            clip={7}
+            area={{ left: 23.8, top: 47.5, width: 51.9, height: 47.9 }}
+            placement="top"
+          >
+            <p>Más abajo, «Permitir cotización con cantidad cero», «Permitir orden de venta con cantidad cero» y «Activar factura proforma» controlan esos documentos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Funciones avanzadas»"
+            clip={7}
+            area={{ left: 59.1, top: 5.8, width: 12.4, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Funciones avanzadas».</p>
+          </TourScene>
+          <TourScene
+            heading="Funciones avanzadas"
+            clip={8}
+            area={{ left: 23.8, top: 14.7, width: 26.4, height: 47 }}
+            placement="right"
+          >
+            <p>Aquí se activan funciones opcionales: comisiones, contabilidad de descuentos y UTM para seguir campañas. Marca «Habilitar el seguimiento de las comisiones de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Comisiones marcadas"
+            clip={9}
+            area={{ left: 23.8, top: 14.7, width: 26.4, height: 13.2 }}
+            placement="right"
+          >
+            <p>La casilla queda marcada. Al guardar, los documentos de venta mostrarán las secciones del equipo de ventas y de comisiones.</p>
+          </TourScene>
+          <TourScene
+            heading="Seguimiento de campañas"
+            clip={9}
+            area={{ left: 23.8, top: 45.1, width: 26.4, height: 16.6 }}
+            placement="right"
+          >
+            <p>Para dar seguimiento a las campañas, marca «Activar UTM».</p>
+          </TourScene>
+          <TourScene
+            heading="UTM marcado"
+            clip={10}
+            area={{ left: 23.8, top: 45.1, width: 26.4, height: 16.6 }}
+            placement="right"
+          >
+            <p>La casilla queda marcada y el ajuste se aplica al guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Subcontratación entrante»"
+            clip={10}
+            area={{ left: 63.5, top: 5.8, width: 14.6, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Subcontratación entrante».</p>
+          </TourScene>
+          <TourScene
+            heading="Subcontratación entrante"
+            clip={11}
+            area={{ left: 23.8, top: 14.7, width: 51.9, height: 16.6 }}
+            placement="bottom"
+          >
+            <p>Cubre los bienes que se fabrican para los clientes: la entrega de cantidad sobreproducida y de artículos secundarios.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Numeración de documentos»"
+            clip={11}
+            area={{ left: 61.1, top: 5.8, width: 15.8, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la pestaña «Numeración de documentos».</p>
+          </TourScene>
+          <TourScene
+            heading="Numeración de documentos"
+            clip={12}
+            area={{ left: 23.8, top: 14.7, width: 51.9, height: 37.5 }}
+            placement="bottom"
+          >
+            <p>Muestra la serie actual de cada documento de venta. El lápiz de cada fila permite cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={12}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales de la pantalla antes, se conservan los ajustes anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración guardada"
+            clip={13}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que los cambios ya están en uso.</p>
+          </TourScene>
+          <TourScene heading="Ventas con tus reglas">
+            <p>Las reglas se aplican a los documentos de venta que se creen o cambien desde ahora.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Ajustar las reglas de venta" clip={0}>
+            <p>Una persona de ventas quiere decidir cómo funcionan las ventas en toda la empresa: precios, documentos requeridos y comisiones. Mira cómo se hace desde el celular en «Configuración de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra inferior"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Buscar» para encontrar cualquier pantalla por su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando», todavía vacío. Escribe «Configuración de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la pantalla"
+            clip={3}
+            area={{ left: 10.8, top: 22.4, width: 49.1, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados aparece «Configuración de ventas». Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestañas de la configuración"
+            clip={4}
+            area={{ left: 0, top: 5.1, width: 100, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>La pantalla se reparte en pestañas que se deslizan: «Valores predeterminados del cliente», «Precios», «Transacción», «Funciones avanzadas», «Subcontratación entrante» y «Numeración de documentos».</p>
+          </TourScene>
+          <TourScene
+            heading="Valores del cliente"
+            clip={4}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>En la primera pestaña eliges cómo se nombra a los clientes y la categoría y el territorio que se asignan por defecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Precios»"
+            clip={4}
+            area={{ left: 71.7, top: 5.1, width: 16.1, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Precios».</p>
+          </TourScene>
+          <TourScene
+            heading="Precios"
+            clip={5}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 39.5 }}
+            placement="bottom"
+          >
+            <p>Aquí fijas la lista de precios por defecto y reglas como mantener la misma tarifa en todo el ciclo de ventas. Más abajo hay otras, como validar el precio frente al costo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Transacción»"
+            clip={5}
+            area={{ left: 76.6, top: 5.1, width: 23.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Transacción».</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos requeridos"
+            clip={6}
+            area={{ left: 6.2, top: 18.1, width: 87.4, height: 21.3 }}
+            placement="bottom"
+          >
+            <p>Decide si para facturar se exige antes una orden de venta o una nota de entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad cero y proforma"
+            clip={7}
+            area={{ left: 6.2, top: 47.8, width: 87.4, height: 45.5 }}
+            placement="top"
+          >
+            <p>Más abajo, «Permitir cotización con cantidad cero», «Permitir orden de venta con cantidad cero» y «Activar factura proforma» controlan esos documentos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Funciones avanzadas»"
+            clip={7}
+            area={{ left: 29.5, top: 5, width: 40.6, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Funciones avanzadas».</p>
+          </TourScene>
+          <TourScene
+            heading="Funciones avanzadas"
+            clip={8}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 36.1 }}
+            placement="bottom"
+          >
+            <p>Aquí se activan funciones opcionales: comisiones, contabilidad de descuentos y UTM para seguir campañas. Marca «Habilitar el seguimiento de las comisiones de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Comisiones marcadas"
+            clip={9}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>La casilla queda marcada. Al guardar, los documentos de venta mostrarán las secciones del equipo de ventas y de comisiones.</p>
+          </TourScene>
+          <TourScene
+            heading="Seguimiento de campañas"
+            clip={9}
+            area={{ left: 6.2, top: 36.7, width: 87.4, height: 12 }}
+            placement="bottom"
+          >
+            <p>Para dar seguimiento a las campañas, marca «Activar UTM».</p>
+          </TourScene>
+          <TourScene
+            heading="UTM marcado"
+            clip={10}
+            area={{ left: 6.2, top: 36.7, width: 87.4, height: 12 }}
+            placement="bottom"
+          >
+            <p>La casilla queda marcada y el ajuste se aplica al guardar.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Subcontratación entrante»"
+            clip={10}
+            area={{ left: 53.4, top: 5, width: 46.6, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Subcontratación entrante».</p>
+          </TourScene>
+          <TourScene
+            heading="Subcontratación entrante"
+            clip={11}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 28.4 }}
+            placement="bottom"
+          >
+            <p>Cubre los bienes que se fabrican para los clientes: la entrega de cantidad sobreproducida y de artículos secundarios.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir «Numeración de documentos»"
+            clip={11}
+            area={{ left: 45.6, top: 5, width: 51.7, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Numeración de documentos».</p>
+          </TourScene>
+          <TourScene
+            heading="Numeración de documentos"
+            clip={12}
+            area={{ left: 6.2, top: 12.6, width: 87.4, height: 39.7 }}
+            placement="bottom"
+          >
+            <p>Muestra la serie actual de cada documento de venta. El lápiz de cada fila permite cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={12}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales de la pantalla antes, se conservan los ajustes anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración guardada"
+            clip={13}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que los cambios ya están en uso.</p>
+          </TourScene>
+          <TourScene heading="Ventas con tus reglas">
+            <p>Las reglas se aplican a los documentos de venta que se creen o cambien desde ahora.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

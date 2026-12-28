@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Revisar qué hay que reabastecer'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-projected-qty/view'
+const CLIP_COUNT_DESKTOP = 5
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo revisar en Datarraya la cantidad proyectada de cada artículo para saber qué reabastecer."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Alcanzará el stock?" clip={0}>
+            <p>Laura debe saber si la resma oficio 75 g alcanza para lo que ya está comprometido. Mira cómo lo revisa en el informe de cantidad proyectada.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral para ver los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 17.3, height: 3.9 }}
+            placement="right"
+          >
+            <p>En «Reportes de Stock», selecciona «Cantidad de inventario proyectado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida y lista una fila por artículo y almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros para acotar"
+            clip={2}
+            area={{ left: 35.1, top: 8.1, width: 50.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Almacén», «Elemento», «Grupo de Producto» y «Marca» reducen la lista a lo que te interesa.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el elemento"
+            clip={3}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «PAP-015» en «Elemento» y elígelo. La lista se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por almacén"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 11.1 }}
+            placement="top"
+          >
+            <p>Quedan dos filas, una por cada almacén donde hay existencias de la resma. El pie de la tabla suma ambas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad real y comprometida"
+            clip={4}
+            area={{ left: 38.6, top: 14, width: 41.2, height: 20.6 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla, «Cant. Real» muestra lo que hay y las columnas siguientes, lo planificado, solicitado, ordenado y reservado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad proyectada"
+            clip={5}
+            area={{ left: 66, top: 14, width: 16.7, height: 20.6 }}
+            placement="top"
+          >
+            <p>«Cant. proyectada» suma lo que va a llegar y resta las reservas. En Bodega Principal es −26: hay 114 y 140 reservadas, así que toca reabastecer. Compárala con el «Nivel de reabastecimiento».</p>
+          </TourScene>
+          <TourScene heading="Qué pedir, a la vista">
+            <p>Una cantidad proyectada baja o negativa señala lo que hay que solicitar. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Alcanzará el stock?" clip={0}>
+            <p>Laura debe saber si la resma oficio 75 g alcanza para lo que ya está comprometido. Mira cómo lo revisa desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Almacén» en la parte de arriba y elige «Inicio» en la hoja del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 56.8, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Reportes de Stock», toca «Cantidad de inventario proyectado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida y lista una fila por artículo y almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros para acotar"
+            clip={3}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>«Almacén», «Elemento», «Grupo de Productos» y «Marca» reducen la lista a lo que te interesa.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el elemento"
+            clip={4}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «PAP-015» en «Elemento» y elígelo. La lista se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por almacén"
+            clip={4}
+            area={{ left: 2.3, top: 48.7, width: 97.7, height: 9.5 }}
+            placement="top"
+          >
+            <p>Quedan dos filas, una por cada almacén donde hay existencias de la resma.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad real y comprometida"
+            clip={5}
+            area={{ left: 27.9, top: 40.4, width: 54.9, height: 17.5 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: «Cant. Real» muestra lo que hay y, a su derecha, lo planificado, solicitado, ordenado y reservado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad proyectada"
+            clip={6}
+            area={{ left: 37.4, top: 45, width: 54.9, height: 17.5 }}
+            placement="top"
+          >
+            <p>«Cant. proyectada» suma lo que va a llegar y resta las reservas. En la segunda fila es −26: toca reabastecer. Compárala con el «Nivel de reabastecimiento».</p>
+          </TourScene>
+          <TourScene heading="Qué pedir, a la vista">
+            <p>Una cantidad proyectada baja o negativa señala lo que hay que solicitar. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

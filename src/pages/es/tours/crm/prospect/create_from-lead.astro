@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un prospecto desde una iniciativa'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/prospect/create_from-lead'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya un prospecto a partir de una iniciativa."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una iniciativa por convertir" clip={0}>
+            <p>Rodrigo Fonseca, de Transportes Refrigerados La Sabana, ya es una iniciativa guardada. Mira cómo Sofía abre un prospecto para su empresa.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Iniciativa»"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Iniciativa» en «Buscar o escribir un comando» y elige «Lista Iniciativa».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la iniciativa"
+            clip={3}
+            area={{ left: 22.7, top: 63.6, width: 77.3, height: 7.4 }}
+            placement="top"
+          >
+            <p>En la lista, abre la iniciativa de la empresa que quieres convertir en prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Crear»"
+            clip={4}
+            area={{ left: 68.4, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con la iniciativa abierta, abre el menú «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Prospecto»"
+            clip={5}
+            area={{ left: 68.9, top: 18.3, width: 12.5, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Prospecto». Si la opción no aparece, la iniciativa ya tiene prospecto o es cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos de la iniciativa"
+            clip={6}
+            area={{ left: 26.1, top: 14.9, width: 45.5, height: 29 }}
+            placement="bottom"
+          >
+            <p>Se abre un prospecto nuevo, aún sin guardar, con el nombre de la compañía, el territorio y los demás datos de la organización tomados de la iniciativa.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña de iniciativas"
+            clip={6}
+            area={{ left: 43.1, top: 6, width: 11.4, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Clientes potenciales» para ver qué iniciativas quedan asociadas.</p>
+          </TourScene>
+          <TourScene
+            heading="La iniciativa ya está listada"
+            clip={7}
+            area={{ left: 26.1, top: 14.9, width: 68.9, height: 21.1 }}
+            placement="bottom"
+          >
+            <p>La tabla ya trae la iniciativa de origen. Completa lo que falte si lo necesitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el prospecto"
+            clip={7}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, el prospecto no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Prospecto guardado"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el prospecto quedó creado y vinculado a la iniciativa.</p>
+          </TourScene>
+          <TourScene heading="Prospecto creado">
+            <p>La empresa de la iniciativa ya tiene su prospecto, listo para seguir su historia comercial.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una iniciativa por convertir" clip={0}>
+            <p>Adriana Ceballos, de Imprenta y Publicidad Estampa Viva, ya es una iniciativa guardada. Mira cómo Sofía abre un prospecto para su empresa desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Iniciativa»"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 28.1, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Iniciativa» y toca «Lista Iniciativa».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la iniciativa"
+            clip={3}
+            area={{ left: 2.6, top: 44.8, width: 97.4, height: 8.8 }}
+            placement="top"
+          >
+            <p>En la lista, toca la iniciativa de la empresa que quieres convertir en prospecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «⋯»"
+            clip={4}
+            area={{ left: 66.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con la iniciativa abierta, toca «⋯» y elige «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Prospecto»"
+            clip={5}
+            area={{ left: 2.1, top: 16.4, width: 41, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Prospecto». Si la opción no aparece, la iniciativa ya tiene prospecto o es cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos de la iniciativa"
+            clip={6}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>Se abre un prospecto nuevo, aún sin guardar, con el nombre de la compañía y, más abajo, el territorio y los demás datos tomados de la iniciativa.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña de iniciativas"
+            clip={6}
+            area={{ left: 69.4, top: 5.1, width: 30.6, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Desliza las pestañas y abre «Clientes potenciales» para ver qué iniciativas quedan asociadas.</p>
+          </TourScene>
+          <TourScene
+            heading="La iniciativa ya está listada"
+            clip={7}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 18.1 }}
+            placement="bottom"
+          >
+            <p>La tabla ya trae la iniciativa de origen. Completa lo que falte si lo necesitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el prospecto"
+            clip={7}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, el prospecto no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Prospecto guardado"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el prospecto quedó creado y vinculado a la iniciativa.</p>
+          </TourScene>
+          <TourScene heading="Prospecto creado">
+            <p>La empresa de la iniciativa ya tiene su prospecto, listo para seguir su historia comercial.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

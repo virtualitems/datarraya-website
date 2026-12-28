@@ -1,0 +1,150 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+// Two lines at most.
+const TITLE = 'Consultar el calendario y las tareas de un proyecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/project/view'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el calendario y las tareas de un proyecto en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto por revisar" clip={0}>
+            <p>Valentina, de Distribuciones Farallones, coordina la inauguración de la tienda de Ibagué y quiere ver cuándo se hace cada tarea y en qué estado está. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 33.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos», en «Proyecto», abre el proyecto que quieres revisar. Su nombre aparece en el título.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Vista»"
+            clip={2}
+            area={{ left: 76.3, top: 0.6, width: 13, height: 15 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Vista». El menú ofrece «Diagrama Gantt», para ver las tareas en el tiempo, y «Tablero Kanban», para verlas por estado.</p>
+          </TourScene>
+          <TourScene
+            heading="Diagrama Gantt"
+            clip={3}
+            area={{ left: 19.6, top: 32.6, width: 64.5, height: 36 }}
+            placement="bottom"
+          >
+            <p>Al elegir «Diagrama Gantt», Datarraya muestra las tareas del proyecto como barras sobre un calendario, con una flecha de cada tarea a la que depende de ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de una tarea"
+            clip={3}
+            area={{ left: 26.4, top: 47.4, width: 22.5, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Cada barra va de la fecha de inicio a la fecha de fin de la tarea. Si arrastras la barra «Adecuación de las instalaciones», cambian sus fechas; aquí solo se mira.</p>
+          </TourScene>
+          <TourScene
+            heading="Tablero Kanban"
+            clip={4}
+            area={{ left: 22.7, top: 13.5, width: 77.3, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Para verlas por estado, vuelve al proyecto, selecciona «Vista» y luego «Tablero Kanban». Cada columna es un estado y cada tarjeta es una tarea del proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de una tarea"
+            clip={4}
+            area={{ left: 49.6, top: 19, width: 24.1, height: 20.8 }}
+            placement="left"
+          >
+            <p>Si arrastras la tarjeta «Adecuación de las instalaciones» a otra columna, la tarea cambia de estado; aquí solo se mira.</p>
+          </TourScene>
+          <TourScene heading="Proyecto consultado">
+            <p>Ya sabes ver las tareas del proyecto en el tiempo y por estado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un proyecto por revisar" clip={0}>
+            <p>Valentina, de Distribuciones Farallones, coordina la inauguración de la tienda de Ibagué y quiere ver cuándo se hace cada tarea y en qué estado está. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el proyecto"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Proyectos», en «Proyecto», toca el proyecto que quieres revisar. Su nombre aparece en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Vista»"
+            clip={2}
+            area={{ left: 2.1, top: 9.2, width: 41, height: 8.3 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y luego «Vista». El menú ofrece «Diagrama Gantt», para ver las tareas en el tiempo, y «Tablero Kanban», para verlas por estado.</p>
+          </TourScene>
+          <TourScene
+            heading="Diagrama Gantt"
+            clip={3}
+            area={{ left: 2.6, top: 11.8, width: 95.4, height: 43.8 }}
+            placement="bottom"
+          >
+            <p>Al tocar «Diagrama Gantt», Datarraya muestra las tareas del proyecto como barras sobre un calendario, con una flecha de cada tarea a la que depende de ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas de una tarea"
+            clip={3}
+            area={{ left: 14.7, top: 35.5, width: 73.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cada barra va de la fecha de inicio a la fecha de fin de la tarea. Si arrastras la barra «Adecuación de las instalaciones», cambian sus fechas; aquí solo se mira.</p>
+          </TourScene>
+          <TourScene
+            heading="Tablero Kanban"
+            clip={4}
+            area={{ left: 2.8, top: 15.5, width: 85.1, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Para verlas por estado, vuelve al proyecto, toca «⋯», «Vista» y luego «Tablero Kanban». Cada columna es un estado y cada tarjeta es una tarea del proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de una tarea"
+            clip={4}
+            area={{ left: 5.9, top: 20.3, width: 79, height: 17.7 }}
+            placement="bottom"
+          >
+            <p>Si arrastras la tarjeta «Campaña de lanzamiento» a otra columna, la tarea cambia de estado; aquí solo se mira.</p>
+          </TourScene>
+          <TourScene heading="Proyecto consultado">
+            <p>Ya sabes ver las tareas del proyecto en el tiempo y por estado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

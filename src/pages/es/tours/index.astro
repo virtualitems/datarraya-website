@@ -1,0 +1,187 @@
+---
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import SiteFooter from '../../../composites/site-footer.astro'
+import SiteHeader from '../../../composites/site-header.astro'
+import Icon from '../../../contents/line-icon.astro'
+import Base from '../../../roots/base.astro'
+import '../../../styles/global.css'
+
+/** Names of the module folders; the order is the order of the menu. */
+const MODULE_NAMES: Record<string, string> = {
+  selling: 'Ventas',
+  stock: 'Inventarios',
+  buying: 'Compras',
+  accounts: 'Contabilidad',
+  manufacturing: 'Manufactura',
+  crm: 'CRM',
+  subcontracting: 'Subcontratación',
+  'quality-management': 'Calidad',
+  assets: 'Activos',
+  maintenance: 'Mantenimiento',
+  projects: 'Proyectos',
+  support: 'Servicio al cliente',
+  website: 'Sitio web',
+  portal: 'Portal',
+  communication: 'Comunicaciones',
+  email: 'Correo',
+  contacts: 'Contactos',
+  telephony: 'Telefonía',
+  workflow: 'Flujos de trabajo',
+  automation: 'Automatización',
+  'bulk-transaction': 'Operaciones masivas',
+  printing: 'Impresión',
+  setup: 'Configuración',
+  core: 'Administración',
+  desk: 'Escritorio',
+  custom: 'Personalización',
+  integrations: 'Integraciones',
+  'erpnext-integrations': 'Integraciones del ERP',
+  edi: 'Intercambio de datos',
+  geo: 'Geografía',
+  regional: 'Regional',
+  utilities: 'Utilidades'
+}
+
+// Every tour page declares its title, so the collection follows the pages that exist.
+// A title that still starts with FILL belongs to an unfinished page.
+// The pages are read as files: importing them makes the development server process
+// every one of them before it can answer. Astro runs from the website's directory.
+const TOURS_DIRECTORY = join(process.cwd(), 'src/pages/es/tours')
+
+const TOURS = readdirSync(TOURS_DIRECTORY, { recursive: true, encoding: 'utf8' })
+  .map((path) => path.replaceAll('\\', '/'))
+  .filter((path) => path.endsWith('.astro') && path !== 'index.astro')
+  .map((path) => ({
+    module: path.split('/')[0],
+    href: `${import.meta.env.BASE_URL}es/tours/${path.slice(0, -'.astro'.length)}`,
+    title: /const TITLE = (['"`])(.*?)\1\r?\n/
+      .exec(readFileSync(join(TOURS_DIRECTORY, path), 'utf8'))?.[2]
+  }))
+  .filter((tour) => tour.title !== undefined && !tour.title.startsWith('FILL'))
+  .sort((first, second) => first.href.localeCompare(second.href))
+
+const ORDER = Object.keys(MODULE_NAMES)
+const MODULES = [...new Set(TOURS.map((tour) => tour.module))]
+  .sort((first, second) => ORDER.indexOf(first) - ORDER.indexOf(second))
+  .map((id) => ({
+    id,
+    name: MODULE_NAMES[id] ?? id,
+    tours: TOURS.filter((tour) => tour.module === id)
+  }))
+---
+
+<Base
+  title="Recorridos interactivos | Datarraya"
+  description="Aprende a usar Datarraya con recorridos interactivos de ventas, inventarios, compras, contabilidad, manufactura y más."
+  icon="/favicon.svg"
+  siteName="Datarraya"
+>
+  <SiteHeader home={import.meta.env.BASE_URL} />
+  <!-- Dark surface, like the modules section of the home page. -->
+  <div class="tours-surface min-h-dvh text-white [color-scheme:dark]">
+  <main id="main-content" class="page-shell py-9">
+    <h1 class="section-title text-white!">Recorridos interactivos</h1>
+    <p class="mt-3 text-base/7 text-dark-muted">
+      {TOURS.length.toLocaleString('es-CO')} recorridos para ver, paso a paso, cómo se hace cada tarea.
+    </p>
+
+    <label for="tour-search" class="mt-7 block text-sm font-semibold">Buscar un recorrido</label>
+    <input id="tour-search" type="search" autocomplete="off" placeholder="Ej. factura, inventario, orden de compra"
+      class="mt-1.5 block min-h-12 w-full rounded-lg border border-white/25 bg-white/5 px-3 py-2 text-base
+      placeholder:text-white/50">
+    <p id="tour-status" aria-live="polite" class="mt-2 text-sm text-dark-muted"></p>
+
+    <div class="mt-5 grid items-start gap-7 lg:grid-cols-[15rem_1fr]">
+      <nav aria-label="Módulos" class="flex gap-2 overflow-x-auto pb-2 lg:sticky lg:top-21
+        lg:max-h-[calc(100dvh-6rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:pb-0">
+        {MODULES.map((module) => (
+          <a href={`#${module.id}`} data-module={module.id}
+            class="flex shrink-0 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm
+              font-medium hover:bg-white/10 aria-[current=true]:bg-brand-strong
+              aria-[current=true]:text-white">
+            <span>{module.name}</span>
+            <span class="text-xs opacity-70">{module.tours.length}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="min-w-0 space-y-9">
+        {MODULES.map((module) => (
+          <section id={module.id} aria-labelledby={`title-${module.id}`} class="scroll-mt-24">
+            <h2 id={`title-${module.id}`} class="text-2xl font-semibold">{module.name}</h2>
+            <ul class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {module.tours.map((tour) => (
+                <li>
+                  <a href={`${tour.href}/`} target="_blank" rel="noopener" class="flex h-full items-start gap-2 rounded-lg border
+                    border-white/15 bg-white/5 p-3 text-sm/6 hover:border-brand-light
+                    hover:bg-white/10">
+                    <Icon name="arrowRight" class="mt-1 size-4 shrink-0 text-brand-light" />
+                    <span>{tour.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+  </div>
+  <SiteFooter home={import.meta.env.BASE_URL} />
+</Base>
+
+<style>
+  .tours-surface {
+    background: radial-gradient(ellipse at 50% 0%, #152e43, #0b1622 75%);
+  }
+</style>
+
+<script>
+  const SEARCH = document.querySelector<HTMLInputElement>('#tour-search')
+  const STATUS = document.querySelector<HTMLElement>('#tour-status')
+  const LINKS = [...document.querySelectorAll<HTMLAnchorElement>('a[data-module]')]
+  const SECTIONS = LINKS.map((link) => document.getElementById(link.dataset.module ?? ''))
+
+  /** Ignores case and accents, so "facturacion" finds "Facturación". */
+  const normalize = (text: string): string =>
+    text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+
+  /** Shows the matches of a search across all modules, or else the chosen module. */
+  function show(): void {
+    const words = normalize(SEARCH?.value ?? '').split(/\s+/).filter(Boolean)
+    const chosen = LINKS.find((link) => link.hash === location.hash) ?? LINKS[0]
+    let matches = 0
+
+    for (const [index, section] of SECTIONS.entries()) {
+      if (section === null) {
+        continue
+      }
+      let found = 0
+      for (const item of section.querySelectorAll('li')) {
+        const text = normalize(item.textContent ?? '')
+        item.hidden = words.some((word) => !text.includes(word))
+        found += item.hidden ? 0 : 1
+      }
+      matches += found
+      section.hidden = words.length > 0 ? found === 0 : LINKS[index] !== chosen
+      LINKS[index].setAttribute('aria-current', String(words.length === 0 && LINKS[index] === chosen))
+    }
+
+    if (STATUS !== null) {
+      STATUS.textContent = words.length > 0 ? `${matches} resultados` : ''
+    }
+  }
+
+  SEARCH?.addEventListener('input', show)
+  window.addEventListener('hashchange', show)
+  for (const link of LINKS) {
+    link.addEventListener('click', () => {
+      if (SEARCH !== null) {
+        SEARCH.value = ''
+      }
+      show()
+    })
+  }
+  show()
+</script>

@@ -1,0 +1,363 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar lo vendido de cada artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/item-wise-sales-history/view'
+const DESKTOP_CLIP_COUNT = 11
+const MOBILE_CLIP_COUNT = 15
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar cuánto se vendió de cada artículo, a quién y en qué orden de venta en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene
+            heading="Qué se vendió y a quién"
+            clip={0}
+          >
+            <p>Quien vende quiere saber cuánto se pidió de cada artículo y qué cliente lo pidió. Mira cómo Datarraya lo muestra en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>El módulo muestra su barra lateral. Selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 27, top: 43.3, width: 11.1, height: 3.9 }}
+            placement="right"
+          >
+            <p>En «Informes de ventas» está «Detalle de las Ventas». Selecciónalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 75.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con «Compañía», «Desde la fecha» y «Hasta la fecha» ya llenos: son obligatorios y por defecto cubren el último mes. «Grupo de Productos», «Elemento» y «Cliente» están vacíos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Compañía»"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Compañía» define de qué empresa se cuentan las órdenes de venta. Selecciona el campo para cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la compañía"
+            clip={4}
+            area={{ left: 22.7, top: 11.9, width: 24.4, height: 13.3 }}
+            placement="bottom"
+          >
+            <p>Al escribir el nombre, el campo sugiere las compañías. Selecciona la que quieres consultar.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={5}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza con la compañía elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Desde la fecha»"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» marca el inicio del período. Selecciónalo y escribe la nueva fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del período"
+            clip={6}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe cuenta solo las órdenes de venta con fecha desde el 01-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Hasta la fecha»"
+            clip={6}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Hasta la fecha» marca el final del período. Selecciónalo y escribe la nueva fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Fin del período"
+            clip={7}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el período de diciembre, el informe incluye las órdenes de venta de todos los artículos de esas fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Grupo de Productos»"
+            clip={7}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Grupo de Productos» limita el informe a los artículos de un grupo. Está vacío: selecciónalo y escribe el grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo elegido"
+            clip={8}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elegido el grupo «IWH-Grupo», la tabla y el gráfico muestran solo sus artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Cliente»"
+            clip={8}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Cliente» deja solo lo que pidió un cliente. Está vacío: selecciónalo y escribe su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={9}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe muestra ahora solo las líneas de ese cliente en el grupo y el período elegidos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y precio"
+            clip={10}
+            area={{ left: 25.3, top: 56.8, width: 71.8, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada fila es una línea de una orden de venta validada: el artículo, su «Cantidad» y su «Precio». La fila «Total» suma las cantidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe, orden y cliente"
+            clip={11}
+            area={{ left: 35.4, top: 56.8, width: 33.3, height: 25.1 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla a la derecha están el «Importe» de la línea, la orden de venta, su fecha y el «Cliente».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro período, grupo, artículo o cliente. Ver el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene
+            heading="Qué se vendió y a quién"
+            clip={0}
+          >
+            <p>Quien vende quiere saber cuánto se pidió de cada artículo y qué cliente lo pidió. Mira cómo Datarraya lo muestra en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Toca el título"
+            clip={0}
+            area={{ left: 0, top: 0.2, width: 35.8, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca el nombre del módulo en la cabecera para abrir la hoja de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>La hoja lista los módulos. Toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={2}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 34.9, width: 36.5, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de ventas» está «Detalle de las Ventas». Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>El informe abre con «Compañía», «Desde la fecha» y «Hasta la fecha» ya llenos: son obligatorios y por defecto cubren el último mes. «Grupo de Productos», «Elemento» y «Cliente» están vacíos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Compañía»"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Compañía» define de qué empresa se cuentan las órdenes de venta. Toca el campo para cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la compañía"
+            clip={5}
+            area={{ left: 2.3, top: 10.2, width: 91.3, height: 11.4 }}
+            placement="bottom"
+          >
+            <p>Al escribir el nombre, el campo sugiere las compañías. Toca la que quieres consultar.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={6}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza con la compañía elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Desde la fecha»"
+            clip={6}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» marca el inicio del período. Tócalo y escribe la nueva fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del período"
+            clip={7}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe cuenta solo las órdenes de venta con fecha desde el 01-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Hasta la fecha»"
+            clip={7}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Hasta la fecha» marca el final del período. Tócalo y escribe la nueva fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Fin del período"
+            clip={8}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el período de diciembre, el informe incluye las órdenes de venta de todos los artículos de esas fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Grupo de Productos»"
+            clip={8}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Grupo de Productos» limita el informe a los artículos de un grupo. Está vacío: tócalo y escribe el grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Grupo elegido"
+            clip={9}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elegido el grupo «IWH-Grupo», la tabla y el gráfico muestran solo sus artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Cliente»"
+            clip={9}
+            area={{ left: 2.3, top: 35.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Cliente» deja solo lo que pidió un cliente. Está vacío: tócalo y escribe su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={10}
+            area={{ left: 2.3, top: 35.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe muestra ahora solo las líneas de ese cliente en el grupo y el período elegidos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas del informe"
+            clip={11}
+            area={{ left: 11, top: 47.3, width: 70.3, height: 21.4 }}
+            placement="top"
+          >
+            <p>Cada fila es una línea de una orden de venta validada y empieza por el artículo. Desliza la tabla para ver las demás columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad"
+            clip={12}
+            area={{ left: 44.1, top: 47.3, width: 55.9, height: 21.4 }}
+            placement="top"
+          >
+            <p>«Cantidad» dice cuántas unidades se pidieron de cada artículo, con su unidad de medida.</p>
+          </TourScene>
+          <TourScene
+            heading="Importe"
+            clip={13}
+            area={{ left: 44.1, top: 47.3, width: 34.1, height: 21.4 }}
+            placement="top"
+          >
+            <p>«Importe» es el valor de la línea: la cantidad por el precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={14}
+            area={{ left: 44.1, top: 47.3, width: 29, height: 21.4 }}
+            placement="top"
+          >
+            <p>«Orden de venta (OV)» es la orden donde se pidió el artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente de cada fila"
+            clip={15}
+            area={{ left: 44.1, top: 47.3, width: 29, height: 21.4 }}
+            placement="top"
+          >
+            <p>«Cliente» dice quién hizo el pedido.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro período, grupo, artículo o cliente. Ver el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

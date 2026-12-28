@@ -1,0 +1,254 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el estado de las condiciones de pago de las órdenes de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/payment-terms-status-for-sales-order/view'
+const DESKTOP_CLIP_COUNT = 7
+const MOBILE_CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya qué condiciones de pago de las órdenes de venta están vencidas, pendientes o pagadas."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Condiciones de pago de las órdenes" clip={0}>
+            <p>Quien vende o cobra quiere saber qué plazos de pago de las órdenes de venta ya vencieron, cuáles faltan y cuáles se cobraron. Mira cómo Datarraya lo muestra en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 49.9, top: 60.2, width: 20.6, height: 6.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Estado de las condiciones de pago de la orden de venta» para abrir el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe ya trae tu compañía y el último mes, de la fecha de inicio a la fecha final. Solo cuenta las órdenes de venta validadas de ese período que aún tienen algo por entregar, facturar o cobrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Más filtros"
+            clip={3}
+            area={{ left: 22.4, top: 8.1, width: 75.1, height: 17.9 }}
+            placement="bottom"
+          >
+            <p>Con el resto de filtros acotas por categoría de cliente, cliente, grupo de productos, producto, fecha límite y estado del plazo.</p>
+          </TourScene>
+          <TourScene
+            heading="Categoría de cliente"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «PTS-Grupo» en «Categoría de Cliente» y elígela. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las órdenes del grupo"
+            clip={4}
+            area={{ left: 25.3, top: 28.6, width: 56.2, height: 38.9 }}
+            placement="top"
+          >
+            <p>Quedan los plazos de tres órdenes de esa categoría, dos filas por orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo de pago"
+            clip={4}
+            area={{ left: 70.9, top: 28.6, width: 10.6, height: 38.9 }}
+            placement="bottom"
+          >
+            <p>«Plazo de pago» nombra cada condición: aquí un anticipo a 15 días y un saldo a 45 días, de 50 % cada uno.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha límite e importes"
+            clip={5}
+            area={{ left: 43.3, top: 28.6, width: 42.9, height: 38.9 }}
+            placement="top"
+          >
+            <p>Cada plazo muestra su fecha límite, su porción, su importe y lo pagado con las facturas de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de cada plazo"
+            clip={5}
+            area={{ left: 91.9, top: 28.6, width: 6.6, height: 38.9 }}
+            placement="left"
+          >
+            <p>«Overdue» es un plazo vencido sin pagar, «Unpaid» uno pendiente, «Partly Paid» uno pagado en parte y «Completed» uno pagado por completo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo el término próximo"
+            clip={6}
+            area={{ left: 72.6, top: 14.7, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Marca «Mostrar solo el término próximo inmediato» cuando solo importe el siguiente plazo de cada orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Un plazo por orden"
+            clip={7}
+            area={{ left: 43.3, top: 28.6, width: 55.2, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Queda un solo plazo por cada orden: el próximo que aún no vence. Los plazos que ya vencieron salen de la lista.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué plazos de pago están vencidos, pendientes o pagados. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Condiciones de pago de las órdenes" clip={0}>
+            <p>Quien vende o cobra quiere saber qué plazos de pago de las órdenes de venta ya vencieron, cuáles faltan y cuáles se cobraron. Mira cómo Datarraya lo muestra desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo en la cabecera y, en la hoja, toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja cambia a las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 47.2, width: 82.9, height: 5.6 }}
+            placement="top"
+          >
+            <p>Toca «Estado de las condiciones de pago de la orden de venta» para abrir el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe ya trae tu compañía y el último mes. Solo cuenta las órdenes de venta validadas de ese período que aún tienen algo por entregar, facturar o cobrar.</p>
+          </TourScene>
+          <TourScene
+            heading="Más filtros"
+            clip={4}
+            area={{ left: 2.3, top: 40.5, width: 95.4, height: 28.5 }}
+            placement="top"
+          >
+            <p>Más abajo hay filtros por producto, fecha límite y estado, y una casilla del próximo plazo.</p>
+          </TourScene>
+          <TourScene
+            heading="Categoría de cliente"
+            clip={4}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Categoría de Cliente», escribe «PTS-Grupo» y elígela. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las órdenes del grupo"
+            clip={5}
+            area={{ left: 11, top: 18.2, width: 45, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Quedan los plazos de tres órdenes de venta de esa categoría. Cada orden aparece en dos filas, una por cada plazo.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo de pago"
+            clip={6}
+            area={{ left: 11, top: 18.2, width: 34.8, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla. «Plazo de pago» nombra cada condición: aquí un anticipo a 15 días y un saldo a 45 días.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha límite"
+            clip={7}
+            area={{ left: 11, top: 18.2, width: 30.4, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>«Fecha límite» es el día en que vence cada plazo.</p>
+          </TourScene>
+          <TourScene
+            heading="Importes"
+            clip={8}
+            area={{ left: 11.1, top: 18.2, width: 73.4, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Cada plazo muestra su importe y la cantidad pagada con las facturas de venta de la orden, que se asignan al plazo más antiguo primero.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de cada plazo"
+            clip={9}
+            area={{ left: 76, top: 18.2, width: 21.8, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>«Overdue» es un plazo vencido sin pagar, «Unpaid» uno pendiente, «Partly Paid» uno pagado en parte y «Completed» uno pagado por completo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo el término próximo"
+            clip={10}
+            area={{ left: 2.3, top: 47.3, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Mostrar solo el término próximo inmediato» cuando solo importe el siguiente plazo de cada orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Un plazo por orden"
+            clip={11}
+            area={{ left: 11, top: 18.3, width: 30.4, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Queda un solo plazo por cada orden: el próximo que aún no vence.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué plazos de pago están vencidos, pendientes o pagados. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,381 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar los precios de un proveedor para una oportunidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-quotation/create_from-opportunity'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar los precios de un proveedor para una oportunidad en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, tiene una oportunidad abierta con artículos que hay que comprar y quiere dejar registrados los precios de un proveedor. Mira cómo crea el presupuesto de proveedor desde la oportunidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Buscar"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar Oportunidad"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Oportunidad» en el cuadro «Buscar o escribir un comando» y elige «Lista Oportunidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtrar la lista"
+            clip={3}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre la lista de oportunidades. Escribe el identificador CRM-OPP-2026-00011 en el filtro «Identificador» para encontrar la tuya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la oportunidad"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la fila de la oportunidad de «SQOP-Hotel Boulevard del Rio S.A.S.».</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad abierta"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 36.1, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre la oportunidad, en estado «Abrir» y con sus artículos. El presupuesto saldrá de aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Crear"
+            clip={4}
+            area={{ left: 71.2, top: 1.5, width: 3.9, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Abre el menú «Crear» de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={5}
+            area={{ left: 71.6, top: 6.7, width: 15.1, height: 3.9 }}
+            placement="left"
+          >
+            <p>Selecciona «Presupuesto de Proveedor». La opción aparece mientras la oportunidad no esté perdida y tenga artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto nuevo"
+            clip={6}
+            area={{ left: 26.1, top: 67.1, width: 68.9, height: 18.5 }}
+            placement="top"
+          >
+            <p>El presupuesto se abre «No guardado» y ya trae los artículos y las cantidades de la oportunidad: PAP-001, 100 unidades, y ARC-001, 40 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir el proveedor"
+            clip={6}
+            area={{ left: 26.1, top: 24.7, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El campo «Proveedor» está vacío. Elige el proveedor que cotizó.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={7}
+            area={{ left: 26.1, top: 24.7, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>Aquí queda «SQOP-Papelera del Cauca S.A.S.».</p>
+          </TourScene>
+          <TourScene
+            heading="Precio del primer artículo"
+            clip={7}
+            area={{ left: 58.6, top: 71.7, width: 10.9, height: 7.6 }}
+            placement="top"
+          >
+            <p>Cada fila trae el precio de la lista de precios: PAP-001 con 17.850. Cámbialo por el que ofreció el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer precio escrito"
+            clip={8}
+            area={{ left: 58.6, top: 71.7, width: 10.9, height: 7.6 }}
+            placement="top"
+          >
+            <p>El proveedor ofreció PAP-001 a 16.500.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio del segundo artículo"
+            clip={8}
+            area={{ left: 58.6, top: 77.8, width: 10.9, height: 7.6 }}
+            placement="top"
+          >
+            <p>Haz lo mismo con ARC-001: cambia el precio que trae la fila, 8.900.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo precio escrito"
+            clip={9}
+            area={{ left: 58.6, top: 77.8, width: 10.9, height: 7.6 }}
+            placement="top"
+          >
+            <p>El proveedor ofreció ARC-001 a 8.500.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={10}
+            area={{ left: 61.3, top: 34.6, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>«Válida hasta» llega con una fecha sugerida, 30 días después de hoy. Cámbiala por la fecha que el proveedor te dio.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={11}
+            area={{ left: 61.3, top: 34.6, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>Aquí la oferta queda válida hasta el 31-01-2027.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={11}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Mientras no lo hagas, el presupuesto no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto guardado"
+            clip={12}
+            area={{ left: 50.1, top: 1.1, width: 6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El presupuesto queda en «Borrador» y ya tiene su número.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={12}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Validar» para dejar los precios registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={13}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si deseas validar de forma permanente. Responde «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto validado"
+            clip={14}
+            area={{ left: 54.4, top: 1.1, width: 6.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambia a «Validado»: el presupuesto ya no se edita.</p>
+          </TourScene>
+          <TourScene heading="Precios registrados">
+            <p>Los precios del proveedor para la oportunidad quedaron registrados en un presupuesto validado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, tiene una oportunidad abierta con artículos que hay que comprar y quiere dejar registrados los precios de un proveedor. Mira cómo crea el presupuesto de proveedor desde la oportunidad, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Buscar"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>En la barra inferior, toca «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar Oportunidad"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 35.8, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Oportunidad» en el campo de búsqueda y toca «Lista Oportunidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtrar la lista"
+            clip={3}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el identificador CRM-OPP-2026-00012 en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la oportunidad"
+            clip={3}
+            area={{ left: 11.3, top: 16.7, width: 57.3, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca la oportunidad de «SQOP-Clinica Santa Lucia Ltda.».</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad abierta"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre la oportunidad con sus artículos. El presupuesto saldrá de aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Crear"
+            clip={4}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el menú «⋯». Allí está «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={5}
+            area={{ left: 4.1, top: 6.4, width: 49.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En el submenú de «Crear», toca «Presupuesto de Proveedor». La opción aparece mientras la oportunidad no esté perdida y tenga artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto nuevo"
+            clip={6}
+            area={{ left: 6.2, top: 74.1, width: 87.7, height: 15.9 }}
+            placement="top"
+          >
+            <p>El presupuesto se abre sin guardar y ya trae los artículos y las cantidades de la oportunidad: PAP-001, 100, y ARC-001, 40.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir el proveedor"
+            clip={6}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El campo «Proveedor» está vacío. Elige el proveedor que cotizó.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor elegido"
+            clip={7}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Aquí queda «SQOP-Empaques Ceibal Ltda.».</p>
+          </TourScene>
+          <TourScene
+            heading="Precio del primer artículo"
+            clip={7}
+            area={{ left: 85.1, top: 79.7, width: 6.2, height: 3 }}
+            placement="top"
+          >
+            <p>Toca el lápiz de la fila 1, PAP-001, para abrirla y cambiar su precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer precio escrito"
+            clip={8}
+            area={{ left: 16.2, top: 47.5, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La fila trae el precio de la lista, 17.850. Escribe en «Precio» el que ofreció el proveedor: 16.500.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo precio escrito"
+            clip={9}
+            area={{ left: 16.2, top: 47.5, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Cierra la fila, abre la de ARC-001 y escribe el precio que ofreció el proveedor: 8.500, en lugar de 8.900.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={10}
+            area={{ left: 6.2, top: 46, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Válida hasta» llega con una fecha sugerida, 30 días después de hoy. Cámbiala por la que te dio el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={11}
+            area={{ left: 6.2, top: 46, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La oferta queda válida hasta el 31-01-2027.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={11}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, el presupuesto no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto guardado"
+            clip={12}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja de «No guardado» pasa a rojo: «Borrador», con su número.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={12}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para dejar los precios registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={13}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si deseas validar de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto validado"
+            clip={14}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica «Validado»: el presupuesto ya no se edita.</p>
+          </TourScene>
+          <TourScene heading="Precios registrados">
+            <p>Los precios del proveedor para la oportunidad quedaron registrados en un presupuesto validado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

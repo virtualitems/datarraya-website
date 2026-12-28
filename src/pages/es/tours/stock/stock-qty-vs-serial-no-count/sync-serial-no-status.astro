@@ -1,0 +1,206 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Sincronizar el estado de los números de serie de un almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-qty-vs-serial-no-count/sync-serial-no-status'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo sincronizar el estado de los números de serie de un almacén con el libro de stock en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Series que deben coincidir" clip={0}>
+            <p>Laura quiere que el estado y el almacén de los números de serie de Bodega Principal coincidan con el libro de stock. Mira cómo lo hace con el informe de cantidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 19.3, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Buscar», escribe «Cantidad de stock vs serie sin recuento» y elige el informe de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y almacén"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida. Escribe «Bodega Principal» y elige «Bodega Principal - DFS» en el filtro de almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa las diferencias"
+            clip={2}
+            area={{ left: 22.7, top: 26.7, width: 70.3, height: 11.1 }}
+            placement="top"
+          >
+            <p>Cada fila compara los números de serie contados con las existencias del libro de stock. IMT-860 tiene 3 y 3, TAL-730 tiene 0 y 0: la diferencia es 0,000.</p>
+          </TourScene>
+          <TourScene
+            heading="Sincronizar estado"
+            clip={2}
+            area={{ left: 66.5, top: 0.6, width: 23.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Sincronizar estado de números de serie» en la parte superior derecha de la pantalla del informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué se actualizará"
+            clip={3}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 13.1 }}
+            placement="bottom"
+          >
+            <p>El cuadro «Confirmar» avisa de que se actualizarán el almacén y el estado de los números de serie contados en la bodega para que coincidan con el libro de stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma con «Si»"
+            clip={3}
+            area={{ left: 68.4, top: 23.3, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Si» para continuar. Con «No» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo en cola"
+            clip={4}
+            area={{ left: 66.7, top: 86, width: 32.2, height: 13.2 }}
+            placement="top"
+          >
+            <p>El aviso dice que la sincronización está en cola: Datarraya la hace en segundo plano y conviene volver a cargar el informe en unos minutos.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelve a ejecutar"
+            clip={5}
+            area={{ left: 89.5, top: 0.6, width: 3.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa el botón de recargar para ejecutar el informe de nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe actualizado"
+            clip={5}
+            area={{ left: 22.7, top: 26.7, width: 70.3, height: 11.1 }}
+            placement="top"
+          >
+            <p>Las cifras siguen iguales, con diferencia 0,000: las series ya coincidían con el libro de stock y no había nada que corregir.</p>
+          </TourScene>
+          <TourScene heading="Series al día">
+            <p>Ya puedes repetir la sincronización con cualquier almacén cuando el informe muestre diferencias.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Series que deben coincidir" clip={0}>
+            <p>Desde el celular, Laura quiere que el estado y el almacén de los números de serie de Bodega Principal coincidan con el libro de stock. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 25.2, top: 22.4, width: 70, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar», escribe «Cantidad de stock vs serie sin recuento» y toca el informe de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y almacén"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía ya elegida. Toca el almacén, escribe «Bodega Principal» y elige «Bodega Principal - DFS».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los artículos"
+            clip={2}
+            area={{ left: 2.3, top: 32.4, width: 97.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>La tabla lista los artículos con números de serie de ese almacén: IMT-860 y TAL-730. Las cantidades y la diferencia quedan a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «⋯»"
+            clip={2}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el celular la acción está en el menú «⋯» de la cabecera. Tócalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Sincronizar estado"
+            clip={3}
+            area={{ left: 6.4, top: 8.5, width: 89.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Sincronizar estado de números de serie» en el menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Qué se actualizará"
+            clip={4}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El cuadro «Confirmar» avisa de que se actualizarán el almacén y el estado de los números de serie para que coincidan con el libro de stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma con «Si»"
+            clip={4}
+            area={{ left: 84.5, top: 22.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Si» para continuar. Con «No» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo en cola"
+            clip={5}
+            area={{ left: 0.5, top: 88, width: 99, height: 11.3 }}
+            placement="top"
+          >
+            <p>El aviso dice que la sincronización está en cola: se hace en segundo plano y conviene volver a cargar el informe en unos minutos.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelve a ejecutar"
+            clip={6}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Abre otra vez el menú «⋯» y toca «Actualizar» para ejecutar el informe de nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe actualizado"
+            clip={6}
+            area={{ left: 2.3, top: 32.4, width: 97.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>Los mismos artículos siguen en la tabla y sus diferencias no cambian: las series ya coincidían con el libro de stock.</p>
+          </TourScene>
+          <TourScene heading="Series al día">
+            <p>Ya puedes repetir la sincronización con cualquier almacén cuando el informe muestre diferencias.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,205 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Preparar una lista de selección'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/pick-list/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo preparar en Datarraya la lista de lo que hay que sacar de las bodegas."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que sacar mercancía" clip={0}>
+            <p>Laura debe reunir resmas de papel de una bodega para trasladarlas. Mira cómo prepara la lista de selección que guía a quien las recoge.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Lista de selección"
+            clip={1}
+            area={{ left: 6.3, top: 51.9, width: 15.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>En Almacén, abre «Herramientas» y selecciona «Lista de selección».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una lista"
+            clip={1}
+            area={{ left: 80.4, top: 0.6, width: 18.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Lista de selección» para abrir una lista nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y propósito"
+            clip={2}
+            area={{ left: 26.1, top: 14.9, width: 33.8, height: 29 }}
+            placement="right"
+          >
+            <p>Revisa la compañía y elige el propósito, aquí «Transferencia de material». Si solo quieres usar una parte de las bodegas, indica en «Almacén» dónde buscar.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={3}
+            area={{ left: 26.2, top: 85.5, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>En «Ubicaciones de artículos» agrega una fila con el elemento y la cantidad que hay que reunir.</p>
+          </TourScene>
+          <TourScene
+            heading="Ubicación asignada"
+            clip={4}
+            area={{ left: 26.2, top: 85.5, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Obtener ubicaciones de artículos», Datarraya asigna el almacén desde el que se toma cada cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista guardada"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que la lista quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 49.5, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» es lo esperado: la lista todavía puede cambiar antes de validarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista validada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso «Validado» indica que la lista ya está lista para recoger la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={6}
+            area={{ left: 49.5, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Abrir» en naranja es lo esperado: la mercancía aún está por recoger.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento que mueve la mercancía"
+            clip={7}
+            area={{ left: 75.5, top: 5, width: 14.9, height: 7.2 }}
+            placement="left"
+          >
+            <p>En «Crear» aparece «Entradas de inventario», el documento que traslada la mercancía según el propósito.</p>
+          </TourScene>
+          <TourScene heading="Lista preparada">
+            <p>Ya puedes imprimir la lista, recoger la mercancía y registrar las cantidades recogidas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que sacar mercancía" clip={0}>
+            <p>Laura debe reunir resmas de papel de una bodega para trasladarlas. Mira cómo prepara la lista de selección desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una lista"
+            clip={1}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Lista de selección» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y propósito"
+            clip={2}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>Revisa la compañía y elige el propósito, aquí «Transferencia de material».</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={3}
+            area={{ left: 5, top: 88, width: 90, height: 6.7 }}
+            placement="top"
+          >
+            <p>Agrega una fila en «Ubicaciones de artículos» con el elemento y la cantidad. Desliza la tabla para ver «Cant.».</p>
+          </TourScene>
+          <TourScene
+            heading="Ubicación asignada"
+            clip={4}
+            area={{ left: 5, top: 88, width: 90, height: 6.7 }}
+            placement="top"
+          >
+            <p>Toca «Obtener ubicaciones de artículos»: Datarraya asigna el almacén de donde sale la cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista guardada"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que la lista quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo significa «Borrador». Es lo esperado: la lista aún puede cambiar.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista validada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso «Validado» indica que la lista está lista para recoger la mercancía.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Abrir». Es lo esperado: la mercancía aún está por recoger.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento que mueve la mercancía"
+            clip={7}
+            area={{ left: 50.5, top: 8.5, width: 49, height: 6.2 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Crear» aparece «Entradas de inventario», el documento que traslada la mercancía.</p>
+          </TourScene>
+          <TourScene heading="Lista preparada">
+            <p>Ya puedes imprimir la lista, recoger la mercancía y registrar las cantidades recogidas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

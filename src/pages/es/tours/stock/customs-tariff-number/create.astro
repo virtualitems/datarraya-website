@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un número de arancel aduanero'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/customs-tariff-number/create'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar un número de arancel aduanero en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un código para aduana" clip={0}>
+            <p>Los portátiles que importa la empresa se declaran con un número de arancel. Mira cómo Laura lo registra para asignarlo a sus productos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={1}
+            area={{ left: 27, top: 73.7, width: 14.6, height: 3.9 }}
+            placement="top"
+          >
+            <p>En Almacén, abre «Inicio» y, en la sección «Configuración», selecciona «Número de arancel aduanero».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el número"
+            clip={2}
+            area={{ left: 74.6, top: 0.6, width: 23.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona «Agregar Número de arancel aduanero».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={3}
+            area={{ left: 28.3, top: 27.6, width: 16.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>Se abre un cuadro corto con solo el número de tarifa. Selecciona «Editar formulario completo» para ver también la descripción.</p>
+          </TourScene>
+          <TourScene
+            heading="Número y descripción"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 19.2 }}
+            placement="right"
+          >
+            <p>Escribe el «Número de tarifa» y su «Descripción».</p>
+          </TourScene>
+          <TourScene
+            heading="Número guardado"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el número quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro creado"
+            clip={5}
+            area={{ left: 22.7, top: 0.3, width: 25.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título del registro es el número de tarifa que escribiste. Ya puedes asignarlo a los productos.</p>
+          </TourScene>
+          <TourScene heading="Arancel registrado">
+            <p>El número de arancel queda en el catálogo, listo para usarse en los productos que se importan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un código para aduana" clip={0}>
+            <p>Los portátiles que importa la empresa se declaran con un número de arancel. Mira cómo Laura lo registra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={1}
+            area={{ left: 5.1, top: 61, width: 47.9, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Inicio», baja hasta la sección «Configuración» y toca «Número de arancel aduanero».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el número"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={3}
+            area={{ left: 2.6, top: 93.6, width: 53.7, height: 5.2 }}
+            placement="top"
+          >
+            <p>Se abre una hoja corta con solo el número de tarifa. Toca «Editar formulario completo» para ver también la descripción.</p>
+          </TourScene>
+          <TourScene
+            heading="Número y descripción"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el «Número de tarifa» y su «Descripción».</p>
+          </TourScene>
+          <TourScene
+            heading="Número guardado"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el número quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Registro creado"
+            clip={5}
+            area={{ left: 9.5, top: 0.5, width: 25.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título del registro es el número de tarifa que escribiste. Ya puedes asignarlo a los productos.</p>
+          </TourScene>
+          <TourScene heading="Arancel registrado">
+            <p>El número de arancel queda en el catálogo, listo para usarse en los productos que se importan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

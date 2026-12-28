@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Actualizar el costo de una lista de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom/update-cost'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo actualizar el costo de una lista de materiales en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Costos desactualizados" clip={0}>
+            <p>Los materiales de un escritorio plegable subieron de precio y su lista de materiales conserva los costos anteriores. Mira cómo Andrés, de producción, los actualiza.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista «LdM»"
+            clip={1}
+            area={{ left: 7.1, top: 19.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo, selecciona «LdM» para ver las listas de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro por identificador"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Como la lista puede tener muchas filas, escribe el identificador de la LdM en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="La LdM guardada"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el costo total que la LdM tiene hoy. Ábrela con un clic en su identificador.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña «Presupuesto»"
+            clip={3}
+            area={{ left: 51.8, top: 6, width: 7.6, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>El formulario abre la LdM. La pestaña «Presupuesto» reúne sus costos.</p>
+          </TourScene>
+          <TourScene
+            heading="Costos antes de actualizar"
+            clip={4}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 22.1 }}
+            placement="bottom"
+          >
+            <p>Anota el «Costo de materia prima» y el «Coste total»: son los que la LdM calculó con los precios anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={5}
+            area={{ left: 66.6, top: 0.6, width: 9.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la cabecera, abre el menú «Acciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Actualizar costos»"
+            clip={5}
+            area={{ left: 67.1, top: 5.8, width: 17.6, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Actualizar costos». Datarraya vuelve a calcular el costo de cada material según la base de costo de la LdM.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Cost Updated»"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Cost Updated» (la plataforma lo muestra sin traducir) confirma que los costos cambiaron. Si no hubiera cambios, el aviso diría «No changes in cost found».</p>
+          </TourScene>
+          <TourScene
+            heading="Costos nuevos"
+            clip={6}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 22.1 }}
+            placement="bottom"
+          >
+            <p>La pestaña «Presupuesto» ya muestra el costo de materia prima y el total actualizados. Los componentes y las cantidades no cambian.</p>
+          </TourScene>
+          <TourScene heading="Costos al día">
+            <p>La lista de materiales quedó con los costos actuales de sus materiales y ya puedes usarla para presupuestar la producción.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Costos desactualizados" clip={0}>
+            <p>Desde el celular, Andrés, de producción, actualiza los costos de la lista de materiales de un escritorio plegable, cuyos materiales subieron de precio. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Manufactura»"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista «LdM»"
+            clip={1}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, elige «LdM» para ver las listas de materiales.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro por identificador"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Como la lista puede tener muchas filas, escribe el identificador de la LdM en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="La LdM guardada"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 96.5, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el costo total que la LdM tiene hoy. Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña «Presupuesto»"
+            clip={3}
+            area={{ left: 76.4, top: 5.1, width: 23.6, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>El formulario abre la LdM. Toca la pestaña «Presupuesto», que reúne sus costos.</p>
+          </TourScene>
+          <TourScene
+            heading="Costos antes de actualizar"
+            clip={4}
+            area={{ left: 6.2, top: 21.1, width: 87.4, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>Anota el «Costo de materia prima» y el «Coste total»: son los que la LdM calculó con los precios anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Acciones»"
+            clip={5}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» en la cabecera y abre el menú «Acciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Actualizar costos»"
+            clip={5}
+            area={{ left: 2.1, top: 5.7, width: 57.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Actualizar costos». Datarraya vuelve a calcular el costo de cada material según la base de costo de la LdM.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Cost Updated»"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Cost Updated» (la plataforma lo muestra sin traducir) confirma que los costos cambiaron. Si no hubiera cambios, el aviso diría «No changes in cost found».</p>
+          </TourScene>
+          <TourScene
+            heading="Costos nuevos"
+            clip={6}
+            area={{ left: 6.2, top: 21.1, width: 87.4, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>La pestaña «Presupuesto» ya muestra el costo de materia prima y el total actualizados. Los componentes y las cantidades no cambian.</p>
+          </TourScene>
+          <TourScene heading="Costos al día">
+            <p>La lista de materiales quedó con los costos actuales de sus materiales y ya puedes usarla para presupuestar la producción.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

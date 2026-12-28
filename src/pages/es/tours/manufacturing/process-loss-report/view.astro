@@ -1,0 +1,198 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las pérdidas de proceso de las órdenes de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/process-loss-report/view'
+const DESKTOP_CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar cuánto material y cuántas unidades se pierden al fabricar, por orden de trabajo, en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Cuánto se pierde al fabricar" clip={0}>
+            <p>Quieres saber cuántas unidades se pierden en el proceso de cada orden de trabajo y cuánto vale esa pérdida. Mira cómo el jefe de producción lo consulta en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 64.7, width: 16.9, height: 3.9 }}
+            placement="top"
+          >
+            <p>Entre los informes de producción, selecciona «Informe de pérdidas de proceso».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>Arriba están «Compañía», «Elemento», «Orden de trabajo», «Desde la fecha» (por defecto, el inicio del año) y «Hasta la fecha» (por defecto, hoy). La compañía y las dos fechas son obligatorias.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por orden"
+            clip={2}
+            area={{ left: 25.2, top: 14, width: 56, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Cada orden con pérdida en ese período aparece con su artículo, su estado y las cantidades por producir y producida.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por elemento"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Elemento» eliges un artículo y la tabla muestra solo las órdenes de ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por orden de trabajo"
+            clip={4}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Orden de trabajo» eliges una orden y queda una sola fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad y valor de la pérdida"
+            clip={5}
+            area={{ left: 50.4, top: 14, width: 24.5, height: 16 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla ves la cantidad de pérdida de proceso (2 unidades en esta orden) y su valor, que es la parte del valor de lo fabricado que corresponde a esas unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor de lo fabricado"
+            clip={5}
+            area={{ left: 74, top: 14, width: 24.5, height: 16 }}
+            placement="bottom"
+          >
+            <p>Las dos últimas columnas muestran el valor de los productos terminados y el de la materia prima consumida.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden sin pérdida"
+            clip={6}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Si eliges una orden que no registró pérdida, el informe muestra «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene heading="Pérdidas bajo control">
+            <p>Ya puedes revisar qué órdenes perdieron producción y cuánto valen esas pérdidas, sin cambiar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cuánto se pierde al fabricar" clip={0}>
+            <p>Quieres saber cuántas unidades se pierden en el proceso de cada orden de trabajo y cuánto vale esa pérdida. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título para abrir la hoja del módulo «Manufactura» y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 55.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Informe de pérdidas de proceso».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 31 }}
+            placement="bottom"
+          >
+            <p>Arriba, uno bajo otro: «Compañía», «Elemento», «Orden de trabajo», «Desde la fecha» (por defecto, el inicio del año) y «Hasta la fecha» (por defecto, hoy). La compañía y las fechas son obligatorias.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por elemento"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Elemento» eliges un artículo y la tabla muestra solo las órdenes de ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por orden de trabajo"
+            clip={5}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Orden de trabajo» eliges una orden y queda una sola fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por orden"
+            clip={6}
+            area={{ left: 10.5, top: 18.2, width: 80.5, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Cada orden con pérdida aparece con su artículo y su estado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad de pérdida"
+            clip={7}
+            area={{ left: 0, top: 18.2, width: 74.1, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: ves la cantidad producida, la cantidad de pérdida de proceso (2 unidades) y el inicio de su valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor de lo fabricado"
+            clip={8}
+            area={{ left: 20, top: 18.2, width: 79, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están el valor de los productos terminados y el de la materia prima.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden sin pérdida"
+            clip={9}
+            area={{ left: 32.5, top: 53.4, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Si eliges una orden que no registró pérdida, el informe muestra «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene heading="Pérdidas bajo control">
+            <p>Ya puedes revisar qué órdenes perdieron producción y cuánto valen esas pérdidas, sin cambiar ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

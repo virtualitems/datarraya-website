@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los artículos pendientes de transferir'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/requested-items-to-be-transferred/view'
+const CLIP_COUNT_DESKTOP = 3
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los artículos solicitados que aún faltan por transferir."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Qué falta por transferir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber qué artículos se pidieron en solicitudes de transferencia y aún no se han movido. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» abierto, selecciona «Inicio» en la barra lateral. Ahí aparece la lista de informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 72.7, top: 21.4, width: 20.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de movimientos», selecciona «Artículos solicitados para ser transferidos» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadros bajo los títulos"
+            clip={2}
+            area={{ left: 25.9, top: 10.8, width: 27.7, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>El informe no tiene filtros arriba. Los cuadros bajo los títulos de las columnas sirven para reducir las filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={2}
+            area={{ left: 25.9, top: 6, width: 35.6, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo de una solicitud de material que aún no se transfiere por completo. Muestra la solicitud, la fecha, el código y la cantidad pedida.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad pendiente"
+            clip={2}
+            area={{ left: 67, top: 6, width: 16.7, height: 25.1 }}
+            placement="left"
+          >
+            <p>«Cantidad Transferida» es lo que ya se movió y «Qty to Transfer» es lo que falta por mover. Esta última etiqueta sale en inglés en la plataforma.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por artículo"
+            clip={3}
+            area={{ left: 43.3, top: 10.8, width: 10.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Escribe «ARC-001» en el cuadro bajo «Código del Producto». La tabla se reduce mientras escribes.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese artículo"
+            clip={3}
+            area={{ left: 25.9, top: 6, width: 27.7, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las filas de ese artículo. Si ninguna coincidiera, la tabla no mostraría filas.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué falta por transferir. Para mover el stock, abre la solicitud de material de una fila.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Qué falta por transferir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde el celular qué artículos se pidieron en solicitudes de transferencia y aún no se han movido. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» de la cabecera y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 68.5, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de movimientos», toca «Artículos solicitados para ser transferidos».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadros bajo los títulos"
+            clip={3}
+            area={{ left: 13.1, top: 9.2, width: 86.9, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>El informe no tiene filtros arriba. Los cuadros bajo los títulos de las columnas sirven para reducir las filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={3}
+            area={{ left: 13.1, top: 5.1, width: 86.9, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un artículo de una solicitud de material que aún no se transfiere por completo. Desliza la tabla para ver el resto de columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad pendiente"
+            clip={4}
+            area={{ left: 29.7, top: 5.1, width: 54.9, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>«Cantidad Transferida» es lo que ya se movió y «Qty to Transfer» es lo que falta por mover. Esta última etiqueta sale en inglés.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por artículo"
+            clip={5}
+            area={{ left: 70, top: 9.2, width: 30, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Escribe «ARC-001» en el cuadro bajo «Código del Producto». La tabla se reduce mientras escribes.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese artículo"
+            clip={5}
+            area={{ left: 13.1, top: 5.1, width: 86.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las filas de ese artículo. Si ninguna coincidiera, la tabla no mostraría filas.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya sabes qué falta por transferir. Para mover el stock, abre la solicitud de material de una fila.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

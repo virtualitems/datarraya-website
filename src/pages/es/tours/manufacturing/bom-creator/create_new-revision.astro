@@ -1,0 +1,309 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una revisión nueva de un diseño validado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-creator/create_new-revision'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una revisión nueva de un diseño validado de Creador LdM en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cambiar un diseño validado" clip={0}>
+            <p>El diseño del librero ya está validado, pero hay que agregarle una repisa y cambiar una cantidad. Mira cómo Datarraya lo hace con una revisión nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Creador LdM"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo selecciona «Creador LdM» para ver los diseños.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el diseño"
+            clip={2}
+            area={{ left: 22.7, top: 80.3, width: 75.9, height: 7.4 }}
+            placement="top"
+          >
+            <p>Abre el diseño validado, aquí «Librero Fénix».</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño validado"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 24.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El estado «Validado» indica que el diseño ya no se edita como un borrador: los cambios van en una revisión nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="New Revision"
+            clip={3}
+            area={{ left: 73.2, top: 0.6, width: 9.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «New Revision». Datarraya crea una copia editable del diseño.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión en borrador"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 24, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La copia se abre en «Borrador», con las mismas partes que el diseño anterior, lista para cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión anterior"
+            clip={5}
+            area={{ left: 23.8, top: 53.2, width: 36.1, height: 9.3 }}
+            placement="top"
+          >
+            <p>En la pestaña «Detalles», sección «Más información», «Previous Revision» guarda el diseño del que viene la copia y «Revision» marca su número, aquí 2.</p>
+          </TourScene>
+          <TourScene
+            heading="Add Material"
+            clip={6}
+            area={{ left: 89.8, top: 47.5, width: 2.8, height: 5 }}
+            placement="left"
+          >
+            <p>De vuelta en la pestaña «Design», el botón «+» de la fila del librero es «Add Material»: selecciónalo para agregar un material.</p>
+          </TourScene>
+          <TourScene
+            heading="Material nuevo"
+            clip={7}
+            area={{ left: 23.9, top: 71.6, width: 73.4, height: 6.7 }}
+            placement="top"
+          >
+            <p>Escribe el código del material y elige la sugerencia. La repisa BNR-RAW-804 queda como una parte más del librero.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad cambiada"
+            clip={8}
+            area={{ left: 69.5, top: 67.2, width: 5.9, height: 5.6 }}
+            placement="top"
+          >
+            <p>Cambia la cantidad de una parte existente: las patas pasan de 4 a 6.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El título muestra «No guardado». Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión guardada"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma los cambios. Los puntos de color del árbol marcan lo que cambió: verde, la parte agregada; naranja, la cantidad modificada.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={10}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La revisión sigue en «Borrador». Selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={11}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Datarraya pide confirmar. Selecciona «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión validada"
+            clip={12}
+            area={{ left: 22.7, top: 0.3, width: 24.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» y el estado confirman que la revisión nueva quedó validada. Las listas de materiales no se generan solas: se crean con «Create BOMs» desde esta revisión.</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño anterior reemplazado"
+            clip={13}
+            area={{ left: 22.7, top: 86, width: 75.9, height: 7.4 }}
+            placement="top"
+          >
+            <p>En la lista, el diseño anterior pasa a «Superseded» (reemplazado) y la revisión nueva es la vigente.</p>
+          </TourScene>
+          <TourScene heading="Revisión nueva lista">
+            <p>El librero ya tiene su revisión nueva validada y el diseño anterior queda como historial.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Cambiar un diseño validado" clip={0}>
+            <p>El diseño del librero ya está validado, pero hay que agregarle una repisa y cambiar una cantidad. Mira cómo Datarraya lo hace con una revisión nueva, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Creador LdM"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Creador LdM» para ver los diseños.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el diseño"
+            clip={2}
+            area={{ left: 2.6, top: 45.5, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>Toca el diseño validado, aquí «Librero Iris».</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño validado"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 30.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica el estado «Validado»: los cambios van en una revisión nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="New Revision"
+            clip={3}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «New Revision». Datarraya crea una copia editable del diseño.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión en borrador"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 30.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La copia se abre como borrador (punto rojo), con las mismas partes del diseño anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión anterior"
+            clip={5}
+            area={{ left: 6.2, top: 51.7, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>En la pestaña «Detalles», sección «Más información», «Previous Revision» guarda el diseño del que viene la copia.</p>
+          </TourScene>
+          <TourScene
+            heading="Add Material"
+            clip={6}
+            area={{ left: 69, top: 57.6, width: 9.2, height: 4.3 }}
+            placement="top"
+          >
+            <p>De vuelta en «Design», desliza el árbol hacia la izquierda y toca «+» en la fila del librero para agregar un material.</p>
+          </TourScene>
+          <TourScene
+            heading="Material nuevo"
+            clip={7}
+            area={{ left: 6.4, top: 78.1, width: 93.6, height: 5.7 }}
+            placement="top"
+          >
+            <p>Escribe el código del material y elige la sugerencia. La repisa BNR-RAW-804 queda como una parte más del librero.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad cambiada"
+            clip={8}
+            area={{ left: 65.1, top: 74.4, width: 17.8, height: 4.7 }}
+            placement="top"
+          >
+            <p>Cambia la cantidad de una parte existente: las patas pasan de 4 a 6.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto naranja indica que hay cambios sin guardar. Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión guardada"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma los cambios. Los puntos de color del árbol marcan lo que cambió: verde, la parte agregada; naranja, la cantidad modificada.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={10}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La revisión sigue en borrador. Toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={11}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pide confirmar. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión validada"
+            clip={12}
+            area={{ left: 9.5, top: 0.5, width: 30.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» confirma que la revisión nueva quedó validada. Las listas de materiales no se generan solas: se crean con «Create BOMs» desde esta revisión.</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño anterior reemplazado"
+            clip={13}
+            area={{ left: 9.5, top: 0.5, width: 30.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Al volver con la flecha de atrás, el diseño anterior muestra el punto gris de «Superseded» (reemplazado) y solo la acción «Cancelar».</p>
+          </TourScene>
+          <TourScene heading="Revisión nueva lista">
+            <p>El librero ya tiene su revisión nueva validada y el diseño anterior queda como historial.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

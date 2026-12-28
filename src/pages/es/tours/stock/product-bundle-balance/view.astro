@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar cuántos paquetes de productos alcanza el stock'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/product-bundle-balance/view'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya cuántos paquetes de productos alcanza a surtir el stock de sus componentes."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Antes de prometer un kit" clip={0}>
+            <p>Laura vende el «Kit escolar de papelería» y quiere saber cuántos kits puede surtir con las existencias de sus componentes. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 48, width: 16.9, height: 3.9 }}
+            placement="right"
+          >
+            <p>En Almacén, en «Inicio», busca la tarjeta «Reportes de Stock» y selecciona «Balance de paquete de productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fecha"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe llega con la compañía y la fecha de hoy ya elegidas. Cámbialas si necesitas otra fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros para acotar"
+            clip={2}
+            area={{ left: 47.6, top: 8.1, width: 50.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con «Elemento», «Grupo de Productos», «Marca» y «Almacén» reduces la lista a lo que te interesa.</p>
+          </TourScene>
+          <TourScene
+            heading="Un almacén"
+            clip={3}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del nombre y elige «Bodega Principal - DFS»: el informe se actualiza solo con ese almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Paquetes que se pueden surtir"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>La fila del paquete muestra en «Cant. del paquete» cuántos kits alcanza a surtir ese almacén: 476.</p>
+          </TourScene>
+          <TourScene
+            heading="Componentes que limitan"
+            clip={4}
+            area={{ left: 22.7, top: 28.3, width: 77.3, height: 11.1 }}
+            placement="bottom"
+          >
+            <p>Al seleccionar «Expandir todo», cada componente muestra su stock real y la cantidad por kit. El cuaderno, con 1.430 unidades y 3 por kit, es el que limita.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo lee las existencias: no cambia ningún dato. Repítelo cuando llegue mercancía o cuando cambie el almacén.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Antes de prometer un kit" clip={0}>
+            <p>Desde el celular, Laura quiere saber cuántos «Kit escolar de papelería» puede surtir con las existencias de sus componentes. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 5.1, top: 48.3, width: 55.4, height: 3.3 }}
+            placement="top"
+          >
+            <p>En Almacén, en «Inicio», busca la tarjeta «Reportes de Stock» y toca «Balance de paquete de productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fecha"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe llega con la compañía y la fecha de hoy ya elegidas. Cámbialas si necesitas otra fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros para acotar"
+            clip={2}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>Con «Elemento», «Grupo de Productos», «Marca» y «Almacén» reduces la lista a lo que te interesa.</p>
+          </TourScene>
+          <TourScene
+            heading="Un almacén"
+            clip={3}
+            area={{ left: 2.3, top: 35.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del nombre y elige «Bodega Principal - DFS»: el informe se actualiza solo con ese almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Paquetes que se pueden surtir"
+            clip={3}
+            area={{ left: 2.3, top: 48.7, width: 97.7, height: 5.6 }}
+            placement="top"
+          >
+            <p>La fila del paquete muestra cuántos kits alcanza a surtir ese almacén. Desliza la tabla para ver «Cant. del paquete»: 476.</p>
+          </TourScene>
+          <TourScene
+            heading="Componentes que limitan"
+            clip={4}
+            area={{ left: 2.3, top: 13, width: 97.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>Al tocar «Expandir todo», aparecen los componentes del kit. Desliza la tabla para ver el stock real de cada uno: el que tenga menos kits posibles limita al paquete.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo lee las existencias: no cambia ningún dato. Repítelo cuando llegue mercancía o cuando cambie el almacén.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

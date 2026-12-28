@@ -1,0 +1,67 @@
+---
+// Dashboard: indicators, charts and a pivot table.
+import Bars from './bars.astro'
+import Donut from './donut.astro'
+
+const ACTIONS = [
+  { label: 'Filtrar', x: 576, width: 70 },
+  { label: 'Actualizar', x: 653, width: 86 },
+  { label: 'Compartir', x: 746, width: 84 },
+  { label: 'Editar', x: 837, width: 55 }
+] as const
+
+const TOTALS = [
+  { label: 'Pedidos', value: '1.286', change: '↑ 24,5 %', up: true },
+  { label: 'Productos', value: '460', change: '↑ 33,3 %', up: true },
+  { label: 'Venta neta', value: '842 M', change: '↑ 7,8 %', up: true },
+  { label: 'Fletes', value: '11,4 M', change: '↓ 4,7 %', up: false }
+] as const
+
+const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'] as const
+
+const ROWS = [
+  ['Enviado', '7.787.000', '9.273.000', '12.661.000', '9.768.000', '8.288.000'],
+  ['En proceso', '2.966.000', '3.533.000', '4.823.000', '3.721.000', '3.157.000']
+] as const
+---
+
+<rect x="177" y="49" width="723" height="571" fill="#f8f8f8" />
+{ACTIONS.map((action) => (
+  <g>
+    <rect x={action.x} y="60" width={action.width} height="30" rx="8" fill="#fff" stroke="#e5e5e5" />
+    <text x={action.x + action.width / 2} y="80" text-anchor="middle" font-size="13">{action.label}</text>
+  </g>
+))}
+
+{TOTALS.map((total, index) => (
+  <g transform={`translate(${192 + index * 177} 102)`}>
+    <rect width="168" height="108" rx="10" fill="#fff" stroke="#e5e5e5" />
+    <text x="16" y="24" font-size="12">{total.label}</text>
+    <text x="16" y="52" font-size="23" font-weight="600">{total.value}</text>
+    <text x="16" y="74" font-size="12" fill={total.up ? '#2f8550' : '#c73a36'}>{total.change}</text>
+    <path d="M16 94l8 3 8-7 8 2 8-4 8 5 8-8 8 9 8-3 8 4 8-6 8 5 8 1 8 3" fill="none" stroke="#4a88d1" stroke-width="1.5" />
+  </g>
+))}
+
+<rect x="192" y="222" width="420" height="246" rx="10" fill="#fff" stroke="#e5e5e5" />
+<text x="208" y="248" font-weight="500">Ventas por mes</text>
+<Bars x={238} y={264} width={360} height={170} />
+
+<rect x="624" y="222" width="267" height="246" rx="10" fill="#fff" stroke="#e5e5e5" />
+<text x="640" y="248" font-weight="500">Pedidos por estado</text>
+<Donut x={757} y={336} legendX={642} legendY={427} />
+
+<rect x="192" y="480" width="699" height="128" rx="10" fill="#fff" stroke="#e5e5e5" />
+<text x="208" y="506" font-weight="500">Ventas por mes y estado</text>
+<path d="M192 516H891M192 546H891M192 576H891" stroke="#ededed" />
+<text x="208" y="536" font-size="13">Estado</text>
+{MONTHS.map((month, index) => (
+  <text x={408 + index * 116} y="536" text-anchor="end" font-size="13">{month}</text>
+))}
+{ROWS.map((row, line) => (
+  <g font-size="13">
+    {row.map((value, index) => (
+      <text x={index ? 408 + (index - 1) * 116 : 208} y={566 + line * 30} text-anchor={index ? 'end' : 'start'}>{value}</text>
+    ))}
+  </g>
+))}

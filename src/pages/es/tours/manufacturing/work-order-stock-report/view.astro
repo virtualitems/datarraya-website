@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar qué órdenes de trabajo se pueden construir con el stock'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/work-order-stock-report/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar qué órdenes de trabajo se pueden construir con el stock de un almacén en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Órdenes y stock disponible" clip={0}>
+            <p>Quieres saber cuáles órdenes de trabajo abiertas se pueden fabricar con lo que hay en un almacén. Mira cómo el jefe de producción lo consulta en un informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 47.8, width: 19.6, height: 3.9 }}
+            placement="top"
+          >
+            <p>Entre los informes de producción, selecciona «Informe de stock de Órden de Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes abiertas sin almacén"
+            clip={2}
+            area={{ left: 26.7, top: 14, width: 63.1, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Sin almacén, el informe lista cada artículo requerido por las órdenes de trabajo abiertas, con su «Orden de trabajo», su «LdM», el «Código del Producto» y el «Almacén de origen».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En el filtro «Almacén» elige el almacén donde está el stock. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese almacén"
+            clip={3}
+            area={{ left: 25.3, top: 14, width: 63.1, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>Quedan las dos órdenes que toman artículos de «Taller WOS Materia Prima - DFS», con una línea por artículo requerido. Su «Cant. a construir» es 5 y 10.</p>
+          </TourScene>
+          <TourScene
+            heading="Stock de cada artículo"
+            clip={4}
+            area={{ left: 66, top: 14, width: 32.5, height: 29.7 }}
+            placement="left"
+          >
+            <p>Al deslizar la tabla ves «# Artículos Requeridos», «# En stock», «Cant. producible» y «¿Construir todo?» de cada línea.</p>
+          </TourScene>
+          <TourScene
+            heading="Se puede construir todo"
+            clip={4}
+            area={{ left: 82.6, top: 23.8, width: 15.9, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>En la orden de 5 unidades, «Cant. producible» es 5 y «¿Construir todo?» dice «Y»: el stock alcanza para toda la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="No se puede construir todo"
+            clip={4}
+            area={{ left: 74.3, top: 32.9, width: 24.2, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>En la orden de 10 unidades, un artículo tiene «# En stock» 0, «Cant. producible» 7.5 y «¿Construir todo?» dice «N»: el stock alcanza solo para 7.5 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige otro almacén"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cambia el filtro «Almacén» por «Taller WOS Terminado - DFS», un almacén del que ninguna orden toma artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={5}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» indica que ninguna orden de trabajo abierta toma artículos de ese almacén.</p>
+          </TourScene>
+          <TourScene heading="Consulta sin cambios">
+            <p>Ya puedes revisar qué órdenes de trabajo se pueden construir con el stock de un almacén. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Órdenes y stock disponible" clip={0}>
+            <p>Quieres saber cuáles órdenes de trabajo abiertas se pueden fabricar con lo que hay en un almacén. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla, abre el módulo «Manufactura» y elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 64.5, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Informe de stock de Órden de Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes abiertas sin almacén"
+            clip={3}
+            area={{ left: 15.6, top: 6.2, width: 31.5, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Sin almacén, el informe lista cada artículo requerido por las órdenes de trabajo abiertas. Primero ves «Orden de trabajo» y «LdM»; el resto de las columnas está a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={3}
+            area={{ left: 2.3, top: 1.1, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el filtro «Almacén» y elige el almacén donde está el stock. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese almacén"
+            clip={4}
+            area={{ left: 11, top: 6.2, width: 31.5, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Quedan las dos órdenes que toman artículos de «Taller WOS Materia Prima - DFS», con una línea por artículo requerido.</p>
+          </TourScene>
+          <TourScene
+            heading="Stock de cada artículo"
+            clip={5}
+            area={{ left: 0, top: 6.2, width: 97.7, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla a la derecha: ves «# En stock», «Cant. producible» y «¿Construir todo?» de cada línea.</p>
+          </TourScene>
+          <TourScene
+            heading="Se puede construir todo"
+            clip={5}
+            area={{ left: 45.4, top: 14.5, width: 52.3, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>En la orden de 5 unidades, «Cant. producible» es 5 y «¿Construir todo?» dice «Y»: el stock alcanza para toda la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="No se puede construir todo"
+            clip={5}
+            area={{ left: 18.2, top: 22.3, width: 79.5, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>En la orden de 10 unidades, un artículo tiene «# En stock» 0, «Cant. producible» 7.5 y «¿Construir todo?» dice «N»: el stock alcanza solo para 7.5 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige otro almacén"
+            clip={5}
+            area={{ left: 2.3, top: 1.1, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cambia el filtro «Almacén» por «Taller WOS Terminado - DFS», un almacén del que ninguna orden toma artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={6}
+            area={{ left: 32.5, top: 47.6, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» indica que ninguna orden de trabajo abierta toma artículos de ese almacén.</p>
+          </TourScene>
+          <TourScene heading="Consulta sin cambios">
+            <p>Ya puedes revisar qué órdenes de trabajo se pueden construir con el stock de un almacén. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

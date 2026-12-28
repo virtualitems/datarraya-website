@@ -1,0 +1,39 @@
+---
+/**
+ * Container element: hosts a tour under the brand bar and tells it, in
+ * --tour-height, the height left in the window. The hosted content keeps
+ * its own behavior.
+ */
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<div class="flex min-h-dvh flex-col bg-surface">
+  <header
+    class="flex h-14 items-center gap-3 border-b border-divider bg-white px-3
+      sm:h-16 sm:gap-4 sm:px-5"
+  >
+    <a href={import.meta.env.BASE_URL} aria-label="Datarraya, inicio" class="shrink-0">
+      <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Datarraya" width="645" height="177"
+        class="h-auto w-24 sm:w-36">
+    </a>
+    <h1 class="line-clamp-2 text-sm font-semibold text-ink sm:text-lg">{title}</h1>
+  </header>
+  <main
+    class="flex flex-1 items-center justify-center p-2
+      [--tour-height:calc(100dvh_-_4.5rem)]
+      sm:p-4 sm:[--tour-height:calc(100dvh_-_6rem)]"
+  >
+    <slot />
+  </main>
+</div>
+
+<style is:global>
+  /* The toolbar of the development server covers the buttons of a tour. */
+  astro-dev-toolbar {
+    display: none !important;
+  }
+</style>

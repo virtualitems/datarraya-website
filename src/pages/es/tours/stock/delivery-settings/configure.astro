@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Configurar los avisos de despacho'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/delivery-settings/configure'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo configurar en Datarraya el aviso de despacho y el tiempo entre paradas de entrega."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Avisos de despacho" clip={0}>
+            <p>Laura quiere que los clientes reciban un correo cuando sale su pedido y que las llegadas se calculen con un margen entre paradas. Mira cómo lo deja listo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Ajustes de Entrega"
+            clip={1}
+            area={{ left: 27, top: 90.9, width: 21.5, height: 5.2 }}
+            placement="top"
+          >
+            <p>En Almacén, abre «Inicio» y, en la tarjeta «Configuración», selecciona «Ajustes de Entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de notificación"
+            clip={2}
+            area={{ left: 23.8, top: 14, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla de correo que se usará para avisar el despacho.</p>
+          </TourScene>
+          <TourScene
+            heading="Enviar con archivo adjunto"
+            clip={3}
+            area={{ left: 23.8, top: 40.1, width: 25.2, height: 5.1 }}
+            placement="right"
+          >
+            <p>Marca la casilla para adjuntar la nota de entrega al correo. Aparece un campo opcional de formato de adjunto que puedes dejar en blanco.</p>
+          </TourScene>
+          <TourScene
+            heading="Retraso entre paradas"
+            clip={4}
+            area={{ left: 50.4, top: 14, width: 25.2, height: 12.7 }}
+            placement="bottom"
+          >
+            <p>Escribe los minutos de margen entre una parada de entrega y la siguiente.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los ajustes"
+            clip={4}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar»: hasta entonces la pantalla marca «No guardado» y nada cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que los valores ya están en uso.</p>
+          </TourScene>
+          <TourScene heading="Despachos configurados">
+            <p>Los próximos avisos y horas de llegada usarán esta plantilla, el adjunto y el margen entre paradas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Avisos de despacho" clip={0}>
+            <p>Laura quiere que los clientes reciban un correo cuando sale su pedido y que las llegadas se calculen con un margen entre paradas. Mira cómo lo deja listo desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Ajustes de Entrega"
+            clip={1}
+            area={{ left: 5.1, top: 75.6, width: 89.7, height: 4.4 }}
+            placement="top"
+          >
+            <p>En Almacén, abre «Inicio» y, al final, en la tarjeta «Configuración», toca «Ajustes de Entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de notificación"
+            clip={2}
+            area={{ left: 6.2, top: 12, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla de correo que se usará para avisar el despacho.</p>
+          </TourScene>
+          <TourScene
+            heading="Enviar con archivo adjunto"
+            clip={3}
+            area={{ left: 6.2, top: 34.2, width: 87.4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla para adjuntar la nota de entrega al correo. Aparece un campo opcional de formato de adjunto que puedes dejar en blanco.</p>
+          </TourScene>
+          <TourScene
+            heading="Retraso entre paradas"
+            clip={4}
+            area={{ left: 6.2, top: 38.3, width: 87.4, height: 10.9 }}
+            placement="bottom"
+          >
+            <p>Escribe los minutos de margen entre una parada de entrega y la siguiente.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los ajustes"
+            clip={4}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar»: hasta entonces el punto naranja indica que nada se ha guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que los valores ya están en uso.</p>
+          </TourScene>
+          <TourScene heading="Despachos configurados">
+            <p>Los próximos avisos y horas de llegada usarán esta plantilla, el adjunto y el margen entre paradas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

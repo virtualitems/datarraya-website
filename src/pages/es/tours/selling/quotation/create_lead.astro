@@ -1,0 +1,373 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cotizar a una iniciativa'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/quotation/create_lead'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una cotización para una iniciativa que aún no es cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cotizar a una iniciativa" clip={0}>
+            <p>Una persona interesada en tus productos todavía no es cliente y está registrada como iniciativa. Mira cómo le envías una cotización con precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Ventas»"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Elige «Ventas» en la barra izquierda. Se abre el espacio de trabajo del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 4.6, top: 18.6, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Elige «Cotización» en la barra lateral para ver las cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar Cotización»"
+            clip={2}
+            area={{ left: 84.1, top: 0.6, width: 14.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Agregar Cotización» para abrir el formulario de una cotización nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo «Presupuesto para»"
+            clip={3}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Presupuesto para» viene en «Cliente». Como la persona aún no es cliente, cámbialo a «Iniciativa».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Iniciativa»"
+            clip={4}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 19.2 }}
+            placement="right"
+          >
+            <p>Al elegir «Iniciativa» aparece el campo «Iniciativa», vacío y obligatorio. Ábrelo y elige a la persona que pidió el precio.</p>
+          </TourScene>
+          <TourScene
+            heading="La iniciativa elegida"
+            clip={5}
+            area={{ left: 26.1, top: 34.6, width: 22, height: 19.2 }}
+            placement="right"
+          >
+            <p>La cotización queda dirigida a esa iniciativa y «Nombre del cliente» se llena solo con el nombre de su empresa.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha, validez y tipo de orden"
+            clip={5}
+            area={{ left: 49.6, top: 14.9, width: 45.5, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Revisa los datos que Datarraya llena solo: «Fecha» es hoy, «Válida hasta» trae un mes más y «Tipo de orden» es «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de productos"
+            clip={6}
+            area={{ left: 26.2, top: 29.7, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>En «Productos» está la fila vacía de la cotización. Haz clic en su «Código del Producto» para elegir lo que ofreces.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={7}
+            area={{ left: 26.2, top: 29.7, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Elige el producto y escribe la «Cantidad». El «Precio» llega solo de la lista de precios de venta y el «Importe» es la cantidad por el precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de impuestos"
+            clip={8}
+            area={{ left: 26.1, top: 15.8, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Plantilla de impuestos (ventas)» está vacía. Ábrela y elige el impuesto que se cobra a tu cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuesto aplicado"
+            clip={9}
+            area={{ left: 26.1, top: 11.7, width: 68.9, height: 33.5 }}
+            placement="bottom"
+          >
+            <p>La plantilla agrega el impuesto como una fila en «Impuestos y cargos sobre ventas» y calcula su valor sobre el total.</p>
+          </TourScene>
+          <TourScene
+            heading="Total con impuestos"
+            clip={9}
+            area={{ left: 61.3, top: 64.3, width: 33.8, height: 9.3 }}
+            placement="top"
+          >
+            <p>El «Total» ya incluye el impuesto: es lo que pagaría la persona si acepta la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos de pago"
+            clip={10}
+            area={{ left: 26.1, top: 21.3, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos» elige la «Plantilla de Términos de Pago» y, más abajo, los «Términos» de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario de pago"
+            clip={11}
+            area={{ left: 26.1, top: 20, width: 68.9, height: 31.8 }}
+            placement="bottom"
+          >
+            <p>La plantilla llena el calendario con las fechas de cobro, y los «Términos» agregan su texto a la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={11}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con todo completo, pulsa «Guardar». Si sales antes, la cotización no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización guardada"
+            clip={12}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Aparece el aviso «Guardado». La cotización queda en borrador y lleva el nombre de la iniciativa.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={12}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el borrador guardado, el botón principal cambia a «Validar». Púlsalo para confirmar la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={13}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si quieres validar la cotización de forma permanente. Responde «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización validada"
+            clip={14}
+            area={{ left: 68.8, top: 83.5, width: 30.1, height: 15.7 }}
+            placement="top"
+          >
+            <p>Los avisos «Validado» y «Cotización se ha validado correctamente» confirman que la cotización quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la cotización"
+            clip={14}
+            area={{ left: 41, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasó de «Borrador» a «Abrir». El naranja es lo esperado: la cotización espera la respuesta de la iniciativa.</p>
+          </TourScene>
+          <TourScene heading="Cotización lista">
+            <p>La cotización quedó validada y dirigida a la iniciativa. Ya puedes enviarle el precio.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Cotizar a una iniciativa" clip={0}>
+            <p>Una persona interesada en tus productos todavía no es cliente y está registrada como iniciativa. Mira desde el celular cómo le envías una cotización con precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú del módulo"
+            clip={1}
+            area={{ left: 45.9, top: 1.2, width: 7.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el nombre del módulo «Ventas» en la parte de arriba para abrir su menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 0, top: 0.2, width: 37.1, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca «Cotización». Se abre la lista de cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar»"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir el formulario de una cotización nueva.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo «Presupuesto para»"
+            clip={3}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Presupuesto para» viene en «Cliente». Como la persona aún no es cliente, tócalo y cámbialo a «Iniciativa».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Iniciativa»"
+            clip={4}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Al elegir «Iniciativa» aparece el campo «Iniciativa», vacío y obligatorio. Tócalo y elige a la persona que pidió el precio.</p>
+          </TourScene>
+          <TourScene
+            heading="La iniciativa elegida"
+            clip={5}
+            area={{ left: 6.2, top: 29.5, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>La cotización queda dirigida a esa iniciativa y «Nombre del cliente» se llena solo con el nombre de su empresa.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha, validez y tipo de orden"
+            clip={5}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 24.8 }}
+            placement="top"
+          >
+            <p>Revisa los datos que Datarraya llena solo: «Fecha» es hoy, «Válida hasta» trae un mes más y «Tipo de orden» es «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de productos"
+            clip={6}
+            area={{ left: 6.4, top: 30.1, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>En «Productos» está la fila vacía de la cotización. Toca su lápiz para abrir la fila y elegir lo que ofreces.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={7}
+            area={{ left: 0, top: 30.1, width: 100, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>Elige el producto y escribe la «Cantidad». Desliza la tabla: el «Precio» llega solo de la lista de precios de venta y el «Importe» es la cantidad por el precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de impuestos"
+            clip={8}
+            area={{ left: 6.2, top: 17.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Plantilla de impuestos (ventas)» está vacía. Tócala y elige el impuesto que se cobra a tu cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuesto aplicado"
+            clip={9}
+            area={{ left: 6.2, top: 17.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La plantilla queda elegida. Más abajo, en «Impuestos y cargos sobre ventas», se agrega la fila del impuesto con su valor sobre el total.</p>
+          </TourScene>
+          <TourScene
+            heading="Total con impuestos"
+            clip={9}
+            area={{ left: 6.2, top: 89.8, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>El «Total» ya incluye el impuesto: es lo que pagaría la persona si acepta la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos de pago"
+            clip={10}
+            area={{ left: 6.2, top: 18.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos» toca la «Plantilla de Términos de Pago» y elige una; más abajo elige los «Términos» de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Calendario de pago"
+            clip={11}
+            area={{ left: 6.2, top: 14.7, width: 87.7, height: 27.2 }}
+            placement="bottom"
+          >
+            <p>La plantilla llena el calendario con las fechas de cobro, y los «Términos» agregan su texto a la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={11}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con todo completo, toca «Guardar». Si sales antes, la cotización no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización guardada"
+            clip={12}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Aparece el aviso «Guardado». La cotización queda en borrador y lleva el nombre de la iniciativa.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={12}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el borrador guardado, el botón principal cambia a «Validar». Tócalo para confirmar la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={13}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.9 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si quieres validar la cotización de forma permanente. Responde «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización validada"
+            clip={14}
+            area={{ left: 0.5, top: 85.9, width: 99, height: 13.4 }}
+            placement="top"
+          >
+            <p>Los avisos «Validado» y «Cotización se ha validado correctamente» confirman que la cotización quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la cotización"
+            clip={14}
+            area={{ left: 37.6, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto de estado es naranja («Abrir»): la cotización espera la respuesta de la iniciativa.</p>
+          </TourScene>
+          <TourScene heading="Cotización lista">
+            <p>La cotización quedó validada y dirigida a la iniciativa. Ya puedes enviarle el precio.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

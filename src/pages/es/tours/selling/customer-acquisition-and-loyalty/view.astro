@@ -1,0 +1,340 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar clientes nuevos y recurrentes'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer-acquisition-and-loyalty/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar clientes nuevos y recurrentes por mes o por territorio en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene
+            heading="Quién compra y quién repite"
+            clip={0}
+          >
+            <p>Quien vende quiere saber cuántos clientes son nuevos y cuántos vuelven a comprar. Mira cómo Datarraya lo compara en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>El módulo muestra su barra lateral. Selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de clientes"
+            clip={2}
+            area={{ left: 49.9, top: 39.8, width: 16, height: 20.7 }}
+            placement="left"
+          >
+            <p>La página de inicio de «Ventas» agrupa los informes. «Compras y Lealtad de Clientes» está en «Informes de clientes».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 49.9, top: 56.6, width: 16, height: 3.9 }}
+            placement="left"
+          >
+            <p>Selecciona «Compras y Lealtad de Clientes» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 50.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con cuatro filtros ya llenos: la vista «Mensual», la compañía y las fechas del año en curso. La tabla compara cada mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Compañía»"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Compañía» define de qué empresa se cuentan las facturas de venta. Selecciona el campo para cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la compañía"
+            clip={4}
+            area={{ left: 35.1, top: 11.9, width: 24.4, height: 13.3 }}
+            placement="bottom"
+          >
+            <p>Al escribir el nombre, el campo sugiere las compañías. Selecciona la que quieres consultar.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza con la compañía elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Desde la fecha»"
+            clip={5}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» marca el inicio del período. Selecciónalo y escribe la nueva fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Período nuevo"
+            clip={6}
+            area={{ left: 22.7, top: 8.1, width: 74.9, height: 38 }}
+            placement="bottom"
+          >
+            <p>Con el inicio en septiembre, la tabla empieza en ese mes. Los clientes que ya habían comprado antes cuentan como recurrentes.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Hasta la fecha»"
+            clip={6}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Hasta la fecha» marca el final del período. Selecciónalo y escribe la fecha de cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Fin del período"
+            clip={7}
+            area={{ left: 22.7, top: 8.1, width: 74.9, height: 31 }}
+            placement="bottom"
+          >
+            <p>La tabla termina en el mes de la fecha final y muestra una fila por mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevos y recurrentes"
+            clip={7}
+            area={{ left: 41.1, top: 14, width: 56, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada mes cuenta los clientes nuevos (su primera factura de venta cae en ese mes) y los recurrentes, con los ingresos de cada grupo. El Total suma el período.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro de vista"
+            clip={7}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La vista cambia el modo de agrupar. Selecciona «Mensual» para elegir otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Vista por territorio"
+            clip={8}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir «Territory Wise» (sin traducir en la plataforma), el informe agrupa por territorio en lugar de por mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorios"
+            clip={8}
+            area={{ left: 37, top: 14, width: 56, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>Cada territorio muestra sus clientes nuevos y recurrentes y los ingresos de cada grupo. Los territorios padre suman a sus hijos.</p>
+          </TourScene>
+          <TourScene heading="Informe a la medida">
+            <p>Ya puedes repetir la consulta con otras fechas, otra compañía o la otra vista. Ver el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene
+            heading="Quién compra y quién repite"
+            clip={0}
+          >
+            <p>Quien vende quiere saber cuántos clientes son nuevos y cuántos vuelven a comprar. Mira cómo Datarraya lo compara desde el celular en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Toca el título"
+            clip={0}
+            area={{ left: 0, top: 0.2, width: 35.8, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla para abrir los módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>La hoja lista los módulos. Toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={2}
+            area={{ left: 10.8, top: 54, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de clientes"
+            clip={3}
+            area={{ left: 5.1, top: 22.8, width: 52.4, height: 15.3 }}
+            placement="bottom"
+          >
+            <p>La página de inicio agrupa los informes. En «Informes de clientes» está «Compras y Lealtad de Clientes».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 34.8, width: 52.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Compras y Lealtad de Clientes» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>El informe abre con cuatro filtros ya llenos: la vista «Mensual», la compañía y las fechas del año en curso.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Compañía»"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Compañía» define de qué empresa se cuentan las facturas de venta. Toca el campo para cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la compañía"
+            clip={5}
+            area={{ left: 2.3, top: 15.9, width: 91.3, height: 11.4 }}
+            placement="bottom"
+          >
+            <p>Al escribir el nombre, el campo sugiere las compañías. Toca la que quieres consultar.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={6}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe se actualiza con la compañía elegida.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Desde la fecha»"
+            clip={6}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Desde la fecha» marca el inicio del período. Tócalo y escribe la nueva fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Período nuevo"
+            clip={7}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La fecha queda escrita y el informe se calcula de nuevo. Los clientes que ya habían comprado antes de esa fecha cuentan como recurrentes.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Hasta la fecha»"
+            clip={7}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Hasta la fecha» marca el final del período. Tócalo y escribe la fecha de cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Fin del período"
+            clip={8}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La fecha final queda escrita y el informe se calcula de nuevo para ese período, con una fila por mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes nuevos"
+            clip={8}
+            area={{ left: 62.8, top: 29, width: 35.4, height: 21.4 }}
+            placement="top"
+          >
+            <p>La columna «nuevos clientes» cuenta los clientes cuya primera factura de venta cae en ese mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Recurrentes e ingresos"
+            clip={9}
+            area={{ left: 36.2, top: 29, width: 35.4, height: 21.4 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla se ven los clientes recurrentes, el total y los ingresos de cada grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro de vista"
+            clip={9}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La vista cambia el modo de agrupar. Toca «Mensual» para elegir otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Vista por territorio"
+            clip={10}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Al elegir «Territory Wise» (sin traducir en la plataforma), el informe agrupa por territorio en lugar de por mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorios"
+            clip={10}
+            area={{ left: 49.5, top: 29, width: 35.4, height: 25.4 }}
+            placement="top"
+          >
+            <p>La tabla lista cada territorio con sus clientes nuevos. Los territorios padre suman a sus hijos.</p>
+          </TourScene>
+          <TourScene
+            heading="Recurrentes por territorio"
+            clip={11}
+            area={{ left: 22.8, top: 29, width: 35.4, height: 25.4 }}
+            placement="top"
+          >
+            <p>Desliza la tabla para ver los clientes recurrentes y los ingresos de cada territorio.</p>
+          </TourScene>
+          <TourScene heading="Informe a la medida">
+            <p>Ya puedes repetir la consulta con otras fechas, otra compañía o la otra vista. Ver el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

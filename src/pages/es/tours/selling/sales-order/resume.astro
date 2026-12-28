@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Reanudar una orden de venta en espera'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/resume'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo reanudar una orden de venta en espera en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un pedido en pausa" clip={0}>
+            <p>La orden de Textiles Cordillera S.A.S. estaba en espera y el cliente ya confirmó. Mira cómo Valentina la reanuda para que vuelva a entregarse y facturarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={1}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo Ventas está «Orden de venta (OV)». Entra ahí para ver las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="La orden en espera"
+            clip={2}
+            area={{ left: 22.7, top: 76, width: 77.3, height: 7.4 }}
+            placement="top"
+          >
+            <p>Busca la fila de Textiles Cordillera S.A.S. Su estado es «En Espera», en naranja: la orden está pausada.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Estado»"
+            clip={3}
+            area={{ left: 74.9, top: 0.6, width: 7.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre la orden. Junto al título sigue el estado «En Espera» y en la cabecera está el menú «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Reanudar»"
+            clip={4}
+            area={{ left: 76, top: 6.7, width: 11.3, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Abre «Estado» y elige «Reanudar». No pide confirmación: la orden se reanuda de inmediato.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para entregar y facturar»"
+            clip={5}
+            area={{ left: 26.8, top: 1.1, width: 12.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La orden vuelve a «Para entregar y facturar». Es lo esperado: ya puede entregarse y facturarse otra vez.</p>
+          </TourScene>
+          <TourScene heading="Orden reanudada">
+            <p>La orden salió de la pausa y sigue su curso normal de entrega y facturación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un pedido en pausa" clip={0}>
+            <p>La orden de Inversiones Pacífico Norte S.A.S. estaba en espera y el cliente ya confirmó. Mira cómo Valentina la reanuda desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo Ventas y elige «Orden de venta (OV)» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="La orden en espera"
+            clip={2}
+            area={{ left: 2.6, top: 30.1, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>Busca la fila de Inversiones Pacífico Norte S.A.S. y tócala. La lista no muestra el estado en el celular: lo verás al abrir la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «⋯»"
+            clip={3}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con la orden abierta, toca «⋯»: ahí está el menú «Estado». El punto naranja junto al título indica que está «En Espera».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Reanudar»"
+            clip={4}
+            area={{ left: 59, top: 13.5, width: 36.9, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Estado» y elige «Reanudar». No pide confirmación: la orden se reanuda de inmediato.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para entregar y facturar»"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto junto al título ahora significa «Para entregar y facturar»: la orden ya puede entregarse y facturarse otra vez.</p>
+          </TourScene>
+          <TourScene heading="Orden reanudada">
+            <p>La orden salió de la pausa y sigue su curso normal de entrega y facturación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

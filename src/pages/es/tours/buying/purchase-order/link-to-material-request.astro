@@ -1,0 +1,277 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Enlazar una orden de compra con solicitudes de material'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order/link-to-material-request'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo enlazar una orden de compra en borrador con las solicitudes de material que esperan sus artículos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés tiene una orden de compra en borrador y quiere que cada artículo quede ligado a la solicitud de material que lo pidió. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el borrador"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el borrador"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden «POLMR-OC-0001» en estado «Borrador». Selecciónala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en borrador"
+            clip={4}
+            area={{ left: 21.5, top: 0.3, width: 35.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La orden se abre con el estado «Borrador». El enlace solo está disponible mientras la orden no se valida.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de la orden"
+            clip={5}
+            area={{ left: 23.9, top: 38.1, width: 51.7, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» pide 80 cajas de cartón corrugado y 30 rollos de cinta de embalaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Sin solicitud en la fila"
+            clip={6}
+            area={{ left: 16.7, top: 43.5, width: 66.6, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Al abrir la fila 1, la sección «Referencias» todavía no muestra «Solicitud de Materiales»: la fila no está enlazada.</p>
+          </TourScene>
+          <TourScene
+            heading="Herramientas"
+            clip={7}
+            area={{ left: 72.7, top: 0.6, width: 11.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la cabecera de la orden, abre el menú «Herramientas».</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace a la solicitud de material"
+            clip={8}
+            area={{ left: 73.2, top: 10, width: 22.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Enlace a la solicitud de material». Datarraya busca solicitudes de compra validadas, sin detener y con cantidad por pedir que tengan los mismos artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensajes de asignación"
+            clip={9}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 31.4 }}
+            placement="bottom"
+          >
+            <p>Un mensaje lista cada asignación: «POLMR-0001» a la fila 1, «POLMR-0002» a la fila 2 y 20 unidades que sobran de la fila 1. Estos textos salen en inglés porque ERPNext no los traduce.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas enlazadas"
+            clip={10}
+            area={{ left: 23.9, top: 38.1, width: 51.7, height: 20 }}
+            placement="bottom"
+          >
+            <p>La fila 1 quedó con las 60 unidades que pedía la solicitud y las 20 restantes pasaron a una fila nueva, la 3, sin solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud de Materiales"
+            clip={11}
+            area={{ left: 16.7, top: 37.9, width: 32.6, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Al abrir la fila 1, la sección «Referencias» ya muestra «Solicitud de Materiales» con «POLMR-0001».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={12}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La orden aparece como «No guardado». Selecciona «Guardar»; si sales sin guardar, los enlaces se pierden.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios guardados"
+            clip={13}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la orden conserva los enlaces con las solicitudes. Sigue en «Borrador».</p>
+          </TourScene>
+          <TourScene heading="Orden enlazada">
+            <p>Ya puedes revisar la orden y validarla cuando esté lista.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés tiene una orden de compra en borrador y quiere que cada artículo quede ligado a la solicitud de material que lo pidió. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el borrador"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista trae muchas órdenes. Escribe el identificador de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el borrador"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>La lista queda con la orden «POLMR-OC-0002». Tócala para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en borrador"
+            clip={4}
+            area={{ left: 0, top: 0.2, width: 69.2, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>La orden se abre con un punto de color como estado: es un borrador. El enlace solo está disponible mientras la orden no se valida.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de la orden"
+            clip={5}
+            area={{ left: 6.4, top: 37.3, width: 86.9, height: 12 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» tiene dos artículos: cajas de cartón corrugado y cinta de embalaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Sin solicitud en la fila"
+            clip={6}
+            area={{ left: 16.2, top: 43.7, width: 67.7, height: 11.6 }}
+            placement="bottom"
+          >
+            <p>Al abrir la fila 1 con el lápiz, la sección «Referencias» todavía no muestra «Solicitud de Materiales»: la fila no está enlazada.</p>
+          </TourScene>
+          <TourScene
+            heading="Herramientas"
+            clip={7}
+            area={{ left: 68.7, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el menú «⋯» de la cabecera: «Herramientas» está dentro.</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace a la solicitud de material"
+            clip={8}
+            area={{ left: 23.8, top: 12.8, width: 74, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige «Herramientas» y toca «Enlace a la solicitud de material». Datarraya busca solicitudes de compra validadas con los mismos artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensajes de asignación"
+            clip={9}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 26.8 }}
+            placement="bottom"
+          >
+            <p>Un mensaje lista cada asignación: «POLMR-0001» a la fila 1, 20 unidades que sobran y «POLMR-0002» a la fila 2. Salen en inglés porque ERPNext no los traduce.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas enlazadas"
+            clip={10}
+            area={{ left: 6.4, top: 37.3, width: 93.6, height: 17.2 }}
+            placement="bottom"
+          >
+            <p>La tabla tiene ahora tres filas: las 20 unidades que sobraban pasaron a una fila nueva, la 3, sin solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud de Materiales"
+            clip={11}
+            area={{ left: 16.2, top: 39, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Al abrir la fila 1, la sección «Referencias» ya muestra «Solicitud de Materiales» con «POLMR-0001».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={12}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La orden aparece sin guardar. Toca «Guardar»; si sales sin guardar, los enlaces se pierden.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios guardados"
+            clip={13}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la orden conserva los enlaces con las solicitudes.</p>
+          </TourScene>
+          <TourScene heading="Orden enlazada">
+            <p>Ya puedes revisar la orden y validarla cuando esté lista.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

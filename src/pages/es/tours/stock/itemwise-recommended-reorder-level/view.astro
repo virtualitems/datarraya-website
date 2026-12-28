@@ -1,0 +1,150 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el nivel recomendado de reabastecimiento'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/itemwise-recommended-reorder-level/view'
+const CLIP_COUNT_DESKTOP = 4
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya el nivel recomendado de reabastecimiento de cada producto."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Cuándo volver a pedir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde qué nivel de existencias conviene reabastecer cada producto. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» abierto, selecciona «Inicio» en la barra lateral. Ahí aparece la lista de informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 20, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>En «Reportes de Stock», selecciona «Nivel recomendado de reabastecimiento de producto» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 50.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe trae el período de este año, pero no muestra filas hasta que eliges un «Grupo de Productos», que es obligatorio. «Marca» es opcional.</p>
+          </TourScene>
+          <TourScene
+            heading="Período y grupo"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe la fecha de «Desde la fecha» y elige «Herrajes y Tornillería». El informe se actualiza solo con ese período y ese grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por producto"
+            clip={3}
+            area={{ left: 25.2, top: 14, width: 19.8, height: 20.6 }}
+            placement="right"
+          >
+            <p>Cada fila es un producto del grupo. Consultar el informe no cambia el producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Consumo y nivel recomendado"
+            clip={4}
+            area={{ left: 75.5, top: 14, width: 23, height: 20.6 }}
+            placement="left"
+          >
+            <p>Desliza la tabla hasta «Promedio diario saliente» y «Nivel de reabastecimiento»: el nivel sale del promedio diario, los días de iniciativa y el stock de seguridad.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro período, grupo o marca. Si adoptas el nivel recomendado, defínelo en el producto.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Cuándo volver a pedir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde el celular a partir de qué nivel conviene reabastecer cada producto. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» de la cabecera y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 85.6, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la lista de informes de Inicio, toca «Nivel recomendado de reabastecimiento de producto».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 21.8 }}
+            placement="bottom"
+          >
+            <p>El informe trae el período de este año, pero no muestra filas hasta que eliges un «Grupo de Productos», que es obligatorio. «Marca» es opcional.</p>
+          </TourScene>
+          <TourScene
+            heading="Período y grupo"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>Escribe la fecha de «Desde la fecha» y elige «Herrajes y Tornillería». El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por producto"
+            clip={4}
+            area={{ left: 10.8, top: 29, width: 65.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un producto del grupo. Consultar el informe no cambia el producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Consumo y nivel recomendado"
+            clip={5}
+            area={{ left: 22.3, top: 29, width: 75.4, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hasta «Promedio diario saliente» y «Nivel de reabastecimiento»: el nivel sale del promedio diario, los días de iniciativa y el stock de seguridad.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro período, grupo o marca. Si adoptas el nivel recomendado, defínelo en el producto.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar los artículos con faltante de stock'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item-shortage-report/view'
+const CLIP_COUNT_DESKTOP = 4
+const CLIP_COUNT_MOBILE = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya los artículos con faltante de stock."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Qué falta por surtir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber qué artículos no alcanzan para cubrir los pedidos. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» abierto, selecciona «Inicio» en la barra lateral. Ahí aparece la lista de informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 18.4, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Reporte de productos con stock bajo» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y almacén"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía ya elegida. «Almacén» queda vacío para ver todos; elígelo cuando quieras limitar la consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por faltante"
+            clip={2}
+            area={{ left: 26, top: 56.8, width: 24.5, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada fila es un artículo en un almacén donde falta stock, con las cantidades que explican el faltante. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad proyectada"
+            clip={3}
+            area={{ left: 61.3, top: 56.8, width: 10.4, height: 25.1 }}
+            placement="top"
+          >
+            <p>Desliza la tabla hasta «Cantidad proyectada»: los valores negativos son lo que falta una vez descontados los pedidos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un almacén"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre «Almacén» y marca «Bodega Principal - DFS». El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese almacén"
+            clip={4}
+            area={{ left: 25.3, top: 56.8, width: 24.5, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla queda con los artículos que faltan en esa bodega. Si no faltara ninguno, el informe diría «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otra compañía u otro almacén cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Qué falta por surtir?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde el celular qué artículos no alcanzan para cubrir los pedidos. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» de la cabecera y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 60.3, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la lista de informes de Inicio, toca «Reporte de productos con stock bajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y almacén"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.2 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía ya elegida. «Almacén» queda vacío para ver todos; elígelo cuando quieras limitar la consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por faltante"
+            clip={3}
+            area={{ left: 13.3, top: 53.9, width: 80.5, height: 21.4 }}
+            placement="top"
+          >
+            <p>Cada fila es un artículo en un almacén donde falta stock. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad proyectada"
+            clip={4}
+            area={{ left: 39, top: 53.9, width: 34.1, height: 21.4 }}
+            placement="top"
+          >
+            <p>Desliza la tabla hasta «Cantidad proyectada»: los valores negativos son lo que falta una vez descontados los pedidos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un almacén"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Almacén» y marca «Bodega Principal - DFS». El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese almacén"
+            clip={5}
+            area={{ left: 11, top: 53.9, width: 80.5, height: 21.4 }}
+            placement="top"
+          >
+            <p>La tabla queda con los artículos que faltan en esa bodega. Si no faltara ninguno, el informe diría «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otra compañía u otro almacén cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

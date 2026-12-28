@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Quitar las restricciones de una persona'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/core/user-permission/delete'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo quitar de una sola vez las restricciones de una persona en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una persona ve poco" clip={0}>
+            <p>Camilo Torres solo puede ver dos bodegas por sus permisos de usuario. Mira cómo Marta, administradora, le quita esas restricciones de una vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el borrado a granel"
+            clip={1}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 42.2 }}
+            placement="right"
+          >
+            <p>En «Permiso de Usuario» selecciona «Eliminar a granel». Se abre el cuadro «Borrar permisos de usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Persona y tipo de documento"
+            clip={2}
+            area={{ left: 28.3, top: 11.8, width: 43.4, height: 23.1 }}
+            placement="right"
+          >
+            <p>Elige la persona en «Por Usuario» y el tipo de documento en «Por tipo de documento». Se quitarán solo las restricciones de ese tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la eliminación"
+            clip={3}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="right"
+          >
+            <p>Selecciona «Eliminar». Datarraya pregunta «¿Estás seguro?» porque la persona verá más registros. Responde «Si» para continuar.</p>
+          </TourScene>
+          <TourScene
+            heading="Registros eliminados"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «2 registros eliminados» confirma cuántas restricciones se quitaron.</p>
+          </TourScene>
+          <TourScene
+            heading="La lista se actualiza"
+            clip={4}
+            area={{ left: 22.7, top: 13.5, width: 75.9, height: 17.2 }}
+            placement="bottom"
+          >
+            <p>Las filas de Camilo ya no aparecen. Quedan las restricciones de las demás personas.</p>
+          </TourScene>
+          <TourScene heading="Restricciones quitadas">
+            <p>Con una sola acción, Camilo ya no tiene restricciones de bodega y ve todas las que su rol permite.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una persona ve poco" clip={0}>
+            <p>Sofía Vargas solo puede ver dos bodegas por sus permisos de usuario. Mira cómo Marta, administradora, le quita esas restricciones de una vez desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el borrado a granel"
+            clip={1}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 36 }}
+            placement="bottom"
+          >
+            <p>En «Permiso de Usuario» toca «⋯» y elige «Eliminar a granel». Se abre «Borrar permisos de usuario».</p>
+          </TourScene>
+          <TourScene
+            heading="Persona y tipo de documento"
+            clip={2}
+            area={{ left: 4.6, top: 7.7, width: 90.8, height: 19.7 }}
+            placement="bottom"
+          >
+            <p>Elige la persona en «Por Usuario» y el tipo en «Por tipo de documento». Se quitan solo las restricciones de ese tipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la eliminación"
+            clip={3}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Eliminar». Datarraya pregunta «¿Estás seguro?» porque la persona verá más registros. Toca «Si» para continuar.</p>
+          </TourScene>
+          <TourScene
+            heading="Registros eliminados"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «2 registros eliminados» confirma cuántas restricciones se quitaron.</p>
+          </TourScene>
+          <TourScene
+            heading="La lista se actualiza"
+            clip={4}
+            area={{ left: 2.6, top: 11.8, width: 95.1, height: 19.7 }}
+            placement="bottom"
+          >
+            <p>Las filas de Sofía ya no aparecen. Quedan las restricciones de las demás personas.</p>
+          </TourScene>
+          <TourScene heading="Restricciones quitadas">
+            <p>Con una sola acción, Sofía ya no tiene restricciones de bodega y ve todas las que su rol permite.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

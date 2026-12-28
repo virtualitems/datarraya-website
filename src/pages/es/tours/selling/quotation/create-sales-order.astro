@@ -1,0 +1,221 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear órdenes de venta desde varias cotizaciones'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/quotation/create-sales-order'
+const CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya órdenes de venta desde varias cotizaciones a la vez."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Tres cotizaciones aceptadas" clip={0}>
+            <p>Distribuciones Farallones tiene cotizaciones que sus clientes ya aceptaron. Mira cómo Mauricio las convierte en órdenes de venta de una sola vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 4.6, top: 18.6, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra lateral selecciona «Cotización» para ver todas las cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra las abiertas"
+            clip={3}
+            area={{ left: 75.6, top: 7.8, width: 9.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con «Filtrar» deja solo las de estado «Abrir», que son las cotizaciones vigentes.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las cotizaciones"
+            clip={4}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Marca las casillas de las cotizaciones aceptadas. El encabezado cuenta cuántas llevas.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={5}
+            area={{ left: 79.8, top: 5.8, width: 18.2, height: 5.6 }}
+            placement="left"
+          >
+            <p>Abre «Acciones» y selecciona «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuántas se crean"
+            clip={6}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta cuántas órdenes va a crear. Si respondes «No», no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={7}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 24.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Si». El aviso confirma que se inició la creación de las órdenes en segundo plano.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes en borrador"
+            clip={8}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>En «Orden de venta (OV)» aparecen las nuevas órdenes en «Borrador», una por cotización. Es lo esperado: falta completarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de entrega"
+            clip={9}
+            area={{ left: 41.6, top: 40, width: 16.4, height: 9.3 }}
+            placement="right"
+          >
+            <p>Abre una orden y escribe la fecha de entrega, que es lo que le falta. Repite con las demás.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={10}
+            area={{ left: 66.7, top: 80.6, width: 32.2, height: 18.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso indica que la orden se validó correctamente.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista para entregar"
+            clip={10}
+            area={{ left: 26.8, top: 1.1, width: 12.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Para entregar y facturar» en naranja es el esperado: la orden ya está confirmada y falta entregar.</p>
+          </TourScene>
+          <TourScene heading="Órdenes en marcha">
+            <p>Varias cotizaciones quedaron convertidas en órdenes con una sola acción, sin volver a digitarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Tres cotizaciones aceptadas" clip={0}>
+            <p>Distribuciones Farallones tiene cotizaciones que sus clientes ya aceptaron. Mira cómo Mauricio las convierte en órdenes de venta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú"
+            clip={1}
+            area={{ left: 45.9, top: 1.2, width: 7.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca la flecha junto al título «Ventas» para abrir el menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 0, top: 0.2, width: 36.1, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca «Cotización» para ver las cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra las abiertas"
+            clip={3}
+            area={{ left: 63.6, top: 7, width: 19, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el icono de filtro deja solo las de estado «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Marca las cotizaciones"
+            clip={4}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>Marca las casillas de las cotizaciones aceptadas. El encabezado cuenta cuántas llevas.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta"
+            clip={5}
+            area={{ left: 2.6, top: 33.8, width: 94.9, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>En la hoja de acciones toca «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Cuántas se crean"
+            clip={6}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta cuántas órdenes va a crear. Si tocas «No», no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={7}
+            area={{ left: 4.6, top: 7.7, width: 90.8, height: 14 }}
+            placement="bottom"
+          >
+            <p>Toca «Si». El aviso confirma que se inició la creación de las órdenes en segundo plano.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes en borrador"
+            clip={8}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>En «Orden de venta (OV)» aparecen las nuevas órdenes, una por cotización, sin validar. Es lo esperado: falta completarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de entrega"
+            clip={9}
+            area={{ left: 6.2, top: 42.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Abre una orden y escribe la fecha de entrega, que es lo que le falta. Repite con las demás.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={10}
+            area={{ left: 41.6, top: 1.7, width: 5.1, height: 2.4 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» y confirma. El punto naranja indica «Para entregar y facturar»: es lo esperado, la orden ya está confirmada.</p>
+          </TourScene>
+          <TourScene heading="Órdenes en marcha">
+            <p>Varias cotizaciones quedaron convertidas en órdenes con una sola acción, sin volver a digitarlas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

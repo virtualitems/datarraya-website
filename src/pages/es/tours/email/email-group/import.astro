@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Importar suscriptores a un grupo de correo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/email/email-group/import'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo importar suscriptores a un grupo de correo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Grupo de correo" clip={0}>
+            <p>Un grupo de correo reúne a las personas que reciben tus envíos. Mira cómo Mónica llena su grupo con los contactos que ya tienen correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de grupos"
+            clip={1}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Busca «Grupo de Correo Electrónico», elige la lista y abre el grupo «Librerías y papelerías».</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Acción"
+            clip={2}
+            area={{ left: 75.4, top: 0.6, width: 7.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Dentro del grupo, abre «Acción», en la parte superior de la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Importar suscriptores"
+            clip={3}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 32.4 }}
+            placement="right"
+          >
+            <p>Elige «Importar suscriptores» para traer a este grupo las direcciones de otro documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento de origen"
+            clip={4}
+            area={{ left: 28.3, top: 17.2, width: 43.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Importar correo electrónico de» elige el tipo de documento que guarda las direcciones. Aquí es «Contact (Email Address)».</p>
+          </TourScene>
+          <TourScene
+            heading="Suscriptores añadidos"
+            clip={5}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="right"
+          >
+            <p>Al seleccionar «Importar», el aviso indica cuántos suscriptores entraron al grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Suscriptores Totales"
+            clip={6}
+            area={{ left: 23.8, top: 23.1, width: 26.4, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Suscriptores Totales» ya cuenta a los nuevos miembros del grupo.</p>
+          </TourScene>
+          <TourScene heading="Grupo con suscriptores">
+            <p>Las direcciones de los contactos quedaron en el grupo sin copiarlas una por una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Grupo de correo" clip={0}>
+            <p>Un grupo de correo reúne a las personas que reciben tus envíos. Mira cómo Mónica llena su grupo desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de grupos"
+            clip={1}
+            area={{ left: 2.6, top: 24.4, width: 95.1, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar», escribe «Grupo de Correo Electrónico» y abre el grupo «Socios comerciales».</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Acción"
+            clip={2}
+            area={{ left: 2.3, top: 5, width: 72.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y después «Acción» para ver las opciones del grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Importar suscriptores"
+            clip={3}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 27.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Importar suscriptores» para traer a este grupo las direcciones de otro documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Documento de origen"
+            clip={4}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Importar correo electrónico de» toca el tipo de documento que guarda las direcciones. Aquí es «Contact (Email Address)».</p>
+          </TourScene>
+          <TourScene
+            heading="Suscriptores añadidos"
+            clip={5}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>Al tocar «Importar», el aviso indica cuántos suscriptores entraron al grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Suscriptores Totales"
+            clip={6}
+            area={{ left: 6.2, top: 19.7, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Suscriptores Totales» ya cuenta a los nuevos miembros del grupo.</p>
+          </TourScene>
+          <TourScene heading="Grupo con suscriptores">
+            <p>Las direcciones de los contactos quedaron en el grupo sin copiarlas una por una.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

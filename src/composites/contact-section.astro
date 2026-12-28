@@ -1,0 +1,114 @@
+---
+import logoLight from '../assets/logo-light.svg?url'
+import Icon from '../contents/line-icon.astro'
+
+interface Props {
+  email: string
+  demoHref: string
+}
+
+const { email, demoHref } = Astro.props
+---
+
+<section id="demo" aria-labelledby="contact-title" class="sea-depth text-white">
+  <div class="page-shell grid items-start gap-8 py-12 lg:py-16 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+    <div>
+      <h2 id="contact-title" class="text-3xl font-semibold tracking-tight text-balance lg:text-5xl">
+        Descubre lo que <img src={logoLight} alt="Datarraya" width="601" height="133"
+          class="inline-block h-[0.96em] w-auto align-[-0.23em]" /> puede hacer por tu empresa
+      </h2>
+      <p class="mt-5 text-lg/7 text-white/90">
+        Solicita una demostración gratuita. Cuéntanos qué quieres mejorar en tu operación
+        y te mostramos cómo Datarraya puede ayudar a tu equipo.
+      </p>
+      <a href="https://example.com" target="_blank" rel="noopener" class="button-primary mt-6">
+        Agendar demostración <Icon name="arrowUpRight" class="size-4" />
+      </a>
+    </div>
+
+    <div class="rounded-2xl bg-white p-5 text-ink lg:p-7">
+      <h3 class="text-2xl font-semibold">Cuéntanos sobre tu empresa</h3>
+      <p class="mt-2 text-sm/6 text-muted">Completa tus datos y envía tu solicitud desde tu correo.</p>
+      <form id="demo-request" data-email={email} class="mt-5 space-y-4" hidden>
+        <div>
+          <label for="demo-email" class="text-sm font-semibold">Correo electrónico</label>
+          <input id="demo-email" name="email" type="email" autocomplete="email" required
+            maxlength="254" class="mt-1.5 block min-h-12 w-full rounded-lg border border-muted/75 px-3 py-2 text-base" />
+        </div>
+        <div>
+          <label for="demo-plan" class="text-sm font-semibold">Plan de interés</label>
+          <select id="demo-plan" name="plan" required class="mt-1.5 block min-h-12 w-full rounded-lg border border-muted/75 bg-white px-3 py-2 text-base">
+            <option value="" selected disabled>Selecciona un plan</option>
+            <option>Starter</option>
+            <option>Standard</option>
+            <option>Custom</option>
+          </select>
+        </div>
+        <div>
+          <label for="demo-need" class="text-sm font-semibold">¿Qué quieres mejorar? (opcional)</label>
+          <textarea id="demo-need" name="need" rows="3" maxlength="1000" class="mt-1.5 block w-full rounded-lg border border-muted/75 px-3 py-2 text-base"></textarea>
+        </div>
+        <button type="submit" class="button-primary w-full disabled:cursor-wait disabled:opacity-60">Continuar en mi correo <Icon name="mail" class="size-4" /></button>
+      </form>
+      <noscript><a href={demoHref} class="button-primary mt-5">Continuar en mi correo</a></noscript>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Seen from under water: daylight enters from the surface and fades into deep blue. */
+  .sea-depth {
+    background:
+      linear-gradient(104deg, transparent 8%, rgb(190 240 255 / 10%) 13%, transparent 19%,
+        transparent 27%, rgb(190 240 255 / 7%) 33%, transparent 40%,
+        transparent 58%, rgb(190 240 255 / 5%) 63%, transparent 70%),
+      radial-gradient(90% 70% at 25% 0%, rgb(95 190 215 / 32%), transparent 70%),
+      linear-gradient(180deg, #08638a 0%, #05476e 38%, #042e51 70%, #031d37 100%);
+  }
+</style>
+
+<script>
+  const FORM = document.querySelector<HTMLFormElement>('#demo-request')
+  const PLAN = document.querySelector<HTMLSelectElement>('#demo-plan')
+  const SUBMIT = FORM?.querySelector<HTMLButtonElement>('button[type="submit"]')
+  // Time the button stays locked, so that one request does not open several messages.
+  const LOCK_MILLISECONDS = 2500
+
+  if (FORM !== null) {
+    FORM.hidden = false
+    FORM.addEventListener('submit', (event) => {
+      event.preventDefault()
+      const fields = new FormData(FORM)
+      const lines = ['Hola, me interesa conocer Datarraya y coordinar una demostración.']
+      const email = String(fields.get('email') ?? '').trim()
+      const plan = String(fields.get('plan') ?? '').trim()
+      const need = String(fields.get('need') ?? '').trim()
+
+      if (email) {
+        lines.push('Correo: ' + email)
+      }
+      if (plan) {
+        lines.push('Plan de interés: ' + plan)
+      }
+      if (need) {
+        lines.push('Necesidad: ' + need)
+      }
+
+      const subject = encodeURIComponent('Solicitud de demostración de Datarraya')
+      const body = encodeURIComponent(lines.join('\r\n\r\n'))
+      if (SUBMIT) {
+        SUBMIT.disabled = true
+        setTimeout(() => { SUBMIT.disabled = false }, LOCK_MILLISECONDS)
+      }
+      window.location.href = 'mailto:' + FORM.dataset.email + '?subject=' + subject + '&body=' + body
+    })
+  }
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-demo-plan]')) {
+    link.addEventListener('click', () => {
+      if (PLAN !== null) {
+        PLAN.value = link.dataset.demoPlan ?? ''
+      }
+    })
+  }
+</script>

@@ -1,0 +1,150 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el estado y la ubicación de los números de serie'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/serial-no-status/view'
+const CLIP_COUNT_DESKTOP = 3
+const CLIP_COUNT_MOBILE = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya el estado y la ubicación de cada número de serie."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Dónde está cada serie?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere ver el estado de los números de serie de sus equipos. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» abierto, selecciona «Inicio» en la barra lateral. Ahí aparece la lista de informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 12.4, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Estado del número serie» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 36.1, height: 11.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con todos los números de serie. «Identificador», «Código del Producto», «Estado» y «Compañía» sirven para acotarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por número de serie"
+            clip={2}
+            area={{ left: 22.7, top: 29.3, width: 77.3, height: 6.5 }}
+            placement="top"
+          >
+            <p>Cada fila trae el número de serie, el producto, el estado y el almacén. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por identificador"
+            clip={3}
+            area={{ left: 22.7, top: 7.8, width: 12.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del número de serie en «Identificador». El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las series buscadas"
+            clip={3}
+            area={{ left: 22.7, top: 29.3, width: 77.3, height: 16.3 }}
+            placement="top"
+          >
+            <p>La tabla se queda con los números de serie que contienen ese texto.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro identificador o con otros filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Dónde está cada serie?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere ver desde el celular el estado de los números de serie de sus equipos. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» de la cabecera y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 40.8, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la lista de informes de Inicio, toca «Estado del número serie».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={3}
+            area={{ left: 2.6, top: 7, width: 76.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre con todos los números de serie. Usa «Identificador» o el botón de filtros para acotarlo por producto, estado o compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por número de serie"
+            clip={3}
+            area={{ left: 2.6, top: 20.1, width: 97.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila trae el número de serie y su producto. Desliza la tabla para ver el estado y el almacén. Consultar no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por identificador"
+            clip={4}
+            area={{ left: 2.6, top: 7, width: 33.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del número de serie en «Identificador». El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las series buscadas"
+            clip={4}
+            area={{ left: 2.6, top: 20.1, width: 97.4, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>La tabla se queda con los números de serie que contienen ese texto.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro identificador o con otros filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

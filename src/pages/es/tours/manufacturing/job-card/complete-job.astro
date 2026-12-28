@@ -1,0 +1,325 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar el trabajo de una tarjeta de trabajo hasta validarla'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/job-card/complete-job'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar el trabajo de una tarjeta de trabajo, desde iniciarlo hasta validarla, en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se registra" clip={0}>
+            <p>Andrés tiene guardada la tarjeta de trabajo de la operación «Ensamble de mesas» y debe registrar el trabajo de dos empleados hasta validarla. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Tarjeta de trabajo"
+            clip={2}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Tarjeta de trabajo» en el menú lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la tarjeta"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Aquí se filtró la lista por el identificador de la tarjeta. Ábrela: su estado es «Abrir», porque aún no se ha trabajado en ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Pasos de la tarjeta"
+            clip={3}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 20.3 }}
+            placement="bottom"
+          >
+            <p>La tarjeta guía el trabajo en tres pasos: «Iniciar trabajo», «Trabajo completo» y «Validar». El cronómetro está en cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir los empleados"
+            clip={4}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 16.9 }}
+            placement="bottom"
+          >
+            <p>Al seleccionar «Iniciar trabajo», elige en «Seleccione los empleados» quiénes trabajan: aquí Natalia Cuervo y Mauricio Beltrán, que aparecen por su código.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciar el trabajo"
+            clip={4}
+            area={{ left: 65.8, top: 35.3, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar» en la ventana para iniciar el trabajo con esos empleados.</p>
+          </TourScene>
+          <TourScene
+            heading="Cronómetro en marcha"
+            clip={5}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 20.3 }}
+            placement="bottom"
+          >
+            <p>El cronómetro corre y la tarjeta pasa a «Trabajo en Proceso». Mientras se trabaja aparecen «Pausar trabajo» y «Trabajo completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Pausar el trabajo"
+            clip={6}
+            area={{ left: 23.8, top: 14.9, width: 51.9, height: 20.3 }}
+            placement="bottom"
+          >
+            <p>Al seleccionar «Pausar trabajo», el cronómetro se detiene, la tarjeta queda «En Espera» y el botón cambia a «Reanudar Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Reanudar el trabajo"
+            clip={7}
+            area={{ left: 59.3, top: 24.4, width: 14.7, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Con «Reanudar Trabajo» el cronómetro vuelve a correr. Cuando termine el ciclo, selecciona «Trabajo completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Repartir la cantidad"
+            clip={8}
+            area={{ left: 28.3, top: 26.8, width: 43.4, height: 35.9 }}
+            placement="bottom"
+          >
+            <p>Reparte las 12 unidades del ciclo: 11 completadas, 0 pendientes y 1 de pérdida del proceso.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar las cantidades"
+            clip={8}
+            area={{ left: 64, top: 86.8, width: 7.6, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Actualizar». La «Hora de finalización» ya viene con la hora actual.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjeta lista para validar"
+            clip={9}
+            area={{ left: 23.8, top: 20.3, width: 51.9, height: 20.3 }}
+            placement="bottom"
+          >
+            <p>El cronómetro se detuvo y «Iniciar trabajo» y «Trabajo completo» quedan marcados. Solo falta el paso «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Registros de tiempo"
+            clip={10}
+            area={{ left: 23.8, top: 29.8, width: 51.9, height: 40.3 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Registros de tiempo» queda el trabajo: una fila por empleado y por tramo, antes y después de la pausa.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la tarjeta"
+            clip={10}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con las cantidades correctas, selecciona «Validar» en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={11}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si valida la tarjeta de forma permanente. Selecciona «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Completado"
+            clip={12}
+            area={{ left: 47.4, top: 1.1, width: 7.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» y el estado «Completado» confirman que la tarjeta quedó final.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades finales"
+            clip={13}
+            area={{ left: 23.8, top: 25.6, width: 26.4, height: 29 }}
+            placement="bottom"
+          >
+            <p>En «Progreso», la tarjeta guarda 0 de cantidad pendiente, 1 de merma de proceso y 11 como total completado.</p>
+          </TourScene>
+          <TourScene heading="Tarjeta validada">
+            <p>Ya registraste el trabajo de la tarjeta y la validaste; sus 11 unidades completadas cuentan para la operación en la orden de trabajo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se registra" clip={0}>
+            <p>Andrés, desde el celular, tiene guardada la tarjeta de trabajo de la operación «Ensamble de mesas» y debe registrar el trabajo de dos empleados hasta validarla. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Tarjeta de trabajo"
+            clip={2}
+            area={{ left: 2.8, top: 0.7, width: 36.4, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Elige «Tarjeta de trabajo» en el menú del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la tarjeta"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Aquí se filtró la lista por el identificador de la tarjeta. Tócala: su estado es «Abrir», porque aún no se ha trabajado en ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Pasos de la tarjeta"
+            clip={3}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 22.6 }}
+            placement="bottom"
+          >
+            <p>La tarjeta guía el trabajo en pasos: «Iniciar trabajo», «Trabajo completo» y «Validar». El cronómetro está en cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir los empleados"
+            clip={4}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 14.5 }}
+            placement="bottom"
+          >
+            <p>Al tocar «Iniciar trabajo», elige en «Seleccione los empleados» quiénes trabajan: aquí Natalia Cuervo y Mauricio Beltrán, que aparecen por su código.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciar el trabajo"
+            clip={4}
+            area={{ left: 76.2, top: 27.7, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» en la ventana para iniciar el trabajo con esos empleados.</p>
+          </TourScene>
+          <TourScene
+            heading="Cronómetro en marcha"
+            clip={5}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 27.5 }}
+            placement="bottom"
+          >
+            <p>El cronómetro corre y la tarjeta pasa a «Trabajo en Proceso». Mientras se trabaja aparecen «Pausar trabajo» y «Trabajo completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Pausar el trabajo"
+            clip={6}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 22.6 }}
+            placement="bottom"
+          >
+            <p>Al tocar «Pausar trabajo», el cronómetro se detiene, la tarjeta queda «En Espera» y el botón cambia a «Reanudar Trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Reanudar el trabajo"
+            clip={7}
+            area={{ left: 11.5, top: 32.8, width: 48.3, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Con «Reanudar Trabajo» el cronómetro vuelve a correr. Cuando termine el ciclo, toca «Trabajo completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Repartir la cantidad"
+            clip={8}
+            area={{ left: 4.6, top: 22.9, width: 90.8, height: 33.1 }}
+            placement="bottom"
+          >
+            <p>Reparte las 12 unidades del ciclo: 11 en «Cantidad completada», 0 en «Cantidad pendiente» y 1 en «Cantidad de Pérdida del Proceso».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar las cantidades"
+            clip={8}
+            area={{ left: 70.3, top: 76.6, width: 25.1, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Actualizar». La «Hora de finalización» ya viene con la hora actual.</p>
+          </TourScene>
+          <TourScene
+            heading="Tarjeta lista para validar"
+            clip={9}
+            area={{ left: 6.2, top: 17.3, width: 87.4, height: 17.3 }}
+            placement="bottom"
+          >
+            <p>El cronómetro se detuvo y «Iniciar trabajo» y «Trabajo completo» quedan marcados. Solo falta el paso «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Registros de tiempo"
+            clip={10}
+            area={{ left: 6.2, top: 32.7, width: 87.4, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Registros de tiempo» queda el trabajo: una fila por empleado y por tramo, antes y después de la pausa.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la tarjeta"
+            clip={10}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con las cantidades correctas, toca «Validar» en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={11}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si valida la tarjeta de forma permanente. Toca «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Completado"
+            clip={12}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» y el punto verde del estado confirman que la tarjeta quedó final.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades finales"
+            clip={13}
+            area={{ left: 6.2, top: 29.1, width: 87.4, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>En «Progreso», la tarjeta guarda 0 de cantidad pendiente, 1 de merma de proceso y 11 como total completado.</p>
+          </TourScene>
+          <TourScene heading="Tarjeta validada">
+            <p>Ya registraste el trabajo de la tarjeta y la validaste; sus 11 unidades completadas cuentan para la operación en la orden de trabajo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,221 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear las órdenes de trabajo de una orden de subcontratación entrante'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/work-order/create_from-subcontracting-inward-order'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear las órdenes de trabajo de una orden de subcontratación entrante en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés tiene un pedido de Comercial Monteverde con los materiales del cliente ya recibidos y necesita las órdenes de trabajo para fabricarlo. Mira cómo las crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Buscar"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos, selecciona «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribir el nombre"
+            clip={1}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «Orden de subcontratación entrante» en el campo de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la lista"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 20.2, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona la sugerencia «Lista Orden de subcontratación entrante».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, escribe en «Identificador» el número de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={2}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista muestra solo esa orden, «En curso». Ábrela desde su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en curso"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 26.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La orden está «En curso»: ya recibió los materiales del cliente que se usan para fabricar.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={4}
+            area={{ left: 67.3, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre el menú «Crear» del encabezado.</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Orden de trabajo"
+            clip={4}
+            area={{ left: 67.7, top: 5.8, width: 12.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona la opción «Orden de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes creadas"
+            clip={5}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>Al elegir «Orden de trabajo» se crea de una vez una orden por cada artículo terminado, aquí la caja plegable y el estuche. El mensaje las lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una orden"
+            clip={5}
+            area={{ left: 28.7, top: 13.1, width: 13, height: 4 }}
+            placement="bottom"
+          >
+            <p>Selecciona el número de una orden para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en borrador"
+            clip={6}
+            area={{ left: 48.6, top: 1.1, width: 6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Queda en «Borrador», con el artículo y la lista de materiales de la orden; falta revisarla y validarla.</p>
+          </TourScene>
+          <TourScene heading="Órdenes listas">
+            <p>Ya creaste las órdenes de trabajo del pedido y abriste la primera para revisarla y validarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se crea" clip={0}>
+            <p>Andrés tiene un pedido de Comercial Monteverde con los materiales del cliente ya recibidos y necesita las órdenes de trabajo para fabricarlo. Mira cómo las crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Buscar"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribir el nombre"
+            clip={1}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Orden de subcontratación entrante» en el campo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elegir la lista"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 78.2, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca la sugerencia «Lista Orden de subcontratación entrante».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, escribe en el filtro el número de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra solo esa orden, «En curso». Toca su fila para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en curso"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La orden está «En curso» (punto amarillo): ya recibió los materiales del cliente que se usan para fabricar.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={4}
+            area={{ left: 56.9, top: 12.8, width: 41, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Crear»: aparece la opción «Orden de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes creadas"
+            clip={5}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 11.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir «Orden de trabajo» se crea de una vez una orden por cada artículo terminado, aquí la caja plegable y el estuche. El mensaje las lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir una orden"
+            clip={5}
+            area={{ left: 5.7, top: 8.8, width: 43, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca el número de una orden para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en borrador"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Queda en «Borrador» (punto rojo), con el artículo y la lista de materiales de la orden; falta revisarla y validarla.</p>
+          </TourScene>
+          <TourScene heading="Órdenes listas">
+            <p>Ya creaste las órdenes de trabajo del pedido y abriste la primera para revisarla y validarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,325 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un pedido abierto con un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/blanket-order/create'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear y validar una orden de la manta con un cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se acuerda" clip={0}>
+            <p>Andrés pactó con un cliente venderle dos artículos durante todo un año a precio fijo. Mira cómo lo registra con una orden de la manta.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas». Para un acuerdo con un proveedor eliges «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del módulo"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral queda seleccionado «Inicio», la página con los accesos del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace «Orden de la Manta»"
+            clip={2}
+            area={{ left: 27, top: 89.5, width: 9.8, height: 3.9 }}
+            placement="top"
+          >
+            <p>Desplázate hasta la sección «Precios» y selecciona «Orden de la Manta».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la orden"
+            clip={3}
+            area={{ left: 80.1, top: 0.6, width: 18.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona «Agregar Orden de la Manta». Si el botón no aparece, tu cuenta no tiene permiso para crearlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 38.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario vacío, marcado «No guardado». La «Secuencia» ya trae su valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de orden"
+            clip={5}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Tipo de orden» elige «Ventas». Aparece el campo «Cliente», que es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente"
+            clip={6}
+            area={{ left: 26.1, top: 27.4, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>Elige el cliente. El nombre del cliente se copia solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Vigencia del acuerdo"
+            clip={7}
+            area={{ left: 61.3, top: 17.5, width: 33.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Escribe «Desde la fecha» y «Hasta la fecha». La fecha de inicio no puede ser posterior a la de fin.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos del acuerdo"
+            clip={8}
+            area={{ left: 26.1, top: 39, width: 68.9, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>En la tabla agrega cada artículo con su cantidad y su precio. Con «Añadir fila» se suma una fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos y condiciones"
+            clip={9}
+            area={{ left: 26.1, top: 46.5, width: 68.9, height: 51.9 }}
+            placement="top"
+          >
+            <p>Si hace falta, escribe las condiciones pactadas en el detalle de «Términos y Condiciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la orden"
+            clip={9}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={10}
+            area={{ left: 22.7, top: 0.3, width: 33, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El aviso «Guardado» confirma el registro. La orden recibe su número y queda en «Borrador».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la orden"
+            clip={10}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Revisa los valores y selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={11}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validar la orden de forma permanente. Selecciona «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={12}
+            area={{ left: 49.7, top: 1.1, width: 6.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Validado» indica que el acuerdo ya está vigente y no se edita más.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad ordenada"
+            clip={13}
+            area={{ left: 62.4, top: 19.5, width: 10.9, height: 18.2 }}
+            placement="left"
+          >
+            <p>Cada artículo muestra en «Cantidad ordenada» cuánto se ha pedido; empieza en cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear desde la orden"
+            clip={14}
+            area={{ left: 75.5, top: 0.6, width: 13.9, height: 15.8 }}
+            placement="bottom"
+          >
+            <p>Mientras la fecha final no haya pasado, «Crear» ofrece una orden de venta o una cotización que se apoyan en el acuerdo.</p>
+          </TourScene>
+          <TourScene heading="Acuerdo registrado">
+            <p>La orden de la manta quedó validada y lista para usarse en tus pedidos al cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se acuerda" clip={0}>
+            <p>Andrés pactó con un cliente venderle dos artículos durante todo un año a precio fijo. Mira cómo lo registra desde el celular con una orden de la manta.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 44.6, top: 42.5, width: 13.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Ventas». Para un acuerdo con un proveedor eliges «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio del módulo"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo toca «Inicio», la página con los accesos.</p>
+          </TourScene>
+          <TourScene
+            heading="Enlace «Orden de la Manta»"
+            clip={2}
+            area={{ left: 5.1, top: 49, width: 32.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>Desplázate hasta la sección «Precios» y toca «Orden de la Manta».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar la orden"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca «Agregar». Si el botón no aparece, tu cuenta no tiene permiso para crearlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre el formulario vacío; el punto naranja indica «No guardado». La «Secuencia» ya trae su valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de orden"
+            clip={5}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Tipo de orden» elige «Ventas». Aparece el campo «Cliente», que es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente"
+            clip={6}
+            area={{ left: 6.2, top: 23.3, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige el cliente. El nombre del cliente se copia solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Vigencia del acuerdo"
+            clip={7}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Desde la fecha» y «Hasta la fecha». La fecha de inicio no puede ser posterior a la de fin.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos del acuerdo"
+            clip={8}
+            area={{ left: 6.2, top: 26.2, width: 93.8, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de cada fila para escribir el artículo, la cantidad y el precio. Con «Añadir fila» se suma otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Términos y condiciones"
+            clip={9}
+            area={{ left: 6.2, top: 48.2, width: 87.7, height: 50.5 }}
+            placement="top"
+          >
+            <p>Si hace falta, escribe las condiciones pactadas en el detalle de «Términos y Condiciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la orden"
+            clip={9}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={10}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El aviso «Guardado» confirma el registro. La orden recibe su número y el punto rojo indica «Borrador».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la orden"
+            clip={10}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Revisa los valores y toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={11}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validar la orden de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={12}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica «Validado»: el acuerdo ya está vigente y no se edita más.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad ordenada"
+            clip={13}
+            area={{ left: 44.7, top: 31.2, width: 41, height: 15.6 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: cada artículo muestra en «Cantidad ordenada» cuánto se ha pedido; empieza en cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear desde la orden"
+            clip={14}
+            area={{ left: 53.8, top: 5, width: 45.7, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y «Crear»: mientras la fecha final no haya pasado, ofrece una orden de venta o una cotización que se apoyan en el acuerdo.</p>
+          </TourScene>
+          <TourScene heading="Acuerdo registrado">
+            <p>La orden de la manta quedó validada y lista para usarse en tus pedidos al cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

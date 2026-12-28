@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Enviar una cotización a un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/quotation/create'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo preparar y validar en Datarraya una cotización para un cliente."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cliente pide precios" clip={0}>
+            <p>El Estudio Contable Mirador de Normandía pidió precios de resmas y archivadores. Mira cómo Valentina prepara la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la cotización"
+            clip={1}
+            area={{ left: 82.1, top: 0.6, width: 16.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Ventas, abre «Cotización» y selecciona «Agregar Cotización».</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y vigencia"
+            clip={2}
+            area={{ left: 26.1, top: 14.9, width: 68.9, height: 29 }}
+            placement="bottom"
+          >
+            <p>Deja «Cliente» en «Presupuesto para» y elige el cliente. Revisa la fecha, «Válida hasta» y el «Tipo de orden».</p>
+          </TourScene>
+          <TourScene
+            heading="Productos y cantidades"
+            clip={3}
+            area={{ left: 26.1, top: 26.9, width: 68.9, height: 28.1 }}
+            placement="bottom"
+          >
+            <p>Agrega cada producto con su cantidad: 40 resmas y 25 archivadores. El precio viene de la lista de venta y el importe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={4}
+            area={{ left: 26.1, top: 11.7, width: 68.9, height: 33.5 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla «IVA 19 %». La plataforma calcula el impuesto y lo suma al total.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo de pago"
+            clip={5}
+            area={{ left: 26.1, top: 20, width: 68.9, height: 31.8 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos», elige «Crédito a 30 días». El calendario de pago se llena con la fecha límite y el valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de venta"
+            clip={5}
+            area={{ left: 26.1, top: 59.4, width: 34.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>Elige las condiciones de venta; su texto queda incluido en la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que quedó registrada como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa el total"
+            clip={7}
+            area={{ left: 50.5, top: 51.9, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>Antes de validar, comprueba el total con impuestos: $ 1.502.375.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={8}
+            area={{ left: 69.1, top: 83.5, width: 29.8, height: 15.7 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. Los avisos indican que la cotización se validó correctamente.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización abierta"
+            clip={8}
+            area={{ left: 41.2, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Abrir» quiere decir que la cotización está abierta, a la espera de la respuesta del cliente. Es lo esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuando el cliente acepte"
+            clip={9}
+            area={{ left: 47.2, top: 0.6, width: 13.6, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Mientras esté vigente, en «Crear» puedes convertirla en una orden de venta.</p>
+          </TourScene>
+          <TourScene heading="Cotización lista">
+            <p>El cliente tiene una oferta con precios, impuestos y condiciones, lista para convertirse en orden de venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cliente pide precios" clip={0}>
+            <p>El Estudio Contable Mirador de Normandía pidió precios de resmas y archivadores. Mira cómo Valentina prepara la cotización desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la cotización"
+            clip={1}
+            area={{ left: 63, top: 0.5, width: 34.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Cotización» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente y vigencia"
+            clip={2}
+            area={{ left: 6.2, top: 29.5, width: 87.7, height: 41.6 }}
+            placement="top"
+          >
+            <p>Elige el cliente y revisa la fecha, «Válida hasta» y el «Tipo de orden».</p>
+          </TourScene>
+          <TourScene
+            heading="Productos y cantidades"
+            clip={3}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>Agrega 40 resmas y 25 archivadores. El precio viene de la lista de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={4}
+            area={{ left: 6.2, top: 17.1, width: 87.7, height: 45.4 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla «IVA 19 %» y la plataforma calcula el impuesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Plazo de pago"
+            clip={5}
+            area={{ left: 6.2, top: 17.1, width: 87.7, height: 27.2 }}
+            placement="bottom"
+          >
+            <p>En «Términos», elige «Crédito a 30 días» y se llena el calendario de pago.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de venta"
+            clip={5}
+            area={{ left: 6.2, top: 50.8, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Elige las condiciones de venta; su texto queda en la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa el total"
+            clip={7}
+            area={{ left: 6.2, top: 46.7, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>Antes de validar, comprueba el total con impuestos: $ 1.502.375.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={8}
+            area={{ left: 0.5, top: 85.9, width: 99, height: 13.4 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. Los avisos indican que todo salió bien.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización abierta"
+            clip={8}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa que la cotización está abierta, a la espera del cliente. Es lo esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuando el cliente acepte"
+            clip={9}
+            area={{ left: 54.9, top: 5.7, width: 43.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Mientras esté vigente, en «⋯ → Crear» puedes convertirla en una orden de venta.</p>
+          </TourScene>
+          <TourScene heading="Cotización lista">
+            <p>El cliente tiene una oferta con precios, impuestos y condiciones, lista para convertirse en orden de venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

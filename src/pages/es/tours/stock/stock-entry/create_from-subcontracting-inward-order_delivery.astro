@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Entregar las cajas producidas a un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry/create_from-subcontracting-inward-order_delivery'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo entregar en Datarraya las cajas que ya produjiste para un cliente."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cajas listas para entregar" clip={0}>
+            <p>Producimos las cajas plegables de Comercial Monteverde y falta entregárselas. Mira cómo Camila registra esa entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la orden"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 19.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Con la búsqueda escribe «Orden de subcontratación entrante» y selecciona su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 59.5, top: 1.1, width: 6.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Abre la orden del pedido. El estado «Producido» indica que ya hay cajas terminadas por entregar.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega de subcontratación"
+            clip={3}
+            area={{ left: 75.6, top: 0.6, width: 16.6, height: 10 }}
+            placement="bottom"
+          >
+            <p>Despliega «Crear» y selecciona «Entrega de subcontratación». Datarraya prepara una entrada de inventario con las cajas producidas.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los productos"
+            clip={4}
+            area={{ left: 26.1, top: 49, width: 68.9, height: 21.9 }}
+            placement="top"
+          >
+            <p>Comprueba el producto, la cantidad y la bodega de origen: salen de la orden y coinciden con lo producido.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega guardada"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la entrega quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 54.7, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» en rojo es lo esperado: la entrega está guardada, pero las cajas siguen en la bodega hasta validarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega validada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma con «Sí». El aviso «Validado» indica que la entrega ya se registró.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={6}
+            area={{ left: 54.7, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasa a «Validado»: la entrega quedó confirmada y ya no se puede editar.</p>
+          </TourScene>
+          <TourScene
+            heading="Las cajas salen del inventario"
+            clip={6}
+            area={{ left: 23.9, top: 42.7, width: 51.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>La línea muestra las cajas entregadas y la bodega de la que salen. El inventario de esa bodega baja en esa cantidad.</p>
+          </TourScene>
+          <TourScene heading="Entrega registrada">
+            <p>Ya registraste la entrega de las cajas de Comercial Monteverde. Puedes repetirla con otras órdenes producidas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Cajas listas para entregar" clip={0}>
+            <p>Producimos las cajas plegables de Comercial Monteverde y falta entregárselas. Mira cómo Camila registra esa entrega desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la orden"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 72.5, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar», escribe «Orden de subcontratación entrante» y toca su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Abre la orden del pedido. El punto azul es el estado «Producido»: ya hay cajas terminadas por entregar.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega de subcontratación"
+            clip={3}
+            area={{ left: 45.1, top: 0.5, width: 50.8, height: 12.8 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», abre «Crear» y toca «Entrega de subcontratación». Datarraya prepara una entrada de inventario con las cajas producidas.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los productos"
+            clip={4}
+            area={{ left: 6.2, top: 48.1, width: 87.7, height: 18.8 }}
+            placement="top"
+          >
+            <p>Desliza la tabla y comprueba el producto, la cantidad y la bodega de origen: salen de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega guardada"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la entrega quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo es «Borrador», lo esperado: la entrega está guardada, pero las cajas siguen en la bodega hasta validarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrega validada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma con «Sí». El aviso «Validado» indica que la entrega ya se registró.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica «Validado»: la entrega quedó confirmada y ya no se puede editar.</p>
+          </TourScene>
+          <TourScene
+            heading="Las cajas salen del inventario"
+            clip={6}
+            area={{ left: 6.2, top: 32, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La línea muestra las cajas entregadas y la bodega de la que salen. El inventario de esa bodega baja en esa cantidad.</p>
+          </TourScene>
+          <TourScene heading="Entrega registrada">
+            <p>Ya registraste la entrega de las cajas de Comercial Monteverde. Puedes repetirla con otras órdenes producidas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

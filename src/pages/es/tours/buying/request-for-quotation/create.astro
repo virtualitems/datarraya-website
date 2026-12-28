@@ -1,0 +1,93 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+// FILL: what the person achieves, with an infinitive verb, as in "Consultar el mayor de una cuenta".
+// Two lines at most.
+const TITLE = 'FILL title'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/request-for-quotation/create'
+// FILL: the number of clips of each view; both views have the same number.
+const CLIP_COUNT = 0
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="FILL: Recorrido guiado: cómo ... en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          {/* First step: the situation, over the initial image (clip 0), no area. */}
+          <TourScene heading="FILL situation" clip={0}>
+            <p>FILL: who needs what, and "Mira cómo ... lo hace".</p>
+          </TourScene>
+          {/* A step with an area: the numbers come from the s1, s2 lines that record.ts prints. clip is the video that plays before it. */}
+          <TourScene
+            heading="FILL first action"
+            clip={1}
+            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            placement="bottom"
+          >
+            <p>FILL: one or two sentences, what to select and why.</p>
+          </TourScene>
+          {/* A confirmation step: the same clip as the action it confirms, another area, and a text that says what appears and what it means. */}
+          <TourScene
+            heading="FILL confirmation"
+            clip={1}
+            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            placement="top"
+          >
+            <p>FILL: the notice or status that appears and what it means.</p>
+          </TourScene>
+          {/* Last step: no clip, no area. The buttons come from GuidedTour. */}
+          <TourScene heading="FILL closing">
+            <p>FILL: what is ready now.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          {/* Same steps as above with the text and the area of the mobile interface: "toca" instead of "selecciona", the "⋯" menu, the short labels. */}
+          <TourScene heading="FILL situation" clip={0}>
+            <p>FILL: the same situation, "desde el celular".</p>
+          </TourScene>
+          <TourScene
+            heading="FILL first action"
+            clip={1}
+            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            placement="bottom"
+          >
+            <p>FILL: one or two sentences, what to tap and why.</p>
+          </TourScene>
+          <TourScene
+            heading="FILL confirmation"
+            clip={1}
+            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            placement="top"
+          >
+            <p>FILL: the notice or status that appears and what it means.</p>
+          </TourScene>
+          <TourScene heading="FILL closing">
+            <p>FILL: what is ready now.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

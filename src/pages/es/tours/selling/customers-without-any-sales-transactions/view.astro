@@ -1,0 +1,198 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Encontrar los clientes que nunca han comprado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customers-without-any-sales-transactions/view'
+const DESKTOP_CLIP_COUNT = 5
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo encontrar en Datarraya los clientes que no tienen ninguna transacción de ventas."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Clientes sin ninguna venta" clip={0}>
+            <p>Quien vende quiere saber a qué clientes todavía no les ha vendido nada. Mira cómo Datarraya los lista en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 49.9, top: 46.8, width: 18.4, height: 6.6 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» está «Clientes sin ninguna Transacción de Ventas». Selecciónalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Compañía"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Compañía» es opcional y empieza vacío: el informe cuenta las ventas de todas las compañías. Elige una para contar solo las suyas.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con la compañía elegida, el informe se recalcula y solo toma en cuenta las ventas de esa compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la columna Cliente"
+            clip={4}
+            area={{ left: 26.4, top: 18.9, width: 10.4, height: 6.3 }}
+            placement="right"
+          >
+            <p>La tabla puede ser larga. Escribe parte del nombre en la casilla bajo «Cliente» para quedarte con las filas que te interesan.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes sin transacciones"
+            clip={5}
+            area={{ left: 26.4, top: 14, width: 19.8, height: 25.1 }}
+            placement="right"
+          >
+            <p>Al escribir «CWS-» quedan tres clientes. «Cliente» y «Nombre del cliente» identifican a cada uno: ninguno tiene factura, orden de venta ni nota de entrega validadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorio y categoría"
+            clip={5}
+            area={{ left: 45.3, top: 14, width: 19.8, height: 25.1 }}
+            placement="right"
+          >
+            <p>«Territorio» y «Categoría de Cliente» dicen dónde está cada cliente y a qué grupo pertenece.</p>
+          </TourScene>
+          <TourScene
+            heading="Quién no aparece"
+            clip={5}
+            area={{ left: 26.4, top: 23.8, width: 38.8, height: 15.4 }}
+            placement="bottom"
+          >
+            <p>«CWS-Textiles Miramar S.A.S.» no está en la lista porque tiene una orden de venta validada. Solo aparecen los clientes sin ventas.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo muestra datos: verlo no cambia nada. Los clientes de la lista son los que aún no tienen ninguna venta.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Clientes sin ninguna venta" clip={0}>
+            <p>Quien vende quiere saber a qué clientes todavía no les ha vendido nada. Mira cómo Datarraya los lista desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el nombre del módulo, arriba, y en la hoja que se abre toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 48.3, width: 72, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» toca «Clientes sin ninguna Transacción de Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Compañía"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Compañía» es opcional y empieza vacío: el informe cuenta las ventas de todas las compañías.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía elegida"
+            clip={5}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con la compañía elegida, el informe solo toma en cuenta las ventas de esa compañía.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la columna Cliente"
+            clip={5}
+            area={{ left: 14.6, top: 16.1, width: 34.1, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>La tabla puede ser larga. Toca la casilla bajo «Cliente» y escribe parte del nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes sin transacciones"
+            clip={6}
+            area={{ left: 14.6, top: 12, width: 34.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Al escribir «CWS-» quedan tres clientes, ninguno con factura, orden de venta ni nota de entrega validadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Territorio y categoría"
+            clip={7}
+            area={{ left: 32.6, top: 12, width: 65.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Territorio» y «Categoría de Cliente» dicen dónde está cada cliente y a qué grupo pertenece.</p>
+          </TourScene>
+          <TourScene
+            heading="Quién no aparece"
+            clip={7}
+            area={{ left: 32.6, top: 20.3, width: 65.1, height: 13.2 }}
+            placement="bottom"
+          >
+            <p>«CWS-Textiles Miramar S.A.S.» no está en la lista porque tiene una orden de venta validada.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo muestra datos: verlo no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

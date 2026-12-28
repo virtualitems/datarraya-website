@@ -1,0 +1,134 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Reservar existencias para una orden de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/reserve'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo reservar en Datarraya las existencias de una orden de venta."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido por separar" clip={0}>
+            <p>Papelería Aurora confirmó una orden de resmas de papel. Mira cómo Camila aparta esas existencias para que ninguna otra orden las use.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 16.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En Ventas, abre «Orden de venta (OV)» y entra a la orden. Debe estar confirmada: su estado es «Para entregar y facturar».</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas de stock"
+            clip={2}
+            area={{ left: 54.2, top: 0.6, width: 13.9, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Abre el menú «Reservas de stock» y selecciona «Reservar».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la ventana"
+            clip={3}
+            area={{ left: 6.3, top: 33.1, width: 87.5, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>La ventana lista cada producto con su bodega y su cantidad. Revísalos: si la cierras, no se reserva nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva el stock"
+            clip={3}
+            area={{ left: 83.5, top: 57.2, width: 10.2, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Reservar stock» para apartar esas cantidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva creada"
+            clip={4}
+            area={{ left: 70.7, top: 91.4, width: 28.2, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Entradas de reserva de stock creadas» confirma que las existencias quedaron apartadas y ya no están disponibles para otras órdenes.</p>
+          </TourScene>
+          <TourScene heading="Existencias apartadas">
+            <p>La orden ya tiene su mercancía asegurada y puede entregarse sin sorpresas de inventario.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido por separar" clip={0}>
+            <p>Ferretería La Cumbre confirmó una orden de resmas de papel. Mira cómo Camila aparta esas existencias desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Orden de venta (OV)», toca la orden. El punto naranja indica que está confirmada y pendiente de entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas de stock"
+            clip={2}
+            area={{ left: 13.6, top: 8.5, width: 84.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», abre «Reservas de stock» y elige «Reservar».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la ventana"
+            clip={3}
+            area={{ left: 4.6, top: 34.2, width: 90.8, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>La ventana lista cada producto con su bodega y su cantidad. Revísalos: si la cierras, no se reserva nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva el stock"
+            clip={3}
+            area={{ left: 61.8, top: 55, width: 33.6, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Reservar stock» para apartar esas cantidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva creada"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Entradas de reserva de stock creadas» confirma que las existencias quedaron apartadas y ya no están disponibles para otras órdenes.</p>
+          </TourScene>
+          <TourScene heading="Existencias apartadas">
+            <p>La orden ya tiene su mercancía asegurada y puede entregarse sin sorpresas de inventario.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

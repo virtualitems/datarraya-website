@@ -1,0 +1,285 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una orden de venta desde una cotización'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/create_from-quotation'
+const CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una orden de venta desde una cotización aceptada en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una cotización aceptada" clip={0}>
+            <p>Un cliente aceptó una cotización que ya está validada. Mira cómo la conviertes en una orden de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo «Ventas»"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Elige «Ventas» en la barra izquierda. Se abre el espacio de trabajo del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 4.6, top: 18.6, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Elige «Cotización» en la barra lateral para ver las cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la cotización"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 22.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Abre la cotización que el cliente aceptó. Está validada y su estado es «Abrir», así que todavía se puede ordenar.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Crear»"
+            clip={4}
+            area={{ left: 47.2, top: 0.6, width: 13.6, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Abre «Crear» y elige «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Datos de la cotización"
+            clip={5}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>La orden nueva se abre con el cliente, los productos y los precios de la cotización. Aún dice «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de entrega"
+            clip={5}
+            area={{ left: 49.6, top: 34.6, width: 22, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe la «Fecha de entrega». La plataforma la copia a cada producto de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos y cantidades"
+            clip={6}
+            area={{ left: 26.2, top: 24.2, width: 68.8, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>Revisa la tabla de productos y deja solo las cantidades que el cliente aceptó. Aquí se conservan las de la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén"
+            clip={7}
+            area={{ left: 16.7, top: 47.8, width: 32.6, height: 9.3 }}
+            placement="right"
+          >
+            <p>Abre la fila de un producto y revisa su almacén en «Almacén y Referencia». El campo «Almacén de origen» ya viene con el almacén de la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al pulsar «Guardar» aparece el aviso «Guardado». La orden queda en borrador: todavía no cuenta como pedido.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={8}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el borrador guardado, el botón principal cambia a «Validar». Púlsalo para confirmar la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={9}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si quieres validar la orden de forma permanente. Responde «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={10}
+            area={{ left: 66.7, top: 73.3, width: 32.2, height: 25.8 }}
+            placement="top"
+          >
+            <p>Los avisos «Validado» y «Orden de venta (OV) se ha validado correctamente» confirman que la orden quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la orden"
+            clip={10}
+            area={{ left: 26.8, top: 1.1, width: 12.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasó de «Borrador» a «Para entregar y facturar». El naranja es lo esperado: la orden ya puede entregarse y facturarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización ordenada"
+            clip={11}
+            area={{ left: 49.8, top: 1.1, width: 7.3, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Al volver a la cotización, su estado es «Ordenado/a»: ya no se puede ordenar otra vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en conexiones"
+            clip={11}
+            area={{ left: 23.8, top: 18.9, width: 16.3, height: 9.9 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Conexiones» aparece «Orden de venta (OV)» con 1 documento: la orden que acabas de crear.</p>
+          </TourScene>
+          <TourScene heading="Orden lista">
+            <p>La orden de venta quedó validada y enlazada a su cotización. Ya puedes entregar y facturar al cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una cotización aceptada" clip={0}>
+            <p>Un cliente aceptó una cotización que ya está validada. Mira desde el celular cómo la conviertes en una orden de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú del módulo"
+            clip={1}
+            area={{ left: 45.9, top: 1.2, width: 7.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el nombre del módulo «Ventas» en la parte de arriba para abrir su menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de cotizaciones"
+            clip={2}
+            area={{ left: 0, top: 0.2, width: 36.1, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca «Cotización». Se abre la lista de cotizaciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la cotización"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca la cotización que el cliente aceptó. Está validada y su punto de estado es naranja («Abrir»).</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «Crear»"
+            clip={4}
+            area={{ left: 54.9, top: 5.7, width: 43.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», abre «Crear» y elige «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="Datos de la cotización"
+            clip={5}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La orden nueva trae el cliente, los productos y los precios de la cotización.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de entrega"
+            clip={5}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca «Fecha de entrega» y escríbela. La plataforma la copia a cada producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Productos y cantidades"
+            clip={6}
+            area={{ left: 6.4, top: 20.6, width: 87.2, height: 12 }}
+            placement="bottom"
+          >
+            <p>Revisa la tabla de productos y deja solo las cantidades que el cliente aceptó. Desliza la tabla para ver más columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén"
+            clip={7}
+            area={{ left: 16.2, top: 47.4, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca el lápiz de un producto y revisa su almacén en «Almacén y Referencia»: «Almacén de origen».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar» aparece el aviso «Guardado». La orden queda en borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={8}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el borrador guardado, el botón principal cambia a «Validar». Tócalo para confirmar la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={9}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.9 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si quieres validar la orden de forma permanente. Toca «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la orden"
+            clip={10}
+            area={{ left: 41.6, top: 1.7, width: 5.1, height: 2.4 }}
+            placement="bottom"
+          >
+            <p>El punto de estado cambió de rojo («Borrador») a naranja («Para entregar y facturar»). Es lo esperado: la orden ya puede entregarse y facturarse.</p>
+          </TourScene>
+          <TourScene
+            heading="Cotización ordenada"
+            clip={11}
+            area={{ left: 41.6, top: 1.7, width: 5.1, height: 2.4 }}
+            placement="bottom"
+          >
+            <p>Al volver a la cotización, su punto de estado es verde («Ordenado/a»): ya no se puede ordenar otra vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden en conexiones"
+            clip={11}
+            area={{ left: 6.2, top: 16.1, width: 67.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Conexiones» aparece «Orden de venta (OV)» con 1 documento: la orden que acabas de crear.</p>
+          </TourScene>
+          <TourScene heading="Orden lista">
+            <p>La orden de venta quedó validada y enlazada a su cotización. Ya puedes entregar y facturar al cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

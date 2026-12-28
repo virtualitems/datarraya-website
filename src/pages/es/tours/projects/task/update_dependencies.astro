@@ -1,0 +1,181 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Definir qué tareas deben terminar antes'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/task/update_dependencies'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo definir en Datarraya qué tareas deben terminar antes de otra."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una tarea debe esperar" clip={0}>
+            <p>Sofía Navarro necesita que «Entregar informe final a la gerencia» no se complete hasta que otras dos tareas estén listas. Mira cómo lo registra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la tarea"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 30.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Proyectos», elige «Tarea» y abre «Entregar informe final a la gerencia», la tarea que tiene que esperar.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Dependencias"
+            clip={2}
+            area={{ left: 29.2, top: 6, width: 8.4, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Dependencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas dependientes"
+            clip={2}
+            area={{ left: 23.8, top: 14.9, width: 51.8, height: 21.8 }}
+            placement="right"
+          >
+            <p>Aquí se listan las tareas que deben terminar primero. Por ahora la tabla «Tareas dependientes» está vacía.</p>
+          </TourScene>
+          <TourScene
+            heading="Primera tarea previa"
+            clip={3}
+            area={{ left: 23.8, top: 14.9, width: 51.8, height: 21.9 }}
+            placement="right"
+          >
+            <p>Selecciona «Añadir fila» y elige «Recopilar cifras de ventas» en «Tarea». Solo aparecen tareas del mismo proyecto y el asunto se completa solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda tarea previa"
+            clip={4}
+            area={{ left: 23.8, top: 14.9, width: 51.8, height: 28.1 }}
+            placement="right"
+          >
+            <p>Añade otra fila y elige «Revisar el borrador con contabilidad». Puedes agregar cuantas tareas previas necesites.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los cambios"
+            clip={5}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales del formulario antes, las dependencias anteriores se conservan.</p>
+          </TourScene>
+          <TourScene
+            heading="Dependencias guardadas"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la tarea quedó con sus dependencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas previas registradas"
+            clip={5}
+            area={{ left: 23.8, top: 14.9, width: 51.8, height: 28.1 }}
+            placement="right"
+          >
+            <p>La tabla muestra las dos tareas que deben terminar antes. La tarea no podrá completarse hasta que ambas estén completadas o canceladas.</p>
+          </TourScene>
+          <TourScene heading="Dependencias definidas">
+            <p>La tarea ya sabe de qué otras depende. Puedes repetirlo con cualquier tarea que deba esperar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una tarea debe esperar" clip={0}>
+            <p>Sofía Navarro necesita que «Publicar el catálogo actualizado» no se complete hasta que otras dos tareas estén listas. Mira cómo lo registra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la tarea"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Tarea», dentro del módulo «Proyectos», toca «Publicar el catálogo actualizado», la tarea que tiene que esperar.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Dependencias"
+            clip={2}
+            area={{ left: 23.9, top: 5.1, width: 27.5, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Dependencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas dependientes"
+            clip={2}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 18.6 }}
+            placement="bottom"
+          >
+            <p>Aquí se listan las tareas que deben terminar primero. Por ahora la tabla «Tareas dependientes» está vacía.</p>
+          </TourScene>
+          <TourScene
+            heading="Primera tarea previa"
+            clip={3}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» y elige «Fotografiar los productos nuevos» en «Tarea». Solo aparecen tareas del mismo proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda tarea previa"
+            clip={4}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>Añade otra fila y elige «Aprobar los precios del catálogo». Puedes agregar cuantas tareas previas necesites.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los cambios"
+            clip={5}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales del formulario antes, las dependencias anteriores se conservan.</p>
+          </TourScene>
+          <TourScene
+            heading="Dependencias guardadas"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la tarea quedó con sus dependencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas previas registradas"
+            clip={5}
+            area={{ left: 6.2, top: 12.7, width: 87.4, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra las dos tareas que deben terminar antes. La tarea no podrá completarse hasta que ambas estén completadas o canceladas.</p>
+          </TourScene>
+          <TourScene heading="Dependencias definidas">
+            <p>La tarea ya sabe de qué otras depende. Puedes repetirlo con cualquier tarea que deba esperar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

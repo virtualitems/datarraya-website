@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una campaña de correos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/campaign/create'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una campaña de mercadeo con su calendario de correos en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una campaña nueva" clip={0}>
+            <p>Camila, de mercadeo, prepara la campaña de regreso a clases con dos correos programados. Mira cómo la crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la campaña"
+            clip={1}
+            area={{ left: 82.6, top: 0.6, width: 15.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de Campaña selecciona «Agregar Campaña». Se abre un cuadro; con «Editar formulario completo» ves todos los campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la campaña"
+            clip={2}
+            area={{ left: 26.1, top: 12.6, width: 34.9, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe el nombre con el que reconocerás la campaña. Es el único dato obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={2}
+            area={{ left: 26.1, top: 53.8, width: 68.9, height: 46.3 }}
+            placement="top"
+          >
+            <p>Cuenta en pocas palabras de qué trata la campaña, para que tu equipo la entienda de un vistazo.</p>
+          </TourScene>
+          <TourScene
+            heading="Horario de correos"
+            clip={3}
+            area={{ left: 26.2, top: 34.6, width: 68.8, height: 18.3 }}
+            placement="bottom"
+          >
+            <p>En «Horarios de campaña» agrega una fila por correo: elige la plantilla y los días que pasan antes de enviarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Campaña guardada"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la campaña quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista para usar"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 21.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título cambia de «Nuevo/a» al nombre de la campaña. Ya puedes usarla en tus campañas de correo.</p>
+          </TourScene>
+          <TourScene heading="Campaña creada">
+            <p>Con «Ver Iniciativas» consultarás después los prospectos que trajo la campaña.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una campaña nueva" clip={0}>
+            <p>Camila, de mercadeo, prepara la campaña de temporada con dos correos programados. Mira cómo la crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la campaña"
+            clip={1}
+            area={{ left: 63, top: 0.5, width: 34.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista de Campaña toca «Agregar». En el cuadro, «Editar formulario completo» muestra todos los campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la campaña"
+            clip={2}
+            area={{ left: 6.2, top: 12, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre con el que reconocerás la campaña. Es el único dato obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={2}
+            area={{ left: 6.2, top: 47, width: 87.7, height: 40.2 }}
+            placement="top"
+          >
+            <p>Cuenta en pocas palabras de qué trata la campaña.</p>
+          </TourScene>
+          <TourScene
+            heading="Horario de correos"
+            clip={3}
+            area={{ left: 6.2, top: 30.7, width: 87.7, height: 15.8 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» por cada correo: elige la plantilla y desliza para indicar los días de espera antes del envío.</p>
+          </TourScene>
+          <TourScene
+            heading="Campaña guardada"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la campaña quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista para usar"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título pasa de «Nuevo/a» al nombre de la campaña. Ya puedes usarla en tus campañas de correo.</p>
+          </TourScene>
+          <TourScene heading="Campaña creada">
+            <p>La campaña ya está lista para usarse en tus campañas de correo y para seguir las iniciativas que traiga.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

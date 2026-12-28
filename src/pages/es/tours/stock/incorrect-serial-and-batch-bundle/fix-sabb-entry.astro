@@ -1,0 +1,174 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Corregir paquetes de serie y lote incorrectos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/incorrect-serial-and-batch-bundle/fix-sabb-entry'
+const DESKTOP_CLIPS = 6
+const MOBILE_CLIPS = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo corregir en Datarraya los paquetes de serie y lote que no concuerdan con el inventario."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Paquete por corregir" clip={0}>
+            <p>Laura, de Distribuciones Farallones, encontró un paquete de serie y lote de una entrada de impresoras que no coincide con el inventario. Mira cómo lo corrige en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 20.5, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En la barra izquierda selecciona «Buscar» y escribe «Paquete de serie y lote incorrecto». Elige la sugerencia «Informe».</p>
+          </TourScene>
+          <TourScene
+            heading="El informe lista el paquete"
+            clip={2}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un paquete de serie y lote que no coincide con el inventario. Aquí aparece el de la entrada de inventario MAT-STE-2026-00610.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el producto en «Código del Producto» y elígelo de la lista. También puedes acotar por «Almacén». El informe se actualiza con el filtro.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={4}
+            area={{ left: 22.9, top: 24.9, width: 4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Marca con la casilla la fila que quieres reparar. Solo se corrigen las filas marcadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Corregir asiento SABB"
+            clip={4}
+            area={{ left: 75.6, top: 0.6, width: 14, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Corregir asiento SABB» en la cabecera de la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje de confirmación"
+            clip={5}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>El mensaje «Se han corregido las entradas del paquete de serie y lote seleccionadas.» confirma la reparación.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe sin filas"
+            clip={6}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="left"
+          >
+            <p>Al cerrar el mensaje, el informe ya se actualizó solo y muestra «Nada para mostrar»: el paquete quedó corregido.</p>
+          </TourScene>
+          <TourScene heading="Paquete corregido">
+            <p>Ya sabes corregir un paquete de serie y lote incorrecto: lo filtras, marcas su fila y pulsas «Corregir asiento SABB».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Paquete por corregir" clip={0}>
+            <p>Laura, de Distribuciones Farallones, encontró un paquete de serie y lote de una entrada de impresoras que no coincide con el inventario. Mira cómo lo corrige desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 74.8, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior y escribe «Paquete de serie y lote incorrecto». Toca la sugerencia «Informe».</p>
+          </TourScene>
+          <TourScene
+            heading="El informe lista el paquete"
+            clip={2}
+            area={{ left: 2.3, top: 25.9, width: 97.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un paquete de serie y lote que no coincide con el inventario. Aquí aparece el de la entrada MAT-STE-2026-00610.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el producto en «Código del Producto» y tócalo en la lista. También puedes acotar por «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={4}
+            area={{ left: 5.1, top: 27.3, width: 7.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca la casilla de la fila que quieres reparar. Solo se corrigen las filas marcadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú «⋯»"
+            clip={4}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el celular la acción está en el menú «⋯» de la cabecera. Tócalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Corregir asiento SABB"
+            clip={5}
+            area={{ left: 8.5, top: 9.2, width: 85.6, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Corregir asiento SABB» en el menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Mensaje de confirmación"
+            clip={6}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 17.4 }}
+            placement="bottom"
+          >
+            <p>El mensaje «Se han corregido las entradas del paquete de serie y lote seleccionadas.» confirma la reparación.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe sin filas"
+            clip={7}
+            area={{ left: 32.5, top: 53.3, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Al cerrar el mensaje, el informe ya se actualizó solo y muestra «Nada para mostrar»: el paquete quedó corregido.</p>
+          </TourScene>
+          <TourScene heading="Paquete corregido">
+            <p>Ya sabes corregir un paquete de serie y lote incorrecto: lo filtras, marcas su fila y eliges «Corregir asiento SABB».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

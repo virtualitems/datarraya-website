@@ -1,0 +1,245 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las tareas de un proyecto en distintas vistas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/task/view'
+const DESKTOP_CLIPS = 7
+const MOBILE_CLIPS = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar las tareas de un proyecto como lista, árbol, Gantt, calendario o tablero en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Un proyecto, varias miradas" clip={0}>
+            <p>Sofía lleva el proyecto «Estreno de la tienda en línea» y quiere ver sus tareas como lista, árbol, línea de tiempo, calendario y tablero. Mira cómo cambia de vista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista de tareas"
+            clip={0}
+            area={{ left: 4.6, top: 18.6, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Proyectos» y, en el panel lateral, «Tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo tareas abiertas"
+            clip={0}
+            area={{ left: 57.8, top: 7.8, width: 12.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista abre filtrada por el estado «Abrir», así que solo muestra las tareas abiertas.</p>
+          </TourScene>
+          <TourScene
+            heading="Quita el filtro"
+            clip={1}
+            area={{ left: 84, top: 7.8, width: 3.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona la «x» junto a «Filtrar» para quitar el filtro.</p>
+          </TourScene>
+          <TourScene
+            heading="Todas las tareas"
+            clip={1}
+            area={{ left: 57.8, top: 7.8, width: 29.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Estado» queda vacío y «Filtrar» ya no muestra el número: la lista incluye tareas de todos los estados y proyectos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proyecto"
+            clip={2}
+            area={{ left: 46.1, top: 7.8, width: 12.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «Estreno de la» en «Proyecto» y elige «Estreno de la tienda en línea».</p>
+          </TourScene>
+          <TourScene
+            heading="Las tareas del proyecto"
+            clip={2}
+            area={{ left: 22.7, top: 19.6, width: 77.3, height: 30 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las 11 tareas del proyecto, abiertas, en trabajo, completadas y atrasadas.</p>
+          </TourScene>
+          <TourScene
+            heading="El menú de vistas"
+            clip={3}
+            area={{ left: 67.8, top: 0.6, width: 17.1, height: 36.7 }}
+            placement="left"
+          >
+            <p>Abre el menú «Vista de Lista». Ofrece las otras presentaciones: reporte, tablero, Gantt, Kanban, calendario y árbol.</p>
+          </TourScene>
+          <TourScene
+            heading="Vista en árbol"
+            clip={4}
+            area={{ left: 27.9, top: 18.5, width: 67.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista en árbol». Las tareas cuelgan del proyecto, y las que tienen subtareas muestran una flecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas y subtareas"
+            clip={4}
+            area={{ left: 27.5, top: 18.5, width: 68.1, height: 19.4 }}
+            placement="bottom"
+          >
+            <p>Al abrir «Diseño de la nueva portada» aparecen sus subtareas, «Definir la paleta de colores», «Maquetar la portada para celular» y «Revisar los textos con mercadeo».</p>
+          </TourScene>
+          <TourScene
+            heading="Vista Gantt"
+            clip={5}
+            area={{ left: 22.7, top: 19.6, width: 75.9, height: 30 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista Gantt»: cada tarea es una barra según sus fechas. «Pendiente de definir el proveedor de envíos», sin fechas, no aparece.</p>
+          </TourScene>
+          <TourScene
+            heading="Vista de Calendario"
+            clip={6}
+            area={{ left: 22.7, top: 12.1, width: 75.9, height: 40 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista de Calendario» y luego «Predeterminado». Cada tarea ocupa los días de sus fechas, como «Diseño de la nueva portada».</p>
+          </TourScene>
+          <TourScene
+            heading="Vista Kanban"
+            clip={7}
+            area={{ left: 21.5, top: 13.5, width: 78.2, height: 30 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista Kanban» y el tablero «Task Status»: las tareas se agrupan en columnas por estado, como «Open» y «Working».</p>
+          </TourScene>
+          <TourScene heading="Solo consulta">
+            <p>Ver las tareas no cambia nada. Arrastrar una barra o una tarjeta sí modifica la tarea, así que hazlo solo cuando quieras editarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Un proyecto, varias miradas" clip={0}>
+            <p>Sofía lleva el proyecto «Estreno de la tienda en línea» y quiere ver sus tareas como lista, árbol, línea de tiempo, calendario y tablero. Mira cómo cambia de vista.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de tareas abiertas"
+            clip={0}
+            area={{ left: 63.6, top: 7, width: 19, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Abre «Tarea». La lista aparece filtrada por «Abrir»; el número junto al icono de filtros lo indica.</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros"
+            clip={1}
+            area={{ left: 0.5, top: 82.8, width: 99, height: 8.8 }}
+            placement="top"
+          >
+            <p>Toca el icono de filtros. La hoja muestra el filtro «Estado» igual a «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el filtro"
+            clip={2}
+            area={{ left: 2.6, top: 63.1, width: 94.9, height: 9.2 }}
+            placement="top"
+          >
+            <p>Quita el filtro con la «x», toca «Add filter» y elige el campo «Proyecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proyecto"
+            clip={3}
+            area={{ left: 0.5, top: 82.8, width: 99, height: 8.8 }}
+            placement="top"
+          >
+            <p>Escribe «Estreno de la» en «Valor», elige «Estreno de la tienda en línea» y toca «Listo». El filtro queda como «Proyecto» igual a ese proyecto.</p>
+          </TourScene>
+          <TourScene
+            heading="Aplica el filtro"
+            clip={3}
+            area={{ left: 49.5, top: 93.6, width: 47.9, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Aplicar» para ver las tareas.</p>
+          </TourScene>
+          <TourScene
+            heading="Las tareas del proyecto"
+            clip={4}
+            area={{ left: 2.6, top: 11.8, width: 97.4, height: 27.1 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las tareas del proyecto de cualquier estado, como «Configurar los medios de pago».</p>
+          </TourScene>
+          <TourScene
+            heading="El menú de vistas"
+            clip={5}
+            area={{ left: 43.3, top: 0.5, width: 56.2, height: 31.3 }}
+            placement="bottom"
+          >
+            <p>Toca el icono de vistas. El menú ofrece lista, reporte, tablero, Gantt, Kanban, calendario y árbol.</p>
+          </TourScene>
+          <TourScene
+            heading="Vista en árbol"
+            clip={6}
+            area={{ left: 8.2, top: 30.9, width: 91.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista en árbol». Las tareas cuelgan del proyecto y las que tienen subtareas muestran una flecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas y subtareas"
+            clip={6}
+            area={{ left: 6.7, top: 30.9, width: 92.8, height: 16.6 }}
+            placement="bottom"
+          >
+            <p>Al abrir «Diseño de la nueva portada» aparecen sus tres subtareas.</p>
+          </TourScene>
+          <TourScene
+            heading="Vista Gantt"
+            clip={7}
+            area={{ left: 2.6, top: 11.8, width: 95.4, height: 38 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista Gantt». Cada tarea con fechas es una barra en la línea de tiempo; desliza para recorrerla. «Pendiente de definir el proveedor de envíos», sin fechas, no aparece.</p>
+          </TourScene>
+          <TourScene
+            heading="Vista de Calendario"
+            clip={8}
+            area={{ left: 2.6, top: 10.3, width: 95.4, height: 38 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista de Calendario» y luego «Predeterminado». Cada tarea ocupa los días de sus fechas, como «Diseño de la nueva portada».</p>
+          </TourScene>
+          <TourScene
+            heading="Vista Kanban"
+            clip={9}
+            area={{ left: 0, top: 15.5, width: 100, height: 38 }}
+            placement="bottom"
+          >
+            <p>Elige «Vista Kanban» y el tablero «Task Status». Las tareas se agrupan en columnas por estado: «Open», «Working» y «Pending Review», entre otras.</p>
+          </TourScene>
+          <TourScene heading="Solo consulta">
+            <p>Ver las tareas no cambia nada. Arrastrar una barra o una tarjeta sí modifica la tarea, así que hazlo solo cuando quieras editarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

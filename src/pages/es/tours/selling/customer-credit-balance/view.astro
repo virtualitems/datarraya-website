@@ -1,0 +1,190 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el límite de crédito y el saldo de los clientes'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer-credit-balance/view'
+const DESKTOP_CLIP_COUNT = 4
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el límite de crédito, el saldo pendiente y el saldo disponible de cada cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Cuánto crédito le queda a cada cliente" clip={0}>
+            <p>Antes de aceptar un pedido grande, quien vende quiere saber cuánto crédito tiene un cliente. Mira cómo Datarraya lo muestra en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Saldo de Clientes"
+            clip={2}
+            area={{ left: 49.9, top: 48, width: 9.6, height: 3.9 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» está «Saldo de Clientes». Selecciónalo para abrir el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro «Compañía» es obligatorio y llega con la compañía de la persona. Si la cambias, el informe se calcula para la otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Límite, saldo pendiente y saldo acreedor"
+            clip={3}
+            area={{ left: 25.3, top: 14, width: 37.2, height: 29.7 }}
+            placement="right"
+          >
+            <p>Cada fila es un cliente con límite de crédito para la compañía. «Saldo pendiente» es lo que ya usó y «Saldo Acreedor», lo que le queda; si es negativo, superó su límite.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Cliente"
+            clip={3}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro «Cliente» está vacío y es opcional. Elige un cliente para ver solo su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={4}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir «CCB-Comercial Altamira S.A.S.» el informe se recalcula.</p>
+          </TourScene>
+          <TourScene
+            heading="Saldo de un cliente"
+            clip={4}
+            area={{ left: 25.2, top: 14, width: 37.2, height: 16 }}
+            placement="right"
+          >
+            <p>Queda una sola fila: límite de 8.000.000, saldo pendiente de 5.000.000 y saldo acreedor de 3.000.000.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo muestra datos: ver un saldo no cambia nada. Quita el cliente del filtro para volver a ver a todos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Cuánto crédito le queda a cada cliente" clip={0}>
+            <p>Antes de aceptar un pedido grande, quien vende quiere saber cuánto crédito tiene un cliente. Mira cómo Datarraya lo muestra desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el nombre del módulo, arriba, y en la hoja que se abre toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Saldo de Clientes"
+            clip={3}
+            area={{ left: 5.1, top: 48.3, width: 31.6, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de clientes» toca «Saldo de Clientes».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Compañía» es obligatorio y llega con la compañía de la persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro Cliente"
+            clip={4}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Cliente» está vacío y es opcional: sirve para ver un solo cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Clientes con límite"
+            clip={5}
+            area={{ left: 11, top: 17.7, width: 34.1, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un cliente con límite de crédito para la compañía. A la derecha siguen sus cifras.</p>
+          </TourScene>
+          <TourScene
+            heading="Límite, saldo pendiente y saldo acreedor"
+            clip={6}
+            area={{ left: 0, top: 17.7, width: 86.9, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: «Saldo pendiente» es lo ya usado y «Saldo Acreedor», lo que queda. Un saldo negativo indica un límite superado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente elegido"
+            clip={7}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Al elegir «CCB-Comercial Altamira S.A.S.» el informe se recalcula.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila del cliente"
+            clip={7}
+            area={{ left: 10.5, top: 17.7, width: 34.1, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>Queda una sola fila. Desliza la tabla para ver su límite, su saldo pendiente y su saldo acreedor.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>El informe solo muestra datos: ver un saldo no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

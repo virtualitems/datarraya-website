@@ -1,0 +1,286 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar el objetivo de los territorios con lo logrado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/territory-target-variance-based-on-item-group/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar en Datarraya el objetivo de cada territorio con lo que se vendió en él, por grupo de artículos y por período."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Objetivo contra logrado" clip={0}>
+            <p>Quien gestiona las ventas fija un objetivo anual a cada territorio de ventas y quiere saber cuánto le falta o le sobra. Mira cómo Datarraya lo compara en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona el módulo «Ventas» en la barra izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral cambia a la de «Ventas». Selecciona «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 72.7, top: 59.3, width: 21.3, height: 6.6 }}
+            placement="left"
+          >
+            <p>En «Informes del equipo de ventas», selecciona «Variación objetivo del territorio basada en el grupo de artículos». No lo confundas con los dos informes parecidos del vendedor y del socio de ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y año fiscal"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía y con el año fiscal en curso. Cada territorio tiene sus objetivos por año fiscal, así que la tabla solo muestra los del año elegido, con una fila por territorio y grupo de artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos que cuentan"
+            clip={3}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Este selector, que no lleva etiqueta, decide con qué se mide lo logrado: órdenes de venta (la opción inicial), notas de entrega o facturas de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por territorio"
+            clip={3}
+            area={{ left: 25.2, top: 14, width: 24.5, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un territorio con su grupo de artículos. Lo que distingue a este informe es que el objetivo y lo vendido se miden por territorio, según el territorio de cada documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Objetivo, logrado y varianza"
+            clip={4}
+            area={{ left: 25.2, top: 14, width: 36.3, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Cada mes tiene tres columnas: «Objetivo», la parte del objetivo anual que le toca al mes; «Logrado», lo que se vendió en ese territorio de ese grupo de artículos; y «Varianza», logrado menos objetivo, en rojo cuando se queda corto.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales del año"
+            clip={5}
+            area={{ left: 62.2, top: 14, width: 36.3, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Al final de la tabla, «Total Meta / Objetivo», «Total Conseguido» y «Total Variacion» suman los doce meses de cada territorio y grupo de artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad o importe"
+            clip={5}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Este selector, sin etiqueta, compara «Cantidad» (la opción inicial) o «Importe». Cámbialo a «Importe».</p>
+          </TourScene>
+          <TourScene
+            heading="Cifras en importe"
+            clip={6}
+            area={{ left: 62.2, top: 14, width: 36.3, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Las columnas pasan a dinero: el objetivo del año, lo vendido en importe neto y la diferencia. A la izquierda, la varianza de diciembre en verde muestra un mes en que el territorio superó su objetivo.</p>
+          </TourScene>
+          <TourScene
+            heading="Largo del período"
+            clip={6}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El selector «Mensual», también sin etiqueta, cambia el largo de cada período. Elige «Trimestral».</p>
+          </TourScene>
+          <TourScene
+            heading="Períodos trimestrales"
+            clip={7}
+            area={{ left: 25.2, top: 14, width: 71.7, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Ahora cada trimestre agrupa sus tres meses, con su propio objetivo, logrado y varianza. «Semestral» y «Anual» hacen lo mismo con períodos más largos.</p>
+          </TourScene>
+          <TourScene
+            heading="Otro año fiscal"
+            clip={7}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cambia «Año fiscal» a uno en el que los territorios no tengan objetivos, como 2025.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={8}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ningún territorio tiene un objetivo en ese año fiscal. El informe parte de los objetivos de cada territorio, no de sus ventas.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otro año, otro tipo de documento o otro período. El informe solo lee datos y no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Objetivo contra logrado" clip={0}>
+            <p>Quien gestiona las ventas fija un objetivo anual a cada territorio de ventas y quiere saber cuánto le falta o le sobra. Mira cómo Datarraya lo compara desde el celular, en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 41.4, top: 51.3, width: 19.5, height: 10.2 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo, arriba a la izquierda, y en la hoja toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Ventas"
+            clip={2}
+            area={{ left: 10.8, top: 44.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones de «Ventas». Toca «Inicio» para ver sus informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={3}
+            area={{ left: 5.1, top: 47.2, width: 89.3, height: 5.6 }}
+            placement="top"
+          >
+            <p>En «Informes del equipo de ventas», toca «Variación objetivo del territorio basada en el grupo de artículos». No lo confundas con los dos informes parecidos del vendedor y del socio de ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y año fiscal"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía y con el año fiscal en curso. Cada territorio tiene sus objetivos por año fiscal, así que la tabla solo muestra los del año elegido, con una fila por territorio y grupo de artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Documentos que cuentan"
+            clip={4}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Este selector, que no lleva etiqueta, decide con qué se mide lo logrado: órdenes de venta (la opción inicial), notas de entrega o facturas de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por territorio"
+            clip={4}
+            area={{ left: 10.8, top: 34.7, width: 80.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un territorio con su grupo de artículos. Lo que distingue a este informe es que el objetivo y lo vendido se miden por territorio, según el territorio de cada documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Objetivo y logrado"
+            clip={5}
+            area={{ left: 10.8, top: 34.7, width: 80.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Cada mes tiene tres columnas. Desliza la tabla: «Objetivo» es la parte del objetivo anual que le toca al mes y «Logrado» lo que se vendió en ese territorio de ese grupo de artículos.</p>
+          </TourScene>
+          <TourScene
+            heading="Varianza"
+            clip={6}
+            area={{ left: 10.8, top: 34.7, width: 41.8, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>«Varianza» es logrado menos objetivo: en rojo cuando el territorio se queda corto del objetivo del mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales del año"
+            clip={7}
+            area={{ left: 10.8, top: 34.7, width: 80.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Al final de la tabla, «Total Meta / Objetivo» y «Total Conseguido» suman los doce meses; a su derecha está «Total Variacion».</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad o importe"
+            clip={7}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Este selector, sin etiqueta, compara «Cantidad» (la opción inicial) o «Importe». Cámbialo a «Importe».</p>
+          </TourScene>
+          <TourScene
+            heading="Cifras en importe"
+            clip={8}
+            area={{ left: 10.8, top: 34.7, width: 80.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Las columnas pasan a dinero: el objetivo del año y lo vendido en importe neto.</p>
+          </TourScene>
+          <TourScene
+            heading="Largo del período"
+            clip={8}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El selector «Mensual», también sin etiqueta, cambia el largo de cada período. Elige «Trimestral».</p>
+          </TourScene>
+          <TourScene
+            heading="Períodos trimestrales"
+            clip={9}
+            area={{ left: 10.8, top: 34.7, width: 80.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Ahora cada trimestre agrupa sus tres meses, con su propio objetivo, logrado y varianza.</p>
+          </TourScene>
+          <TourScene
+            heading="Otro año fiscal"
+            clip={9}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Cambia «Año fiscal» a uno en el que los territorios no tengan objetivos, como 2025.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={10}
+            area={{ left: 32.5, top: 70.3, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» significa que ningún territorio tiene un objetivo en ese año fiscal. El informe parte de los objetivos de cada territorio, no de sus ventas.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otro año, otro tipo de documento o otro período. El informe solo lee datos y no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

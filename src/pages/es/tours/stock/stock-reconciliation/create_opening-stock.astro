@@ -1,0 +1,261 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cargar las existencias de apertura de un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-reconciliation/create_opening-stock'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cargar en Datarraya las existencias de apertura de un artículo."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un artículo nuevo en el inventario" clip={0}>
+            <p>Laura empieza a controlar las carpetas colgantes en la Bodega Principal y debe cargar las 12 unidades que ya tiene. Mira cómo registra ese saldo inicial.</p>
+          </TourScene>
+          <TourScene
+            heading="Reconciliación de inventarios"
+            clip={1}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo Almacén, selecciona «Reconciliación de inventarios» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar una reconciliación"
+            clip={2}
+            area={{ left: 74.5, top: 0.6, width: 24, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Reconciliación de inventarios» para abrir el formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Propósito: stock de apertura"
+            clip={3}
+            area={{ left: 26.1, top: 27.4, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige «Stock de apertura» en «Propósito». Así la plataforma carga existencias iniciales y no corrige un conteo.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha del saldo"
+            clip={4}
+            area={{ left: 61.3, top: 7.6, width: 33.8, height: 24.8 }}
+            placement="left"
+          >
+            <p>Marca «Editar fecha y hora de envío» y escribe la fecha desde la que rigen los saldos: aquí, el 10-02-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo, almacén, cantidad y tasa"
+            clip={5}
+            area={{ left: 26.1, top: 66.1, width: 68.9, height: 12.4 }}
+            placement="top"
+          >
+            <p>En la fila de «Productos» elige el artículo y el almacén, y anota la cantidad (12) y la tasa de valoración ($ 4.200).</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta para la diferencia"
+            clip={6}
+            area={{ left: 26.1, top: 85.6, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Cuenta para la Diferencia» es una cuenta de apertura temporal, aquí «Temporary Opening - DFS». Recibe la contrapartida del saldo que cargas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el borrador"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la reconciliación quedó registrada. Todavía no hay movimiento de stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={7}
+            area={{ left: 57.2, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» en rojo es lo esperado: el documento espera su validación.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={7}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar» para cargar las existencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={8}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si quieres validar de forma permanente. Responde «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Reconciliación validada"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma que el saldo de apertura ya está registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={9}
+            area={{ left: 57.2, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasó de «Borrador» a «Validado»: el documento ya no se edita.</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias cargadas"
+            clip={9}
+            area={{ left: 23.8, top: 37.4, width: 51.9, height: 12.4 }}
+            placement="bottom"
+          >
+            <p>La fila conserva la cantidad y la tasa de valoración. El artículo ya tiene 12 unidades en la Bodega Principal.</p>
+          </TourScene>
+          <TourScene heading="Saldo inicial cargado">
+            <p>El artículo ya tiene su cantidad y su valor de apertura. Para artículos que ya tienen movimientos usa una reconciliación normal.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un artículo nuevo en el inventario" clip={0}>
+            <p>Laura empieza a controlar los cuadernos argollados en la Bodega Principal y debe cargar las 12 unidades que ya tiene. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Reconciliación de inventarios"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» y elige «Reconciliación de inventarios» en la hoja.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar una reconciliación"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir el formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Propósito: stock de apertura"
+            clip={3}
+            area={{ left: 6.2, top: 23.3, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige «Stock de apertura» en «Propósito».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha del saldo"
+            clip={4}
+            area={{ left: 6.2, top: 31.8, width: 87.7, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Marca «Editar fecha y hora de envío» y escribe la fecha desde la que rigen los saldos: 10-02-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo, almacén, cantidad y tasa"
+            clip={5}
+            area={{ left: 8.5, top: 25, width: 83.1, height: 29 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la fila. En «Editando fila #1» elige el «Código del Producto» y el «Almacén», y anota la cantidad (12) y la tasa de valoración ($ 4.200).</p>
+          </TourScene>
+          <TourScene
+            heading="Cuenta para la diferencia"
+            clip={6}
+            area={{ left: 6.2, top: 90.8, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Cuenta para la Diferencia» es la cuenta de apertura temporal, «Temporary Opening - DFS».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el borrador"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la reconciliación quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo indica «Borrador»: el documento espera su validación.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={7}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para cargar las existencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={8}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 23.9 }}
+            placement="bottom"
+          >
+            <p>La plataforma pregunta si quieres validar de forma permanente. Responde «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Reconciliación validada"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma que el saldo de apertura ya está registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={9}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto cambió de color: el documento ya está «Validado».</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias cargadas"
+            clip={9}
+            area={{ left: 6.2, top: 38, width: 93.8, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>La fila conserva la cantidad y la tasa de valoración. El artículo ya tiene 12 unidades en la Bodega Principal.</p>
+          </TourScene>
+          <TourScene heading="Saldo inicial cargado">
+            <p>El artículo ya tiene su cantidad y su valor de apertura. Para artículos que ya tienen movimientos usa una reconciliación normal.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,196 @@
+---
+import Icon from '../contents/line-icon.astro'
+import { PLANS } from './plans'
+
+const CAPACITY_ROWS = [
+  ['Sitios ERP', '1', '1'],
+  ['Empresas de la misma organización', '1', '2'],
+  ['Usuarios internos habilitados', '10', '30'],
+  ['Departamentos operativos', '10', '30'],
+  ['Centros de costos', '5', '25'],
+  ['Dimensiones contables adicionales', '2', '5'],
+  ['Cuentas bancarias', '3', '10'],
+  ['Listas de precios de compra / venta', '3 / 5', '10 / 20'],
+  ['Territorios comerciales', '5', '20'],
+  ['Bodegas comerciales operativas', '3', '15'],
+  ['Espacios de producción', '1', '3'],
+  ['Estaciones de trabajo', '5', '25'],
+  ['Perfiles de punto de venta', '2', '10'],
+  ['Proyectos activos', '10', '50'],
+  ['Configuraciones de acuerdos de servicio', '3', '10'],
+  ['Roles personalizados', '5', '20'],
+  ['Campos personalizados', '50', '250'],
+  ['Tipos de registro personalizados', '5', '20'],
+  ['Formatos de impresión y reportes personalizados', '10 / 10', '30 / 30'],
+  ['Flujos de aprobación personalizados activos', '5', '20'],
+  ['Notificaciones personalizadas', '10', '50'],
+  ['Webhooks activos', '5', '20'],
+  ['Créditos de inteligencia artificial al mes', '25', '75'],
+  ['Consultas mensuales estimadas', 'Hasta 4.300', 'Hasta 12.900'],
+  ['Documentos corporativos / texto', '100 / 5 MB', '500 / 25 MB'],
+  ['Archivos del ERP', '5 GB', '25 GB'],
+  ['Base de datos', '1 GB', '2 GB'],
+  ['Copias de seguridad', 'Diaria · 2 copias', 'Cada 8 h · 6 copias'],
+  ['Acompañamiento inicial (primeros 30 días)', '3 horas', '6 horas'],
+  ['Acompañamiento mensual no acumulable', '1 hora', '3 horas'],
+  ['Primera respuesta objetivo de soporte', '1 día hábil', '4 horas hábiles']
+]
+
+const ADDONS = [
+  {
+    name: 'Usuarios internos', price: '$120.000', unit: 'por cada 5',
+    starter: { base: '10', max: '20 usuarios' },
+    standard: { base: '30', max: '50 usuarios' }
+  },
+  {
+    name: 'Almacenamiento de archivos', price: '$45.000', unit: 'por cada 5 GB',
+    starter: { base: '5 GB', max: '15 GB' },
+    standard: { base: '25 GB', max: '40 GB' }
+  },
+  {
+    name: 'Base de datos', price: '$30.000', unit: 'por cada GB',
+    starter: { base: '1 GB', max: '2 GB' },
+    standard: { base: '2 GB', max: '5 GB' }
+  },
+  {
+    name: 'Documentos para consultas del asistente', price: '$50.000', unit: 'por cada 100 documentos y 5 MB',
+    starter: { base: '100 y 5 MB', max: '300 documentos y 15 MB' },
+    standard: { base: '500 y 25 MB', max: '800 documentos y 40 MB' }
+  }
+]
+---
+
+<section id="pricing" aria-labelledby="pricing-title" class="bg-brand-mist section-space">
+  <div class="page-shell">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 id="pricing-title" class="section-title mt-3">
+        Planes y precios
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg/7 text-muted">
+        Ambos planes incluyen el asistente de inteligencia artificial y todos los módulos del ERP.
+        Elige según el tamaño de tu operación.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-10 grid max-w-5xl gap-5 lg:grid-cols-2">
+      {PLANS.map((plan) => (
+        <article class:list={[
+          'flex flex-col rounded-2xl bg-white p-6 lg:p-8',
+          plan.featured ? 'shadow-lg shadow-brand-strong/10 ring-2 ring-brand-strong' : 'ring-1 ring-brand-border'
+        ]}>
+          <h3 class="text-2xl font-semibold tracking-tight text-brand-strong">{plan.name}</h3>
+          <p class="mt-3 text-sm/6 text-muted lg:min-h-12">{plan.description}</p>
+          <div class="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span class="font-display text-[clamp(2.25rem,4vw,3.25rem)] font-semibold
+              tracking-[-0.04em] text-ink tabular-nums">{plan.price}</span>
+            <span class="text-sm font-medium text-muted">COP / mes</span>
+          </div>
+          <p class="mt-1 text-xs text-muted">Antes de impuestos</p>
+          <a href="#demo" data-demo-plan={plan.name}
+            class:list={['mt-6 w-full', plan.featured ? 'button-primary' : 'button-secondary']}>
+            Consultar plan {plan.name} <Icon name="arrowRight" class="size-4" />
+          </a>
+          <div class="mt-7 flex-1 border-t border-divider pt-6">
+            <p class="text-sm font-semibold text-ink">Capacidad por suscripción</p>
+            <ul class="mt-4 space-y-3.5" role="list">
+              {[...plan.features, 'Pago mensual'].map((feature) => (
+                <li class="flex items-start gap-2.5 text-sm/6 text-muted">
+                  <Icon name="check" class="mt-1 size-4 shrink-0 text-brand-strong" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+      <article class="flex flex-col gap-5 rounded-2xl border border-divider border-l-4 border-l-brand-strong
+        bg-white p-6 lg:p-7 lg:col-span-2 lg:flex-row lg:items-center
+        lg:justify-between">
+        <div>
+          <h3 class="text-xl font-semibold tracking-tight text-ink">Custom</h3>
+          <p class="mt-2 max-w-2xl text-sm/6 text-muted">
+            Si tu organización necesita más capacidad que Standard con sus ampliaciones,
+            acordamos un plan según tus necesidades.
+          </p>
+        </div>
+        <a href="#demo" data-demo-plan="Custom" class="button-secondary shrink-0 lg:self-center">
+          Consultar un plan a medida <Icon name="arrowRight" class="size-4" />
+        </a>
+      </article>
+    </div>
+
+    <div class="mx-auto mt-5 max-w-5xl space-y-3">
+      <details class="group overflow-hidden rounded-xl border border-brand-strong bg-white shadow-md shadow-ink/5">
+        <summary class="flex list-none items-center justify-between gap-4 px-5 py-4
+          focus-visible:-outline-offset-4 lg:px-6">
+          <span class="text-sm font-semibold text-brand-strong lg:text-base">Ampliaciones</span>
+          <Icon name="chevronDown" class="size-5 shrink-0 text-brand-strong transition-transform
+            group-open:rotate-180" />
+        </summary>
+        <div class="border-t border-divider px-3 py-5 lg:px-6">
+          <table class="w-full table-fixed text-left text-sm">
+            <caption class="sr-only">Ampliaciones de capacidad por plan</caption>
+            <thead class="border-b border-divider text-ink">
+              <tr>
+                <th scope="col" class="w-[50%] py-3 pr-2 font-semibold">Capacidad</th>
+                <th scope="col" class="w-[24%] py-3 pr-2 font-semibold">Starter</th>
+                <th scope="col" class="w-[26%] py-3 font-semibold">Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ADDONS.map((addon) => (
+                <tr class="border-b border-divider">
+                  <th scope="row" class="py-3 pr-2 font-medium text-muted">
+                    {addon.name}
+                    <span class="mt-1 block font-semibold text-ink">{addon.price} / mes {addon.unit}</span>
+                  </th>
+                  {[addon.starter, addon.standard].map((capacity) => (
+                    <td class="py-3 pr-2">
+                      <span class="block font-semibold text-ink">Hasta {capacity.max}</span>
+                      <span class="mt-1 block text-xs text-muted">El plan incluye {capacity.base}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="group overflow-hidden rounded-xl border border-divider bg-white">
+        <summary class="flex list-none items-center justify-between gap-4 px-5 py-4
+          lg:px-6">
+          <span class="text-sm font-semibold text-ink lg:text-base">
+            Comparación detallada de capacidades
+          </span>
+          <Icon name="chevronDown" class="size-5 shrink-0 text-muted transition-transform
+            group-open:rotate-180" />
+        </summary>
+        <div class="border-t border-divider px-3 pb-4 lg:px-6">
+          <table class="w-full table-fixed text-left text-xs lg:text-sm">
+            <caption class="sr-only">Comparación de capacidades de Starter y Standard</caption>
+            <thead class="border-b border-divider text-ink">
+              <tr>
+                <th scope="col" class="w-[46%] py-4 font-semibold">Capacidad</th>
+                <th scope="col" class="w-[27%] py-4 font-semibold">Starter</th>
+                <th scope="col" class="w-1/4 py-4 font-semibold">Standard</th>
+              </tr>
+            </thead>
+            <tbody class="align-top">
+              {CAPACITY_ROWS.map((row) => (
+                <tr class="border-b border-divider/75">
+                  <th scope="row" class="py-3 pr-2 font-medium text-muted wrap-break-word">{row[0]}</th>
+                  <td class="py-3 pr-2 font-medium text-ink tabular-nums wrap-break-word">{row[1]}</td>
+                  <td class="py-3 font-medium text-ink tabular-nums">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="mt-4 text-xs/5 text-muted">
+            Las capacidades son por organización y se comparten entre sus empresas.
+            Las cuotas de documentos aplican al primer límite alcanzado. Los usuarios
+            externos de portal están incluidos.
+          </p>
+        </div>
+      </details>    </div>
+  </div>
+</section>

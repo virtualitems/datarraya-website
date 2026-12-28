@@ -1,0 +1,293 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar las minutas de una reunión de calidad y cerrarla'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/quality-meeting/update_minutes'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar las minutas de una reunión de calidad y cerrarla en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una reunión por cerrar" clip={0}>
+            <p>Después de reunirse, hay que dejar escrito lo que se decidió. Mira cómo Daniela Ortiz, jefa de calidad, registra las minutas de una reunión de calidad y la cierra en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Reuniones y comentarios»"
+            clip={1}
+            area={{ left: 7.1, top: 40.4, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral del módulo, selecciona la sección «Reuniones y comentarios» para ver sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Reunión de calidad»"
+            clip={2}
+            area={{ left: 7.1, top: 44.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Reunión de calidad». Se abre la lista de reuniones.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la reunión"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la lista, selecciona la reunión que vas a registrar. La más reciente aparece primero.</p>
+          </TourScene>
+          <TourScene
+            heading="Número, estado y agenda"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 32.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra el número de la reunión y su estado «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="La agenda"
+            clip={3}
+            area={{ left: 23.9, top: 27.6, width: 51.7, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>La tabla «Agenda» trae los temas que se prepararon para la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade una fila a «Minutes»"
+            clip={3}
+            area={{ left: 23.8, top: 63.9, width: 7.6, height: 5.6 }}
+            placement="top"
+          >
+            <p>En la tabla «Minutes», selecciona «Añadir fila»: cada fila es una decisión de la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la fila"
+            clip={4}
+            area={{ left: 23.9, top: 56.9, width: 51.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>Aparece la fila vacía. Selecciona el lápiz al final de la fila para abrirla en la ventana «Editando fila #1».</p>
+          </TourScene>
+          <TourScene
+            heading="«Tipo de Documento»"
+            clip={5}
+            area={{ left: 16.7, top: 15.4, width: 32.6, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige a qué se refiere la decisión: «Revisión de calidad», «Acción de calidad» o «Comentarios de calidad». Aquí es «Acción de calidad». Es obligatorio en cada fila.</p>
+          </TourScene>
+          <TourScene
+            heading="«Nombre de Documento»"
+            clip={6}
+            area={{ left: 50.7, top: 15.4, width: 31.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Si la decisión se refiere a un registro concreto, elígelo aquí. Este paso es opcional; aquí se elige «QA-ACT-00025».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el «Minuto»"
+            clip={7}
+            area={{ left: 16.7, top: 31.3, width: 65.4, height: 20 }}
+            placement="bottom"
+          >
+            <p>Escribe la decisión en «Minuto». Después cierra la ventana de la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la reunión"
+            clip={8}
+            area={{ left: 23.8, top: 7.6, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Cuando la reunión termina, cambia «Estado» a «Cerrado». Déjalo en «Abrir» si continuará.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los cambios"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, salir del formulario deja la reunión como estaba.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios guardados"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la reunión ya tiene sus minutas.</p>
+          </TourScene>
+          <TourScene
+            heading="Reunión cerrada"
+            clip={9}
+            area={{ left: 51, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El indicador junto al número ahora dice «Cerrado».</p>
+          </TourScene>
+          <TourScene
+            heading="Minutas guardadas"
+            clip={9}
+            area={{ left: 23.9, top: 56.9, width: 51.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>La tabla «Minutes» conserva la fila con su tipo, el documento y la decisión.</p>
+          </TourScene>
+          <TourScene heading="Minutas registradas">
+            <p>La reunión quedó cerrada con sus decisiones registradas. Puedes repetirlo con cada reunión de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una reunión por cerrar" clip={0}>
+            <p>Después de reunirse, hay que dejar escrito lo que se decidió. Mira cómo Daniela Ortiz, jefa de calidad, registra las minutas de una reunión de calidad desde el celular y la cierra en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Reuniones y comentarios»"
+            clip={1}
+            area={{ left: 10.8, top: 78.9, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Calidad» de la pantalla y, en la hoja que se abre, toca la sección «Reuniones y comentarios».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Reunión de calidad»"
+            clip={2}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Reunión de calidad» en la hoja. Se abre la lista de reuniones.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la reunión"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 6.2 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca la reunión que vas a registrar. La más reciente aparece primero.</p>
+          </TourScene>
+          <TourScene
+            heading="Número, estado y agenda"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra el número de la reunión y su estado «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="La agenda"
+            clip={3}
+            area={{ left: 6.4, top: 23.6, width: 86.9, height: 12 }}
+            placement="bottom"
+          >
+            <p>La tabla «Agenda» trae los temas que se prepararon para la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade una fila a «Minutes»"
+            clip={3}
+            area={{ left: 6.2, top: 54.6, width: 24.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>En la tabla «Minutes», toca «Añadir fila»: cada fila es una decisión de la reunión.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la fila"
+            clip={4}
+            area={{ left: 6.4, top: 48.7, width: 86.9, height: 6.7 }}
+            placement="top"
+          >
+            <p>Aparece la fila vacía. Toca el lápiz al final de la fila para abrirla en la ventana «Editando fila #1».</p>
+          </TourScene>
+          <TourScene
+            heading="«Tipo de Documento»"
+            clip={5}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige a qué se refiere la decisión: «Revisión de calidad», «Acción de calidad» o «Comentarios de calidad». Aquí es «Acción de calidad». Es obligatorio en cada fila.</p>
+          </TourScene>
+          <TourScene
+            heading="«Nombre de Documento»"
+            clip={6}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Si la decisión se refiere a un registro concreto, elígelo aquí. Este paso es opcional; aquí se elige «QA-ACT-00025».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el «Minuto»"
+            clip={7}
+            area={{ left: 16.2, top: 35.6, width: 67.7, height: 20 }}
+            placement="top"
+          >
+            <p>Escribe la decisión en «Minuto». Después cierra la ventana de la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la reunión"
+            clip={8}
+            area={{ left: 6.2, top: 6.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Cuando la reunión termina, cambia «Estado» a «Cerrado». Déjalo en «Abrir» si continuará.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda los cambios"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, salir del formulario deja la reunión como estaba.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambios guardados"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la reunión ya tiene sus minutas.</p>
+          </TourScene>
+          <TourScene
+            heading="Reunión cerrada"
+            clip={9}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El indicador de estado pasó a «Cerrado» (punto verde).</p>
+          </TourScene>
+          <TourScene
+            heading="Minutas guardadas"
+            clip={9}
+            area={{ left: 6.4, top: 48.7, width: 93.6, height: 6.7 }}
+            placement="top"
+          >
+            <p>La tabla «Minutes» conserva la fila con su tipo, el documento y la decisión.</p>
+          </TourScene>
+          <TourScene heading="Minutas registradas">
+            <p>La reunión quedó cerrada con sus decisiones registradas. Puedes repetirlo con cada reunión de calidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

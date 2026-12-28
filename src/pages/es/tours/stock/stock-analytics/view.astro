@@ -1,0 +1,230 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar las existencias a lo largo del tiempo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-analytics/view'
+const CLIP_COUNT_DESKTOP = 6
+const CLIP_COUNT_MOBILE = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar en Datarraya la cantidad o el valor de las existencias mes a mes."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Cómo se movió el inventario?" clip={0}>
+            <p>Laura quiere saber cómo cambiaron las existencias de sus artículos durante el año. Mira cómo las compara mes a mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral. Ahí están los reportes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el análisis"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 12.1, height: 3.9 }}
+            placement="right"
+          >
+            <p>Entre los reportes de stock, selecciona «Análisis de existencias.».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={2}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El reporte llega con la compañía ya elegida, pero todavía no muestra filas: pide definir las fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el período"
+            clip={3}
+            area={{ left: 22.7, top: 14.7, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «Desde la fecha» y «Hasta la fecha». El reporte calcula las existencias de ese rango.</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por mes"
+            clip={3}
+            area={{ left: 25.3, top: 63.5, width: 74.7, height: 25.1 }}
+            placement="top"
+          >
+            <p>Cada fila es un artículo y cada columna es un mes. Así ves cómo cambió su valor de un período al siguiente.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca una fila"
+            clip={4}
+            area={{ left: 23.5, top: 77.8, width: 17.6, height: 6.3 }}
+            placement="top"
+          >
+            <p>Marca la casilla de un artículo para dibujarlo en el gráfico.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico"
+            clip={4}
+            area={{ left: 22.6, top: 22.6, width: 76, height: 40.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico dibuja una línea por cada fila marcada, con su evolución mes a mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad o valor"
+            clip={5}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La primera lista sin título cambia entre «Valor» y «Cantidad». Aquí se eligió «Cantidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Longitud del período"
+            clip={5}
+            area={{ left: 47.6, top: 14.7, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La segunda lista define cada período: semanal, mensual, trimestral o anual. Aquí se eligió «Trimestral».</p>
+          </TourScene>
+          <TourScene
+            heading="Columnas trimestrales"
+            clip={5}
+            area={{ left: 81.1, top: 63.5, width: 18.9, height: 25.1 }}
+            placement="top"
+          >
+            <p>Las columnas se agrupan por trimestre y muestran cantidades en lugar de valores.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por artículo"
+            clip={6}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un «Elemento» para acotar el reporte. También puedes filtrar por «Grupo de Productos», «Marca» o «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese artículo"
+            clip={6}
+            area={{ left: 26.5, top: 63.5, width: 73.5, height: 16 }}
+            placement="top"
+          >
+            <p>La tabla queda con una sola fila. Consultar no cambia ningún dato del inventario.</p>
+          </TourScene>
+          <TourScene heading="Existencias comparadas">
+            <p>Ya puedes repetir esta consulta con otras fechas, otros períodos o filtros.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Cómo se movió el inventario?" clip={0}>
+            <p>Laura quiere saber cómo cambiaron las existencias de sus artículos durante el año. Mira cómo las compara desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el nombre del módulo «Almacén» y elige «Inicio» en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el análisis"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 39.6, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los reportes de stock, toca «Análisis de existencias.».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía"
+            clip={3}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>El reporte llega con la compañía ya elegida, pero todavía no muestra filas: pide definir las fechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el período"
+            clip={4}
+            area={{ left: 2.3, top: 41, width: 95.4, height: 10.4 }}
+            placement="top"
+          >
+            <p>Escribe «Desde la fecha» y «Hasta la fecha». El reporte calcula las existencias de ese rango.</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por mes"
+            clip={5}
+            area={{ left: 11, top: 51.9, width: 51.8, height: 21.4 }}
+            placement="top"
+          >
+            <p>Cada fila es un artículo y cada columna es un mes. Desliza la tabla para ver los demás meses.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca una fila"
+            clip={5}
+            area={{ left: 5.1, top: 64.1, width: 57.7, height: 5.3 }}
+            placement="top"
+          >
+            <p>Toca la casilla de un artículo para dibujarlo en el gráfico.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico"
+            clip={5}
+            area={{ left: 2.1, top: 17.1, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico dibuja una línea por cada fila marcada, con su evolución mes a mes.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad o valor"
+            clip={6}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La primera lista sin título cambia entre «Valor» y «Cantidad». Aquí se eligió «Cantidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Longitud del período"
+            clip={6}
+            area={{ left: 2.3, top: 52.4, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>La lista de abajo define cada período: semanal, mensual, trimestral o anual. Aquí se eligió «Trimestral».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por artículo"
+            clip={7}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige un «Elemento» para acotar el reporte. También puedes filtrar por «Grupo de Productos», «Marca» o «Almacén». Consultar no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene heading="Existencias comparadas">
+            <p>Ya puedes repetir esta consulta con otras fechas, otros períodos o filtros.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

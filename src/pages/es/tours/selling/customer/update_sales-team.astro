@@ -1,0 +1,406 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Asignar el equipo de ventas de un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer/update_sales-team'
+const DESKTOP_CLIP_COUNT = 15
+const MOBILE_CLIP_COUNT = 19
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo asignar las personas de ventas y el socio de ventas de un cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Diana, de ventas, quiere repartir un cliente entre dos personas de su equipo y dejar anotado el socio de ventas que gana comisión con él. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas». Aparece su menú lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Cliente» en el menú lateral para ver la lista de clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en el filtro «Identificador» para dejar solo ese cliente en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista muestra solo ese cliente. Haz clic en su nombre para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Equipo de ventas"
+            clip={4}
+            area={{ left: 68.1, top: 5.8, width: 10, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>El cliente se abre en «Resumen». Abre la pestaña «Equipo de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={5}
+            area={{ left: 23.8, top: 44, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>La tabla «Equipo de ventas» está vacía: el cliente aún no tiene personas asignadas. Pulsa «Añadir fila» para agregar una.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={6}
+            area={{ left: 29.5, top: 37, width: 16.6, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La fila nueva espera una «Persona de ventas». Haz clic en la celda y elige a la primera persona de la lista de sugerencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Contribución"
+            clip={7}
+            area={{ left: 45.1, top: 37, width: 8.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La persona queda en la fila. Haz clic en «Contribución (%)» y escribe el porcentaje de este cliente que le corresponde, por ejemplo 60.</p>
+          </TourScene>
+          <TourScene
+            heading="Contribución escrita"
+            clip={8}
+            area={{ left: 45.1, top: 37, width: 8.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La fila ya tiene la persona y su contribución. Las contribuciones de todas las filas deben sumar 100.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar con una sola persona"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Si pulsas «Guardar» ahora, con solo 60, la plataforma lo rechaza. Mira qué dice.</p>
+          </TourScene>
+          <TourScene
+            heading="Total distinto de 100"
+            clip={9}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>El mensaje «El porcentaje de contribución total debe ser igual a 100» impide guardar. Ciérralo y completa el reparto.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir otra fila"
+            clip={10}
+            area={{ left: 23.8, top: 44.1, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>Con el mensaje cerrado, pulsa «Añadir fila» otra vez para la segunda persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda persona"
+            clip={11}
+            area={{ left: 29.5, top: 43.1, width: 16.6, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en la «Persona de ventas» de la segunda fila y elige a otra persona del equipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Contribución de la segunda"
+            clip={12}
+            area={{ left: 45.1, top: 43.1, width: 8.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Haz clic en su «Contribución (%)» y escribe lo que falta para llegar a 100, en este caso 40.</p>
+          </TourScene>
+          <TourScene
+            heading="Suman 100"
+            clip={13}
+            area={{ left: 23.8, top: 24.6, width: 51.9, height: 32.2 }}
+            placement="right"
+          >
+            <p>Las dos personas suman 100: 60 y 40. Con ese total la plataforma ya acepta el reparto.</p>
+          </TourScene>
+          <TourScene
+            heading="Socio de ventas"
+            clip={13}
+            area={{ left: 23.8, top: 68.7, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>Si un socio gana comisión con este cliente, haz clic en «Socio de ventas» de la sección del mismo nombre y elígelo.</p>
+          </TourScene>
+          <TourScene
+            heading="Comisión del socio"
+            clip={14}
+            area={{ left: 23.8, top: 68.7, width: 51.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>Al elegir al socio, «Comisión de ventas» se llena con la tarifa de ese socio. Puedes cambiarla para este cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={14}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Si sales del formulario antes, el cliente conserva la asignación anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={15}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cliente ya tiene su equipo de ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Equipo guardado"
+            clip={15}
+            area={{ left: 23.8, top: 29, width: 51.9, height: 49.1 }}
+            placement="bottom"
+          >
+            <p>Las dos personas con su contribución y el socio con su comisión quedan en el cliente.</p>
+          </TourScene>
+          <TourScene heading="Equipo asignado">
+            <p>Los documentos de venta nuevos de este cliente arrancan con estas personas y sus porcentajes, que se pueden cambiar en cada documento. El socio y su comisión quedan en el cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Diana, de ventas, quiere repartir un cliente entre dos personas de su equipo y dejar anotado el socio de ventas que gana comisión con él, desde el celular. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Ventas"
+            clip={1}
+            area={{ left: 44.6, top: 47.5, width: 13.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo, arriba, y elige «Ventas». Se abre su menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los clientes"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Cliente» para ver la lista de clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el cliente"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del cliente en el filtro «Identificador» para dejar solo ese cliente en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el cliente"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra solo ese cliente. Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Equipo de ventas"
+            clip={4}
+            area={{ left: 68.6, top: 5, width: 31.4, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>El cliente se abre en «Resumen». Desliza las pestañas y toca «Equipo de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir una fila"
+            clip={5}
+            area={{ left: 6.2, top: 39.8, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La tabla «Equipo de ventas» está vacía: el cliente aún no tiene personas asignadas. Toca «Añadir fila» para agregar una.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila nueva"
+            clip={6}
+            area={{ left: 84.9, top: 35.7, width: 6.2, height: 3 }}
+            placement="bottom"
+          >
+            <p>La fila nueva aparece en la tabla. Toca el lápiz de la fila para abrirla y llenar sus campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={7}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Editando fila #1», toca «Persona de ventas» y elige a la primera persona de la lista de sugerencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Contribución"
+            clip={8}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La persona queda en la fila. Toca «Contribución (%)» y escribe el porcentaje del cliente que le corresponde, por ejemplo 60.</p>
+          </TourScene>
+          <TourScene
+            heading="Contribución escrita"
+            clip={9}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La fila ya tiene la persona y su contribución. Las contribuciones de todas las filas deben sumar 100.</p>
+          </TourScene>
+          <TourScene
+            heading="Cerrar la fila"
+            clip={9}
+            area={{ left: 73.6, top: 5.9, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca la flecha de arriba para cerrar la fila y volver al formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar con una sola persona"
+            clip={10}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Si tocas «Guardar» ahora, con solo 60, la plataforma lo rechaza. Mira qué dice.</p>
+          </TourScene>
+          <TourScene
+            heading="Total distinto de 100"
+            clip={11}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 17.4 }}
+            placement="bottom"
+          >
+            <p>El mensaje «El porcentaje de contribución total debe ser igual a 100» impide guardar. Ciérralo y completa el reparto.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir otra fila"
+            clip={12}
+            area={{ left: 6.2, top: 40, width: 24.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el mensaje cerrado, toca «Añadir fila» otra vez para la segunda persona.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda fila"
+            clip={13}
+            area={{ left: 84.9, top: 40.9, width: 6.2, height: 3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hacia la derecha si hace falta y toca el lápiz de la segunda fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda persona"
+            clip={14}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Editando fila #2», toca «Persona de ventas» y elige a otra persona del equipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Contribución de la segunda"
+            clip={15}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Toca «Contribución (%)» y escribe lo que falta para llegar a 100, en este caso 40. Después cierra la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda contribución escrita"
+            clip={16}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La segunda persona queda con 40.</p>
+          </TourScene>
+          <TourScene
+            heading="Suman 100"
+            clip={17}
+            area={{ left: 6.2, top: 21, width: 87.4, height: 29.9 }}
+            placement="bottom"
+          >
+            <p>Las dos personas suman 100: 60 y 40. Con ese total la plataforma ya acepta el reparto.</p>
+          </TourScene>
+          <TourScene
+            heading="Socio de ventas"
+            clip={17}
+            area={{ left: 6.2, top: 49.2, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>Si un socio gana comisión con este cliente, toca «Socio de ventas» de la sección del mismo nombre y elígelo.</p>
+          </TourScene>
+          <TourScene
+            heading="Comisión del socio"
+            clip={18}
+            area={{ left: 6.2, top: 49.2, width: 87.4, height: 16.4 }}
+            placement="top"
+          >
+            <p>Al elegir al socio, «Comisión de ventas» se llena con la tarifa de ese socio. Puedes cambiarla para este cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={18}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales del formulario antes, el cliente conserva la asignación anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={19}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el cliente ya tiene su equipo de ventas.</p>
+          </TourScene>
+          <TourScene
+            heading="Equipo guardado"
+            clip={19}
+            area={{ left: 6.2, top: 6.6, width: 87.4, height: 50.5 }}
+            placement="bottom"
+          >
+            <p>Las dos personas con su contribución y el socio con su comisión quedan en el cliente.</p>
+          </TourScene>
+          <TourScene heading="Equipo asignado">
+            <p>Los documentos de venta nuevos de este cliente arrancan con estas personas y sus porcentajes, que se pueden cambiar en cada documento. El socio y su comisión quedan en el cliente.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

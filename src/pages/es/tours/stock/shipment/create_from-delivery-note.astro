@@ -1,0 +1,228 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear el envío de una nota de entrega'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/shipment/create_from-delivery-note'
+const CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya el envío de una nota de entrega."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que despachar el pedido" clip={0}>
+            <p>Distribuidora Sol Naciente recibió 40 resmas de papel con la nota de entrega ya validada. Mira cómo Laura crea el envío para llevarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la nota de entrega"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 36.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En Almacén, selecciona «Nota de entrega» y abre la nota validada. El estado «Por facturar» es lo esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el envío"
+            clip={2}
+            area={{ left: 60.5, top: 0.6, width: 16, height: 10.8 }}
+            placement="left"
+          >
+            <p>Selecciona «Crear» y, en el menú, «Envío».</p>
+          </TourScene>
+          <TourScene
+            heading="Direcciones listas"
+            clip={3}
+            area={{ left: 26.1, top: 32.4, width: 33.8, height: 46.8 }}
+            placement="right"
+          >
+            <p>El envío se abre con la dirección de recogida ya puesta, como se ve aquí. La de entrega y la nota de entrega vinculada también vienen cargadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Contacto de la recogida"
+            clip={4}
+            area={{ left: 26.1, top: 79.8, width: 33.8, height: 18.9 }}
+            placement="right"
+          >
+            <p>La persona de contacto para la recogida aparece completa; revisa que sea la correcta.</p>
+          </TourScene>
+          <TourScene
+            heading="Describe los paquetes"
+            clip={5}
+            area={{ left: 26.1, top: 35.3, width: 33.8, height: 21.9 }}
+            placement="right"
+          >
+            <p>Selecciona «Añadir fila» y anota «Peso (kg)» y «Contar»: aquí, 3 paquetes de 12 kg.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor y fecha de recogida"
+            clip={6}
+            area={{ left: 26.1, top: 35.3, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>«Valor de los bienes» viene con el total de la nota. Escribe la «Fecha de recogida».</p>
+          </TourScene>
+          <TourScene
+            heading="Qué contiene el envío"
+            clip={7}
+            area={{ left: 61.3, top: 35.3, width: 33.8, height: 26.3 }}
+            placement="left"
+          >
+            <p>Escribe la «Descripción del contenido» para que el transportista sepa qué lleva.</p>
+          </TourScene>
+          <TourScene
+            heading="Envío guardado"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el envío quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Peso total calculado"
+            clip={8}
+            area={{ left: 23.8, top: 35.2, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>Datarraya suma los paquetes: 3 × 12 kg dan un peso total de 36 kg.</p>
+          </TourScene>
+          <TourScene
+            heading="Envío validado"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso «Validado» indica que el envío ya está en firme.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={9}
+            area={{ left: 39.2, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasó de «Borrador» a «Validado»: es el resultado esperado.</p>
+          </TourScene>
+          <TourScene heading="Envío listo">
+            <p>La nota de entrega ya tiene su envío validado y listo para la recogida.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Hay que despachar el pedido" clip={0}>
+            <p>Comercial Río Claro recibió 40 resmas de papel con la nota de entrega ya validada. Mira cómo Laura crea el envío desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la nota de entrega"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Nota de entrega», toca la nota validada. El punto naranja es «Por facturar»: lo esperado.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el envío"
+            clip={2}
+            area={{ left: 49.5, top: 0.5, width: 48.5, height: 10 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Crear» y «Envío».</p>
+          </TourScene>
+          <TourScene
+            heading="Direcciones listas"
+            clip={3}
+            area={{ left: 6.2, top: 27.7, width: 87.7, height: 32 }}
+            placement="bottom"
+          >
+            <p>La dirección de recogida ya viene puesta. La de entrega y la nota vinculada también.</p>
+          </TourScene>
+          <TourScene
+            heading="Contacto de la recogida"
+            clip={4}
+            area={{ left: 6.2, top: 30.1, width: 87.7, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>Revisa los contactos: ya vienen completos.</p>
+          </TourScene>
+          <TourScene
+            heading="Describe los paquetes"
+            clip={5}
+            area={{ left: 6.2, top: 30.2, width: 87.7, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Toca «Añadir fila» y anota «Peso (kg)» y «Contar»: aquí, 3 paquetes de 12 kg.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor y fecha de recogida"
+            clip={6}
+            area={{ left: 6.2, top: 30, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Valor de los bienes» viene con el total de la nota. Escribe la «Fecha de recogida».</p>
+          </TourScene>
+          <TourScene
+            heading="Qué contiene el envío"
+            clip={7}
+            area={{ left: 6.2, top: 30.1, width: 87.7, height: 22.4 }}
+            placement="bottom"
+          >
+            <p>Escribe la «Descripción del contenido».</p>
+          </TourScene>
+          <TourScene
+            heading="Envío guardado"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el envío quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Peso total calculado"
+            clip={8}
+            area={{ left: 6.2, top: 30.1, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Datarraya suma los paquetes: 3 × 12 kg dan 36 kg.</p>
+          </TourScene>
+          <TourScene
+            heading="Envío validado"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso «Validado» indica que el envío ya está en firme.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={9}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul significa «Validado»: es el resultado esperado.</p>
+          </TourScene>
+          <TourScene heading="Envío listo">
+            <p>La nota de entrega ya tiene su envío validado y listo para la recogida.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

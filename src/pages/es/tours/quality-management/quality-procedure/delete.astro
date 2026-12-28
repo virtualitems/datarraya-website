@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Eliminar un procedimiento de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/quality-procedure/delete'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo eliminar un procedimiento de calidad en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Lista de procedimientos" clip={0}>
+            <p>«Procedimiento de calidad» lista los procedimientos. Aquí está «Inspección de recepción de mercancía», que vamos a eliminar.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el procedimiento"
+            clip={1}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona el nombre del procedimiento. Su formulario se abre con el nombre como título.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú"
+            clip={2}
+            area={{ left: 67.4, top: 22.5, width: 24.2, height: 5.6 }}
+            placement="left"
+          >
+            <p>Abre el menú «⋯» de la cabecera. Ahí está «Eliminar».</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de confirmación"
+            clip={3}
+            area={{ left: 28.3, top: 11.8, width: 43.4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si eliminar permanentemente el procedimiento, con su nombre. Aparece porque ningún otro registro lo usa.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón Eliminar"
+            clip={3}
+            area={{ left: 65.3, top: 19, width: 6.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Eliminar» borra el procedimiento de forma permanente y no se puede deshacer. «Cancelar» lo conserva.</p>
+          </TourScene>
+          <TourScene
+            heading="Procedimiento eliminado"
+            clip={4}
+            area={{ left: 46, top: 46.5, width: 46, height: 21.5 }}
+            placement="top"
+          >
+            <p>Al confirmar, Datarraya vuelve a la lista y el procedimiento ya no aparece.</p>
+          </TourScene>
+          <TourScene heading="Eliminar es definitivo">
+            <p>Esta acción no se puede deshacer. Por eso Datarraya pide confirmación antes de borrar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Lista de procedimientos" clip={0}>
+            <p>«Procedimiento de calidad» lista los procedimientos. Aquí está «Inspección de recepción de mercancía», que vamos a eliminar.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el procedimiento"
+            clip={1}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca el nombre del procedimiento. Su formulario se abre con el nombre en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú"
+            clip={2}
+            area={{ left: 7.7, top: 22.7, width: 67.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» en la cabecera. Ahí está «Eliminar».</p>
+          </TourScene>
+          <TourScene
+            heading="Pregunta de confirmación"
+            clip={3}
+            area={{ left: 4.6, top: 7.7, width: 90.8, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>La ventana pregunta si eliminar permanentemente el procedimiento, con su nombre. Aparece porque ningún otro registro lo usa.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón Eliminar"
+            clip={3}
+            area={{ left: 74.3, top: 16.4, width: 21.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Eliminar» para borrar el procedimiento. No se puede deshacer. «Cancelar» lo conserva.</p>
+          </TourScene>
+          <TourScene
+            heading="Procedimiento eliminado"
+            clip={4}
+            area={{ left: 4, top: 14, width: 92, height: 21 }}
+            placement="bottom"
+          >
+            <p>Al confirmar, la lista ya no muestra el procedimiento.</p>
+          </TourScene>
+          <TourScene heading="Eliminar es definitivo">
+            <p>Esta acción no se puede deshacer. Por eso Datarraya pide confirmación antes de borrar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

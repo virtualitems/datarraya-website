@@ -1,0 +1,278 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar la puntuación de un proveedor en un periodo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-scorecard-period/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar la puntuación que un proveedor obtuvo en un periodo, con sus criterios y variables, en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Puntuación de un periodo" clip={0}>
+            <p>Quieres saber qué puntuación obtuvo un proveedor en un mes y de dónde sale. Mira cómo Datarraya lo muestra, sin cambiar ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="«Buscar» en la barra izquierda"
+            clip={0}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos, selecciona «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la lista"
+            clip={1}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «Período de Calificación de Proveedores» en el cuadro de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la lista"
+            clip={2}
+            area={{ left: 28.7, top: 11.7, width: 22.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados, selecciona «Lista Período de Calificación de Proveedores».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de periodos"
+            clip={3}
+            area={{ left: 22.7, top: 13.5, width: 75.9, height: 5.8 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un periodo, con su «Estado», el «Proveedor», la «Puntuación del Período» y la «Fecha de inicio». La lista no tiene botón para agregar: los periodos los genera la calificación del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Identificador»"
+            clip={3}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para encontrar uno, escribe parte de su número en «Identificador», por ejemplo «00006».</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo encontrado"
+            clip={4}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>La lista queda con el periodo PU-SSP-2026-00006 de «SSV2-Aurora Insumos S.A.S.». Selecciona su identificador para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor y fechas"
+            clip={5}
+            area={{ left: 23.8, top: 7.6, width: 51.8, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>El periodo muestra el «Proveedor» y las fechas «Fecha de inicio» y «Fecha Final» del mes evaluado: del 01-10-2026 al 31-10-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación del Período"
+            clip={5}
+            area={{ left: 23.8, top: 17.5, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Puntuación del Período» es el resultado del proveedor en ese mes: 95 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo validado"
+            clip={5}
+            area={{ left: 21.5, top: 0, width: 78.2, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>El estado «Validado» indica que el periodo ya está calculado. Los campos están en gris y la cabecera no ofrece «Guardar»: solo se consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección «Cálculos»"
+            clip={5}
+            area={{ left: 22.7, top: 27.5, width: 54.2, height: 8.8 }}
+            placement="top"
+          >
+            <p>La sección «Cálculos» está plegada. Selecciona su encabezado para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterios y peso"
+            clip={6}
+            area={{ left: 23.8, top: 35.6, width: 51.8, height: 22.2 }}
+            placement="top"
+          >
+            <p>«Criterios» muestra cada criterio con su «Peso del Criterio»: «SSV2-Calidad de lo recibido» pesa 60 % y «SSV2-Pocos rechazos», 40 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Variables y su valor"
+            clip={6}
+            area={{ left: 23.8, top: 58.3, width: 51.8, height: 28.3 }}
+            placement="top"
+          >
+            <p>«Variables» da el «Valor» de cada dato del periodo: 95 artículos aceptados, 100 recibidos y 5 rechazados. Los nombres de las variables salen en inglés porque Datarraya no los traduce.</p>
+          </TourScene>
+          <TourScene
+            heading="Conexión desde la calificación"
+            clip={7}
+            area={{ left: 21.5, top: 41.5, width: 56.6, height: 17.1 }}
+            placement="top"
+          >
+            <p>Los periodos nacen de la calificación del proveedor. En «Tarjetas de Puntuación», la conexión «Período de Calificación de Proveedores» indica cuántos tiene: 5.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodos del proveedor"
+            clip={8}
+            area={{ left: 22.7, top: 13.5, width: 75.9, height: 34.3 }}
+            placement="bottom"
+          >
+            <p>Al seleccionarla se abre la lista de periodos ya filtrada por ese proveedor: sus cinco periodos, del más reciente al más antiguo.</p>
+          </TourScene>
+          <TourScene heading="Periodo consultado">
+            <p>Ya sabes dónde ver la puntuación de un proveedor en un periodo y los criterios y variables de los que sale. Consultarlo no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Puntuación de un periodo" clip={0}>
+            <p>Quieres saber qué puntuación obtuvo un proveedor en un mes y de dónde sale. Mira cómo Datarraya lo muestra desde el celular, sin cambiar ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="«Buscar» en la barra inferior"
+            clip={0}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>En la barra inferior, toca «Buscar».</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la lista"
+            clip={1}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Período de Calificación de Proveedores» en el cuadro de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la lista"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 83.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados, toca «Lista Período de Calificación de Proveedores».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de periodos"
+            clip={3}
+            area={{ left: 2.6, top: 11.8, width: 95.1, height: 5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un periodo, con su identificador, el «Proveedor» debajo y el estado «Validado». La lista no tiene botón para agregar: los periodos los genera la calificación del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro «Identificador»"
+            clip={3}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para encontrar uno, toca «Identificador» y escribe parte de su número, por ejemplo «00011».</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo encontrado"
+            clip={4}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>La lista queda con el periodo PU-SSP-2026-00011 de «SSV2-Boreal Suministros S.A.S.». Tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor y fechas"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.4, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>El periodo muestra el «Proveedor», la «Puntuación del Período» y las fechas «Fecha de inicio» y «Fecha Final» del mes evaluado.</p>
+          </TourScene>
+          <TourScene
+            heading="Puntuación del Período"
+            clip={5}
+            area={{ left: 6.2, top: 14.9, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Puntuación del Período» es el resultado del proveedor en ese mes: 95 %.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodo validado"
+            clip={5}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica que el periodo está «Validado», ya calculado. Los campos están en gris y no hay «Guardar»: solo se consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Sección «Cálculos»"
+            clip={5}
+            area={{ left: 2.3, top: 40.3, width: 95.1, height: 7.5 }}
+            placement="bottom"
+          >
+            <p>La sección «Cálculos» está plegada. Toca su encabezado para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Criterios y peso"
+            clip={6}
+            area={{ left: 6.2, top: 40.4, width: 87.4, height: 19.1 }}
+            placement="top"
+          >
+            <p>«Criterios» lista los criterios del periodo: «SSV2-Calidad de lo recibido» y «SSV2-Pocos rechazos». En el celular la tabla muestra el nombre; la columna «Peso del Criterio» (60 % y 40 %) queda a la derecha, fuera de la pantalla.</p>
+          </TourScene>
+          <TourScene
+            heading="Variables y su valor"
+            clip={7}
+            area={{ left: 6.2, top: 37.8, width: 87.4, height: 24.3 }}
+            placement="top"
+          >
+            <p>Desliza «Variables» a la izquierda para ver el «Valor»: 95 artículos aceptados, 100 recibidos y 5 rechazados. Los nombres salen en inglés porque Datarraya no los traduce.</p>
+          </TourScene>
+          <TourScene
+            heading="Conexión desde la calificación"
+            clip={8}
+            area={{ left: 0, top: 39.5, width: 100, height: 14.6 }}
+            placement="top"
+          >
+            <p>Los periodos nacen de la calificación del proveedor. En «Tarjetas de Puntuación», la conexión «Período de Calificación de Proveedores» indica cuántos tiene: 5.</p>
+          </TourScene>
+          <TourScene
+            heading="Periodos del proveedor"
+            clip={9}
+            area={{ left: 2.6, top: 11.8, width: 95.1, height: 41.5 }}
+            placement="bottom"
+          >
+            <p>Al tocarla se abre la lista de periodos ya filtrada por ese proveedor: sus cinco periodos, del más reciente al más antiguo.</p>
+          </TourScene>
+          <TourScene heading="Periodo consultado">
+            <p>Ya sabes dónde ver la puntuación de un proveedor en un periodo y los criterios y variables de los que sale. Consultarlo no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,389 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar una orden de venta desde la ficha del cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/create_from-customer'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar una orden de venta desde la ficha de un cliente en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido de un cliente" clip={0}>
+            <p>Un cliente de la empresa pide mercancía y hay que registrar su orden de venta. Mira cómo Datarraya lo hace partiendo de la ficha del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Ventas"
+            clip={1}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>Selecciona «Ventas» en la barra izquierda. Su barra lateral reúne los clientes, las cotizaciones y las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de clientes"
+            clip={2}
+            area={{ left: 4.6, top: 14.4, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Elige «Cliente» en la barra lateral. Se abre la lista con todos los clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca al cliente"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del nombre en el filtro de la lista. Queda solo el cliente que buscas: ábrelo con un clic.</p>
+          </TourScene>
+          <TourScene
+            heading="Ficha del cliente"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 29.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre la ficha del cliente. Desde aquí se crean sus documentos de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={4}
+            area={{ left: 67.2, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Abre el menú «Crear» de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={5}
+            area={{ left: 67.7, top: 10, width: 13.2, height: 5.6 }}
+            placement="left"
+          >
+            <p>Elige «Orden de venta (OV)» en el menú.</p>
+          </TourScene>
+          <TourScene
+            heading="La orden se abre con el cliente"
+            clip={6}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Se abre una orden nueva, «No guardado», con el cliente ya puesto. No hace falta buscarlo otra vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de entrega"
+            clip={7}
+            area={{ left: 49.6, top: 34.6, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige la fecha de entrega en el calendario. Esa fecha pasa a cada producto de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={8}
+            area={{ left: 26.1, top: 23.8, width: 68.9, height: 12.4 }}
+            placement="bottom"
+          >
+            <p>Añade una fila, elige el producto y escribe la cantidad. La fecha de entrega se copia de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio e importe"
+            clip={8}
+            area={{ left: 67.7, top: 28.4, width: 24.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya trae el precio de la lista de venta y calcula el importe de la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Total de la orden"
+            clip={8}
+            area={{ left: 73, top: 43.1, width: 22, height: 9.3 }}
+            placement="left"
+          >
+            <p>El total se actualiza con las cantidades y los precios de la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén"
+            clip={9}
+            area={{ left: 61.3, top: 25.6, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Revisa el almacén de salida de la mercancía. «Bodega Principal» se aplica a todas las filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={10}
+            area={{ left: 26.1, top: 22.7, width: 68.9, height: 27.8 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla de impuestos. Datarraya llena la tabla con el IVA y su importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Total con impuestos"
+            clip={10}
+            area={{ left: 26.1, top: 75.5, width: 33.8, height: 9.3 }}
+            placement="top"
+          >
+            <p>El total de la orden ya incluye el impuesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de pago"
+            clip={11}
+            area={{ left: 26.1, top: 21.1, width: 68.9, height: 26 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos» elige la plantilla de pago. Datarraya arma el calendario con la fecha límite y el importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la orden"
+            clip={11}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Si sales del formulario antes, la orden no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={12}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la orden existe. Queda en «Borrador» y con su número.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la orden"
+            clip={12}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El botón principal cambió a «Validar». Púlsalo para confirmar la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={13}
+            area={{ left: 67.4, top: 20.4, width: 5.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Datarraya pregunta si quieres validar la orden de forma permanente. Responde «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={14}
+            area={{ left: 66.7, top: 80.6, width: 32.2, height: 18.6 }}
+            placement="top"
+          >
+            <p>El aviso confirma que la orden de venta se validó correctamente.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para entregar y facturar»"
+            clip={14}
+            area={{ left: 26.8, top: 1.1, width: 12.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Para entregar y facturar» en naranja es lo esperado: la orden ya es firme y falta entregar y facturar.</p>
+          </TourScene>
+          <TourScene heading="Pedido registrado">
+            <p>La orden del cliente quedó validada. Ya puedes entregar la mercancía y facturarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Pedido de un cliente" clip={0}>
+            <p>Un cliente de la empresa pide mercancía y hay que registrar su orden de venta. Mira cómo Datarraya lo hace desde el celular, partiendo de la ficha del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Ventas"
+            clip={1}
+            area={{ left: 45.9, top: 1.2, width: 7.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el menú junto al título «Ventas». El módulo reúne los clientes, las cotizaciones y las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de clientes"
+            clip={2}
+            area={{ left: 0, top: 0.2, width: 29.2, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Elige «Cliente». Se abre la lista con todos los clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca al cliente"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>Escribe parte del nombre en el filtro. Queda solo el cliente que buscas: tócalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Ficha del cliente"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre la ficha del cliente. Desde aquí se crean sus documentos de venta.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú ⋯"
+            clip={4}
+            area={{ left: 66.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯». Dentro está la opción «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de venta (OV)"
+            clip={5}
+            area={{ left: 2.1, top: 12.8, width: 43.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Abre «Crear» y elige «Orden de venta (OV)».</p>
+          </TourScene>
+          <TourScene
+            heading="La orden se abre con el cliente"
+            clip={6}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre una orden nueva, sin guardar, con el cliente ya puesto. No hace falta buscarlo otra vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha de entrega"
+            clip={7}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Elige la fecha de entrega en el calendario. Esa fecha pasa a cada producto de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y cantidad"
+            clip={8}
+            area={{ left: 6.2, top: 26.1, width: 87.7, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>Agrega una fila, elige el producto y escribe la cantidad. La fecha de entrega se copia de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio e importe"
+            clip={8}
+            area={{ left: 67.7, top: 30, width: 32.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Datarraya trae el precio de la lista de venta y calcula el importe de la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Total de la orden"
+            clip={8}
+            area={{ left: 6.2, top: 51.1, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>El total se actualiza con las cantidades y los precios de la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén"
+            clip={9}
+            area={{ left: 6.2, top: 26.6, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Revisa el almacén de salida de la mercancía. «Bodega Principal» se aplica a todas las filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Impuestos"
+            clip={10}
+            area={{ left: 6.2, top: 0, width: 87.7, height: 30.9 }}
+            placement="bottom"
+          >
+            <p>Elige la plantilla de impuestos. Datarraya llena la tabla con el IVA y su importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Total con impuestos"
+            clip={10}
+            area={{ left: 6.2, top: 63.1, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>El total de la orden ya incluye el impuesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de pago"
+            clip={11}
+            area={{ left: 6.2, top: 18, width: 87.7, height: 22.2 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Términos» elige la plantilla de pago. Datarraya arma el calendario con la fecha límite y el importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la orden"
+            clip={11}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales del formulario antes, la orden no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden guardada"
+            clip={12}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la orden existe. Queda en borrador y con su número.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la orden"
+            clip={12}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El botón principal cambió a «Validar». Tócalo para confirmar la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={13}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres validar la orden de forma permanente. Responde «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Orden validada"
+            clip={14}
+            area={{ left: 0.5, top: 83.4, width: 99, height: 15.9 }}
+            placement="top"
+          >
+            <p>El aviso confirma que la orden de venta se validó correctamente.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para entregar y facturar»"
+            clip={14}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja es lo esperado: la orden ya es firme y falta entregar y facturar.</p>
+          </TourScene>
+          <TourScene heading="Pedido registrado">
+            <p>La orden del cliente quedó validada. Ya puedes entregar la mercancía y facturarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

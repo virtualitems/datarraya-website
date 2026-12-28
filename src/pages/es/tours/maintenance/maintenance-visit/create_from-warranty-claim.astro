@@ -1,0 +1,478 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar la visita que atiende una reclamación de garantía'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/maintenance/maintenance-visit/create_from-warranty-claim'
+const DESKTOP_CLIP_COUNT = 19
+const MOBILE_CLIP_COUNT = 20
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar la visita que atiende una reclamación de garantía en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Visita de una reclamación" clip={0}>
+            <p>Un cliente tiene una reclamación de garantía abierta y el técnico ya fue a atenderla. Mira cómo se registra esa visita partiendo de la reclamación, sin volver a escribir el cliente ni el artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={1}
+            area={{ left: 0.4, top: 61.9, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda pulsa el módulo «Calidad»: ahí viven las pantallas de mantenimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la sección Mantenimiento"
+            clip={2}
+            area={{ left: 7.1, top: 36.2, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>La barra lateral de «Calidad» trae la sección «Mantenimiento», cerrada. Púlsala para desplegar sus pantallas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Visita de mantenimiento"
+            clip={3}
+            area={{ left: 7.1, top: 44.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>La sección muestra «Calendario de Mantenimiento» y «Visita de mantenimiento». Pulsa la segunda.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar una visita"
+            clip={4}
+            area={{ left: 77.3, top: 0.6, width: 21.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las visitas ya registradas. Pulsa «Agregar Visita de mantenimiento» para abrir un formulario nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="El cliente llega solo"
+            clip={5}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El formulario nuevo trae «Cliente» vacío. Aquí no hace falta elegirlo: lo traerá la reclamación.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener artículos de"
+            clip={5}
+            area={{ left: 76.2, top: 0.6, width: 15.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Obtener artículos de» en la cabecera para traer los datos de otro documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamación de Garantía"
+            clip={6}
+            area={{ left: 78, top: 10.8, width: 16.4, height: 3.9 }}
+            placement="left"
+          >
+            <p>El menú ofrece el calendario de mantenimiento, la reclamación de garantía y la orden de venta. Elige «Reclamación de Garantía».</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamaciones abiertas"
+            clip={7}
+            area={{ left: 19.6, top: 45.7, width: 60.8, height: 6.9 }}
+            placement="bottom"
+          >
+            <p>El cuadro lista solo las reclamaciones abiertas. Las cerradas no aparecen; si la tuya no está, ya no está abierta. Marca la casilla de la que atendió el técnico.</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamación marcada"
+            clip={8}
+            area={{ left: 19.6, top: 45.7, width: 60.8, height: 6.9 }}
+            placement="bottom"
+          >
+            <p>La reclamación queda marcada: es la que la visita va a atender.</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa Obtener artículos"
+            clip={8}
+            area={{ left: 68.9, top: 87.9, width: 11.5, height: 5.6 }}
+            placement="top"
+          >
+            <p>Con la reclamación marcada, pulsa «Obtener artículos» para pasar sus datos a la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente traído"
+            clip={9}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Cliente» ya trae el de la reclamación. El formulario sigue como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo traído"
+            clip={9}
+            area={{ left: 26.2, top: 49.2, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>«Propósitos» recibió una fila con el artículo de la reclamación y su descripción. La persona de ventas y el trabajo realizado siguen vacíos.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha y tipo"
+            clip={9}
+            area={{ left: 61.3, top: 7.6, width: 33.8, height: 30.8 }}
+            placement="left"
+          >
+            <p>«Fecha de Mantenimiento» ya trae el día de hoy y «Tipo de Mantenimiento» sigue en «Sin programación», aunque la visita venga de una reclamación. Revísalos y cámbialos solo si hace falta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la fila"
+            clip={9}
+            area={{ left: 92.4, top: 51.2, width: 1.9, height: 3.6 }}
+            placement="left"
+          >
+            <p>Pulsa el lápiz del extremo derecho de la fila para editarla con todos sus campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={10}
+            area={{ left: 50.7, top: 15.4, width: 31.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre «Editando fila #1» con el artículo ya elegido. «Persona de ventas» está vacía y es obligatoria: elige a la persona que hizo el trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona elegida"
+            clip={11}
+            area={{ left: 50.7, top: 15.4, width: 31.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>La persona elegida queda en la fila. Más abajo está «Trabajo Realizado», también obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo realizado"
+            clip={12}
+            area={{ left: 16.7, top: 56.9, width: 65.4, height: 26.3 }}
+            placement="top"
+          >
+            <p>«Trabajo Realizado» está vacío. Cuenta con tus palabras qué se hizo para atender la reclamación.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la fila"
+            clip={13}
+            area={{ left: 80.2, top: 6.1, width: 3.1, height: 5.6 }}
+            placement="left"
+          >
+            <p>Con el trabajo anotado, pulsa el botón de la esquina superior derecha para cerrar la fila y volver al formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de finalización"
+            clip={14}
+            area={{ left: 26.1, top: 29.2, width: 33.8, height: 9.3 }}
+            placement="top"
+          >
+            <p>«Estado de finalización» es obligatorio y empieza vacío: elige «Terminado completamente» o «Parcialmente completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la visita"
+            clip={15}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el estado elegido ya están los datos obligatorios. Pulsa «Guardar»: mientras no guardes, la visita no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Visita guardada"
+            clip={16}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la visita quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la visita"
+            clip={16}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Un borrador todavía se puede cambiar. Pulsa «Validar» para registrar la visita de forma definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={17}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres validar la visita de forma permanente. Pulsa «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Visita validada"
+            clip={18}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma que la visita ya quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la visita"
+            clip={18}
+            area={{ left: 50.5, top: 45.3, width: 25.2, height: 9.3 }}
+            placement="top"
+          >
+            <p>El campo «Estado» ahora dice «Validado»: la visita ya no es un borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamación atendida"
+            clip={19}
+            area={{ left: 23.8, top: 7.6, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>Al validar, la reclamación se actualiza sola: con «Terminado completamente» pasa a «Cerrado»; con «Parcialmente completado» queda en «Trabajo en Proceso».</p>
+          </TourScene>
+          <TourScene heading="Visita registrada">
+            <p>La visita quedó anotada con el artículo de la reclamación, quién hizo el trabajo y qué se hizo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Visita de una reclamación" clip={0}>
+            <p>Un cliente tiene una reclamación de garantía abierta y el técnico ya fue a atenderla. Mira cómo se registra esa visita desde el celular, partiendo de la reclamación.</p>
+          </TourScene>
+          <TourScene
+            heading="Toca el nombre del módulo"
+            clip={1}
+            area={{ left: 2.8, top: 0.7, width: 16.6, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>En el celular no hay barra izquierda: toca el nombre del módulo, arriba a la izquierda, para ver la hoja de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={2}
+            area={{ left: 80.1, top: 42.5, width: 15.1, height: 3.6 }}
+            placement="top"
+          >
+            <p>En la fila de módulos toca «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la sección Mantenimiento"
+            clip={3}
+            area={{ left: 10.8, top: 93.8, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Mantenimiento», la última sección de la hoja, para desplegarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Visita de mantenimiento"
+            clip={4}
+            area={{ left: 10.8, top: 93.8, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Visita de mantenimiento», la segunda pantalla de la sección.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar una visita"
+            clip={5}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las visitas ya registradas. Toca «Agregar» para abrir un formulario nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="El cliente llega solo"
+            clip={6}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El formulario nuevo trae «Cliente» vacío. Aquí no hace falta elegirlo: lo traerá la reclamación.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú ⋯"
+            clip={6}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el menú «⋯» de la cabecera y elige «Obtener artículos de».</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamación de Garantía"
+            clip={7}
+            area={{ left: 42.1, top: 10, width: 53.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>El submenú ofrece el calendario de mantenimiento, la reclamación de garantía y la orden de venta. Toca «Reclamación de Garantía».</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamaciones abiertas"
+            clip={8}
+            area={{ left: 4.9, top: 48.8, width: 90.3, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>El cuadro lista solo las reclamaciones abiertas. Las cerradas no aparecen; si la tuya no está, ya no está abierta. Marca la casilla de la que atendió el técnico.</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamación marcada"
+            clip={9}
+            area={{ left: 4.9, top: 48.8, width: 90.3, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>La reclamación queda marcada: es la que la visita va a atender.</p>
+          </TourScene>
+          <TourScene
+            heading="Toca Obtener artículos"
+            clip={9}
+            area={{ left: 4.6, top: 88.2, width: 37.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>Con la reclamación marcada, toca «Obtener artículos» para pasar sus datos a la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente traído"
+            clip={10}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Cliente» ya trae el de la reclamación. El formulario sigue como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo traído"
+            clip={10}
+            area={{ left: 6.4, top: 67.2, width: 87.2, height: 6.7 }}
+            placement="top"
+          >
+            <p>«Propósitos» recibió una fila con el artículo de la reclamación. La persona de ventas y el trabajo realizado siguen vacíos.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha y tipo"
+            clip={10}
+            area={{ left: 6.2, top: 50.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Tipo de Mantenimiento» sigue en «Sin programación», aunque la visita venga de una reclamación, y «Fecha de Mantenimiento» ya trae el día de hoy. Cámbialos solo si hace falta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la fila"
+            clip={10}
+            area={{ left: 85.1, top: 69, width: 6.2, height: 3 }}
+            placement="top"
+          >
+            <p>Toca el lápiz de la fila para editarla con todos sus campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={11}
+            area={{ left: 16.2, top: 33.1, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre «Editando fila #1» con el artículo ya elegido. «Persona de ventas» está vacía y es obligatoria: toca el campo y elige a quien hizo el trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona elegida"
+            clip={12}
+            area={{ left: 16.2, top: 33.1, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La persona elegida queda en la fila. Más abajo está «Trabajo Realizado», también obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo realizado"
+            clip={13}
+            area={{ left: 16.2, top: 66, width: 67.7, height: 22.4 }}
+            placement="top"
+          >
+            <p>«Trabajo Realizado» está vacío. Toca el cuadro y cuenta con tus palabras qué se hizo para atender la reclamación.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la fila"
+            clip={14}
+            area={{ left: 73.6, top: 5.9, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el trabajo anotado, toca el botón de la esquina superior para cerrar la fila y volver al formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de finalización"
+            clip={15}
+            area={{ left: 6.2, top: 30.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Estado de finalización» es obligatorio y empieza vacío: elige «Terminado completamente» o «Parcialmente completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la visita"
+            clip={16}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el estado elegido ya están los datos obligatorios. Toca «Guardar»: mientras no guardes, la visita no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Visita guardada"
+            clip={17}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la visita quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la visita"
+            clip={17}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Un borrador todavía se puede cambiar. Toca «Validar» para registrar la visita de forma definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={18}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres validar la visita de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Visita validada"
+            clip={19}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma que la visita ya quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la visita"
+            clip={19}
+            area={{ left: 6.2, top: 46, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>El campo «Estado» ahora dice «Validado»: la visita ya no es un borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Reclamación atendida"
+            clip={20}
+            area={{ left: 6.2, top: 6.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Al validar, la reclamación se actualiza sola: con «Terminado completamente» pasa a «Cerrado»; con «Parcialmente completado» queda en «Trabajo en Proceso».</p>
+          </TourScene>
+          <TourScene heading="Visita registrada">
+            <p>La visita quedó anotada con el artículo de la reclamación, quién hizo el trabajo y qué se hizo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

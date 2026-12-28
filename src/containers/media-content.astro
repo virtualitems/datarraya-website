@@ -1,0 +1,17 @@
+---
+/**
+ * Container element <media-content>: the consumer supplies alternatives as
+ * <template data-media="..."> children, and only the matching one reaches the
+ * document.
+ */
+---
+
+<media-content class="contents">
+  <slot />
+</media-content>
+
+<script>
+  import { MEDIA_CONTENT_TAG, MediaContentElement } from './media-content.ts'
+
+  customElements.define(MEDIA_CONTENT_TAG, MediaContentElement)
+</script>

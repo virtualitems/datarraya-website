@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una tarea de plantilla de proyecto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/task/create_template-task'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una tarea de plantilla de proyecto en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una tarea de plantilla" clip={0}>
+            <p>Ricardo prepara una plantilla de proyecto y necesita una tarea que se repita cada vez que la use. Mira cómo la crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la tarea"
+            clip={1}
+            area={{ left: 86.7, top: 0.6, width: 11.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de tareas selecciona «Agregar Tarea». Se abre la ventana corta «Nuevo/a: Tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={1}
+            area={{ left: 28.3, top: 93.2, width: 16.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Editar formulario completo»: los campos de plantilla solo están ahí.</p>
+          </TourScene>
+          <TourScene
+            heading="Asunto"
+            clip={2}
+            area={{ left: 26.1, top: 14.9, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>Escribe el asunto de la tarea, aquí «Entregar el acta de inicio al cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Es Plantilla"
+            clip={3}
+            area={{ left: 26.1, top: 70.5, width: 68.9, height: 19.2 }}
+            placement="top"
+          >
+            <p>Marca «Es Plantilla». Aparecen «Comience el (días)» y «Duración (Días)».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio y duración"
+            clip={4}
+            area={{ left: 61.3, top: 70.5, width: 33.8, height: 19.2 }}
+            placement="top"
+          >
+            <p>En «Comience el (días)» anota cuántos días después del inicio del proyecto empieza la tarea, y en «Duración (Días)» cuánto dura: aquí 3 y 5.</p>
+          </TourScene>
+          <TourScene
+            heading="Prioridad y peso"
+            clip={5}
+            area={{ left: 61.3, top: 24.7, width: 33.8, height: 19.2 }}
+            placement="left"
+          >
+            <p>Si lo necesitas, define la «Prioridad» y el «Peso» de la tarea. «Tipo» también es opcional.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={6}
+            area={{ left: 26.1, top: 49, width: 68.9, height: 51 }}
+            placement="top"
+          >
+            <p>Describe el trabajo en «Descripción de la tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea guardada"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la tarea quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Plantilla»"
+            clip={7}
+            area={{ left: 22.7, top: 0.3, width: 32, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La tarea queda en estado «Plantilla», lo esperado: ya se puede agregar a una plantilla de proyecto.</p>
+          </TourScene>
+          <TourScene heading="Tarea de plantilla lista">
+            <p>La tarea ya puede formar parte de una plantilla de proyecto. Si tiene tarea padre o dependencias, estas también deben ser tareas de plantilla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una tarea de plantilla" clip={0}>
+            <p>Ricardo prepara una plantilla de proyecto y necesita una tarea que se repita cada vez que la use. Mira cómo la crea desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la tarea"
+            clip={1}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista de tareas toca «Agregar». Se abre la hoja corta «Nuevo/a: Tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={1}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>Toca «Editar formulario completo»: los campos de plantilla solo están ahí.</p>
+          </TourScene>
+          <TourScene
+            heading="Asunto"
+            clip={2}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el asunto de la tarea, aquí «Reunión de arranque con el cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Es Plantilla"
+            clip={3}
+            area={{ left: 6.2, top: 34.8, width: 87.7, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>Marca «Es Plantilla». Aparecen «Comience el (días)» y «Duración (Días)».</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio y duración"
+            clip={4}
+            area={{ left: 6.2, top: 38.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En «Comience el (días)» anota cuántos días después del inicio del proyecto empieza la tarea, y en «Duración (Días)» cuánto dura: aquí 3 y 5.</p>
+          </TourScene>
+          <TourScene
+            heading="Prioridad y peso"
+            clip={5}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Si lo necesitas, define la «Prioridad» y el «Peso» de la tarea. «Tipo» también es opcional.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción"
+            clip={6}
+            area={{ left: 6.2, top: 48.2, width: 87.7, height: 50.5 }}
+            placement="top"
+          >
+            <p>Describe el trabajo en «Descripción de la tarea».</p>
+          </TourScene>
+          <TourScene
+            heading="Tarea guardada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la tarea quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Plantilla»"
+            clip={7}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica el estado «Plantilla», lo esperado: la tarea ya se puede agregar a una plantilla de proyecto.</p>
+          </TourScene>
+          <TourScene heading="Tarea de plantilla lista">
+            <p>La tarea ya puede formar parte de una plantilla de proyecto. Si tiene tarea padre o dependencias, estas también deben ser tareas de plantilla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

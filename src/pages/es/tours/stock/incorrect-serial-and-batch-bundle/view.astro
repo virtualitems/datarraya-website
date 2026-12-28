@@ -1,0 +1,118 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Revisar paquetes de serie y lote incorrectos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/incorrect-serial-and-batch-bundle/view'
+const DESKTOP_CLIPS = 3
+const MOBILE_CLIPS = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo revisar en Datarraya los paquetes de serie y lote que no concuerdan con el inventario."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Revisión del inventario" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere comprobar que los paquetes de serie y lote coincidan con el inventario. Mira cómo lo hace en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Almacén» y, en el panel lateral, «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={1}
+            area={{ left: 49.9, top: 34.7, width: 16.8, height: 3.9 }}
+            placement="top"
+          >
+            <p>En la lista «Informes de auditoría» selecciona «Paquete de serie y lote incorrecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin paquetes incorrectos"
+            clip={2}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="left"
+          >
+            <p>«Nada para mostrar» indica que no se encontró ningún paquete incorrecto. Cada fila del informe sería un paquete que necesita revisión.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra el informe"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Acota la revisión con «Código del Producto» o «Almacén». Consultar el informe no corrige nada.</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes abrir el informe de paquetes de serie y lote incorrectos y acotarlo por producto o almacén. Consultarlo no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Revisión del inventario" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere comprobar que los paquetes de serie y lote coincidan con el inventario. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir el módulo «Almacén» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de auditoría"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 55.1, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la lista «Informes de auditoría» toca «Paquete de serie y lote incorrecto».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin paquetes incorrectos"
+            clip={3}
+            area={{ left: 32.5, top: 53.3, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» indica que no se encontró ningún paquete incorrecto. Cada fila del informe sería un paquete que necesita revisión.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra el informe"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Acota la revisión con «Código del Producto» o «Almacén». Consultar el informe no corrige nada.</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes abrir el informe de paquetes de serie y lote incorrectos y acotarlo por producto o almacén. Consultarlo no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

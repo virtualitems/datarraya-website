@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comparar existencias, valor y edad por almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/warehouse-wise-item-balance-age-and-value/view'
+const CLIP_COUNT_DESKTOP = 5
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comparar en Datarraya las existencias, el valor y la edad de los artículos en cada almacén."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Existencias por almacén" clip={0}>
+            <p>Distribuciones Farallones reparte su stock en muchas bodegas. Mira cómo Laura compara lo que hay en cada una, con su valor y su edad.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral para ver los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 18.1, height: 6.6 }}
+            placement="right"
+          >
+            <p>En «Reportes de Stock», selecciona «Balance de Edad y Valor de Item por Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y periodo"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y el último mes ya elegidos. Cambia «Compañía», «Desde la fecha» o «Hasta la fecha» para calcular otro periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor, edad y cantidad"
+            clip={2}
+            area={{ left: 68.4, top: 23.7, width: 29.3, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Cada fila trae el «Valor» del stock, su «Edad» promedio en días y la «Cant. Total» sumada de todas las bodegas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por grupo"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Grupo de Productos» y elige «Papelería»: el informe deja solo los artículos de ese grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por almacén"
+            clip={3}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Almacén» elige las bodegas que quieres comparar, como Bodega Principal y Bodega Centro. El informe conserva solo sus columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Oculta lo que no tiene stock"
+            clip={4}
+            area={{ left: 22.7, top: 14.7, width: 13.4, height: 8.5 }}
+            placement="right"
+          >
+            <p>«Filtro Total Cero Cant.» viene marcado y oculta los artículos sin existencias. Al desmarcarlo aparecen también, y al marcarlo otra vez se ocultan.</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por almacén"
+            clip={5}
+            area={{ left: 81.8, top: 23.7, width: 16.7, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: cada almacén elegido tiene su columna con las unidades que guarda. Consultar el informe no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Comparación lista">
+            <p>Ya puedes repetir esta comparación con otro periodo, otro grupo u otras bodegas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Existencias por almacén" clip={0}>
+            <p>Distribuciones Farallones reparte su stock en muchas bodegas. Mira cómo Laura compara lo que hay en cada una, con su valor y su edad, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título del módulo y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 73.6, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Reportes de Stock», toca «Balance de Edad y Valor de Item por Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y periodo"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe abre con la compañía y el último mes ya elegidos. Cambia «Compañía», «Desde la fecha» o «Hasta la fecha» para calcular otro periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Valor, edad y cantidad"
+            clip={3}
+            area={{ left: 0, top: 46.4, width: 94.9, height: 5.3 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: cada fila trae el «Valor» del stock, su «Edad» promedio en días y la «Cant. Total» de todas las bodegas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por grupo"
+            clip={4}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Grupo de Productos» y elige «Papelería»: el informe deja solo los artículos de ese grupo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por almacén"
+            clip={4}
+            area={{ left: 2.3, top: 35.1, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>En «Almacén» elige las bodegas que quieres comparar, como Bodega Principal y Bodega Centro. El informe conserva solo sus columnas.</p>
+          </TourScene>
+          <TourScene
+            heading="Oculta lo que no tiene stock"
+            clip={5}
+            area={{ left: 2.3, top: 40.5, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>«Filtro Total Cero Cant.» viene marcado y oculta los artículos sin existencias. Al desmarcarlo aparecen también, y al marcarlo otra vez se ocultan.</p>
+          </TourScene>
+          <TourScene
+            heading="Una columna por almacén"
+            clip={6}
+            area={{ left: 45.6, top: 46.4, width: 54.4, height: 5.3 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: cada almacén elegido tiene su columna con las unidades que guarda. Consultar el informe no cambia nada.</p>
+          </TourScene>
+          <TourScene heading="Comparación lista">
+            <p>Ya puedes repetir esta comparación con otro periodo, otro grupo u otras bodegas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Devolver al almacén los componentes sobrantes de una orden de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry/create_from-work-order_return-components'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo devolver al almacén los componentes que una orden de trabajo no usó en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Material que sobró" clip={0}>
+            <p>Una orden de trabajo se cerró y parte del material que se pasó a producción no se usó. Mira cómo Camila lo devuelve al almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes de trabajo"
+            clip={1}
+            area={{ left: 4.6, top: 26.9, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En el módulo Manufactura, elige «Orden de trabajo» en la barra lateral para ver la lista de órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="La orden cerrada"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 25.2, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Abre la orden de trabajo. Su estado «Cerrado» indica que ya no se produce, pero aún tiene material transferido sin consumir.</p>
+          </TourScene>
+          <TourScene
+            heading="Componentes de retorno"
+            clip={3}
+            area={{ left: 67.3, top: 0.6, width: 15.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Componentes de retorno». El botón solo aparece cuando la orden tiene material sin usar.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de inventario"
+            clip={4}
+            area={{ left: 26.1, top: 24.7, width: 68.9, height: 26.6 }}
+            placement="top"
+          >
+            <p>Se abre una entrada de inventario ya ligada a la orden de trabajo, con el tipo «Trasferencia de Material para Producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades y almacenes"
+            clip={5}
+            area={{ left: 26.1, top: 43, width: 68.9, height: 28.1 }}
+            placement="top"
+          >
+            <p>La tabla trae lo transferido y no consumido, del almacén de trabajos en proceso al almacén de destino. Quita las filas que no vas a devolver y revisa cada «Cant.» y almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al pulsar «Guardar», el aviso «Guardado» confirma que la entrada quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 43.9, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» en rojo es lo esperado: la entrada está guardada, pero todavía no mueve inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Pulsa «Validar» y confirma con «Sí». El aviso «Validado» indica que el movimiento ya se aplicó.</p>
+          </TourScene>
+          <TourScene
+            heading="Material devuelto"
+            clip={7}
+            area={{ left: 54.6, top: 1.1, width: 19.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Material devuelto de Producción (WIP)» confirma que los componentes volvieron a estar disponibles en el almacén de destino.</p>
+          </TourScene>
+          <TourScene heading="Componentes de vuelta">
+            <p>El material sobrante ya está otra vez en el almacén y puede usarse en otras órdenes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Material que sobró" clip={0}>
+            <p>Una orden de trabajo se cerró y parte del material que se pasó a producción no se usó. Mira cómo Camila lo devuelve al almacén desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Órdenes de trabajo"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el módulo Manufactura, toca «Orden de trabajo» para ver la lista de órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="La orden cerrada"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 35, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Abre la orden de trabajo. El punto gris junto al nombre es el estado «Cerrado»: ya no se produce, pero aún tiene material transferido sin consumir.</p>
+          </TourScene>
+          <TourScene
+            heading="Componentes de retorno"
+            clip={3}
+            area={{ left: 20.5, top: 5, width: 53.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Componentes de retorno». La opción solo aparece cuando la orden tiene material sin usar.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada de inventario"
+            clip={4}
+            area={{ left: 6.2, top: 21.5, width: 87.7, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>Se abre una entrada de inventario ya ligada a la orden de trabajo, con el tipo «Trasferencia de Material para Producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades y almacenes"
+            clip={5}
+            area={{ left: 6.2, top: 42.8, width: 87.7, height: 24.1 }}
+            placement="top"
+          >
+            <p>La tabla trae lo transferido y no consumido; desliza para ver «Cant.». Quita las filas que no vas a devolver y revisa cada cantidad y almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardado"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la entrada quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo es «Borrador», lo esperado: la entrada está guardada, pero todavía no mueve inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma con «Sí». El aviso «Validado» indica que el movimiento ya se aplicó.</p>
+          </TourScene>
+          <TourScene
+            heading="Material devuelto"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto de color cambió: la entrada quedó como «Material devuelto de Producción (WIP)» y los componentes volvieron al almacén de destino.</p>
+          </TourScene>
+          <TourScene heading="Componentes de vuelta">
+            <p>El material sobrante ya está otra vez en el almacén y puede usarse en otras órdenes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

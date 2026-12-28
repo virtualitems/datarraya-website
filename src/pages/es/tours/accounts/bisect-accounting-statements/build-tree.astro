@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Dividir un periodo contable para ubicar diferencias'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/accounts/bisect-accounting-statements/build-tree'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo dividir en Datarraya un periodo contable en partes para ubicar las fechas en que los estados dejan de coincidir."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Revisar diciembre por partes" clip={0}>
+            <p>Contabilidad quiere comprobar que el estado de pérdidas y ganancias y el balance de Distribuciones Farallones coinciden en diciembre. Mira cómo el administrador divide el periodo para revisarlo por tramos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la pantalla"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 12.8, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Con la cuenta Administrator, selecciona «Buscar», escribe «Dividir estados contables» y elígela. Con otra cuenta aparece «Extraviado».</p>
+          </TourScene>
+          <TourScene
+            heading="Empresa y periodo"
+            clip={2}
+            area={{ left: 26.1, top: 7.6, width: 68.9, height: 12.7 }}
+            placement="bottom"
+          >
+            <p>Elige la empresa, la fecha inicial, la fecha final y el algoritmo. Salir de la pantalla antes de construir el árbol no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Construye el árbol"
+            clip={3}
+            area={{ left: 82, top: 0.6, width: 10.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Construir árbol» para que la plataforma calcule las cifras de todo el periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cifras del periodo"
+            clip={3}
+            area={{ left: 26.1, top: 82.2, width: 68.9, height: 11.5 }}
+            placement="top"
+          >
+            <p>Pérdidas y ganancias y balance muestran 49.678.950 cada uno, y la diferencia es 0: los dos estados coinciden en todo diciembre.</p>
+          </TourScene>
+          <TourScene
+            heading="Primera parte"
+            clip={4}
+            area={{ left: 26.1, top: 57.4, width: 68.9, height: 11.9 }}
+            placement="top"
+          >
+            <p>«Dividir a la izquierda» toma la primera parte del periodo. «Dividir desde» y «Dividir hasta» muestran las fechas alcanzadas: del 01-12-2026 al 16-12-2026, con 45.950.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda parte"
+            clip={5}
+            area={{ left: 26.1, top: 57.4, width: 68.9, height: 11.9 }}
+            placement="top"
+          >
+            <p>«Dividir a la derecha» se queda con la segunda parte del rango actual: del 09-12-2026 al 16-12-2026, con 4.248.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Volver un nivel"
+            clip={6}
+            area={{ left: 26.1, top: 57.4, width: 68.9, height: 11.9 }}
+            placement="top"
+          >
+            <p>«Up» regresa al rango anterior: del 01-12-2026 al 16-12-2026, con 45.950.000.</p>
+          </TourScene>
+          <TourScene heading="Sin cambios en la contabilidad">
+            <p>Ningún asiento cambió. Para revisar un tramo, escribe sus fechas en «Desde la fecha» y «Hasta la fecha» y vuelve a construir el árbol: después de dividir, las cifras pueden mostrar cero aunque el tramo tenga movimientos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Revisar diciembre por partes" clip={0}>
+            <p>Contabilidad quiere comprobar que el estado de pérdidas y ganancias y el balance de Distribuciones Farallones coinciden en diciembre. Mira cómo el administrador, desde el celular, divide el periodo para revisarlo por tramos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la pantalla"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 45.9, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Con la cuenta Administrator, toca «Buscar», escribe «Dividir estados contables» y elígela. Con otra cuenta aparece «Extraviado».</p>
+          </TourScene>
+          <TourScene
+            heading="Empresa y periodo"
+            clip={2}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 39.1 }}
+            placement="bottom"
+          >
+            <p>Elige la empresa, la fecha inicial, la fecha final y el algoritmo. Salir de la pantalla antes de construir el árbol no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Construye el árbol"
+            clip={3}
+            area={{ left: 66.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Construir árbol» para que la plataforma calcule las cifras de todo el periodo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cifras del periodo"
+            clip={3}
+            area={{ left: 6.2, top: 60.7, width: 87.7, height: 31.3 }}
+            placement="top"
+          >
+            <p>Pérdidas y ganancias y balance muestran 49.678.950 cada uno, y la diferencia es 0: los dos estados coinciden en todo diciembre.</p>
+          </TourScene>
+          <TourScene
+            heading="Primera parte"
+            clip={4}
+            area={{ left: 6.2, top: 29.2, width: 87.7, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>En «⋯», «Dividir a la izquierda» toma la primera parte. Las fechas alcanzadas: del 01-12-2026 al 16-12-2026, con 45.950.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda parte"
+            clip={5}
+            area={{ left: 6.2, top: 29.2, width: 87.7, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>«Dividir a la derecha» se queda con la segunda parte del rango actual: del 09-12-2026 al 16-12-2026, con 4.248.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Volver un nivel"
+            clip={6}
+            area={{ left: 6.2, top: 29.2, width: 87.7, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>«Up» regresa al rango anterior: del 01-12-2026 al 16-12-2026, con 45.950.000.</p>
+          </TourScene>
+          <TourScene heading="Sin cambios en la contabilidad">
+            <p>Ningún asiento cambió. Para revisar un tramo, escribe sus fechas en «Desde la fecha» y «Hasta la fecha» y vuelve a construir el árbol: después de dividir, las cifras pueden mostrar cero aunque el tramo tenga movimientos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

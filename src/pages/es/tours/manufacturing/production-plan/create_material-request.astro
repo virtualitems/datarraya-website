@@ -1,0 +1,405 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un plan de producción desde solicitudes de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/production-plan/create_material-request'
+const CLIP_COUNT = 16
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un plan de producción a partir de solicitudes de materiales en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Planear desde solicitudes" clip={0}>
+            <p>Andrés, de producción, debe planear la fabricación pedida en solicitudes de materiales de tipo «Fabricación». Mira cómo crea el plan de producción en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura»: el menú lateral cambia a sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de planes"
+            clip={2}
+            area={{ left: 7.1, top: 23.7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Selecciona «Plan de Producción» en el menú lateral. Aparece la lista de los planes que ya existen.</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo plan"
+            clip={2}
+            area={{ left: 79.5, top: 0.6, width: 19, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Plan de Producción» para empezar un plan nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 39.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre un formulario vacío marcado «No guardado».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y origen"
+            clip={4}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>«Compañía» ya trae Distribuciones Farallones S.A.S. En «Obtener artículos de» elige «Solicitud de Materiales»: aparecen los filtros de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro por almacén"
+            clip={5}
+            area={{ left: 26.1, top: 26.9, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Almacén» elige «Pedido Fabricacion Uno - DFS», el almacén de destino de las solicitudes, para acotar la búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar solicitudes"
+            clip={6}
+            area={{ left: 26.1, top: 15.8, width: 18.6, height: 5.4 }}
+            placement="right"
+          >
+            <p>Selecciona «Obtener Solicitud de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitudes encontradas"
+            clip={6}
+            area={{ left: 26.1, top: 21.8, width: 68.9, height: 28.1 }}
+            placement="bottom"
+          >
+            <p>La tabla «Solicitudes de Material» lista las dos solicitudes de fabricación pendientes de ese almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Quitar una solicitud"
+            clip={7}
+            area={{ left: 26.1, top: 37.3, width: 8.3, height: 5.6 }}
+            placement="right"
+          >
+            <p>Marca la solicitud que no quieres planear y selecciona «Eliminar fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud conservada"
+            clip={8}
+            area={{ left: 26.1, top: 15.8, width: 68.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>La tabla conserva solo la solicitud que se va a planear.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener productos"
+            clip={9}
+            area={{ left: 26.1, top: 15.8, width: 18.3, height: 5.4 }}
+            placement="right"
+          >
+            <p>Selecciona «Obtener productos terminados».</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de montaje"
+            clip={9}
+            area={{ left: 26.1, top: 25.2, width: 68.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>«Artículos de montaje» se llena con el producto de la solicitud, con su lista de materiales, cantidad, almacén y fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de materias primas"
+            clip={10}
+            area={{ left: 61.3, top: 44.9, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>En «Para el almacén» elige «Plan Materia Prima - DFS», el almacén que recibe las materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener materias primas"
+            clip={10}
+            area={{ left: 61.3, top: 60.7, width: 26.3, height: 5.4 }}
+            placement="left"
+          >
+            <p>Selecciona «Obtener artículos para compra / transferencia». Se abre un cuadro para elegir de dónde se transfiere material.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de origen"
+            clip={11}
+            area={{ left: 28.3, top: 17.9, width: 43.4, height: 16.9 }}
+            placement="bottom"
+          >
+            <p>En «Transferencia desde almacenes» elige «Bodega Principal - DFS».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar obtención"
+            clip={11}
+            area={{ left: 60.1, top: 49.6, width: 11.5, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Obtener artículos» del cuadro.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas"
+            clip={12}
+            area={{ left: 26.1, top: 74.6, width: 68.9, height: 24.2 }}
+            placement="top"
+          >
+            <p>«Materias primas» muestra las cantidades que necesita el plan.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={13}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan guardado"
+            clip={14}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el plan, que queda en «Borrador».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={14}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={15}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Confirma con «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan validado"
+            clip={16}
+            area={{ left: 49.7, top: 0.6, width: 33, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El plan queda validado; desde «Crear» generas las órdenes de trabajo y las solicitudes de material.</p>
+          </TourScene>
+          <TourScene heading="Plan listo">
+            <p>Ya tienes el plan de producción.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Planear desde solicitudes" clip={0}>
+            <p>Andrés, de producción, debe planear la fabricación pedida en solicitudes de materiales de tipo «Fabricación». Mira cómo crea el plan desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de planes"
+            clip={2}
+            area={{ left: 2.8, top: 0.7, width: 36.4, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Se abre la lista de planes de producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo plan"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario vacío"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario nuevo muestra un punto naranja: aún no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y origen"
+            clip={4}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Compañía» ya trae Distribuciones Farallones S.A.S. En «Obtener artículos de» elige «Solicitud de Materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro por almacén"
+            clip={5}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Almacén» elige «Pedido Fabricacion Dos - DFS», el almacén de destino de las solicitudes.</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar solicitudes"
+            clip={6}
+            area={{ left: 6.2, top: 13.5, width: 60.9, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener Solicitud de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitudes encontradas"
+            clip={6}
+            area={{ left: 6.2, top: 18.6, width: 87.7, height: 24.1 }}
+            placement="bottom"
+          >
+            <p>La tabla «Solicitudes de Material» lista las dos solicitudes de fabricación pendientes de ese almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Quitar una solicitud"
+            clip={7}
+            area={{ left: 6.2, top: 32, width: 27.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Marca la solicitud que no quieres planear y toca «Eliminar fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud conservada"
+            clip={8}
+            area={{ left: 6.2, top: 13.5, width: 87.7, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La tabla conserva solo la solicitud que se va a planear.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener productos"
+            clip={9}
+            area={{ left: 6.2, top: 13.6, width: 60, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener productos terminados».</p>
+          </TourScene>
+          <TourScene
+            heading="Artículos de montaje"
+            clip={9}
+            area={{ left: 6.2, top: 21.6, width: 87.7, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>«Artículos de montaje» se llena con el producto de la solicitud, con su lista de materiales, cantidad, almacén y fecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de materias primas"
+            clip={10}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Para el almacén» elige «Plan Materia Prima - DFS», el almacén que recibe las materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener materias primas"
+            clip={10}
+            area={{ left: 6.2, top: 59.8, width: 86.3, height: 4.6 }}
+            placement="top"
+          >
+            <p>Toca «Obtener artículos para compra / transferencia». Se abre un cuadro para elegir de dónde se transfiere material.</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de origen"
+            clip={11}
+            area={{ left: 4.6, top: 16.7, width: 90.8, height: 14.5 }}
+            placement="bottom"
+          >
+            <p>En «Transferencia desde almacenes» elige «Bodega Principal - DFS».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar obtención"
+            clip={11}
+            area={{ left: 57.5, top: 43.7, width: 37.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Obtener artículos» del cuadro.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas"
+            clip={12}
+            area={{ left: 6.2, top: 71.7, width: 87.7, height: 20.7 }}
+            placement="top"
+          >
+            <p>«Materias primas» muestra las cantidades que necesita el plan.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={13}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan guardado"
+            clip={14}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el plan, que queda en «Borrador».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={14}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={15}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Confirma con «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Plan validado"
+            clip={16}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El plan queda validado y enlazado a las solicitudes de materiales que incluyó.</p>
+          </TourScene>
+          <TourScene heading="Plan listo">
+            <p>Ya tienes el plan de producción.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

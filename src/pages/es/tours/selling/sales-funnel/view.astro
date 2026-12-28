@@ -1,0 +1,245 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar cómo avanzan las oportunidades de venta'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-funnel/view'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar cómo avanzan las oportunidades de venta en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cómo avanzan las oportunidades" clip={0}>
+            <p>Daniela, de ventas, quiere ver cuántos clientes potenciales llegan a ser oportunidades, presupuestos y clientes. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={0}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Con un módulo abierto, selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={1}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando», vacío. Aquí se escribe el nombre de la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra la página"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Embudo» y elige el resultado «Abrir "Embudo" de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fechas"
+            clip={3}
+            area={{ left: 22.7, top: 7.8, width: 38.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>La página abre con tu compañía y el último mes, desde «Desde la fecha» hasta «Hasta la fecha». Puedes cambiarlos y el gráfico se redibuja.</p>
+          </TourScene>
+          <TourScene
+            heading="Lee el embudo"
+            clip={3}
+            area={{ left: 22.7, top: 13.5, width: 77.3, height: 14 }}
+            placement="bottom"
+          >
+            <p>El embudo ya está dibujado: «Leads activos», «Oportunidades», «Presupuestos» y «Convertido» creados en el periodo, con el porcentaje de cada etapa sobre la primera.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el gráfico"
+            clip={3}
+            area={{ left: 60.1, top: 7.8, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Gráfico» eliges qué ver: el embudo, el flujo de ventas, o las oportunidades por fuente, campaña o medio. Elige «Flujo de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Flujo de ventas"
+            clip={4}
+            area={{ left: 22.7, top: 13.5, width: 77.3, height: 30 }}
+            placement="bottom"
+          >
+            <p>Cada barra suma el valor de las oportunidades abiertas de una etapa de venta, ponderado por su probabilidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Actualiza los datos"
+            clip={4}
+            area={{ left: 89, top: 0.6, width: 9.5, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Actualizar» para cargar de nuevo los datos con los mismos filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos recargados"
+            clip={5}
+            area={{ left: 22.7, top: 13.5, width: 77.3, height: 30 }}
+            placement="bottom"
+          >
+            <p>El gráfico se dibuja otra vez con la información más reciente.</p>
+          </TourScene>
+          <TourScene
+            heading="Otro gráfico"
+            clip={5}
+            area={{ left: 60.1, top: 7.8, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Vuelve a abrir «Gráfico» y elige «Oportunidades por fuente».</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades por fuente"
+            clip={6}
+            area={{ left: 22.7, top: 13.5, width: 77.3, height: 30 }}
+            placement="bottom"
+          >
+            <p>Cada columna es una fuente y sus colores son las etapas de venta. «Oportunidades por campaña» y «por medio» funcionan igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Leyenda de las etapas"
+            clip={6}
+            area={{ left: 47, top: 66.9, width: 29.5, height: 4.4 }}
+            placement="top"
+          >
+            <p>La leyenda dice qué etapa de venta es cada color.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otras fechas o con otro gráfico cuando lo necesites. Consultarla no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Cómo avanzan las oportunidades" clip={0}>
+            <p>Daniela, de ventas, quiere ver desde el celular cuántos clientes potenciales llegan a ser oportunidades, presupuestos y clientes. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={0}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={1}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando», vacío. Aquí se escribe el nombre de la página.</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra la página"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 48.7, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Embudo» y toca el resultado «Abrir "Embudo" de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fechas"
+            clip={3}
+            area={{ left: 2.3, top: 6.6, width: 95.4, height: 15.2 }}
+            placement="bottom"
+          >
+            <p>La página abre con tu compañía y el último mes, desde «Desde la fecha» hasta «Hasta la fecha». Puedes cambiarlos y el gráfico se redibuja.</p>
+          </TourScene>
+          <TourScene
+            heading="Lee el embudo"
+            clip={3}
+            area={{ left: 2.3, top: 27.1, width: 97.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>El embudo ya está dibujado: «Leads activos», «Oportunidades», «Presupuestos» y «Convertido» creados en el periodo, con el porcentaje de cada etapa sobre la primera.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el gráfico"
+            clip={3}
+            area={{ left: 2.3, top: 22.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Gráfico» eliges qué ver: el embudo, el flujo de ventas, o las oportunidades por fuente, campaña o medio. Elige «Flujo de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Flujo de ventas"
+            clip={4}
+            area={{ left: 2.3, top: 27.1, width: 97.7, height: 24 }}
+            placement="bottom"
+          >
+            <p>Cada barra suma el valor de las oportunidades abiertas de una etapa de venta, ponderado por su probabilidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Actualiza los datos"
+            clip={4}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el icono de actualizar, arriba a la derecha, para cargar de nuevo los datos con los mismos filtros.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos recargados"
+            clip={5}
+            area={{ left: 2.3, top: 27.1, width: 97.7, height: 24 }}
+            placement="bottom"
+          >
+            <p>El gráfico se dibuja otra vez con la información más reciente.</p>
+          </TourScene>
+          <TourScene
+            heading="Otro gráfico"
+            clip={5}
+            area={{ left: 2.3, top: 22.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Vuelve a abrir «Gráfico» y elige «Oportunidades por fuente».</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades por fuente"
+            clip={6}
+            area={{ left: 2.3, top: 27.1, width: 97.7, height: 24 }}
+            placement="bottom"
+          >
+            <p>Cada columna es una fuente y sus colores son las etapas de venta. «Oportunidades por campaña» y «por medio» funcionan igual.</p>
+          </TourScene>
+          <TourScene
+            heading="Leyenda de las etapas"
+            clip={6}
+            area={{ left: 7, top: 72.2, width: 92, height: 3.6 }}
+            placement="top"
+          >
+            <p>La leyenda dice qué etapa de venta es cada color.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir esta consulta con otras fechas o con otro gráfico cuando lo necesites. Consultarla no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

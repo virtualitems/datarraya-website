@@ -1,0 +1,277 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una revisión de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/quality-review/create'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una revisión de calidad de un objetivo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una revisión pendiente" clip={0}>
+            <p>Llegó el momento de revisar si se cumple un objetivo de calidad. Mira cómo Daniela Ortiz, jefa de calidad, crea la revisión del objetivo «Reducir las devoluciones por piezas defectuosas» en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Mira si ya existe"
+            clip={0}
+            area={{ left: 22.7, top: 13.5, width: 75.9, height: 5.8 }}
+            placement="bottom"
+          >
+            <p>En la lista «Revisión de calidad», busca una revisión abierta de ese objetivo con la fecha de hoy: Datarraya las crea sola para los objetivos con frecuencia de monitoreo. Aquí no hay ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la revisión"
+            clip={0}
+            area={{ left: 79.6, top: 0.6, width: 18.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Revisión de calidad» para abrir un formulario vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 39.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario aparece marcado «No guardado»: todavía no se creó nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el objetivo"
+            clip={2}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>En «Objetivo» elige «Reducir las devoluciones por piezas defectuosas». «Fecha» queda en la de hoy.</p>
+          </TourScene>
+          <TourScene
+            heading="La tabla se llena sola"
+            clip={2}
+            area={{ left: 26.1, top: 39.3, width: 68.9, height: 18.5 }}
+            placement="top"
+          >
+            <p>«Comentarios» muestra una fila por cada objetivo, con su meta y su unidad. No agregues filas propias.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre cada fila"
+            clip={2}
+            area={{ left: 26.2, top: 43.9, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona la primera fila para editarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe la revisión"
+            clip={3}
+            area={{ left: 77.2, top: 43.9, width: 15.4, height: 7.6 }}
+            placement="top"
+          >
+            <p>En «revisión» anota qué encontraste: «Se devolvieron 3 piezas por cada mil, dentro de la meta».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Aprobado»"
+            clip={3}
+            area={{ left: 65.8, top: 43.9, width: 12.3, height: 7.6 }}
+            placement="top"
+          >
+            <p>Como la meta se cumplió, pon «Estado» en «Aprobado».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila que falló"
+            clip={4}
+            area={{ left: 77.2, top: 50, width: 15.4, height: 7.6 }}
+            placement="top"
+          >
+            <p>En la segunda fila escribe lo ocurrido: «Solo se analizaron 8 de los 10 casos».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Falló»"
+            clip={4}
+            area={{ left: 65.8, top: 50, width: 12.3, height: 7.6 }}
+            placement="top"
+          >
+            <p>Esta meta no se cumplió, así que «Estado» queda en «Falló». Si un objetivo aún no se evalúa, déjalo en «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Información adicional"
+            clip={5}
+            area={{ left: 26.1, top: 51.4, width: 68.9, height: 20 }}
+            placement="top"
+          >
+            <p>En la sección «Notas», «Información Adicional» sirve para comentarios de toda la revisión: «Completar el análisis pendiente el próximo mes».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la revisión"
+            clip={6}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Revisa las filas y selecciona «Guardar»; si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión guardada"
+            clip={6}
+            area={{ left: 22.7, top: 0.3, width: 47.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El aviso «Guardado» confirma que la revisión quedó creada con su propio título.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la revisión"
+            clip={6}
+            area={{ left: 66.2, top: 1.1, width: 4.3, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Todos los objetivos están evaluados y uno falló, por eso la revisión queda «Falló». Con un objetivo en «Abrir» sería «Abrir»; con todos aprobados, «Aprobado».</p>
+          </TourScene>
+          <TourScene heading="Revisión creada">
+            <p>La revisión del objetivo ya quedó registrada con sus resultados y puedes consultarla cuando quieras.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una revisión pendiente" clip={0}>
+            <p>Llegó el momento de revisar si se cumple un objetivo de calidad. Mira cómo Daniela Ortiz, jefa de calidad, crea desde el celular la revisión del objetivo «Disminuir los tiempos de respuesta a reclamos».</p>
+          </TourScene>
+          <TourScene
+            heading="Mira si ya existe"
+            clip={0}
+            area={{ left: 2.6, top: 11.8, width: 97.4, height: 5 }}
+            placement="bottom"
+          >
+            <p>En la lista «Revisión de calidad», busca una revisión abierta de ese objetivo con la fecha de hoy: Datarraya las crea sola para los objetivos con frecuencia de monitoreo. Aquí no hay ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la revisión"
+            clip={0}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir un formulario vacío.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario nuevo"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto naranja indica «No guardado»: todavía no se creó nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el objetivo"
+            clip={2}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En «Objetivo» elige «Disminuir los tiempos de respuesta a reclamos». «Fecha» queda en la de hoy.</p>
+          </TourScene>
+          <TourScene
+            heading="La tabla se llena sola"
+            clip={2}
+            area={{ left: 6.2, top: 41.9, width: 87.7, height: 15.9 }}
+            placement="top"
+          >
+            <p>«Comentarios» muestra una fila por cada objetivo, con su meta y su unidad. No agregues filas propias.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre cada fila"
+            clip={2}
+            area={{ left: 85.1, top: 47.6, width: 6.2, height: 3 }}
+            placement="top"
+          >
+            <p>Toca el lápiz de la primera fila para abrir «Editando fila #1».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe la revisión"
+            clip={3}
+            area={{ left: 20.3, top: 75.9, width: 59.5, height: 6.3 }}
+            placement="top"
+          >
+            <p>En «revisión» anota qué encontraste: «Se respondió el 97 por ciento a tiempo».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Aprobado»"
+            clip={3}
+            area={{ left: 16.2, top: 46.5, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Como la meta se cumplió, pon «Estado» en «Aprobado».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila que falló"
+            clip={4}
+            area={{ left: 20.3, top: 78.2, width: 59.5, height: 6.3 }}
+            placement="top"
+          >
+            <p>En la segunda fila escribe lo ocurrido: «Solo el 84 por ciento quedó conforme».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Falló»"
+            clip={4}
+            area={{ left: 16.2, top: 48.8, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Esta meta no se cumplió, así que «Estado» queda en «Falló». Si un objetivo aún no se evalúa, déjalo en «Abrir».</p>
+          </TourScene>
+          <TourScene
+            heading="Información adicional"
+            clip={5}
+            area={{ left: 6.2, top: 58.5, width: 87.7, height: 20 }}
+            placement="top"
+          >
+            <p>En la sección «Notas», «Información Adicional» sirve para comentarios de toda la revisión: «Reforzar el seguimiento de los reclamos abiertos».</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la revisión"
+            clip={6}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Revisa las filas y toca «Guardar»; si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisión guardada"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El aviso «Guardado» confirma que la revisión quedó creada con su propio título.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de la revisión"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Todos los objetivos están evaluados y uno falló, por eso el punto rojo: la revisión queda «Falló». Con un objetivo en «Abrir» sería «Abrir»; con todos aprobados, «Aprobado».</p>
+          </TourScene>
+          <TourScene heading="Revisión creada">
+            <p>La revisión del objetivo ya quedó registrada con sus resultados y puedes consultarla cuando quieras.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

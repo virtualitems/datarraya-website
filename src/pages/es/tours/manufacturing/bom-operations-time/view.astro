@@ -1,0 +1,230 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el tiempo de las operaciones de una lista de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-operations-time/view'
+const DESKTOP_CLIPS = 7
+const MOBILE_CLIPS = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya el tiempo de las operaciones de las listas de materiales."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="¿Cuánto tarda cada operación?" clip={0}>
+            <p>Quien planifica la producción necesita saber en qué puesto de trabajo y cuántos minutos toma cada operación de una lista de materiales. Mira cómo el informe de tiempo de operaciones lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Manufactura» abierto, selecciona «Inicio» en la barra lateral. Ahí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 72.7, top: 40.7, width: 19.1, height: 6.6 }}
+            placement="left"
+          >
+            <p>En «Informes de BOM» selecciona «Tiempo de operaciones de la lista de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>El informe tiene tres filtros: «Código del Producto», «ID de lista de materiales» y «Puesto de trabajo». Ninguno es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Todas las listas con operaciones"
+            clip={2}
+            area={{ left: 25.7, top: 14, width: 66.3, height: 16 }}
+            placement="bottom"
+          >
+            <p>Sin filtros, la tabla lista cada lista de materiales validada y activa que tiene operaciones: la primera fila de cada una trae su ID y su producto, y cada fila, una operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el inicio del código de un producto y elígelo. La tabla se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Las operaciones de la lista"
+            clip={3}
+            area={{ left: 25.2, top: 23.8, width: 66.3, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las operaciones de la lista de ese producto: una fila por operación, con su puesto de trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una lista sin operaciones"
+            clip={4}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>Si eliges un producto cuya lista de materiales no tiene operaciones, el informe muestra «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por lista de materiales"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Quita el producto, abre «ID de lista de materiales» y marca una o varias listas. El filtro dice cuántas elegiste y la tabla muestra solo esas.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo en minutos"
+            clip={6}
+            area={{ left: 72.4, top: 14, width: 10.4, height: 25.1 }}
+            placement="left"
+          >
+            <p>Desliza la tabla a la derecha. «Tiempo (en minutos)» es lo que dura cada operación; la fila «Total» suma el tiempo de todas las filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Uso como subensamblaje"
+            clip={6}
+            area={{ left: 81.9, top: 14, width: 16.6, height: 25.1 }}
+            placement="left"
+          >
+            <p>«Recuento de listas de materiales de subensamblaje» dice en cuántas otras listas se usa esta como subensamblaje: 1 para la estructura de patas, 0 para la mesa.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por puesto de trabajo"
+            clip={7}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige un «Puesto de trabajo». La tabla deja solo las operaciones que se hacen en ese puesto, dentro de las listas elegidas.</p>
+          </TourScene>
+          <TourScene heading="Tiempos a la vista">
+            <p>Ya puedes consultar las operaciones, los puestos y los minutos de cualquier lista de materiales. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="¿Cuánto tarda cada operación?" clip={0}>
+            <p>Quien planifica la producción necesita saber en qué puesto de trabajo y cuántos minutos toma cada operación de una lista de materiales. Mira cómo el informe de tiempo de operaciones lo muestra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Manufactura» y, en la hoja del módulo, elige «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 46.5, width: 80.3, height: 3.3 }}
+            placement="top"
+          >
+            <p>En «Informes de BOM» toca «Tiempo de operaciones de la lista de materiales».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 19.4 }}
+            placement="bottom"
+          >
+            <p>El informe tiene tres filtros, uno bajo otro: «Código del Producto», «ID de lista de materiales» y «Puesto de trabajo». Ninguno es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Todas las listas con operaciones"
+            clip={4}
+            area={{ left: 12.3, top: 18.2, width: 59.7, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Sin filtros, la tabla lista cada lista de materiales validada y activa que tiene operaciones: la primera fila de cada una trae su ID y su producto, y cada fila, una operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por producto"
+            clip={5}
+            area={{ left: 2.3, top: 2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el inicio del código de un producto y elígelo. La tabla se actualiza sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Las operaciones de la lista"
+            clip={5}
+            area={{ left: 10.8, top: 26.5, width: 89.2, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las operaciones de la lista de ese producto: una fila por operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Una lista sin operaciones"
+            clip={6}
+            area={{ left: 32.5, top: 53.9, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Si eliges un producto cuya lista de materiales no tiene operaciones, el informe muestra «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por lista de materiales"
+            clip={7}
+            area={{ left: 2.3, top: 7.7, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Quita el producto, abre «ID de lista de materiales» y marca una o varias listas. El filtro dice cuántas elegiste.</p>
+          </TourScene>
+          <TourScene
+            heading="Tiempo en minutos"
+            clip={8}
+            area={{ left: 12.1, top: 18.2, width: 34.1, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla a la izquierda. «Tiempo (en minutos)» es lo que dura cada operación.</p>
+          </TourScene>
+          <TourScene
+            heading="Uso como subensamblaje"
+            clip={8}
+            area={{ left: 43.1, top: 18.2, width: 54.6, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>«Recuento de listas de materiales de subensamblaje» dice en cuántas otras listas se usa esta como subensamblaje: 1 para la estructura de patas, 0 para la mesa.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por puesto de trabajo"
+            clip={9}
+            area={{ left: 2.3, top: 13.2, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige un «Puesto de trabajo»; la tabla deja solo las operaciones de ese puesto dentro de las listas elegidas.</p>
+          </TourScene>
+          <TourScene heading="Tiempos a la vista">
+            <p>Ya puedes consultar las operaciones, los puestos y los minutos de cualquier lista de materiales. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

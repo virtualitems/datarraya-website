@@ -1,0 +1,214 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el tablero de CRM'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/crm-dashboard/view'
+const DESKTOP_CLIP_COUNT = 7
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las cifras principales de iniciativas y oportunidades en el tablero de CRM."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Un vistazo al CRM" clip={0}>
+            <p>Sofía quiere saber cuántas iniciativas y oportunidades entraron y cuántas se ganaron, sin abrir lista por lista. Mira cómo lo consulta en el tablero de CRM.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Buscar». Se abre el cuadro «Buscar o escribir un comando».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe «CRM»"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «CRM» en el cuadro. Si escribes el nombre completo del tablero, la búsqueda no encuentra nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el tablero"
+            clip={3}
+            area={{ left: 28.2, top: 16, width: 43.7, height: 6.3 }}
+            placement="right"
+          >
+            <p>Entre las sugerencias selecciona «CRM Panel de control». El tablero es de solo lectura: mirarlo no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciativas nuevas"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 25.1, height: 16.3 }}
+            placement="bottom"
+          >
+            <p>«Nuevo cliente potencial (último 1 mes)» cuenta las iniciativas creadas el mes anterior. «Último mes» es el mes calendario anterior, no los últimos 30 días.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades nuevas"
+            clip={4}
+            area={{ left: 48, top: 8.1, width: 25.1, height: 16.3 }}
+            placement="bottom"
+          >
+            <p>«New Opportunity (Last 1 Month)» cuenta las oportunidades creadas el mes anterior. Su nombre aparece en inglés.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades ganadas del mes"
+            clip={4}
+            area={{ left: 73.4, top: 8.1, width: 25.1, height: 16.3 }}
+            placement="bottom"
+          >
+            <p>«Oportunidad ganada (último mes)» cuenta las oportunidades del mes anterior cuyo estado es «Convertido».</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades abiertas"
+            clip={4}
+            area={{ left: 22.7, top: 24.8, width: 25.1, height: 16.3 }}
+            placement="right"
+          >
+            <p>«Oportunidad abierta» cuenta todas las oportunidades en estado «Abrir» (así se llama el estado en pantalla), sea cual sea su fecha. Al seleccionar cualquier cifra se abre la lista de lo que cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciativas entrantes"
+            clip={5}
+            area={{ left: 22.7, top: 7.5, width: 75.9, height: 45 }}
+            placement="bottom"
+          >
+            <p>«Leads entrantes» es un gráfico de líneas con las iniciativas creadas cada semana del último trimestre. Su selector de período permite cambiar el rango.</p>
+          </TourScene>
+          <TourScene
+            heading="Tendencias de oportunidades"
+            clip={6}
+            area={{ left: 22.7, top: 7.5, width: 75.9, height: 45 }}
+            placement="bottom"
+          >
+            <p>«Opportunity Trends» (nombre en inglés) muestra en barras las oportunidades creadas cada semana del último trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Ganadas por mes"
+            clip={7}
+            area={{ left: 22.7, top: 7.5, width: 75.9, height: 45 }}
+            placement="bottom"
+          >
+            <p>«Oportunidades ganadas» muestra en barras las oportunidades ganadas cada mes del último año. Los nombres de los meses salen en inglés.</p>
+          </TourScene>
+          <TourScene heading="El CRM a la vista">
+            <p>Ya sabes dónde mirar cada cifra y cada gráfico del tablero. Vuelve cuando quieras: consultarlo no modifica nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Un vistazo al CRM" clip={0}>
+            <p>Sofía quiere saber desde el celular cuántas iniciativas y oportunidades entraron y cuántas se ganaron. Mira cómo lo consulta en el tablero de CRM.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Buscar». Se abre el cuadro «Buscar o escribir un comando».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe «CRM»"
+            clip={2}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «CRM» en el cuadro. Si escribes el nombre completo del tablero, la búsqueda no encuentra nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el tablero"
+            clip={3}
+            area={{ left: 0.5, top: 26.6, width: 99, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados toca «CRM Panel de control». El tablero es de solo lectura: mirarlo no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciativas nuevas"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>«Nuevo cliente potencial (último 1 mes)» cuenta las iniciativas creadas el mes anterior. «Último mes» es el mes calendario anterior, no los últimos 30 días.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades nuevas"
+            clip={4}
+            area={{ left: 2.3, top: 21.1, width: 95.4, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>«New Opportunity (Last 1 Month)» cuenta las oportunidades creadas el mes anterior. Su nombre aparece en inglés.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades ganadas del mes"
+            clip={4}
+            area={{ left: 2.3, top: 35.4, width: 95.4, height: 13.9 }}
+            placement="top"
+          >
+            <p>«Oportunidad ganada (último mes)» cuenta las oportunidades del mes anterior cuyo estado es «Convertido».</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidades abiertas"
+            clip={4}
+            area={{ left: 2.3, top: 49.6, width: 95.4, height: 13.9 }}
+            placement="top"
+          >
+            <p>«Oportunidad abierta» cuenta todas las oportunidades en estado «Abrir» (así se llama el estado en pantalla), sea cual sea su fecha. Al tocar una cifra se abre la lista de lo que cuenta.</p>
+          </TourScene>
+          <TourScene
+            heading="Iniciativas entrantes"
+            clip={5}
+            area={{ left: 2.3, top: 8.8, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>«Leads entrantes» es un gráfico de líneas con las iniciativas creadas cada semana del último trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Tendencias de oportunidades"
+            clip={6}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>«Opportunity Trends» (nombre en inglés) muestra en barras las oportunidades creadas cada semana del último trimestre.</p>
+          </TourScene>
+          <TourScene
+            heading="Ganadas por mes"
+            clip={7}
+            area={{ left: 2.3, top: 8.7, width: 95.4, height: 42.4 }}
+            placement="bottom"
+          >
+            <p>«Oportunidades ganadas» muestra en barras las oportunidades ganadas cada mes del último año. Los nombres de los meses salen en inglés.</p>
+          </TourScene>
+          <TourScene heading="El CRM a la vista">
+            <p>Ya sabes dónde mirar cada cifra y cada gráfico del tablero. Vuelve cuando quieras: consultarlo no modifica nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,59 @@
+---
+// Chart builder: chart, its data and the chart options.
+import Bars from './bars.astro'
+
+const TYPES = ['Número', 'Barras', 'Líneas', 'Filas', 'Dona', 'Embudo', 'Tabla'] as const
+
+const ROWS = [
+  ['Enero, 2026', '18.540.200'],
+  ['Febrero, 2026', '22.079.600'],
+  ['Marzo, 2026', '30.145.400'],
+  ['Abril, 2026', '23.257.500'],
+  ['Mayo, 2026', '19.732.800']
+] as const
+
+const FIELDS = [
+  { title: 'Consulta', value: 'Pedidos pendientes', y: 202 },
+  { title: 'Título', value: 'Ventas por mes', y: 260 },
+  { title: 'Eje horizontal', value: 'Fecha del pedido', y: 334 },
+  { title: 'Eje vertical', value: 'Suma de total', y: 392 }
+] as const
+---
+
+<rect x="192" y="64" width="470" height="320" rx="10" fill="none" stroke="#e5e5e5" />
+<text x="208" y="92" font-weight="500">Ventas por mes</text>
+<Bars x={238} y={112} width={408} height={236} />
+
+<rect x="192" y="400" width="470" height="200" rx="10" fill="none" stroke="#e5e5e5" />
+<text x="208" y="423" font-weight="500">Fecha del pedido</text>
+<text x="646" y="423" font-weight="500" text-anchor="end">Suma de total</text>
+{ROWS.map(([month, value], index) => (
+  <g font-size="13">
+    <path d={`M192 ${434 + index * 32}H662`} stroke="#ededed" />
+    <text x="208" y={455 + index * 32}>{month}</text>
+    <text x="646" y={455 + index * 32} text-anchor="end">{value}</text>
+  </g>
+))}
+
+<text x="684" y="77" font-weight="600">Gráfico</text>
+{TYPES.map((type, index) => (
+  <g>
+    <rect x={684 + index % 3 * 68} y={90 + Math.floor(index / 3) * 32} width="62" height="26" rx="7"
+      fill={type === 'Barras' ? '#fff' : '#f3f3f3'} stroke={type === 'Barras' ? '#d4d4d4' : 'none'} />
+    <text x={715 + index % 3 * 68} y={108 + Math.floor(index / 3) * 32} text-anchor="middle" font-size="12">{type}</text>
+  </g>
+))}
+{FIELDS.map((field) => (
+  <g>
+    <text x="684" y={field.y} fill="#737373" font-size="12">{field.title}</text>
+    <rect x="684" y={field.y + 8} width="200" height="30" rx="8" fill="#f3f3f3" />
+    <text x="696" y={field.y + 28} font-size="13">{field.value}</text>
+  </g>
+))}
+{['Apilar', 'Mostrar valores', 'Mostrar título del eje'].map((option, index) => (
+  <g>
+    <text x="684" y={462 + index * 34} fill="#525252" font-size="13">{option}</text>
+    <rect x="854" y={450 + index * 34} width="30" height="16" rx="8" fill="#d4d4d4" />
+    <circle cx="862" cy={458 + index * 34} r="6" fill="#fff" />
+  </g>
+))}

@@ -1,0 +1,231 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cancelar movimientos de stock de comprobantes cancelados'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ledger-entries-of-cancelled-vouchers/cancel-stock-ledger-entries'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cancelar los movimientos de stock que siguieron activos tras cancelar su comprobante en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Entrada cancelada con movimientos activos" clip={0}>
+            <p>
+              Laura, de Almacén, canceló una entrada de material y su movimiento de stock siguió activo en el libro.
+              Mira cómo Datarraya la ayuda a cancelarlo.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda del módulo Almacén, selecciona el botón «Buscar» (la lupa).</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre del informe"
+            clip={1}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe «Stock Ledger Entries of Cancelled Vouchers» en el cuadro de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 21.6, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona la sugerencia «Informe» con ese nombre para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fechas"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>
+              El informe ya trae tu compañía. Escribe la fecha en «Desde la fecha» y «Hasta la fecha» para dejar solo
+              el comprobante que buscas.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Marca el comprobante"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla de la fila. Datarraya avisa «1 fila seleccionada».</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa «Cancel Stock Ledger Entries»"
+            clip={4}
+            area={{ left: 72.4, top: 0.6, width: 17.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Cancel Stock Ledger Entries» en la cabecera del informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Lee la advertencia"
+            clip={5}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 13.1 }}
+            placement="bottom"
+          >
+            <p>
+              Datarraya avisa que se cancelarán los movimientos y sus registros de serie y lote, y que se encolará un
+              reproceso. Si respondes «No», no cambia nada.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Responde «Sí»"
+            clip={5}
+            area={{ left: 68.4, top: 23.3, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Sí» para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos cancelados"
+            clip={6}
+            area={{ left: 27.1, top: 9.7, width: 45.7, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que los movimientos quedaron cancelados y que el reproceso de valoración está en cola.</p>
+          </TourScene>
+          <TourScene
+            heading="El informe queda vacío"
+            clip={7}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>Al cerrar el mensaje, el informe muestra «Nada para mostrar»: ya no hay movimientos activos de ese comprobante.</p>
+          </TourScene>
+          <TourScene heading="Corrección lista">
+            <p>Los movimientos del comprobante cancelado ya no cuentan en el libro. Repite el proceso con otros comprobantes cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Entrada cancelada con movimientos activos" clip={0}>
+            <p>
+              Laura, de Almacén, canceló una entrada de material y su movimiento de stock siguió activo en el libro.
+              Mira cómo Datarraya la ayuda a cancelarlo desde el celular.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Buscar»"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre del informe"
+            clip={1}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Stock Ledger Entries of Cancelled Vouchers» en el cuadro de búsqueda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 25.2, top: 22.4, width: 74.8, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca la sugerencia «Informe» con ese nombre para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y fechas"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>
+              El informe ya trae tu compañía. Escribe la fecha en «Desde la fecha» y «Hasta la fecha» para dejar solo
+              el comprobante que buscas.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Marca el comprobante"
+            clip={3}
+            area={{ left: 2.3, top: 48.7, width: 97.7, height: 5.6 }}
+            placement="top"
+          >
+            <p>Toca la casilla de la fila para marcarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Pulsa «Cancel Stock Ledger Entries»"
+            clip={4}
+            area={{ left: 6.4, top: 8.5, width: 89.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Cancel Stock Ledger Entries» en el menú.</p>
+          </TourScene>
+          <TourScene
+            heading="Lee la advertencia"
+            clip={5}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>
+              Datarraya avisa que se cancelarán los movimientos y sus registros de serie y lote, y que se encolará un
+              reproceso. Si respondes «No», no cambia nada.
+            </p>
+          </TourScene>
+          <TourScene
+            heading="Responde «Sí»"
+            clip={5}
+            area={{ left: 84.5, top: 20, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Sí» para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos cancelados"
+            clip={6}
+            area={{ left: 0.8, top: 5.9, width: 98.5, height: 14.1 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que los movimientos quedaron cancelados y que el reproceso de valoración está en cola.</p>
+          </TourScene>
+          <TourScene
+            heading="El informe queda vacío"
+            clip={7}
+            area={{ left: 32.5, top: 76, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Al cerrar el mensaje, el informe muestra «Nada para mostrar»: ya no hay movimientos activos de ese comprobante.</p>
+          </TourScene>
+          <TourScene heading="Corrección lista">
+            <p>Los movimientos del comprobante cancelado ya no cuentan en el libro. Repite el proceso con otros comprobantes cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

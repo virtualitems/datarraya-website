@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Recalcular la valoración de un producto en una bodega'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/repost-item-valuation/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo recalcular en Datarraya la valoración de un producto en una bodega."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Valoración por revisar" clip={0}>
+            <p>Un producto de la Bodega Principal tuvo movimientos que cambiaron su costo y Laura necesita que el inventario lo recalcule. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la herramienta"
+            clip={1}
+            area={{ left: 72.7, top: 48.1, width: 16.4, height: 3.9 }}
+            placement="left"
+          >
+            <p>En Almacén, abre «Inicio». En la tarjeta «Herramientas» está «Traspaso Valoración de artículos».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un traspaso"
+            clip={2}
+            area={{ left: 72.8, top: 0.6, width: 25.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los traspasos anteriores. Selecciona «Agregar Traspaso Valoración de artículos».</p>
+          </TourScene>
+          <TourScene
+            heading="Basado en el producto"
+            clip={3}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Basado en» elige «Producto y Almacén» para recalcular un producto en una bodega, en lugar de un comprobante.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y bodega"
+            clip={3}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 19.2 }}
+            placement="right"
+          >
+            <p>Escribe el «Código del Producto» y elige el «Almacén» donde tiene existencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Desde qué fecha"
+            clip={3}
+            area={{ left: 26.1, top: 37.2, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>En «Fecha de Contabilización» escribe la fecha desde la cual se recalcula. Los libros cerrados no admiten fechas anteriores al cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Opciones del recálculo"
+            clip={3}
+            area={{ left: 61.3, top: 27.4, width: 33.8, height: 16.3 }}
+            placement="left"
+          >
+            <p>«Permitir Inventario Negativo» ya viene marcado y la plataforma lo deja marcado al guardar. «Permitir Tarifa Cero» queda sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="Traspaso guardado"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el registro existe como borrador. Hasta aquí no cambia nada en el inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Valida el registro"
+            clip={4}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar» para poner el recálculo en marcha.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={5}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Datarraya pregunta si quieres validar de forma permanente. Selecciona «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «En cola»"
+            clip={6}
+            area={{ left: 50.4, top: 7.6, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» y el estado «En cola» son lo esperado: el recálculo espera al proceso de segundo plano.</p>
+          </TourScene>
+          <TourScene
+            heading="Recarga el registro"
+            clip={7}
+            area={{ left: 50.4, top: 7.6, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Recarga el registro para ver el avance. Mientras siga «En cola» el proceso no lo ha tomado; cuando termine, el estado pasa a «Completado».</p>
+          </TourScene>
+          <TourScene heading="Recálculo en marcha">
+            <p>El recálculo quedó pedido: al terminar, el inventario y la contabilidad quedan con la valoración corregida desde esa fecha.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Valoración por revisar" clip={0}>
+            <p>Un producto de la Bodega Principal tuvo movimientos que cambiaron su costo y Laura necesita que el inventario lo recalcule. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la herramienta"
+            clip={1}
+            area={{ left: 5.1, top: 48.3, width: 53.9, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Inicio» y baja hasta la tarjeta «Herramientas»: ahí está «Traspaso Valoración de artículos».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un traspaso"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los traspasos anteriores. Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Basado en el producto"
+            clip={3}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Basado en» elige «Producto y Almacén» para recalcular un producto en una bodega, en lugar de un comprobante.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y bodega"
+            clip={3}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Escribe el «Código del Producto» y elige el «Almacén» donde tiene existencias.</p>
+          </TourScene>
+          <TourScene
+            heading="Desde qué fecha"
+            clip={3}
+            area={{ left: 6.2, top: 31.8, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Fecha de Contabilización» escribe la fecha desde la cual se recalcula. Los libros cerrados no admiten fechas anteriores al cierre.</p>
+          </TourScene>
+          <TourScene
+            heading="Opciones del recálculo"
+            clip={3}
+            area={{ left: 6.2, top: 65.4, width: 87.7, height: 16.4 }}
+            placement="top"
+          >
+            <p>«Permitir Inventario Negativo» ya viene marcado y la plataforma lo deja marcado al guardar. «Permitir Tarifa Cero» queda sin marcar.</p>
+          </TourScene>
+          <TourScene
+            heading="Traspaso guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que el registro existe como borrador. Hasta aquí no cambia nada en el inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Valida el registro"
+            clip={4}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para poner el recálculo en marcha.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={5}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres validar de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «En cola»"
+            clip={6}
+            area={{ left: 6.2, top: 48.6, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» y el estado «En cola» son lo esperado: el recálculo espera al proceso de segundo plano.</p>
+          </TourScene>
+          <TourScene
+            heading="Recarga el registro"
+            clip={7}
+            area={{ left: 6.2, top: 48.6, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Recarga el registro para ver el avance. Mientras siga «En cola» el proceso no lo ha tomado; cuando termine, el estado pasa a «Completado».</p>
+          </TourScene>
+          <TourScene heading="Recálculo en marcha">
+            <p>El recálculo quedó pedido: al terminar, el inventario y la contabilidad quedan con la valoración corregida desde esa fecha.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

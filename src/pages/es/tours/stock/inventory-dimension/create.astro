@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una dimensión del inventario'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/inventory-dimension/create'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear una dimensión del inventario para clasificar el stock por otro atributo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Clasificar el stock por zona" clip={0}>
+            <p>Laura, de bodega, quiere saber en qué zona de picking está cada existencia. Mira cómo crea la dimensión «Zona de picking» en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 14.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Buscar», escribe «Dimensión del inventario» y elige «Lista Dimensión del inventario».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una dimensión"
+            clip={2}
+            area={{ left: 77, top: 0.6, width: 21.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las dimensiones que existen. Pulsa «Agregar Dimensión del inventario» para abrir el formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de dimensión"
+            clip={3}
+            area={{ left: 26.1, top: 14.9, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre que tendrá el campo nuevo en los documentos de inventario, por ejemplo «Zona de picking».</p>
+          </TourScene>
+          <TourScene
+            heading="Documento de referencia"
+            clip={3}
+            area={{ left: 61.3, top: 14.9, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige el documento cuyos registros serán los valores de la dimensión. Aquí se escribe «Categoría de Cliente» y se elige en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña «Aplicable para»"
+            clip={4}
+            area={{ left: 26.1, top: 14.9, width: 33.8, height: 5.1 }}
+            placement="bottom"
+          >
+            <p>En «Aplicable para», la casilla «Aplicar a todos los documentos de inventario» viene marcada: así la dimensión se agrega a todos esos documentos.</p>
+          </TourScene>
+          <TourScene
+            heading="Aplicar al documento"
+            clip={5}
+            area={{ left: 26.1, top: 21.2, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Para limitarla a un documento, desmarca la casilla y elige el documento en «Aplicar al documento», por ejemplo «Detalles de entrada de inventario».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar stock negativo"
+            clip={5}
+            area={{ left: 61.3, top: 14.9, width: 33.8, height: 5.1 }}
+            placement="bottom"
+          >
+            <p>Marca «Validar stock negativo» solo si Datarraya debe impedir saldos negativos en cada valor de la dimensión.</p>
+          </TourScene>
+          <TourScene
+            heading="Obligatorio"
+            clip={5}
+            area={{ left: 26.1, top: 81.8, width: 34.9, height: 5.1 }}
+            placement="top"
+          >
+            <p>Marca «Obligatorio» si el campo debe llenarse siempre en los documentos donde aplica.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={5}
+            area={{ left: 92, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Mientras no lo hagas, la dimensión no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Guardado»"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la dimensión quedó creada.</p>
+          </TourScene>
+          <TourScene
+            heading="Dimensión creada"
+            clip={6}
+            area={{ left: 22.7, top: 0.3, width: 26.6, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El título muestra la dimensión guardada. Su campo ya aparece en los documentos de inventario.</p>
+          </TourScene>
+          <TourScene heading="Dimensión lista">
+            <p>La dimensión «Zona de picking» ya clasifica el stock. Ten cuidado al configurarla: no se puede cambiar libremente cuando ya hay movimientos que la usan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Clasificar el stock por zona" clip={0}>
+            <p>Laura, de bodega, quiere saber en qué zona de picking está cada existencia. Mira cómo crea la dimensión «Zona de picking» desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 54.2, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Dimensión del inventario» y elige «Lista Dimensión del inventario».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una dimensión"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las dimensiones que existen. Toca «Agregar» para abrir el formulario.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de dimensión"
+            clip={3}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre que tendrá el campo nuevo en los documentos de inventario, por ejemplo «Zona de picking».</p>
+          </TourScene>
+          <TourScene
+            heading="Documento de referencia"
+            clip={3}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige el documento cuyos registros serán los valores de la dimensión. Aquí se escribe «Categoría de Cliente» y se toca en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña «Aplicable para»"
+            clip={4}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>En «Aplicable para», la casilla «Aplicar a todos los documentos de inventario» viene marcada: así la dimensión se agrega a todos esos documentos.</p>
+          </TourScene>
+          <TourScene
+            heading="Aplicar al documento"
+            clip={5}
+            area={{ left: 6.2, top: 22.4, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Para limitarla a un documento, desmarca la casilla y elige el documento en «Aplicar al documento», por ejemplo «Detalles de entrada de inventario».</p>
+          </TourScene>
+          <TourScene
+            heading="Validar stock negativo"
+            clip={5}
+            area={{ left: 6.2, top: 16.8, width: 87.7, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Marca «Validar stock negativo» solo si Datarraya debe impedir saldos negativos en cada valor de la dimensión.</p>
+          </TourScene>
+          <TourScene
+            heading="Obligatorio"
+            clip={5}
+            area={{ left: 6.2, top: 91, width: 87.7, height: 4.6 }}
+            placement="top"
+          >
+            <p>Marca «Obligatorio» si el campo debe llenarse siempre en los documentos donde aplica.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={5}
+            area={{ left: 76.2, top: 0.5, width: 21.5, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, la dimensión no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso «Guardado»"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la dimensión quedó creada. Se cierra con la «x».</p>
+          </TourScene>
+          <TourScene
+            heading="Dimensión creada"
+            clip={6}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El título muestra la dimensión guardada. Su campo ya aparece en los documentos de inventario.</p>
+          </TourScene>
+          <TourScene heading="Dimensión lista">
+            <p>La dimensión «Zona de picking» ya clasifica el stock. Ten cuidado al configurarla: no se puede cambiar libremente cuando ya hay movimientos que la usan.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

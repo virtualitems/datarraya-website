@@ -1,0 +1,203 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Cambiar el dueño de un procedimiento de calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/quality-management/quality-procedure/update_process-owner'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cambiar el dueño de un procedimiento de calidad en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene
+            heading="Un nuevo responsable"
+            clip={0}
+          >
+            <p>Un procedimiento de calidad cambió de responsable y su registro sigue con el dueño anterior. Mira cómo Daniela Ortiz, jefa de calidad, cambia el dueño de «Control de calidad del agua de proceso» en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={1}
+            area={{ left: 7.1, top: 19.5, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Calidad» y, en la barra lateral, «Procedimiento de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el procedimiento"
+            clip={1}
+            area={{ left: 22.7, top: 40.4, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>En la lista, abre el procedimiento «Control de calidad del agua de proceso» desde su nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario abierto"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 41.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El formulario se abre con el nombre del procedimiento como título. «Dueño del proceso» muestra al responsable actual, «lucia.herrera@example.com».</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo dueño"
+            clip={3}
+            area={{ left: 23.8, top: 27.2, width: 26.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Dueño del proceso» elige a «mateo.vargas@example.com», quien asume el procedimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio sin guardar"
+            clip={3}
+            area={{ left: 64.3, top: 1.1, width: 8.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>La marca «No guardado» indica que el cambio aún no se aplicó: si sales ahora, el procedimiento conserva al dueño anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={4}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar» para aplicar el nuevo dueño.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio guardado"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el procedimiento ya quedó con el nuevo dueño.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca resuelta"
+            clip={4}
+            area={{ left: 22.7, top: 0.3, width: 41.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>La marca «No guardado» desapareció junto al título del procedimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Dueño actualizado"
+            clip={4}
+            area={{ left: 23.8, top: 27.2, width: 26.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>«Dueño del proceso» muestra ahora a «mateo.vargas@example.com».</p>
+          </TourScene>
+          <TourScene heading="Responsable al día">
+            <p>El procedimiento ya tiene a su nuevo responsable. Las no conformidades que ya estaban guardadas para este procedimiento conservan el dueño anterior hasta que cada una se guarde de nuevo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene
+            heading="Un nuevo responsable"
+            clip={0}
+          >
+            <p>Un procedimiento de calidad cambió de responsable y su registro sigue con el dueño anterior. Mira cómo Daniela Ortiz, jefa de calidad, cambia desde el celular el dueño de «Verificación de etiquetado de producto» en el módulo «Calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={1}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla, elige el módulo «Calidad» y luego «Procedimiento de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el procedimiento"
+            clip={1}
+            area={{ left: 2.6, top: 28.9, width: 97.4, height: 5.9 }}
+            placement="bottom"
+          >
+            <p>En la lista, toca el procedimiento «Verificación de etiquetado de producto».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario abierto"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El formulario se abre con el nombre del procedimiento como título. «Dueño del proceso» muestra al responsable actual, «mateo.vargas@example.com».</p>
+          </TourScene>
+          <TourScene
+            heading="Nuevo dueño"
+            clip={3}
+            area={{ left: 6.2, top: 44.7, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>En «Dueño del proceso» elige a «sofia.medina@example.com», quien asume el procedimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio sin guardar"
+            clip={3}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja junto al título es la marca «No guardado»: el cambio aún no se aplicó y, si sales ahora, el procedimiento conserva al dueño anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda el cambio"
+            clip={4}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar» para aplicar el nuevo dueño.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambio guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el procedimiento ya quedó con el nuevo dueño.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca resuelta"
+            clip={4}
+            area={{ left: 9.5, top: 0.5, width: 32.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto naranja de «No guardado» desapareció junto al título.</p>
+          </TourScene>
+          <TourScene
+            heading="Dueño actualizado"
+            clip={4}
+            area={{ left: 6.2, top: 44.7, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Dueño del proceso» muestra ahora a «sofia.medina@example.com».</p>
+          </TourScene>
+          <TourScene heading="Responsable al día">
+            <p>El procedimiento ya tiene a su nuevo responsable. Las no conformidades que ya estaban guardadas para este procedimiento conservan el dueño anterior hasta que cada una se guarde de nuevo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

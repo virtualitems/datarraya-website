@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Recibir una entrega con mercancía rechazada'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/purchase-receipt/create_rejected-qty'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo recibir en Datarraya una entrega en la que parte de la mercancía se rechaza."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó la entrega" clip={0}>
+            <p>Papelera del Pacífico entregó 100 resmas de papel, pero 10 llegaron dañadas. Mira cómo Laura recibe las buenas y aparta las rechazadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el recibo"
+            clip={1}
+            area={{ left: 78.1, top: 0.6, width: 20.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra», selecciona «Agregar Recibo de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proveedor"
+            clip={2}
+            area={{ left: 26.1, top: 24.7, width: 22, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige el proveedor que hizo la entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Dos almacenes"
+            clip={3}
+            area={{ left: 49.6, top: 59.9, width: 45.5, height: 9.3 }}
+            placement="top"
+          >
+            <p>Indica el «Almacén Aceptado» y el «Almacén rechazado». Deben ser distintos: así lo bueno y lo rechazado no se mezclan.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el producto"
+            clip={4}
+            area={{ left: 26.2, top: 38.4, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>En la tabla, escoge el producto recibido. El precio viene de la lista de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Aceptada y rechazada"
+            clip={5}
+            area={{ left: 16.7, top: 67.2, width: 32.6, height: 19.2 }}
+            placement="right"
+          >
+            <p>Abre la fila y escribe la «Cantidad Aceptada» (90) y la «Cantidad rechazada» (10).</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad recibida"
+            clip={5}
+            area={{ left: 16.7, top: 57.4, width: 32.6, height: 9.3 }}
+            placement="right"
+          >
+            <p>La «Cantidad recibida» se calcula sola: es la suma de las dos, 100 resmas.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo guardado"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Guardar». El aviso «Guardado» confirma que el recibo quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades en la tabla"
+            clip={6}
+            area={{ left: 23.9, top: 38.3, width: 51.7, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La fila muestra 90 aceptadas y 10 rechazadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={7}
+            area={{ left: 66.7, top: 80.6, width: 32.2, height: 18.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso te dice que todo salió bien: la mercancía ya entró al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para facturar"
+            clip={7}
+            area={{ left: 52.2, top: 1.1, width: 7.3, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado «Por facturar» es el esperado: el recibo queda a la espera de la factura del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Cada cantidad en su almacén"
+            clip={8}
+            area={{ left: 22.7, top: 40.1, width: 77.3, height: 11.1 }}
+            placement="bottom"
+          >
+            <p>En «Vista → Mayor de Inventarios» ves dos entradas: 90 en el almacén aceptado y 10 en el de rechazos.</p>
+          </TourScene>
+          <TourScene heading="Entrega registrada">
+            <p>Lo bueno quedó disponible y lo rechazado quedó aparte, sin mezclarse en el inventario.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Llegó la entrega" clip={0}>
+            <p>Papelera del Pacífico entregó 100 resmas de papel, pero 10 llegaron dañadas. Mira cómo Laura recibe las buenas y aparta las rechazadas desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea el recibo"
+            clip={1}
+            area={{ left: 63, top: 0.5, width: 34.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Recibo de compra» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proveedor"
+            clip={2}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige el proveedor que hizo la entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Dos almacenes"
+            clip={3}
+            area={{ left: 6.2, top: 28.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Baja e indica el «Almacén Aceptado» y el «Almacén rechazado». Deben ser distintos.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el producto"
+            clip={4}
+            area={{ left: 6.4, top: 32.9, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>En la tabla, escoge el producto recibido.</p>
+          </TourScene>
+          <TourScene
+            heading="Aceptada y rechazada"
+            clip={5}
+            area={{ left: 16.2, top: 66.5, width: 67.7, height: 16.4 }}
+            placement="top"
+          >
+            <p>Abre la fila y escribe la «Cantidad Aceptada» (90) y la «Cantidad rechazada» (10).</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad recibida"
+            clip={5}
+            area={{ left: 16.2, top: 58.1, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La «Cantidad recibida» se calcula sola: es la suma, 100 resmas.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibo guardado"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar». El aviso «Guardado» confirma que el recibo quedó como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades en la tabla"
+            clip={6}
+            area={{ left: 6.4, top: 32.9, width: 93.6, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>La fila muestra las 90 unidades aceptadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Validado correctamente"
+            clip={7}
+            area={{ left: 0.5, top: 83.4, width: 99, height: 15.9 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso te dice que todo salió bien: la mercancía ya entró al inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para facturar"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Por facturar». Es lo esperado: falta la factura del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Cada cantidad en su almacén"
+            clip={8}
+            area={{ left: 2.3, top: 47.2, width: 97.7, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Vista → Mayor de Inventarios» ves dos entradas: 90 en el almacén aceptado y 10 en el de rechazos.</p>
+          </TourScene>
+          <TourScene heading="Entrega registrada">
+            <p>Lo bueno quedó disponible y lo rechazado quedó aparte, sin mezclarse en el inventario.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

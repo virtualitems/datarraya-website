@@ -1,0 +1,157 @@
+---
+/**
+ * Product diagram, drawn completely while the page is built, so it appears with
+ * the rest of the page and needs no script. It is drawn once for each range of
+ * container widths; container queries show the one that fits. Icons, markers and
+ * gradients are declared once and shared by every drawing.
+ */
+import type { HTMLAttributes } from 'astro/types'
+import { ICON_PATHS } from './diagram/icons'
+import { buildDiagram } from './diagram/layout'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: className, ...attributes } = Astro.props
+
+// Each drawing is designed near the narrow end of its range, so it scales little.
+const VARIANTS = [
+  { diagram: buildDiagram(320, true), visibility: 'block @sm:hidden' },
+  { diagram: buildDiagram(448, true), visibility: 'hidden @sm:block @3xl:hidden' },
+  { diagram: buildDiagram(950, false), visibility: 'hidden @3xl:block @6xl:hidden' },
+  { diagram: buildDiagram(1200, false), visibility: 'hidden @6xl:block' }
+]
+
+const LOGO_URL = `${import.meta.env.BASE_URL}logo-square.svg`
+
+const DESCRIPTION = 'CRM, ventas, punto de venta, servicio al cliente, inventarios, contabilidad, proyectos, compras, subcontratación, calidad, manufactura, activos, mantenimiento, documentos oficiales y guías de usuario se reúnen en Datarraya para coordinar las operaciones y dar información precisa y oportuna.'
+---
+
+<div class:list={['dd @container', className]} {...attributes}>
+  <!-- Shared definitions. Hidden by size, because display:none disables gradients. -->
+  <svg class="absolute size-0 overflow-hidden" aria-hidden="true" focusable="false">
+    {Object.entries(ICON_PATHS).map(([name, paths]) => (
+      <symbol id={`dd-icon-${name}`} viewBox="0 0 24 24">
+        {paths.map((d) => <path d={d} />)}
+      </symbol>
+    ))}
+    <defs>
+      <pattern id="dd-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle class="dd-dot" cx="8" cy="8" r="1" />
+      </pattern>
+      <marker id="dd-arrow" markerWidth="10.5" markerHeight="12" viewBox="0 0 7 8" refX="7" refY="4"
+        orient="auto" markerUnits="userSpaceOnUse">
+        <path class="dd-arrow-tip" d="M0 0 7 4 0 8Z" />
+      </marker>
+      <clipPath id="dd-logo-clip">
+        <rect width="100" height="100" rx="28.5" />
+      </clipPath>
+      <linearGradient id="dd-reflection" x1="0%" y1="0%" x2="100%" y2="100%" color-interpolation="linearRGB">
+        <stop offset="23%" stop-color="#b7ddff" stop-opacity="0" />
+        <stop offset="35%" stop-color="#b7ddff" stop-opacity=".07" />
+        <stop offset="44%" stop-color="#c9e2ff" stop-opacity=".25" />
+        <stop offset="50%" stop-color="#e5e6ff" stop-opacity=".46" />
+        <stop offset="56%" stop-color="#dad5ff" stop-opacity=".25" />
+        <stop offset="65%" stop-color="#cec0ff" stop-opacity=".07" />
+        <stop offset="77%" stop-color="#cec0ff" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  {VARIANTS.map(({ diagram, visibility }) => (
+    <svg class:list={['h-auto w-full', visibility]} viewBox={`0 0 ${diagram.width} ${diagram.height}`}
+      width={diagram.width} height={diagram.height} role="img" aria-label="Cómo funciona Datarraya">
+      <desc>{DESCRIPTION}</desc>
+      <rect class="dd-board" x=".5" y=".5" width={diagram.width - 1} height={diagram.height - 1} rx="16" />
+      <rect x=".5" y=".5" width={diagram.width - 1} height={diagram.height - 1} rx="16" fill="url(#dd-dots)" />
+
+      <g class:list={['dd-links', diagram.mobile && 'dd-links-mobile']}>
+        {diagram.paths.map((d) => <path d={d} />)}
+        {diagram.arrows.map((d) => <path d={d} marker-end="url(#dd-arrow)" />)}
+      </g>
+
+      <g class="dd-erp">
+        <rect {...diagram.frame} rx="14" />
+        <text x={diagram.frame.x + diagram.frame.width / 2} y={diagram.frame.y + 29} text-anchor="middle">ERP</text>
+      </g>
+
+      {diagram.tiles.map((tile) => (
+        <g transform={`translate(${tile.x} ${tile.y})`}>
+          <rect class="dd-tile" width={tile.width} height={tile.height} rx="9" />
+          <use class="dd-icon" href={`#dd-icon-${tile.icon}`} x="8" y={tile.iconY} width="17" height="17" />
+          <text class:list={['dd-label', diagram.mobile && 'dd-label-mobile']}>
+            {tile.lines.map((line, index) => (
+              <tspan x="31" y={tile.labelY + index * (diagram.mobile ? 17 : 13)}>{line}</tspan>
+            ))}
+          </text>
+        </g>
+      ))}
+
+      <svg class="dd-hub" {...diagram.logo} viewBox="0 0 100 100" aria-hidden="true">
+        <g>
+          <image href={LOGO_URL} width="100" height="100" />
+          <g clip-path="url(#dd-logo-clip)">
+            <rect class="dd-shine" width="100" height="100" fill="url(#dd-reflection)" />
+          </g>
+        </g>
+      </svg>
+
+      {diagram.cards.map((card) => (
+        <g transform={`translate(${card.x} ${card.y})`}>
+          <rect class="dd-result" width={card.width} height={card.height} rx="11" />
+          <use class="dd-icon" href={`#dd-icon-${card.icon}`} x="12" y={(card.height - 22) / 2} width="22" height="22" />
+          <text class="dd-result-title">
+            {card.titleLines.map((line, index) => (
+              <tspan x="43" y={card.titleY + index * (diagram.mobile ? 23 : 20)}>{line}</tspan>
+            ))}
+          </text>
+          <text class:list={['dd-result-detail', diagram.mobile && 'dd-result-detail-mobile']}>
+            {card.detailLines.map((line, index) => (
+              <tspan x="43" y={card.detailY + index * (diagram.mobile ? 21 : 17)}>{line}</tspan>
+            ))}
+          </text>
+        </g>
+      ))}
+    </svg>
+  ))}
+</div>
+
+<style>
+  .dd { color: var(--color-ink, #171717); font-family: system-ui, sans-serif; }
+
+  .dd-board { fill: var(--diagram-paper, #f1f8fe); stroke: var(--line, #d1eaff); }
+  .dd-dot { fill: var(--brand, #0089ff); opacity: .25; }
+  .dd-links { fill: none; stroke: var(--brand, #0089ff); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-links-mobile { stroke-width: 2; }
+  .dd-arrow-tip { fill: var(--brand, #0089ff); }
+
+  .dd-erp rect { fill: var(--surface, #e8f5ff); stroke: var(--brand, #0089ff); stroke-width: 1.5; }
+  .dd-erp text { fill: var(--accent, #005cad); font-size: 19px; font-weight: 600; }
+  .dd-tile { fill: var(--paper, #fff); stroke: var(--line, #d1eaff); }
+  .dd-label { fill: currentColor; font-size: 13.5px; font-weight: 500; letter-spacing: .015em; }
+  .dd-label-mobile { font-size: 14px; }
+  .dd-icon { fill: none; stroke: var(--accent, #005cad); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .dd-result { fill: var(--surface, #e8f5ff); stroke: var(--line, #d1eaff); }
+  .dd-result-title { fill: currentColor; font-size: 19px; font-weight: 600; }
+  .dd-result-detail { fill: var(--color-muted, #525252); font-size: 14px; letter-spacing: .01em; }
+  .dd-result-detail-mobile { font-size: 15px; }
+
+  .dd-hub { overflow: visible; filter: drop-shadow(0 10px 16px color-mix(in srgb, var(--accent, #005cad) 20%, transparent)); }
+  .dd-hub > g { mix-blend-mode: screen; }
+  .dd-shine { pointer-events: none; transform-box: fill-box; transform: translate(-78%, -78%); }
+
+  @keyframes dd-sweep {
+    0% { transform: translate(-78%, -78%); }
+    8.1% { transform: translate(-40%, -40%); }
+    36.9% { transform: translate(40%, 40%); }
+    45%, 100% { transform: translate(78%, 78%); }
+  }
+
+  @media (hover: hover) {
+    .dd:hover .dd-shine { animation: dd-sweep 4s linear infinite; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dd-shine { opacity: .65; }
+  }
+</style>

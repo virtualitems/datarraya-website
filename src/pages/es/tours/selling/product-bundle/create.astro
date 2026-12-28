@@ -1,0 +1,398 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear un conjunto de productos para vender varios artículos como uno'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/product-bundle/create'
+const DESKTOP_CLIP_COUNT = 14
+const MOBILE_CLIP_COUNT = 18
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear un conjunto de productos que se vende como un solo artículo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Armar un paquete de productos" clip={0}>
+            <p>Un cuaderno y una caja de lapiceros se venden como un solo artículo, y al vender el paquete deben salir los dos del inventario. Mira cómo se define con un conjunto de productos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={0}
+            area={{ left: 0.4, top: 30.3, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Se abre el módulo «Ventas». En su barra lateral selecciona «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el conjunto de productos"
+            clip={2}
+            area={{ left: 27, top: 85.4, width: 21.5, height: 5.2 }}
+            placement="top"
+          >
+            <p>«Inicio» reúne los accesos del módulo. En el grupo «Precios» selecciona «Conjunto / paquete de productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un conjunto"
+            clip={3}
+            area={{ left: 72.2, top: 0.6, width: 26.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los conjuntos que ya existen. Selecciona «Agregar Conjunto / paquete de productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Producto padre / principal"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El formulario está vacío. En «Producto padre / principal» escribe el código del artículo que se venderá como paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de sugerencias"
+            clip={5}
+            area={{ left: 26.1, top: 15.3, width: 33.8, height: 16 }}
+            placement="right"
+          >
+            <p>La lista solo ofrece artículos que no llevan existencias y que todavía no tienen un conjunto. Elige el del paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto padre elegido"
+            clip={6}
+            area={{ left: 26.1, top: 7.6, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El artículo quedó como producto padre: es el que se venderá y el que el conjunto toma por nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Describe el paquete"
+            clip={6}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Descripción» está vacía. Selecciona el campo y escribe en pocas palabras qué incluye el paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción escrita"
+            clip={7}
+            area={{ left: 26.1, top: 17.5, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>La descripción es opcional y ayuda a reconocer el conjunto en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de productos"
+            clip={7}
+            area={{ left: 26.2, top: 48.2, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La tabla «Productos» ya trae una fila vacía. Selecciona «Elemento» en esa fila y escribe el código de un artículo del paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Sugerencias del elemento"
+            clip={8}
+            area={{ left: 31.8, top: 53.8, width: 20.5, height: 26.8 }}
+            placement="right"
+          >
+            <p>La lista muestra los artículos que coinciden con lo escrito. Elige el que entra en el paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos del elemento"
+            clip={9}
+            area={{ left: 60.2, top: 48.2, width: 32.5, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>«Descripción» y «UdM» llegan solas, copiadas del artículo. La unidad no se escribe: es la del artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad"
+            clip={9}
+            area={{ left: 47.5, top: 48.2, width: 13.6, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>«Cant.» está vacía y es obligatoria. Selecciónala y escribe cuántas unidades de este artículo lleva cada paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad escrita"
+            clip={10}
+            area={{ left: 26.2, top: 48.2, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La fila 1 está completa: un artículo con su cantidad. La cantidad debe ser mayor que cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir otra fila"
+            clip={10}
+            area={{ left: 26.1, top: 55.3, width: 7.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para sumar otro artículo al paquete, selecciona «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo elemento"
+            clip={11}
+            area={{ left: 26.2, top: 54.3, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La fila 2 se llena igual: eliges el artículo y llegan su descripción y su «UdM». Falta la cantidad; escríbela.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda cantidad"
+            clip={12}
+            area={{ left: 26.2, top: 54.3, width: 68.8, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Las dos filas tienen su cantidad. Un paquete puede llevar tantos artículos como necesites.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el conjunto"
+            clip={13}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, el conjunto no existe: si sales del formulario no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Conjunto guardado"
+            clip={14}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el conjunto ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del conjunto"
+            clip={14}
+            area={{ left: 22.7, top: 0.3, width: 35.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El conjunto toma el nombre del producto padre y queda activo.</p>
+          </TourScene>
+          <TourScene heading="Paquete listo">
+            <p>Ya puedes vender el producto padre: al hacerlo, Datarraya entrega desde el inventario los artículos del paquete con sus cantidades.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Armar un paquete de productos" clip={0}>
+            <p>Un cuaderno y una caja de lapiceros se venden como un solo artículo, y al vender el paquete deben salir los dos del inventario. Mira cómo se define con un conjunto de productos, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el selector de módulos"
+            clip={0}
+            area={{ left: 2.8, top: 0.7, width: 21.3, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Toca el nombre del módulo, arriba a la izquierda.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Ventas"
+            clip={1}
+            area={{ left: 44.6, top: 82.3, width: 13.3, height: 3.6 }}
+            placement="top"
+          >
+            <p>Se abre la hoja de módulos. Toca «Ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={2}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja muestra las opciones del módulo «Ventas». Toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el conjunto de productos"
+            clip={3}
+            area={{ left: 5.1, top: 47.8, width: 89.7, height: 4.4 }}
+            placement="top"
+          >
+            <p>«Inicio» reúne los accesos del módulo. En el grupo «Precios» toca «Conjunto / paquete de productos».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar un conjunto"
+            clip={4}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los conjuntos que ya existen. Toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Producto padre / principal"
+            clip={5}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El formulario está vacío. En «Producto padre / principal» escribe el código del artículo que se venderá como paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de sugerencias"
+            clip={6}
+            area={{ left: 6.2, top: 13, width: 87.7, height: 13.7 }}
+            placement="bottom"
+          >
+            <p>La lista solo ofrece artículos que no llevan existencias y que todavía no tienen un conjunto. Toca el del paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto padre elegido"
+            clip={7}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El artículo quedó como producto padre: es el que se venderá y el que el conjunto toma por nombre.</p>
+          </TourScene>
+          <TourScene
+            heading="Describe el paquete"
+            clip={7}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Descripción» está vacía. Toca el campo y escribe en pocas palabras qué incluye el paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Descripción escrita"
+            clip={8}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La descripción es opcional y ayuda a reconocer el conjunto en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de productos"
+            clip={8}
+            area={{ left: 6.4, top: 50.1, width: 87.2, height: 6.7 }}
+            placement="top"
+          >
+            <p>La tabla «Productos» ya trae una fila vacía. Toca el lápiz de la fila para editarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento de la fila"
+            clip={9}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre «Editando fila #1», con «Elemento» vacío. Toca el campo y escribe el código de un artículo del paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Sugerencias del elemento"
+            clip={10}
+            area={{ left: 16.2, top: 20.4, width: 67.7, height: 22.9 }}
+            placement="bottom"
+          >
+            <p>La lista muestra los artículos que coinciden con lo escrito. Toca el que entra en el paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos del elemento"
+            clip={11}
+            area={{ left: 20.3, top: 51.7, width: 59.5, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>«Descripción» llega sola, copiada del artículo, y «UdM» también, al final de la ventana. La unidad no se escribe: es la del artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad"
+            clip={11}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Cant.» está vacía y es obligatoria. Toca el campo y escribe cuántas unidades de este artículo lleva cada paquete.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad escrita"
+            clip={12}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La cantidad debe ser mayor que cero.</p>
+          </TourScene>
+          <TourScene
+            heading="Cerrar la fila"
+            clip={12}
+            area={{ left: 73.6, top: 5.9, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca la flecha de arriba para cerrar el editor de la fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir otra fila"
+            clip={13}
+            area={{ left: 6.2, top: 42.1, width: 24.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>La fila 1 está lista. Para sumar otro artículo, toca «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda fila"
+            clip={14}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre «Editando fila #2», con «Elemento» vacío. Toca el campo y escribe el código de otro artículo, como en la fila anterior.</p>
+          </TourScene>
+          <TourScene
+            heading="Segundo elemento"
+            clip={15}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El artículo quedó elegido y llegan su descripción y su «UdM». Falta la cantidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Segunda cantidad"
+            clip={16}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Escribe la cantidad de la fila 2. Un paquete puede llevar tantos artículos como necesites.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar el conjunto"
+            clip={17}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el editor cerrado se ven las dos filas. Toca «Guardar»: mientras no lo hagas, el conjunto no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Conjunto guardado"
+            clip={18}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el conjunto ya existe; toma el nombre del producto padre.</p>
+          </TourScene>
+          <TourScene heading="Paquete listo">
+            <p>Ya puedes vender el producto padre: al hacerlo, Datarraya entrega desde el inventario los artículos del paquete con sus cantidades.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

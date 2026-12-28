@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Declarar perdida una oportunidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/opportunity/set-as-lost'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo declarar perdida una oportunidad y registrar el motivo en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una venta que no se dio" clip={0}>
+            <p>El Colegio Campestre Las Acacias compró a otro proveedor. Mira cómo Marcela registra la pérdida de la oportunidad y su motivo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Buscar», escribe «Oportunidad» y abre su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra la oportunidad"
+            clip={2}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Filtra por identificador para ver solo la oportunidad del colegio. Ábrela desde su fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo «Estado»"
+            clip={3}
+            area={{ left: 23.8, top: 34.6, width: 16.3, height: 9.3 }}
+            placement="right"
+          >
+            <p>La oportunidad está en «Abrir». Elige «Perdido» en «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="Motivo de la pérdida"
+            clip={4}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 34.4 }}
+            placement="right"
+          >
+            <p>Se abre una ventana. Elige la razón perdida, que es obligatoria, el competidor y, si quieres, explica el motivo detallado.</p>
+          </TourScene>
+          <TourScene
+            heading="Declarar perdido"
+            clip={4}
+            area={{ left: 60.6, top: 79.6, width: 11.1, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Declarar perdido» para confirmar. Si cierras la ventana sin confirmar, la razón no queda registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad perdida"
+            clip={5}
+            area={{ left: 54.5, top: 0.6, width: 28.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El estado cambia a «Perdido» y aparece «Reabrir» por si la venta se recupera. La oportunidad ya figura entre las perdidas.</p>
+          </TourScene>
+          <TourScene heading="Pérdida registrada">
+            <p>La oportunidad quedó perdida y con su motivo guardado, listo para analizar por qué se pierden las ventas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una venta que no se dio" clip={0}>
+            <p>Inversiones Comerciales Villa Mercedes compró a otro proveedor. Mira desde el celular cómo Marcela registra la pérdida y su motivo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la lista"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Oportunidad» y abre su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Encuentra la oportunidad"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>Filtra por identificador para ver solo esa oportunidad y tócala.</p>
+          </TourScene>
+          <TourScene
+            heading="Campo «Estado»"
+            clip={3}
+            area={{ left: 6.2, top: 29.5, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La oportunidad está en «Abrir». Elige «Perdido» en «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="Motivo de la pérdida"
+            clip={4}
+            area={{ left: 4.6, top: 9.1, width: 90.8, height: 29.4 }}
+            placement="bottom"
+          >
+            <p>En la ventana elige la razón perdida, que es obligatoria, el competidor y, si quieres, el motivo detallado.</p>
+          </TourScene>
+          <TourScene
+            heading="Declarar perdido"
+            clip={4}
+            area={{ left: 59.1, top: 65.5, width: 36.3, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Declarar perdido» para confirmar. Si cierras la ventana sin confirmar, la razón no queda registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Oportunidad perdida"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto del estado cambia a gris: la oportunidad quedó «Perdido» y ya figura entre las perdidas.</p>
+          </TourScene>
+          <TourScene heading="Pérdida registrada">
+            <p>La oportunidad quedó perdida y con su motivo guardado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

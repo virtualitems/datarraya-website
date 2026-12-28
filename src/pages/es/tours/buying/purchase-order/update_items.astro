@@ -1,0 +1,270 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Actualizar los elementos de una orden de compra'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/purchase-order/update_items'
+const CLIP_COUNT = 9
+const CLIP_COUNT_MOBILE = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo cambiar cantidades, precios y filas de una orden de compra ya validada en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="El pedido cambió" clip={0}>
+            <p>Papelera del Pacífico confirmó más bobinas de papel, subió el precio de la cinta y Andrés debe sumar un artículo. Mira cómo corrige su orden de compra ya validada sin crear otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 7.1, top: 32, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral del módulo, selecciona «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el número de la orden en el filtro «Identificador» para dejar solo esa orden en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={3}
+            area={{ left: 22.7, top: 23.8, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la fila para abrir la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden por recibir y pagar"
+            clip={4}
+            area={{ left: 21.5, top: 0.3, width: 32.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El estado es «Para recibir y pagar»: la orden está validada y aún no se cierra ni se recibe por completo, así que aparece el botón para cambiar sus elementos.</p>
+          </TourScene>
+          <TourScene
+            heading="Actualizar elementos"
+            clip={4}
+            area={{ left: 54.6, top: 0.6, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Actualizar elementos» en la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="La ventana de elementos"
+            clip={5}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 18.5 }}
+            placement="top"
+          >
+            <p>La ventana muestra cada fila con artículo, almacén, fecha requerida, cantidad y precio. Puedes cambiar cantidades y precios, agregar filas o quitarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia la cantidad"
+            clip={5}
+            area={{ left: 67.3, top: 21.8, width: 12.5, height: 7.6 }}
+            placement="top"
+          >
+            <p>Haz clic en la cantidad de la primera fila y escribe 70.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el precio"
+            clip={6}
+            area={{ left: 78.9, top: 27.9, width: 12.5, height: 7.6 }}
+            placement="top"
+          >
+            <p>La primera fila ya dice 70. Haz clic en el precio de la segunda fila y escribe 3800.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una fila"
+            clip={7}
+            area={{ left: 6.3, top: 35, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>El precio nuevo ya está en la fila. Selecciona «Añadir fila», elige el artículo en la celda de la fila nueva y escribe su cantidad y su precio.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila nueva"
+            clip={8}
+            area={{ left: 6.3, top: 34, width: 87.3, height: 7.8 }}
+            placement="top"
+          >
+            <p>La fila nueva trae el artículo POU-003, 30 etiquetas a $ 1.200 y la fecha requerida de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma los cambios"
+            clip={8}
+            area={{ left: 86.1, top: 51.4, width: 7.6, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Actualizar». La ventana se cierra sin pedir confirmación.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales recalculados"
+            clip={9}
+            area={{ left: 23.8, top: 55.4, width: 51.9, height: 9.3 }}
+            placement="top"
+          >
+            <p>La orden conserva su número y Datarraya recalcula la cantidad total y el total: 180 unidades por $ 774.000,00.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas actualizadas"
+            clip={9}
+            area={{ left: 23.9, top: 28.3, width: 51.7, height: 20 }}
+            placement="bottom"
+          >
+            <p>La tabla muestra las cantidades y los precios nuevos y la fila agregada, con su importe recalculado.</p>
+          </TourScene>
+          <TourScene heading="Orden corregida">
+            <p>La orden sigue validada y ya refleja lo que Andrés acordó con el proveedor.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="El pedido cambió" clip={0}>
+            <p>Papelera del Pacífico confirmó más bobinas y subió el precio. Andrés corrige la orden de compra validada desde el celular, sin crear otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir las órdenes de compra"
+            clip={1}
+            area={{ left: 10.8, top: 69, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Orden de compra (OC)».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar la orden"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el número de la orden en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir la orden"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>Toca la fila para abrir la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden por recibir y pagar"
+            clip={4}
+            area={{ left: 0, top: 0.2, width: 65.3, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>El punto de color junto al título indica el estado «Para recibir y pagar», que permite cambiar los elementos de la orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Actualizar elementos"
+            clip={5}
+            area={{ left: 10.8, top: 0.5, width: 64.3, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Actualizar elementos».</p>
+          </TourScene>
+          <TourScene
+            heading="La ventana de elementos"
+            clip={6}
+            area={{ left: 4.6, top: 12.3, width: 90.8, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>La ventana lista las filas de la orden. En el celular cada fila se edita con su lápiz.</p>
+          </TourScene>
+          <TourScene
+            heading="Editar la fila"
+            clip={6}
+            area={{ left: 86.7, top: 18, width: 6.2, height: 3 }}
+            placement="bottom"
+          >
+            <p>Toca el lápiz de la primera fila para abrir sus campos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia la cantidad"
+            clip={7}
+            area={{ left: 16.2, top: 62.6, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Toca la cantidad y escribe 70.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el precio"
+            clip={8}
+            area={{ left: 16.2, top: 71, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La cantidad ya dice 70. Toca el precio y escribe 6500.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio nuevo"
+            clip={9}
+            area={{ left: 16.2, top: 71, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La fila queda con la cantidad y el precio nuevos. Cierra la fila con la flecha de su cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma los cambios"
+            clip={10}
+            area={{ left: 70.3, top: 36.4, width: 25.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Actualizar». La ventana se cierra sin pedir confirmación.</p>
+          </TourScene>
+          <TourScene
+            heading="Totales recalculados"
+            clip={11}
+            area={{ left: 6.2, top: 30, width: 87.4, height: 16.4 }}
+            placement="top"
+          >
+            <p>La orden conserva su número y Datarraya recalcula la cantidad total y el total: 150 unidades por $ 735.000,00.</p>
+          </TourScene>
+          <TourScene heading="Orden corregida">
+            <p>La orden sigue validada y ya refleja lo que Andrés acordó con el proveedor.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

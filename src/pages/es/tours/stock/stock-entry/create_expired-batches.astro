@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Retirar del inventario los lotes vencidos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry/create_expired-batches'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo retirar del inventario en Datarraya el stock de los lotes vencidos."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Lotes vencidos en bodega" clip={0}>
+            <p>En Bodega Principal quedan 36 pegantes y 24 tintas de lotes que ya vencieron. Mira cómo Laura saca ese stock del inventario con una sola entrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la entrada"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 42.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En «Entradas de inventario» selecciona «Agregar Entradas de inventario». Se abre una entrada nueva, todavía sin filas: cárgalas con los lotes vencidos.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener artículos de"
+            clip={2}
+            area={{ left: 77.6, top: 5.8, width: 14.1, height: 22.2 }}
+            placement="left"
+          >
+            <p>Abre «Obtener artículos de» y elige «Lotes Vencidos» en la lista de opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Stock vencido cargado"
+            clip={3}
+            area={{ left: 26.1, top: 68.2, width: 68.9, height: 18.5 }}
+            placement="top"
+          >
+            <p>«Productos» se llena solo con el stock de los lotes vencidos: almacén de origen, producto y cantidad. Revisa que coincidan con lo que vas a retirar.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entrada"
+            clip={4}
+            area={{ left: 26.1, top: 8.3, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige «Expedición de Material» en «Tipo de entrada de stock»: así el stock sale de la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la entrada quedó registrada. Todavía no mueve el stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 43.9, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» es lo esperado: la entrada aún no se ha validado y nada salió del inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma con «Sí». El aviso «Validado» indica que el movimiento ya quedó aplicado.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={6}
+            area={{ left: 52, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambió a «Validado»: la entrada ya no se puede editar y es definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="El stock vencido salió"
+            clip={7}
+            area={{ left: 23.8, top: 35.3, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Valor Total Saliente (Consumo)» muestra el valor del stock que salió de la bodega con los lotes vencidos.</p>
+          </TourScene>
+          <TourScene heading="Stock vencido retirado">
+            <p>Los lotes vencidos ya no cuentan en el inventario, y todo quedó registrado en un solo documento.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Lotes vencidos en bodega" clip={0}>
+            <p>En Bodega Principal quedan 36 pegantes y 24 tintas de lotes que ya vencieron. Mira cómo Laura saca ese stock del inventario desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la entrada"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Entradas de inventario» toca «Agregar». Se abre una entrada nueva, todavía sin filas: cárgalas con los lotes vencidos.</p>
+          </TourScene>
+          <TourScene
+            heading="Obtener artículos de"
+            clip={2}
+            area={{ left: 51.8, top: 9.2, width: 46.3, height: 19 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», abre «Obtener artículos de» y elige «Lotes Vencidos» en el submenú.</p>
+          </TourScene>
+          <TourScene
+            heading="Stock vencido cargado"
+            clip={3}
+            area={{ left: 6.2, top: 72.7, width: 87.7, height: 15.9 }}
+            placement="top"
+          >
+            <p>«Productos» se llena solo con el stock de los lotes vencidos: almacén de origen, producto y cantidad. Revisa que coincidan con lo que vas a retirar.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entrada"
+            clip={4}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige «Expedición de Material» en «Tipo de entrada de stock»: así el stock sale de la bodega.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrada guardada"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la entrada quedó registrada. Todavía no mueve el stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo significa «Borrador», lo esperado: la entrada aún no se ha validado y nada salió del inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Validada correctamente"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma con «Sí». El aviso «Validado» indica que el movimiento ya quedó aplicado.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul significa «Validado»: la entrada ya no se puede editar y es definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="El stock vencido salió"
+            clip={7}
+            area={{ left: 6.2, top: 30.1, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Valor Total Saliente (Consumo)» muestra el valor del stock que salió de la bodega con los lotes vencidos.</p>
+          </TourScene>
+          <TourScene heading="Stock vencido retirado">
+            <p>Los lotes vencidos ya no cuentan en el inventario, y todo quedó registrado en un solo documento.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

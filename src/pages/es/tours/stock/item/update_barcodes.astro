@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Agregar códigos de barras a un elemento'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/update_barcodes'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo agregar códigos de barras a un elemento en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un código para escanear" clip={0}>
+            <p>Las tijeras escolares ya están en el catálogo, pero no tienen código de barras. Mira cómo Laura se lo agrega para poder escanearlos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el elemento"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 31.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Elemento» y selecciona el elemento al que quieres agregar el código.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la fila"
+            clip={2}
+            area={{ left: 16.7, top: 15.4, width: 33.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Inventario», en «Códigos de Barras», selecciona «Añadir fila» y escribe el «Código de barras».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo y unidad"
+            clip={3}
+            area={{ left: 16.7, top: 25.3, width: 33.2, height: 19.2 }}
+            placement="right"
+          >
+            <p>Elige el «Tipo de Código de Barras» para que se revise el formato, y la «UdM» cuando el código identifique un empaque.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento guardado"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el código quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Código registrado"
+            clip={4}
+            area={{ left: 23.9, top: 35.9, width: 51.7, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el código con su tipo y su unidad. Al escanearlo en un documento, Datarraya trae este elemento.</p>
+          </TourScene>
+          <TourScene heading="Elemento listo para escanear">
+            <p>El elemento ya tiene su código de barras y puedes agregar otros del mismo modo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un código para escanear" clip={0}>
+            <p>El sacapuntas metálico ya está en el catálogo, pero no tiene código de barras. Mira cómo Laura se lo agrega desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el elemento"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Elemento», toca el elemento al que quieres agregar el código.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega la fila"
+            clip={2}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Inventario», en «Códigos de Barras», toca «Añadir fila» y escribe el «Código de barras».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo y unidad"
+            clip={3}
+            area={{ left: 16.2, top: 22.3, width: 67.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Elige el «Tipo de Código de Barras» para que se revise el formato, y la «UdM» cuando el código identifique un empaque.</p>
+          </TourScene>
+          <TourScene
+            heading="Elemento guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el código quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Código registrado"
+            clip={4}
+            area={{ left: 6.4, top: 42.8, width: 93.6, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>La fila muestra el código. Al escanearlo en un documento, Datarraya trae este elemento.</p>
+          </TourScene>
+          <TourScene heading="Elemento listo para escanear">
+            <p>El elemento ya tiene su código de barras y puedes agregar otros del mismo modo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

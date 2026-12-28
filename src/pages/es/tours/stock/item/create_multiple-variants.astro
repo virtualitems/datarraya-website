@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear varias variantes de un producto a la vez'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/create_multiple-variants'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear varias variantes de un producto a la vez en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un producto, varias versiones" clip={0}>
+            <p>Laura tiene la plantilla «Mochila Escolar Deportiva» y necesita una variante por cada color y tamaño. Mira cómo las crea todas de una vez.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la plantilla"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 28.9, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En «Elemento», busca la plantilla y ábrela. La etiqueta «Plantilla» indica que de ella salen las variantes.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={2}
+            area={{ left: 70, top: 5.8, width: 12.5, height: 9.7 }}
+            placement="left"
+          >
+            <p>Abre el menú «Crear» y elige «Multiples Variantes», la opción que genera varias variantes juntas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige los valores"
+            clip={3}
+            area={{ left: 19.5, top: 23.2, width: 60.9, height: 16.9 }}
+            placement="bottom"
+          >
+            <p>Escoge los valores que quieres combinar: aquí dos colores y dos tamaños. Se crea una variante por cada combinación.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la cantidad"
+            clip={3}
+            area={{ left: 68.7, top: 45, width: 11.8, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El botón «Hacer 4 variantes» dice cuántas se van a crear: 2 colores por 2 tamaños. Selecciónalo para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Variantes creadas"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «4 variantes creadas» confirma que cada combinación ya es un producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Vista"
+            clip={5}
+            area={{ left: 54.5, top: 18.3, width: 23, height: 5.6 }}
+            placement="left"
+          >
+            <p>En el menú «Vista» está «Mostrar Variantes», que lista las variantes de la plantilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Las cuatro variantes"
+            clip={6}
+            area={{ left: 22.7, top: 20.2, width: 77.3, height: 22.9 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las cuatro variantes con el estado «Variante»: una por cada combinación de color y tamaño.</p>
+          </TourScene>
+          <TourScene heading="Variantes listas">
+            <p>Ya no hace falta crear las variantes una por una: con una sola acción quedó cada combinación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un producto, varias versiones" clip={0}>
+            <p>Laura tiene la plantilla «Mochila Escolar Juvenil» y necesita una variante por cada color y tamaño. Mira cómo las crea todas de una vez desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la plantilla"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Elemento», busca la plantilla y ábrela. El punto naranja indica que es una «Plantilla»: de ella salen las variantes.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={2}
+            area={{ left: 2.1, top: 12.8, width: 41, height: 8.3 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», abre «Crear» y elige «Multiples Variantes», la opción que genera varias variantes juntas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige los valores"
+            clip={3}
+            area={{ left: 4.6, top: 17.4, width: 90.8, height: 29.4 }}
+            placement="bottom"
+          >
+            <p>Escoge los valores que quieres combinar: aquí dos colores y dos tamaños. Se crea una variante por cada combinación.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la cantidad"
+            clip={3}
+            area={{ left: 56.7, top: 50.9, width: 38.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El botón «Hacer 4 variantes» dice cuántas se van a crear: 2 colores por 2 tamaños. Tócalo para confirmar.</p>
+          </TourScene>
+          <TourScene
+            heading="Variantes creadas"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «4 variantes creadas» confirma que cada combinación ya es un producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Vista"
+            clip={5}
+            area={{ left: 2.1, top: 16.4, width: 75.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «⋯ → Vista» está «Mostrar Variantes», que lista las variantes de la plantilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Las cuatro variantes"
+            clip={6}
+            area={{ left: 2.6, top: 11.8, width: 95.1, height: 27 }}
+            placement="bottom"
+          >
+            <p>La lista muestra las cuatro variantes con el estado «Variante»: una por cada combinación de color y tamaño.</p>
+          </TourScene>
+          <TourScene heading="Variantes listas">
+            <p>Ya no hace falta crear las variantes una por una: con una sola acción quedó cada combinación.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

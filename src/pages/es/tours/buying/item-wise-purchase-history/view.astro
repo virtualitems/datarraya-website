@@ -1,0 +1,310 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar qué se pidió de cada artículo y a qué proveedor'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/item-wise-purchase-history/view'
+const CLIP_COUNT_DESKTOP = 8
+const CLIP_COUNT_MOBILE = 16
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar qué se pidió de cada artículo y a qué proveedor en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Qué se pidió y a quién" clip={0}>
+            <p>Andrés, comprador, quiere saber qué se ha pedido de cada artículo, a qué proveedor y cuánto de eso ya llegó y se facturó. Mira cómo lo hace con el informe «Historial de Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo «Compras», selecciona «Inicio» en la barra lateral para ver los informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 48.1, width: 11.3, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de compras, selecciona «Historial de Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>Los filtros muestran solo su valor. Los tres primeros, en negrita, son obligatorios: tu compañía y el periodo, que empieza con el último mes. «Grupo de Productos», «Elemento» y «Proveedor» están vacíos y son opcionales.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico por artículo"
+            clip={2}
+            area={{ left: 22.6, top: 16, width: 76, height: 40.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico de barras muestra cuánto se pidió de cada artículo en el periodo, de mayor a menor importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={2}
+            area={{ left: 26.1, top: 56.8, width: 73.9, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla tiene una fila por cada artículo de cada orden de compra, con su código, nombre, grupo, descripción, cantidad, unidad, precio e importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Fija el periodo"
+            clip={2}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver otro periodo, cambia «Desde la fecha» y «Hasta la fecha». El informe se actualiza solo. Aquí «Desde la fecha» pasa a 10-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese periodo"
+            clip={3}
+            area={{ left: 26, top: 56.8, width: 74, height: 20.6 }}
+            placement="top"
+          >
+            <p>La tabla ahora muestra solo las órdenes de compra validadas desde el 10-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el grupo"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para limitar el informe a un tipo de artículos, elige el «Grupo de Productos» «Papelería».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un grupo"
+            clip={4}
+            area={{ left: 26, top: 56.8, width: 74, height: 20.6 }}
+            placement="top"
+          >
+            <p>Desaparecen los artículos de otros grupos, como los de «Servicios»: la tabla y el gráfico solo traen «Papelería».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el elemento"
+            clip={4}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para seguir un solo artículo, elige el «Elemento» «PAP-002».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un elemento"
+            clip={5}
+            area={{ left: 25.3, top: 56.8, width: 74.7, height: 20.6 }}
+            placement="top"
+          >
+            <p>Quedan las órdenes de «PAP-002»: tres filas, de 80, 60 y 45 unidades, con distintos proveedores, y el gráfico dibuja una sola barra.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proveedor"
+            clip={5}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para ver lo que se le pidió a un solo proveedor, elige «Suministros Yumbo Ltda.» en «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un proveedor"
+            clip={6}
+            area={{ left: 25.2, top: 56.8, width: 74.8, height: 25.1 }}
+            placement="top"
+          >
+            <p>Quedan dos órdenes de «PAP-002» con ese proveedor, de 80 y 60 unidades. La fila «Total» suma 140 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibido y facturado"
+            clip={7}
+            area={{ left: 68.4, top: 56.8, width: 22.2, height: 20.6 }}
+            placement="top"
+          >
+            <p>Al deslizar la tabla a la derecha, «Cantidad recibida» e «Importe facturado» salen en verde cuando son mayores que 0: de la primera orden llegaron 50 unidades y se facturaron 252.800; de la segunda, llegaron 60 y se facturaron 474.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el periodo"
+            clip={7}
+            area={{ left: 35.1, top: 8.1, width: 25.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cambia el periodo a enero de 2025, del 01-01-2025 al 31-01-2025, en que no se pidió nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={8}
+            area={{ left: 55.3, top: 31.3, width: 10.7, height: 28.3 }}
+            placement="right"
+          >
+            <p>Cuando ninguna orden validada cumple los filtros, el informe muestra «Nada para mostrar». Es el resultado esperado, no un error.</p>
+          </TourScene>
+          <TourScene heading="Compras a la vista">
+            <p>Ya puedes repetir esta consulta con otros periodos, grupos, artículos y proveedores. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Qué se pidió y a quién" clip={0}>
+            <p>Andrés, comprador, quiere saber desde el celular qué se ha pedido de cada artículo, a qué proveedor y cuánto de eso ya llegó y se facturó. Mira cómo lo hace con el informe «Historial de Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título del módulo «Compras» y, en la hoja que se abre, toca «Inicio» para ver los informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 48.3, width: 37, height: 3.3 }}
+            placement="top"
+          >
+            <p>Entre los informes de compras, toca «Historial de Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 36.7 }}
+            placement="bottom"
+          >
+            <p>Los filtros muestran solo su valor. Los tres primeros, en negrita, son obligatorios: tu compañía y el periodo, que empieza con el último mes. «Grupo de Productos», «Elemento» y «Proveedor» son opcionales.</p>
+          </TourScene>
+          <TourScene
+            heading="El gráfico por artículo"
+            clip={4}
+            area={{ left: 2.1, top: 18.2, width: 95.9, height: 34.6 }}
+            placement="bottom"
+          >
+            <p>El gráfico de barras muestra cuánto se pidió de cada artículo, de mayor a menor importe.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por artículo"
+            clip={5}
+            area={{ left: 13.6, top: 30.5, width: 34.1, height: 14 }}
+            placement="bottom"
+          >
+            <p>La tabla tiene una fila por cada artículo de cada orden de compra, con su código, nombre y grupo, y más columnas a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Fija el periodo"
+            clip={6}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Para ver otro periodo, cambia «Desde la fecha» y «Hasta la fecha». Aquí «Desde la fecha» pasa a 10-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese periodo"
+            clip={7}
+            area={{ left: 13.3, top: 30.5, width: 34.1, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>La tabla ahora muestra solo las órdenes de compra validadas desde el 10-12-2026.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el grupo"
+            clip={8}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para limitar el informe a un tipo de artículos, elige el «Grupo de Productos» «Papelería».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un grupo"
+            clip={9}
+            area={{ left: 13.3, top: 30.3, width: 34.1, height: 10.8 }}
+            placement="bottom"
+          >
+            <p>Desaparecen los artículos de otros grupos, como los de «Servicios»: solo quedan los de «Papelería».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el elemento"
+            clip={10}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para seguir un solo artículo, elige el «Elemento» «PAP-002».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un elemento"
+            clip={11}
+            area={{ left: 11, top: 18.2, width: 34.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Quedan las órdenes de «PAP-002», de distintos proveedores, y el gráfico dibuja una sola barra.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el proveedor"
+            clip={12}
+            area={{ left: 2.3, top: 35.3, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para ver lo que se le pidió a un solo proveedor, elige «Suministros Yumbo Ltda.» en «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Solo un proveedor"
+            clip={13}
+            area={{ left: 10.8, top: 18.2, width: 34.1, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Quedan solo las dos órdenes de «PAP-002» de ese proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Recibido y facturado"
+            clip={14}
+            area={{ left: 68.7, top: 18.2, width: 29, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla a la derecha, las columnas pasan bajo las dos primeras, que quedan fijas, hasta «Compañía». En el camino están «Cantidad recibida» e «Importe facturado», que salen en verde cuando son mayores que 0.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el periodo"
+            clip={15}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Cambia el periodo a enero de 2025, del 01-01-2025 al 31-01-2025, en que no se pidió nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={16}
+            area={{ left: 32.5, top: 62.4, width: 35, height: 24.2 }}
+            placement="top"
+          >
+            <p>Cuando ninguna orden validada cumple los filtros, el informe muestra «Nada para mostrar». Es el resultado esperado, no un error.</p>
+          </TourScene>
+          <TourScene heading="Compras a la vista">
+            <p>Ya puedes repetir esta consulta con otros periodos, grupos, artículos y proveedores. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

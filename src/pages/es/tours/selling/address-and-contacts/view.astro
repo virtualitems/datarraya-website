@@ -1,0 +1,270 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las direcciones y contactos de clientes y otras partes'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/address-and-contacts/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar las direcciones y los contactos de clientes, proveedores, socios de ventas e iniciativas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Dónde vive cada cliente" clip={0}>
+            <p>Quien vende necesita la dirección y el teléfono de un cliente a mano. Mira cómo Datarraya los reúne en un informe de solo lectura.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra de módulos"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Con el módulo «Ventas» abierto, selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 30, top: 4.3, width: 42.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Buscar o escribir un comando». Escribe en él «Dirección y Contactos».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={3}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>La búsqueda sugiere «Informe Dirección y Contactos». Selecciónalo para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Informe sin filtros"
+            clip={4}
+            area={{ left: 53, top: 43.1, width: 15.1, height: 4.6 }}
+            placement="top"
+          >
+            <p>Mientras falte el tipo de entidad, el informe muestra «Por favor, defina los filtros» y ninguna fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entidad"
+            clip={4}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Tipo de entidad» es obligatorio. Ofrece «Cliente», «Proveedor», «Socio de ventas» e «Iniciativa». Elige «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de clientes"
+            clip={5}
+            area={{ left: 26.7, top: 14, width: 66, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>El informe lista cada cliente con su grupo y sus direcciones. Un cliente sin dirección ni contacto aparece con esas columnas vacías.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de Parte"
+            clip={5}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Nombre de Parte» está vacío y es opcional. Escribe el inicio del nombre de un cliente y elígelo para ver solo ese.</p>
+          </TourScene>
+          <TourScene
+            heading="Parte elegida"
+            clip={6}
+            area={{ left: 35.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con «Nombre de Parte» elegido, la tabla se reduce al cliente escogido.</p>
+          </TourScene>
+          <TourScene
+            heading="Direcciones de la parte"
+            clip={6}
+            area={{ left: 25.2, top: 14, width: 66, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila empareja una dirección con un contacto. Un cliente con dos direcciones ocupa dos filas, con calle, ciudad y departamento.</p>
+          </TourScene>
+          <TourScene
+            heading="Contactos de la parte"
+            clip={7}
+            area={{ left: 34.4, top: 14, width: 56.1, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla a la derecha aparecen el cargo, el teléfono, el móvil y el correo de cada contacto.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el tipo de entidad"
+            clip={7}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para consultar otro tipo, borra «Nombre de Parte» y cambia «Tipo de entidad», por ejemplo a «Socio de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo elegido"
+            clip={8}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El filtro muestra el nuevo tipo y el informe se vuelve a calcular solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Socios de ventas"
+            clip={8}
+            area={{ left: 25.2, top: 14, width: 30.5, height: 16 }}
+            placement="bottom"
+          >
+            <p>La primera columna ahora es «Sales Partner» y la segunda el tipo de socio. Las demás columnas siguen igual.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro tipo o nombre cuando lo necesites. El informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Dónde vive cada cliente" clip={0}>
+            <p>Quien vende necesita la dirección y el teléfono de un cliente a mano. Mira cómo Datarraya los reúne en un informe de solo lectura, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca en la barra inferior"
+            clip={1}
+            area={{ left: 30.6, top: 96.7, width: 13.7, height: 3.1 }}
+            placement="top"
+          >
+            <p>Con el módulo «Ventas» abierto, toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Cuadro de búsqueda"
+            clip={2}
+            area={{ left: 2.6, top: 6.5, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre «Buscar o escribir un comando». Toca el cuadro y escribe «Dirección y Contactos».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={3}
+            area={{ left: 10.8, top: 22.4, width: 83.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Entre los resultados, toca «Informe Dirección y Contactos».</p>
+          </TourScene>
+          <TourScene
+            heading="Informe sin filtros"
+            clip={4}
+            area={{ left: 25.2, top: 49.8, width: 49.5, height: 3.9 }}
+            placement="top"
+          >
+            <p>Sin tipo de entidad, el informe muestra «Por favor, defina los filtros» y ninguna fila.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entidad"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Tipo de entidad» es obligatorio: ofrece «Cliente», «Proveedor», «Socio de ventas» e «Iniciativa». Elige «Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla de clientes"
+            clip={5}
+            area={{ left: 15.6, top: 17.7, width: 84.4, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Aparece cada cliente con su grupo. Los clientes sin dirección ni contacto salen con esas columnas vacías.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de Parte"
+            clip={5}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Nombre de Parte» está vacío y es opcional. Toca el campo, escribe el inicio de un nombre y elígelo.</p>
+          </TourScene>
+          <TourScene
+            heading="Parte elegida"
+            clip={6}
+            area={{ left: 2.3, top: 12.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el nombre elegido, la tabla se reduce a ese cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Filas de la parte"
+            clip={6}
+            area={{ left: 10.8, top: 17.7, width: 89.2, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila empareja una dirección con un contacto: este cliente tiene dos direcciones y ocupa dos filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Direcciones de la parte"
+            clip={7}
+            area={{ left: 40.8, top: 17.7, width: 59.2, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla a la izquierda para ver la calle y los demás datos de cada dirección.</p>
+          </TourScene>
+          <TourScene
+            heading="Contactos de la parte"
+            clip={8}
+            area={{ left: 40.8, top: 17.7, width: 59.2, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están el nombre y el apellido de cada contacto; después siguen su cargo, su teléfono, su móvil y su correo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cambia el tipo de entidad"
+            clip={8}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para consultar otro tipo, borra «Nombre de Parte» y cambia «Tipo de entidad», por ejemplo a «Socio de ventas».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo elegido"
+            clip={9}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El filtro muestra el nuevo tipo y el informe se vuelve a calcular solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Socios de ventas"
+            clip={9}
+            area={{ left: 10.8, top: 17.7, width: 89.2, height: 13.6 }}
+            placement="bottom"
+          >
+            <p>La primera columna ahora es «Sales Partner» y la segunda el tipo de socio.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro tipo o nombre cuando lo necesites. El informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un tipo de oportunidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/opportunity-type/create'
+const CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya un tipo de oportunidad para clasificar las oportunidades de venta."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un tipo de oportunidad nuevo" clip={0}>
+            <p>Sofía, jefa del equipo comercial, quiere una categoría nueva para clasificar las oportunidades que nacen de licitaciones. Mira cómo la deja guardada.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Tipo de oportunidad»"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Tipo de oportunidad» en «Buscar o escribir un comando» y elige «Lista Tipo de oportunidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar Tipo de oportunidad»"
+            clip={3}
+            area={{ left: 79, top: 0.6, width: 19.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de tipos de oportunidad, selecciona «Agregar Tipo de oportunidad». Si el botón no aparece, tu usuario no puede crear tipos y debes pedir el permiso al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana «Nuevo/a: Tipo de oportunidad»"
+            clip={4}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre una ventana corta que solo pide el nombre del tipo, obligatorio. Ese nombre identifica el registro, así que no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={5}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del tipo, por ejemplo una categoría que ya usa tu equipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Editar formulario completo»"
+            clip={5}
+            area={{ left: 28.3, top: 27.6, width: 16.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La descripción no está en la ventana corta. Selecciona «Editar formulario completo» para abrir el formulario con el nombre ya escrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={6}
+            area={{ left: 26.1, top: 7.6, width: 68.9, height: 36.1 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra «Nombre», con lo que escribiste, y «Descripción», todavía vacía. El título indica «No guardado» porque el tipo aún no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe la descripción"
+            clip={7}
+            area={{ left: 26.1, top: 17.5, width: 68.9, height: 26.3 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Descripción» cuándo se usa este tipo de oportunidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={7}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales del formulario antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo guardado"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el tipo de oportunidad quedó registrado, y su registro se abre con la descripción.</p>
+          </TourScene>
+          <TourScene heading="Tipo registrado">
+            <p>Ya puedes elegir este tipo en el campo «Tipo de oportunidad» al crear una oportunidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un tipo de oportunidad nuevo" clip={0}>
+            <p>Sofía, jefa del equipo comercial, quiere una categoría nueva para clasificar las oportunidades que nacen de licitaciones. Mira cómo la deja guardada.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Tipo de oportunidad»"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 50.3, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Tipo de oportunidad» en «Buscar o escribir un comando» y toca «Lista Tipo de oportunidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar»"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista de tipos de oportunidad, toca «Agregar». Si el botón no aparece, tu usuario no puede crear tipos y debes pedir el permiso al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana «Nuevo/a: Tipo de oportunidad»"
+            clip={4}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Se abre una hoja corta que solo pide el nombre del tipo, obligatorio. Ese nombre identifica el registro, así que no puede repetirse.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={5}
+            area={{ left: 2.6, top: 81.8, width: 94.9, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe el nombre del tipo, por ejemplo una categoría que ya usa tu equipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Editar formulario completo»"
+            clip={5}
+            area={{ left: 2.6, top: 93.6, width: 54.2, height: 5.2 }}
+            placement="top"
+          >
+            <p>La descripción no está en la hoja corta. Toca «Editar formulario completo» para abrir el formulario con el nombre ya escrito.</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={6}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 30.8 }}
+            placement="bottom"
+          >
+            <p>El formulario muestra «Nombre», con lo que escribiste, y «Descripción», todavía vacía. El punto de color junto al título indica que aún no está guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe la descripción"
+            clip={7}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 22.4 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Descripción» cuándo se usa este tipo de oportunidad.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={7}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales del formulario antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo guardado"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el tipo de oportunidad quedó registrado, y su registro se abre con la descripción.</p>
+          </TourScene>
+          <TourScene heading="Tipo registrado">
+            <p>Ya puedes elegir este tipo en el campo «Tipo de oportunidad» al crear una oportunidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,101 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Convertir el recálculo en cola a artículo y almacén'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-reposting-settings/convert-to-item-based-reposting'
+const CLIP_COUNT = 3
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo convertir en Datarraya el recálculo de valoración en cola por documento en recálculo por artículo y almacén."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Recálculo lento" clip={0}>
+            <p>Cuando el recálculo de la valoración del stock va lento, puedes pasar lo que está en cola de recálculo por documento a recálculo por artículo y almacén. Mira cómo se hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la pantalla"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 22.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos, escribe «Configuración de ajuste de valoración de stock» y elige la primera sugerencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón de conversión"
+            clip={2}
+            area={{ left: 66.1, top: 0.6, width: 23, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la cabecera está «Convertir a reenvío basado en artículos». Púlsalo solo cuando te lo aconsejen por lentitud; si sales de la pantalla sin pulsarlo, no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Conversión confirmada"
+            clip={3}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que el recálculo por artículo y almacén quedó habilitado. Lo que hubiera en cola por documento pasa a recálculo por artículo y almacén.</p>
+          </TourScene>
+          <TourScene heading="Recálculo convertido">
+            <p>Ya puedes dejar que Datarraya recalcule la valoración por artículo y almacén.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Recálculo lento" clip={0}>
+            <p>Desde el celular, cuando el recálculo de la valoración del stock va lento, puedes pasar lo que está en cola por documento a recálculo por artículo y almacén. Mira cómo se hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la pantalla"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 82.8, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Configuración de ajuste de valoración de stock» y toca la sugerencia con el icono de documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón de conversión"
+            clip={2}
+            area={{ left: 4.1, top: 5.7, width: 71, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En el menú «⋯» está «Convertir a reenvío basado en artículos». Tócalo solo cuando te lo aconsejen por lentitud; si sales de la pantalla sin tocarlo, no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Conversión confirmada"
+            clip={3}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 17.4 }}
+            placement="bottom"
+          >
+            <p>El mensaje confirma que el recálculo por artículo y almacén quedó habilitado. Lo que hubiera en cola por documento pasa a recálculo por artículo y almacén.</p>
+          </TourScene>
+          <TourScene heading="Recálculo convertido">
+            <p>Ya puedes dejar que Datarraya recalcule la valoración por artículo y almacén.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

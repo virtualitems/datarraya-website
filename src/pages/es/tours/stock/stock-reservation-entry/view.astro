@@ -1,0 +1,182 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las reservas de stock de un artículo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-reservation-entry/view'
+const CLIP_COUNT_DESKTOP = 5
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las reservas de stock de un artículo."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Una pregunta de inventario" clip={0}>
+            <p>Laura quiere saber cuántas cajas plegables impresas están apartadas para pedidos y producción. Mira cómo lo consulta en las reservas de stock.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 16.7, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda, escribe «Entrada de reserva de stock» y elige «Lista Entrada de reserva de stock».</p>
+          </TourScene>
+          <TourScene
+            heading="Campos de filtro"
+            clip={2}
+            area={{ left: 34.4, top: 7.8, width: 24.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>La lista trae filtros por «Comprobante No.» y «Código del Producto». Úsalos para acotar las reservas.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por artículo"
+            clip={3}
+            area={{ left: 46.1, top: 7.8, width: 12.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del artículo, por ejemplo «Caja plegable impresa», y elige la sugerencia. La lista se filtra sola.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservas del artículo"
+            clip={3}
+            area={{ left: 22.7, top: 13.5, width: 76.9, height: 28.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una reserva, con su «Estado», «Cant. Reservada» y almacén. «Reservado» en azul es lo esperado: sigue apartada. «Enviado» indica que ya se entregó.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una reserva"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 76.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona una fila para abrir la reserva y ver todos sus datos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={4}
+            area={{ left: 73, top: 21.3, width: 22, height: 19.2 }}
+            placement="left"
+          >
+            <p>«Cant. Reservada» es lo que se apartó y «Cant. Entregada» es lo que ya salió contra esa reserva.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo y almacén"
+            clip={4}
+            area={{ left: 26.1, top: 59, width: 22, height: 19.2 }}
+            placement="right"
+          >
+            <p>«Código del Producto» y «Almacén» dicen qué artículo está apartado y en qué almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Más información"
+            clip={5}
+            area={{ left: 26.1, top: 14.9, width: 68.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>La pestaña «Más información» muestra la compañía y el «Estado» de la reserva.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Las reservas se hacen y se liberan desde el pedido o la orden de trabajo. Consultarlas no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Una pregunta de inventario" clip={0}>
+            <p>Laura quiere saber cuántas cajas plegables impresas están apartadas para pedidos y producción. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 60.3, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Entrada de reserva de stock» y elige «Lista Entrada de reserva de stock».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre los filtros"
+            clip={2}
+            area={{ left: 63.3, top: 7, width: 19, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el botón de filtros para acotar las reservas por «Código del Producto» o «Comprobante No.».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por artículo"
+            clip={3}
+            area={{ left: 0, top: 56.5, width: 100, height: 43.5 }}
+            placement="top"
+          >
+            <p>Toca «Add filter» (el botón aparece sin traducir), elige el campo «Código del Producto», escribe el nombre del artículo, por ejemplo «Caja plegable impresa», y elige la sugerencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro aplicado"
+            clip={4}
+            area={{ left: 2.6, top: 7, width: 95.1, height: 9.8 }}
+            placement="bottom"
+          >
+            <p>Toca «Listo» y «Aplicar». El número junto al botón de filtros y el contador de la lista confirman el filtro.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre una reserva"
+            clip={4}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>Cada fila muestra el documento que pidió la reserva, la cantidad, el artículo y su estado: «Reservado» si sigue apartada y «Enviado» si ya se entregó. Toca una para abrirla.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={5}
+            area={{ left: 6.2, top: 17.1, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Cant. Reservada» es lo que se apartó y «Cant. Entregada» es lo que ya salió contra esa reserva.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo y almacén"
+            clip={5}
+            area={{ left: 6.2, top: 40.9, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>«Código del Producto» y «Almacén» dicen qué artículo está apartado y en qué almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Más información"
+            clip={6}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Más información» para ver la compañía y el «Estado» de la reserva.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Las reservas se hacen y se liberan desde el pedido o la orden de trabajo. Consultarlas no cambia nada.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

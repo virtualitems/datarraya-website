@@ -1,0 +1,373 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Diseñar una lista de materiales en varios niveles'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-creator/create'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo diseñar, guardar y validar una lista de materiales en varios niveles en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un escritorio con ensambles" clip={0}>
+            <p>Fabricar un escritorio exige definir qué ensambles y materiales lleva. Mira cómo Datarraya lo diseña en un árbol de varios niveles antes de crear las LdM.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 0.4, top: 46.1, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Creador LdM"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En la barra lateral, selecciona «Creador LdM», que está en el menú lateral del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Creador LdM"
+            clip={2}
+            area={{ left: 83, top: 0.6, width: 15.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Agregar Creador LdM» para abrir un diseño nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño vacío"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 32, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El diseño se abre vacío y marcado «No guardado»: mientras no lo guardes, no queda nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Bien Terminado"
+            clip={4}
+            area={{ left: 23.8, top: 19, width: 36.1, height: 9.3 }}
+            placement="right"
+          >
+            <p>Elige en «Bien Terminado» el artículo que vas a fabricar. La «Compañía» ya viene llena.</p>
+          </TourScene>
+          <TourScene
+            heading="Design Name"
+            clip={4}
+            area={{ left: 23.8, top: 9.2, width: 36.1, height: 9.3 }}
+            placement="right"
+          >
+            <p>«Design Name» toma el nombre del artículo; si quieres, escribe uno propio, aquí «Escritorio Aurora ejecutivo».</p>
+          </TourScene>
+          <TourScene
+            heading="Produce Item per Operation"
+            clip={4}
+            area={{ left: 61.3, top: 29, width: 36.1, height: 5.1 }}
+            placement="left"
+          >
+            <p>Deja sin marcar «Produce Item per Operation»; solo se marca cuando cada operación produce su propio artículo semiterminado.</p>
+          </TourScene>
+          <TourScene
+            heading="Add Material"
+            clip={4}
+            area={{ left: 89.8, top: 41.9, width: 2.8, height: 5 }}
+            placement="left"
+          >
+            <p>El botón «+» de la fila del bien terminado es «Add Material»: agrega un componente debajo de él.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer material"
+            clip={5}
+            area={{ left: 23.9, top: 46, width: 73.4, height: 6.7 }}
+            placement="top"
+          >
+            <p>Escribe el código del material y elige la sugerencia. «Tablero de madera de 18 mm» queda bajo el bien terminado con cantidad 1.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad de cada parte"
+            clip={6}
+            area={{ left: 69.5, top: 51.7, width: 5.9, height: 5.6 }}
+            placement="left"
+          >
+            <p>Agrega «Pata metálica de escritorio» y escribe su cantidad: 4.</p>
+          </TourScene>
+          <TourScene
+            heading="Un ensamble"
+            clip={7}
+            area={{ left: 89.8, top: 56.9, width: 2.8, height: 5 }}
+            placement="left"
+          >
+            <p>Agrega «Cajonera de escritorio» como componente. El «+» de su propia fila agrega materiales dentro de ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Materiales del ensamble"
+            clip={8}
+            area={{ left: 23.8, top: 61, width: 73.5, height: 10.9 }}
+            placement="top"
+          >
+            <p>«Corredera para cajón» (2 unidades) queda dentro de la cajonera. La línea bajo el árbol cuenta 4 partes y 2 LdM por crear: la del escritorio y la de la cajonera.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño guardado"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el diseño ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Borrador"
+            clip={9}
+            area={{ left: 22.7, top: 0.3, width: 32.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>El diseño queda en «Borrador» y aparecen las pestañas «Presupuesto», «Detalles» y «Conexiones».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Presupuesto"
+            clip={9}
+            area={{ left: 28.6, top: 11.4, width: 7.6, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la pestaña «Presupuesto» para revisar el costo calculado.</p>
+          </TourScene>
+          <TourScene
+            heading="Coste total"
+            clip={10}
+            area={{ left: 61.3, top: 40, width: 36.1, height: 9.3 }}
+            placement="left"
+          >
+            <p>«Coste total» suma las materias primas según su tasa de valoración: 72.000 + 4 × 15.500 + 2 × 9.800 = 153.600.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={11}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Vuelve a la pestaña «Design», revisa el árbol y selecciona «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={12}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Datarraya pregunta si valida el diseño de forma permanente. Selecciona «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Validado"
+            clip={13}
+            area={{ left: 46.7, top: 1.1, width: 6.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El aviso y el estado «Validado» confirman el diseño. El árbol aún se puede ajustar; las LdM se generan después con «Create BOMs».</p>
+          </TourScene>
+          <TourScene heading="Diseño validado">
+            <p>El diseño del escritorio, con su ensamble y su costo, ya está validado y listo para crear las LdM.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un escritorio con ensambles" clip={0}>
+            <p>Fabricar un escritorio exige definir qué ensambles y materiales lleva. Mira cómo Datarraya lo diseña desde el celular en un árbol de varios niveles.</p>
+          </TourScene>
+          <TourScene
+            heading="Módulo Manufactura"
+            clip={1}
+            area={{ left: 75, top: 32.6, width: 22.3, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y elige el módulo «Manufactura».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción Creador LdM"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Creador LdM».</p>
+          </TourScene>
+          <TourScene
+            heading="Agregar Creador LdM"
+            clip={2}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar» para abrir un diseño nuevo.</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño vacío"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El diseño se abre vacío y el punto naranja indica «No guardado»: mientras no lo guardes, no queda nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Bien Terminado"
+            clip={4}
+            area={{ left: 6.2, top: 16.2, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige en «Bien Terminado» el artículo que vas a fabricar. La «Compañía» ya viene llena.</p>
+          </TourScene>
+          <TourScene
+            heading="Design Name"
+            clip={4}
+            area={{ left: 6.2, top: 7.8, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Design Name» toma el nombre del artículo; si quieres, escribe uno propio, aquí «Escritorio Bruma ejecutivo».</p>
+          </TourScene>
+          <TourScene
+            heading="Produce Item per Operation"
+            clip={4}
+            area={{ left: 6.2, top: 41.6, width: 87.7, height: 4.6 }}
+            placement="top"
+          >
+            <p>Deja sin marcar «Produce Item per Operation»; solo se marca cuando cada operación produce su propio artículo semiterminado.</p>
+          </TourScene>
+          <TourScene
+            heading="Add Material"
+            clip={4}
+            area={{ left: 69, top: 52.8, width: 9.2, height: 4.3 }}
+            placement="top"
+          >
+            <p>El árbol se desplaza de lado: al final de la fila del bien terminado, junto al importe, toca «+» («Add Material») para agregar un componente.</p>
+          </TourScene>
+          <TourScene
+            heading="Primer material"
+            clip={5}
+            area={{ left: 6.4, top: 56.3, width: 93.6, height: 5.7 }}
+            placement="top"
+          >
+            <p>Escribe el código del material y toca la sugerencia: el tablero (BCR-RAW-501) queda bajo el bien terminado con cantidad 1.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad de cada parte"
+            clip={6}
+            area={{ left: 65.1, top: 61.1, width: 17.8, height: 4.7 }}
+            placement="top"
+          >
+            <p>Agrega la pata metálica y escribe su cantidad: 4.</p>
+          </TourScene>
+          <TourScene
+            heading="Un ensamble"
+            clip={7}
+            area={{ left: 73.6, top: 65.6, width: 9.2, height: 4.3 }}
+            placement="top"
+          >
+            <p>Agrega la cajonera (BCR-SUB-501) como componente. Desplazando de lado, el «+» de su propia fila agrega materiales dentro de ella.</p>
+          </TourScene>
+          <TourScene
+            heading="Materiales del ensamble"
+            clip={8}
+            area={{ left: 6.2, top: 93.5, width: 45, height: 5.5 }}
+            placement="top"
+          >
+            <p>La corredera (BCR-RAW-503, 2 unidades) quedó dentro de la cajonera. La línea al final del árbol cuenta 4 partes y 2 LdM por crear.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={8}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar».</p>
+          </TourScene>
+          <TourScene
+            heading="Diseño guardado"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el diseño ya existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Borrador"
+            clip={9}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El punto rojo indica «Borrador» y aparecen las pestañas «Presupuesto», «Detalles» y «Conexiones».</p>
+          </TourScene>
+          <TourScene
+            heading="Pestaña Presupuesto"
+            clip={9}
+            area={{ left: 21.7, top: 5, width: 24.9, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Toca la pestaña «Presupuesto» para revisar el costo calculado.</p>
+          </TourScene>
+          <TourScene
+            heading="Coste total"
+            clip={10}
+            area={{ left: 6.2, top: 57.8, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Coste total» suma las materias primas según su tasa de valoración: 153.600.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={11}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Vuelve a la pestaña «Design», revisa el árbol y toca «Validar».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={12}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si valida el diseño de forma permanente. Toca «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado Validado"
+            clip={13}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El aviso y el punto azul confirman «Validado». Las LdM se generan después con «Create BOMs».</p>
+          </TourScene>
+          <TourScene heading="Diseño validado">
+            <p>El diseño del escritorio, con su ensamble y su costo, ya está validado y listo para crear las LdM.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

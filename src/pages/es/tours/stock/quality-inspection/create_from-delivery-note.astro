@@ -1,0 +1,277 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Inspeccionar un producto antes de entregarlo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/quality-inspection/create_from-delivery-note'
+const CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya la inspección de calidad de un producto desde su nota de entrega."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una entrega que revisar" clip={0}>
+            <p>Una resma de papel está lista para salir hacia Librería Andina Norte. Antes de entregarla, Daniela, de Calidad, debe inspeccionarla. Mira cómo lo hace desde la nota de entrega.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Almacén"
+            clip={1}
+            area={{ left: 0.4, top: 40.8, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona el módulo «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Nota de entrega"
+            clip={1}
+            area={{ left: 7.1, top: 36.2, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral selecciona «Nota de entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el borrador"
+            clip={2}
+            area={{ left: 22.7, top: 69.3, width: 75.9, height: 7.4 }}
+            placement="top"
+          >
+            <p>Abre la nota de entrega que está guardada como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={3}
+            area={{ left: 51.6, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En el borrador abre el menú «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Inspecciones de calidad"
+            clip={4}
+            area={{ left: 52.1, top: 5.8, width: 15.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Inspección(es) de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y muestra"
+            clip={5}
+            area={{ left: 6.3, top: 17.2, width: 87.5, height: 12.4 }}
+            placement="bottom"
+          >
+            <p>Marca el producto que se va a inspeccionar y escribe el tamaño de la muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la inspección"
+            clip={5}
+            area={{ left: 88.5, top: 39.2, width: 5.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Confirma con «Crear». Cerrar el cuadro sin confirmar no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Inspección creada"
+            clip={6}
+            area={{ left: 50.4, top: 22.9, width: 25.2, height: 19.2 }}
+            placement="left"
+          >
+            <p>Datarraya crea la inspección saliente y la abre, ligada a la nota de entrega. El estado «Rechazado» es solo el inicial: aún no hay lecturas.</p>
+          </TourScene>
+          <TourScene
+            heading="Registra las lecturas"
+            clip={7}
+            area={{ left: 23.8, top: 21.3, width: 51.8, height: 18.5 }}
+            placement="bottom"
+          >
+            <p>En «Lecturas» escribe el valor de cada parámetro que mandó la plantilla del producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Inspección guardada"
+            clip={8}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la inspección quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Aceptado»"
+            clip={8}
+            area={{ left: 23.8, top: 32.6, width: 25.2, height: 9.3 }}
+            placement="right"
+          >
+            <p>Con las lecturas dentro de lo esperado, el estado cambia solo a «Aceptado».</p>
+          </TourScene>
+          <TourScene
+            heading="Inspección validada"
+            clip={9}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma con «Sí»: el aviso «Validado» indica que la inspección es definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={9}
+            area={{ left: 50.7, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El documento pasa de «Borrador» a «Validado».</p>
+          </TourScene>
+          <TourScene
+            heading="Vínculo en la nota"
+            clip={10}
+            area={{ left: 16.7, top: 47.8, width: 32.6, height: 9.3 }}
+            placement="right"
+          >
+            <p>En la fila del producto de la nota de entrega, el campo «Inspección de calidad» ya muestra la inspección validada. Con ella aceptada, la entrega puede validarse.</p>
+          </TourScene>
+          <TourScene heading="Inspección lista">
+            <p>La resma quedó inspeccionada y aceptada antes de salir de la bodega.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una entrega que revisar" clip={0}>
+            <p>Una resma de papel está lista para salir hacia Librería Andina Norte. Daniela, de Calidad, debe inspeccionarla antes de entregarla. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entra a Almacén"
+            clip={1}
+            area={{ left: 74.8, top: 26.4, width: 19.5, height: 10.2 }}
+            placement="bottom"
+          >
+            <p>Toca el título del módulo y elige «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Nota de entrega"
+            clip={1}
+            area={{ left: 10.8, top: 73.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En el menú del módulo toca «Nota de entrega».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el borrador"
+            clip={2}
+            area={{ left: 11.3, top: 83.5, width: 50.7, height: 3.9 }}
+            placement="top"
+          >
+            <p>Toca la nota de entrega que está guardada como borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú Crear"
+            clip={3}
+            area={{ left: 68.7, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En el borrador toca «⋯» y después «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Inspecciones de calidad"
+            clip={4}
+            area={{ left: 2.1, top: 5.7, width: 51.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Inspección(es) de calidad».</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y muestra"
+            clip={5}
+            area={{ left: 4.6, top: 16.1, width: 90.8, height: 10.6 }}
+            placement="bottom"
+          >
+            <p>Marca el producto y escribe el tamaño de la muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Crea la inspección"
+            clip={5}
+            area={{ left: 78.1, top: 34.9, width: 17.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Confirma con «Crear». Cerrar el cuadro no crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Inspección creada"
+            clip={6}
+            area={{ left: 6.2, top: 44.8, width: 87.4, height: 16.4 }}
+            placement="top"
+          >
+            <p>Datarraya crea la inspección saliente y la abre, ligada a la nota de entrega. «Rechazado» es el estado inicial: aún no hay lecturas.</p>
+          </TourScene>
+          <TourScene
+            heading="Registra las lecturas"
+            clip={7}
+            area={{ left: 6.2, top: 18.3, width: 87.4, height: 15.9 }}
+            placement="bottom"
+          >
+            <p>En «Lecturas» escribe el valor de cada parámetro de la plantilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Inspección guardada"
+            clip={8}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la inspección quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Aceptado»"
+            clip={8}
+            area={{ left: 6.2, top: 28, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Con las lecturas dentro de lo esperado, el estado cambia solo a «Aceptado».</p>
+          </TourScene>
+          <TourScene
+            heading="Inspección validada"
+            clip={9}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma con «Sí»: el aviso «Validado» indica que la inspección es definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={9}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto de estado deja de ser rojo: la inspección está validada.</p>
+          </TourScene>
+          <TourScene
+            heading="Vínculo en la nota"
+            clip={10}
+            area={{ left: 16.2, top: 47.4, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la fila del producto de la nota, «Inspección de calidad» ya muestra la inspección validada. Con ella aceptada, la entrega puede validarse.</p>
+          </TourScene>
+          <TourScene heading="Inspección lista">
+            <p>La resma quedó inspeccionada y aceptada antes de salir de la bodega.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

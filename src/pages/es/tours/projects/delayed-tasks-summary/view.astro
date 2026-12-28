@@ -1,0 +1,190 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las tareas retrasadas de los proyectos'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/projects/delayed-tasks-summary/view'
+const DESKTOP_CLIPS = 4
+const MOBILE_CLIPS = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya las tareas retrasadas de los proyectos."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Tareas con retraso" clip={0}>
+            <p>Felipe, de Distribuciones Farallones, quiere saber qué tareas de sus proyectos van retrasadas. Mira cómo lo consulta en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Proyectos» y, en el panel lateral, «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de proyectos"
+            clip={1}
+            area={{ left: 27, top: 84.5, width: 15.9, height: 3.9 }}
+            placement="right"
+          >
+            <p>En la lista «Informes de proyectos» está «Resumen de tareas retrasadas». Selecciónalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 9.7 }}
+            placement="bottom"
+          >
+            <p>El informe abre sin filtros y muestra las tareas de todos los proyectos. Puedes acotarlo con «Proyecto», «Desde la fecha», «Hasta la fecha», «Prioridad» y «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="En marcha y retrasadas"
+            clip={2}
+            area={{ left: 22.6, top: 16, width: 76, height: 40.6 }}
+            placement="bottom"
+          >
+            <p>La barra cuenta las tareas «En marcha» en verde y las «Retrasadas» en rojo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por tarea"
+            clip={2}
+            area={{ left: 38.4, top: 56.8, width: 52.1, height: 25.1 }}
+            placement="top"
+          >
+            <p>La tabla trae una fila por tarea, con su asunto, proyecto, estado, prioridad y avance en porcentaje.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un proyecto"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Proyecto» elige «Remodelación de la sala de ventas de Chía». El informe se recalcula solo y no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas del proyecto"
+            clip={3}
+            area={{ left: 25.2, top: 56.8, width: 63.9, height: 34.3 }}
+            placement="top"
+          >
+            <p>Quedan las cinco tareas del proyecto, como «Compra de materiales» y «Diseño de planos». La barra de arriba pasa a 1 tarea en marcha y 4 retrasadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y retraso"
+            clip={4}
+            area={{ left: 66.1, top: 56.8, width: 32.4, height: 34.3 }}
+            placement="top"
+          >
+            <p>Al desplazar la tabla aparecen la fecha prevista y la fecha real de finalización, y «Retraso (en días)»: en rojo, los días de retraso; en verde, las tareas que aún están a tiempo, como «Entrega de la sala».</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes ver qué tareas van retrasadas, cuánto y en qué proyecto. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Tareas con retraso" clip={0}>
+            <p>Felipe, de Distribuciones Farallones, quiere saber qué tareas de sus proyectos van retrasadas. Mira cómo lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir el módulo «Proyectos» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Informes de proyectos"
+            clip={2}
+            area={{ left: 5.1, top: 79.6, width: 52.1, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la lista «Informes de proyectos» toca «Resumen de tareas retrasadas».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 31 }}
+            placement="bottom"
+          >
+            <p>El informe abre sin filtros y muestra las tareas de todos los proyectos. Puedes acotarlo con «Proyecto», «Desde la fecha», «Hasta la fecha», «Prioridad» y «Estado».</p>
+          </TourScene>
+          <TourScene
+            heading="En marcha y retrasadas"
+            clip={3}
+            area={{ left: 2.1, top: 36.4, width: 95.9, height: 34.6 }}
+            placement="top"
+          >
+            <p>Debajo, la barra cuenta las tareas «En marcha» en verde y las «Retrasadas» en rojo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige un proyecto"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Proyecto» elige «Remodelación de la sala de ventas de Chía». El informe se recalcula solo y no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene
+            heading="Tareas del proyecto"
+            clip={4}
+            area={{ left: 2.1, top: 36.4, width: 95.9, height: 34.6 }}
+            placement="top"
+          >
+            <p>La barra pasa a 1 tarea en marcha y 4 retrasadas: las del proyecto elegido.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por tarea"
+            clip={5}
+            area={{ left: 10.8, top: 18.2, width: 89.2, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Más abajo, la tabla trae una fila por tarea, con su número y su asunto, como «Compra de materiales» y «Diseño de planos».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado y avance"
+            clip={6}
+            area={{ left: 0, top: 18.2, width: 92.3, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla para ver el estado, la prioridad y el avance en porcentaje de cada tarea.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas y retraso"
+            clip={7}
+            area={{ left: 0, top: 18.2, width: 97.7, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha están la fecha real de finalización y «Retraso (en días)»: en rojo, los días de retraso; en verde, la tarea que aún está a tiempo, «Entrega de la sala».</p>
+          </TourScene>
+          <TourScene heading="Informe consultado">
+            <p>Ya sabes ver qué tareas van retrasadas, cuánto y en qué proyecto. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

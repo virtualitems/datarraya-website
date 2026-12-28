@@ -1,0 +1,213 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Recibir de nuevo las cajas devueltas por un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-entry/create_from-subcontracting-inward-order_return-finished-goods'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo recibir en Datarraya las cajas terminadas que un cliente te devuelve."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Cajas entregadas al cliente" clip={0}>
+            <p>Comercial Monteverde recibió las cajas plegables y devuelve las que no sirvieron. Mira cómo Camila las recibe de nuevo en el inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la orden"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 19.9, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Con la búsqueda escribe «Orden de subcontratación entrante» y selecciona su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 59, top: 1.1, width: 5.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Abre la orden del pedido. Ya entregaste las cajas, así que la orden permite retornarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución de productos terminados"
+            clip={3}
+            area={{ left: 73.9, top: 0.6, width: 21.3, height: 10 }}
+            placement="bottom"
+          >
+            <p>Despliega «Retornar» y selecciona «Devolución de productos terminados». Datarraya prepara una entrada de inventario con las cajas entregadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los productos"
+            clip={4}
+            area={{ left: 26.1, top: 49, width: 68.9, height: 21.9 }}
+            placement="top"
+          >
+            <p>Comprueba el producto y la cantidad: salen de lo que se entregó. El almacén de destino aparece vacío y es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén de destino"
+            clip={5}
+            area={{ left: 45, top: 57.4, width: 14.2, height: 7.6 }}
+            placement="top"
+          >
+            <p>Selecciona en «Almacén de destino» la bodega donde guardarás las cajas devueltas.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución guardada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la devolución quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 56.7, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» en rojo es lo esperado: la devolución está guardada, pero las cajas no entran a la bodega hasta validarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución validada"
+            clip={7}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma con «Sí». El aviso «Validado» indica que la devolución ya se registró.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={7}
+            area={{ left: 56.7, top: 1.1, width: 5.8, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasa a «Validado»: la devolución quedó confirmada y ya no se puede editar.</p>
+          </TourScene>
+          <TourScene
+            heading="Las cajas vuelven al inventario"
+            clip={7}
+            area={{ left: 23.8, top: 34.4, width: 51.9, height: 21.9 }}
+            placement="bottom"
+          >
+            <p>La línea muestra las cajas devueltas y la bodega de destino. El inventario de esa bodega sube en esa cantidad.</p>
+          </TourScene>
+          <TourScene heading="Devolución registrada">
+            <p>Ya registraste la devolución de las cajas de Comercial Monteverde. Puedes repetirla con otras órdenes entregadas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Cajas entregadas al cliente" clip={0}>
+            <p>Comercial Monteverde recibió las cajas plegables y devuelve las que no sirvieron. Mira cómo Camila las recibe de nuevo desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la orden"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 72.5, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar», escribe «Orden de subcontratación entrante» y toca su lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Abre la orden del pedido. Ya entregaste las cajas, así que la orden permite retornarlas.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución de productos terminados"
+            clip={3}
+            area={{ left: 29.5, top: 0.5, width: 66.3, height: 12.8 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», abre «Retornar» y toca «Devolución de productos terminados». Datarraya prepara una entrada de inventario con las cajas entregadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los productos"
+            clip={4}
+            area={{ left: 6.2, top: 48.1, width: 87.7, height: 18.8 }}
+            placement="top"
+          >
+            <p>Comprueba el producto y la cantidad: salen de lo que se entregó. El almacén de destino aparece vacío y es obligatorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén de destino"
+            clip={5}
+            area={{ left: 54.6, top: 55.2, width: 39, height: 6.5 }}
+            placement="top"
+          >
+            <p>Toca «Almacén de destino» y elige la bodega donde guardarás las cajas devueltas.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución guardada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la devolución quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo es «Borrador», lo esperado: la devolución está guardada, pero las cajas no entran a la bodega hasta validarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Devolución validada"
+            clip={7}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma con «Sí». El aviso «Validado» indica que la devolución ya se registró.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Validado»"
+            clip={7}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul es «Validado»: la devolución quedó confirmada y ya no se puede editar.</p>
+          </TourScene>
+          <TourScene
+            heading="Las cajas vuelven al inventario"
+            clip={7}
+            area={{ left: 6.2, top: 32, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La línea muestra las cajas devueltas y la bodega de destino. El inventario de esa bodega sube en esa cantidad.</p>
+          </TourScene>
+          <TourScene heading="Devolución registrada">
+            <p>Ya registraste la devolución de las cajas de Comercial Monteverde. Puedes repetirla con otras órdenes entregadas.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

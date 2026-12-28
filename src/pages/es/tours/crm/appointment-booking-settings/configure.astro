@@ -1,0 +1,372 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Configurar cómo se agendan y reservan las citas'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/appointment-booking-settings/configure'
+const CLIP_COUNT = 18
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo configurar cómo se agendan y reservan las citas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Citas por configurar" clip={0}>
+            <p>Andrés quiere que las citas se agenden en horas fijas y que los visitantes puedan reservar desde el portal. Mira cómo lo deja listo en una sola pantalla.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la configuración"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Configuración de reserva de citas» en «Buscar o escribir un comando» y elígela.</p>
+          </TourScene>
+          <TourScene
+            heading="Un formulario único"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 21.7, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre «Configuración de reserva de citas»: es un solo formulario, sin lista, que guarda los ajustes de toda la compañía. Si Datarraya niega el acceso, pide permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Habilitar programación"
+            clip={3}
+            area={{ left: 23.8, top: 44.4, width: 18, height: 4.8 }}
+            placement="top"
+          >
+            <p>Marca «Habilitar programación de citas».</p>
+          </TourScene>
+          <TourScene
+            heading="Campos que aparecen"
+            clip={4}
+            area={{ left: 23.8, top: 50.3, width: 51.8, height: 21.8 }}
+            placement="top"
+          >
+            <p>Aparece «Disponibilidad de ranuras» con su botón «Añadir fila». Los campos en rojo («Agents», la tabla y «Lista de festividades») son obligatorios con la programación marcada.</p>
+          </TourScene>
+          <TourScene
+            heading="Duración por definir"
+            clip={5}
+            area={{ left: 23.8, top: 14, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Duración de la cita (en minutos)» escribe cuánto dura cada cita. Hoy trae 60.</p>
+          </TourScene>
+          <TourScene
+            heading="Duración escrita"
+            clip={6}
+            area={{ left: 23.8, top: 14, width: 25.2, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Aquí quedan 30 minutos. Los horarios deben ser múltiplos de esa duración.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila nueva"
+            clip={7}
+            area={{ left: 23.9, top: 43.7, width: 51.7, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>Tras «Añadir fila», la fila nueva trae el domingo y las horas vacías. Elige el «Día de la semana» y escribe «Desde hora» y «Hasta hora».</p>
+          </TourScene>
+          <TourScene
+            heading="Horario escrito"
+            clip={8}
+            area={{ left: 23.9, top: 43.7, width: 51.7, height: 7.8 }}
+            placement="bottom"
+          >
+            <p>La fila queda con los lunes de 08:00 a 12:00. Agrega otras filas para otros días, sin que se solapen.</p>
+          </TourScene>
+          <TourScene
+            heading="Festividades por elegir"
+            clip={9}
+            area={{ left: 23.8, top: 58.4, width: 51.8, height: 12.2 }}
+            placement="top"
+          >
+            <p>Elige la «Lista de festividades», que debe cubrir la fecha de hoy. «Número de días que las citas se pueden reservar por adelantado» ya trae 7.</p>
+          </TourScene>
+          <TourScene
+            heading="Festividades elegidas"
+            clip={10}
+            area={{ left: 23.8, top: 58.4, width: 51.8, height: 12.2 }}
+            placement="top"
+          >
+            <p>La lista elegida aparece en el campo.</p>
+          </TourScene>
+          <TourScene
+            heading="Agentes por elegir"
+            clip={11}
+            area={{ left: 50.4, top: 14, width: 25.2, height: 12.1 }}
+            placement="left"
+          >
+            <p>En «Agents» elige a las personas que atienden las citas, una por una.</p>
+          </TourScene>
+          <TourScene
+            heading="Agentes elegidos"
+            clip={12}
+            area={{ left: 50.4, top: 14, width: 25.2, height: 22.1 }}
+            placement="left"
+          >
+            <p>Cada persona elegida queda como una etiqueta.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso por correo"
+            clip={13}
+            area={{ left: 23.8, top: 23.9, width: 25.2, height: 10.8 }}
+            placement="right"
+          >
+            <p>Marca «Notificar por correo electrónico» para avisar al cliente y al agente el día de la cita.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso activado"
+            clip={14}
+            area={{ left: 23.8, top: 23.9, width: 25.2, height: 10.8 }}
+            placement="right"
+          >
+            <p>La casilla queda marcada.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva por el portal"
+            clip={15}
+            area={{ left: 23.8, top: 60.2, width: 25.2, height: 5.1 }}
+            placement="top"
+          >
+            <p>Marca «Activar reserva de citas por el portal» para que los visitantes reserven. Esta sección solo la ve quien tiene el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Portal activado"
+            clip={16}
+            area={{ left: 23.8, top: 60.2, width: 25.2, height: 5.1 }}
+            placement="top"
+          >
+            <p>La casilla queda marcada y la caducidad del enlace de verificación trae 30 minutos (entre 15 y 60).</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={16}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Si sales de la página antes, se conservan los ajustes anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={17}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que los ajustes ya están en uso.</p>
+          </TourScene>
+          <TourScene
+            heading="Agentes contados"
+            clip={18}
+            area={{ left: 50.4, top: 36.7, width: 25.2, height: 9.3 }}
+            placement="left"
+          >
+            <p>«Número de citas concurrentes» muestra ahora 2: Datarraya cuenta los agentes guardados.</p>
+          </TourScene>
+          <TourScene heading="Citas listas para reservar">
+            <p>La programación queda activa con su horario, sus festividades y sus agentes. Puedes volver aquí cuando quieras cambiarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Citas por configurar" clip={0}>
+            <p>Andrés quiere que las citas se agenden en horas fijas y que los visitantes puedan reservar desde el portal. Mira cómo lo deja listo en una sola pantalla.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la configuración"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 66.5, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Configuración de reserva de citas» y toca el resultado con el icono de documento.</p>
+          </TourScene>
+          <TourScene
+            heading="Un formulario único"
+            clip={3}
+            area={{ left: 0, top: 0.5, width: 66.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre «Configuración de reserva de citas»: un solo formulario, sin lista. Si Datarraya niega el acceso, pide permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Habilitar programación"
+            clip={3}
+            area={{ left: 6.2, top: 55.3, width: 60, height: 4.1 }}
+            placement="top"
+          >
+            <p>Toca «Habilitar programación de citas».</p>
+          </TourScene>
+          <TourScene
+            heading="Campos que aparecen"
+            clip={4}
+            area={{ left: 6.2, top: 40.1, width: 87.4, height: 18.6 }}
+            placement="top"
+          >
+            <p>Aparece «Disponibilidad de ranuras» con «Añadir fila». Los campos en rojo («Agents», la tabla y «Lista de festividades») son obligatorios con la programación marcada.</p>
+          </TourScene>
+          <TourScene
+            heading="Duración por definir"
+            clip={5}
+            area={{ left: 6.2, top: 12, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Duración de la cita (en minutos)» escribe cuánto dura cada cita. Hoy trae 60.</p>
+          </TourScene>
+          <TourScene
+            heading="Duración escrita"
+            clip={6}
+            area={{ left: 6.2, top: 12, width: 87.4, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Aquí quedan 30 minutos. Los horarios deben ser múltiplos de esa duración.</p>
+          </TourScene>
+          <TourScene
+            heading="Fila nueva"
+            clip={7}
+            area={{ left: 8.5, top: 4.3, width: 83.1, height: 38.9 }}
+            placement="bottom"
+          >
+            <p>Tras «Añadir fila» y el lápiz se abre «Editando fila #1», con el domingo y las horas vacías. Elige el «Día de la semana» y escribe «Desde hora» y «Hasta hora».</p>
+          </TourScene>
+          <TourScene
+            heading="Horario escrito"
+            clip={8}
+            area={{ left: 8.5, top: 4.3, width: 83.1, height: 38.9 }}
+            placement="bottom"
+          >
+            <p>La fila queda con los lunes de 08:00 a 12:00.</p>
+          </TourScene>
+          <TourScene
+            heading="Festividades por elegir"
+            clip={9}
+            area={{ left: 6.2, top: 23.9, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Elige la «Lista de festividades», que debe cubrir la fecha de hoy. «Número de días que las citas se pueden reservar por adelantado» ya trae 7.</p>
+          </TourScene>
+          <TourScene
+            heading="Festividades elegidas"
+            clip={10}
+            area={{ left: 6.2, top: 23.9, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>La lista elegida aparece en el campo.</p>
+          </TourScene>
+          <TourScene
+            heading="Agentes por elegir"
+            clip={11}
+            area={{ left: 6.2, top: 29.4, width: 87.4, height: 10.3 }}
+            placement="bottom"
+          >
+            <p>En «Agents» elige a las personas que atienden las citas, una por una.</p>
+          </TourScene>
+          <TourScene
+            heading="Agentes elegidos"
+            clip={12}
+            area={{ left: 6.2, top: 29.4, width: 87.4, height: 18.8 }}
+            placement="bottom"
+          >
+            <p>Cada persona elegida queda como una etiqueta.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso por correo"
+            clip={13}
+            area={{ left: 6.2, top: 20.4, width: 87.4, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>Marca «Notificar por correo electrónico» para avisar al cliente y al agente el día de la cita.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso activado"
+            clip={14}
+            area={{ left: 6.2, top: 20.4, width: 87.4, height: 9.5 }}
+            placement="bottom"
+          >
+            <p>La casilla queda marcada.</p>
+          </TourScene>
+          <TourScene
+            heading="Reserva por el portal"
+            clip={15}
+            area={{ left: 6.2, top: 34.8, width: 87.4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Marca «Activar reserva de citas por el portal» para que los visitantes reserven. Esta sección solo la ve quien tiene el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Portal activado"
+            clip={16}
+            area={{ left: 6.2, top: 34.8, width: 87.4, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>La casilla queda marcada y la caducidad del enlace de verificación trae 30 minutos (entre 15 y 60).</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={16}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Si sales de la página antes, se conservan los ajustes anteriores.</p>
+          </TourScene>
+          <TourScene
+            heading="Ajustes guardados"
+            clip={17}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que los ajustes ya están en uso.</p>
+          </TourScene>
+          <TourScene
+            heading="Agentes contados"
+            clip={18}
+            area={{ left: 6.2, top: 48.7, width: 87.4, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Número de citas concurrentes» muestra ahora 2: Datarraya cuenta los agentes guardados.</p>
+          </TourScene>
+          <TourScene heading="Citas listas para reservar">
+            <p>La programación queda activa con su horario, sus festividades y sus agentes. Puedes volver aquí cuando quieras cambiarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

@@ -1,0 +1,373 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar los precios de un proveedor desde su ficha'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/buying/supplier-quotation/create_from-supplier'
+const CLIP_COUNT = 14
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar los precios de un proveedor desde su ficha en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, recibió los precios de un proveedor y quiere dejarlos registrados. Mira cómo crea el presupuesto de proveedor desde la ficha del proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 0.4, top: 35.6, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 7.1, top: 15.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el menú lateral, selecciona «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 22.7, top: 7.8, width: 9.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del proveedor en el filtro «Identificador» para encontrarlo entre todos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={2}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Abre la fila del proveedor que te envió los precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor abierto"
+            clip={3}
+            area={{ left: 22.7, top: 0.3, width: 33.8, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Se abre la ficha del proveedor. Desde aquí puedes crear su presupuesto sin buscarlo en otra lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Crear"
+            clip={3}
+            area={{ left: 67.8, top: 1.5, width: 3.9, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Abre el menú «Crear» de la cabecera.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={4}
+            area={{ left: 68.1, top: 19.2, width: 15.1, height: 3.9 }}
+            placement="left"
+          >
+            <p>Selecciona «Presupuesto de Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto nuevo"
+            clip={5}
+            area={{ left: 26.1, top: 24.7, width: 33.8, height: 9.3 }}
+            placement="right"
+          >
+            <p>El presupuesto se abre «No guardado» y ya trae al proveedor, sin que lo elijas.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={5}
+            area={{ left: 61.3, top: 34.6, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>«Válida hasta» llega con una fecha sugerida, 30 días después de hoy. Cámbiala por la fecha que el proveedor te dio.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={6}
+            area={{ left: 61.3, top: 34.6, width: 33.8, height: 9.3 }}
+            placement="left"
+          >
+            <p>Aquí la validez queda hasta el 31-01-2027.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir un artículo"
+            clip={7}
+            area={{ left: 26.1, top: 45.4, width: 7.6, height: 5.6 }}
+            placement="right"
+          >
+            <p>La tabla «Productos» está vacía. Pulsa «Añadir fila» para agregar un artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Código del artículo"
+            clip={8}
+            area={{ left: 31.8, top: 38.5, width: 10.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Elige el artículo de la lista: PAP-001. La fila toma su unidad y su almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad"
+            clip={9}
+            area={{ left: 41.7, top: 38.5, width: 7.8, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>Escribe en «Cantidad» lo que el proveedor cotizó: 100 unidades.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio"
+            clip={10}
+            area={{ left: 58.6, top: 38.5, width: 10.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>La fila trae el precio de la lista de precios. Escribe en «Precio» el que el proveedor ofreció: 16.500.</p>
+          </TourScene>
+          <TourScene
+            heading="Total"
+            clip={11}
+            area={{ left: 73, top: 53.2, width: 22, height: 9.3 }}
+            placement="top"
+          >
+            <p>Datarraya multiplica cantidad por precio y calcula el total: 1.650.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={11}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Guardar». Mientras no lo hagas, el presupuesto no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto guardado"
+            clip={12}
+            area={{ left: 50.1, top: 1.1, width: 6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El presupuesto queda en «Borrador» y ya tiene su número.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={12}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Validar» para dejar los precios registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={13}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si deseas validar de forma permanente. Responde «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto validado"
+            clip={14}
+            area={{ left: 54.4, top: 1.1, width: 6.1, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado cambia a «Validado»: el presupuesto ya no se edita.</p>
+          </TourScene>
+          <TourScene heading="Precios registrados">
+            <p>Los precios del proveedor quedaron registrados en un presupuesto validado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Qué se hace" clip={0}>
+            <p>Andrés, de compras, recibió los precios de un proveedor y quiere dejarlos registrados. Mira cómo crea el presupuesto de proveedor desde la ficha del proveedor, desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Entrar a Compras"
+            clip={1}
+            area={{ left: 59.8, top: 32.6, width: 16.7, height: 3.6 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la pantalla y selecciona el módulo «Compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir los proveedores"
+            clip={1}
+            area={{ left: 10.8, top: 49, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>En la hoja del módulo, toca «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Buscar el proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 7, width: 22.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre del proveedor en el filtro «Identificador».</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir el proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 15.4, width: 95.1, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca la fila del proveedor que te envió los precios.</p>
+          </TourScene>
+          <TourScene
+            heading="Proveedor abierto"
+            clip={3}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Se abre la ficha del proveedor. Desde aquí creas su presupuesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Abrir Crear"
+            clip={3}
+            area={{ left: 66.2, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el menú «⋯». Allí está «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto de Proveedor"
+            clip={4}
+            area={{ left: 4.1, top: 20.6, width: 49.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En el submenú de «Crear», toca «Presupuesto de Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto nuevo"
+            clip={5}
+            area={{ left: 6.2, top: 21.1, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>El presupuesto se abre sin guardar, con el proveedor ya puesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Válida hasta"
+            clip={5}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>«Válida hasta» llega con una fecha sugerida, 30 días después de hoy. Cámbiala por la que te dio el proveedor.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha escrita"
+            clip={6}
+            area={{ left: 6.2, top: 46.3, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La validez queda hasta el 31-01-2027.</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir un artículo"
+            clip={7}
+            area={{ left: 6.2, top: 38.7, width: 24.9, height: 4.7 }}
+            placement="top"
+          >
+            <p>La tabla «Productos» está vacía. Toca «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Código del artículo"
+            clip={8}
+            area={{ left: 16.2, top: 13.9, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La fila se abre en «Editando fila #1». Elige el artículo PAP-001 en «Código del Producto».</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad"
+            clip={9}
+            area={{ left: 16.2, top: 47.4, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Escribe en «Cantidad» lo que el proveedor cotizó: 100.</p>
+          </TourScene>
+          <TourScene
+            heading="Precio"
+            clip={10}
+            area={{ left: 16.2, top: 47.5, width: 67.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>La fila trae el precio de la lista. Escribe en «Precio» el que el proveedor ofreció: 16.500.</p>
+          </TourScene>
+          <TourScene
+            heading="Total"
+            clip={11}
+            area={{ left: 6.2, top: 62.3, width: 87.7, height: 7.9 }}
+            placement="top"
+          >
+            <p>Cerrada la fila, Datarraya calcula el total: 1.650.000.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar"
+            clip={11}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, el presupuesto no existe.</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto guardado"
+            clip={12}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja de «No guardado» pasa a rojo: «Borrador», con su número.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar"
+            clip={12}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para dejar los precios registrados.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar"
+            clip={13}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si deseas validar de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Presupuesto validado"
+            clip={14}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul indica «Validado»: el presupuesto ya no se edita.</p>
+          </TourScene>
+          <TourScene heading="Precios registrados">
+            <p>Los precios del proveedor quedaron registrados en un presupuesto validado.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

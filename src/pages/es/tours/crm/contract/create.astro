@@ -1,0 +1,293 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un contrato con un cliente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/contract/create'
+const CLIP_COUNT = 13
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar en Datarraya un contrato con un cliente, un proveedor o un empleado."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un contrato con un cliente" clip={0}>
+            <p>Sofía, del equipo comercial, va a registrar un contrato de suministro con una constructora. Mira cómo lo deja guardado y validado.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Contrato»"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Contrato» en «Buscar o escribir un comando» y elige «Lista Contrato».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar Contrato»"
+            clip={3}
+            area={{ left: 85, top: 0.6, width: 13.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista de contratos, selecciona «Agregar Contrato». Si el botón no aparece, tu usuario no puede crear contratos y debes pedir el permiso al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entidad y parte"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 68.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>El contrato nuevo trae «Cliente» en «Tipo de entidad», que es lo que corresponde a un contrato de venta. Después elige la parte en «Nombre de Parte».</p>
+          </TourScene>
+          <TourScene
+            heading="Parte elegida"
+            clip={5}
+            area={{ left: 61.3, top: 7.6, width: 33.8, height: 29 }}
+            placement="left"
+          >
+            <p>Al elegir la parte, Datarraya llena solo «Nombre completo de la parte».</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas del contrato"
+            clip={6}
+            area={{ left: 26.1, top: 26, width: 68.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Período de Contrato» escribe la «Fecha de inicio» y la «Fecha Final».</p>
+          </TourScene>
+          <TourScene
+            heading="Vigencia indicada"
+            clip={7}
+            area={{ left: 26.1, top: 26, width: 68.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Las fechas quedan escritas: el contrato rige del 1 de diciembre de 2026 al 30 de noviembre de 2027.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de contrato"
+            clip={8}
+            area={{ left: 26.1, top: 26, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>En «Plantilla de Contrato» elige la plantilla que quieras usar. Si no usas plantilla, escribes tú los «Terminos y Condiciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Términos desde la plantilla"
+            clip={9}
+            area={{ left: 26.1, top: 31, width: 68.9, height: 56.8 }}
+            placement="top"
+          >
+            <p>La plantilla escribe los «Terminos y Condiciones» con el nombre de la parte y las fechas que ya pusiste.</p>
+          </TourScene>
+          <TourScene
+            heading="Requiere Cumplimiento"
+            clip={10}
+            area={{ left: 26.1, top: 36, width: 68.9, height: 36.4 }}
+            placement="top"
+          >
+            <p>La plantilla marca «Requiere Cumplimiento» y trae sus obligaciones. Sin plantilla, marca la casilla y usa «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={10}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Guardar». Mientras no lo hagas, el contrato no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Contrato guardado"
+            clip={11}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el contrato existe. Por ahora es un «Borrador».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={11}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Validar» para dejar el contrato en firme.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={12}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Datarraya pregunta si quieres validar el contrato de forma permanente. Selecciona «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «No Firmado»"
+            clip={13}
+            area={{ left: 55.6, top: 1.1, width: 7.4, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» lo confirma y el contrato queda «No Firmado» hasta que se registre su firma.</p>
+          </TourScene>
+          <TourScene heading="Contrato registrado">
+            <p>El contrato con la constructora ya está validado, con su vigencia, sus términos y sus obligaciones.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un contrato con un cliente" clip={0}>
+            <p>Sofía, del equipo comercial, va a registrar desde el celular un contrato de suministro con una empresa. Mira cómo lo deja guardado y validado.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca «Contrato»"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 29, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Contrato» en «Buscar o escribir un comando» y toca «Lista Contrato».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Agregar»"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la lista de contratos, toca «Agregar». Si el botón no aparece, tu usuario no puede crear contratos y debes pedir el permiso al administrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de entidad y parte"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 20.4 }}
+            placement="bottom"
+          >
+            <p>El contrato nuevo trae «Cliente» en «Tipo de entidad», que es lo que corresponde a un contrato de venta. Después elige la parte en «Nombre de Parte».</p>
+          </TourScene>
+          <TourScene
+            heading="Parte elegida"
+            clip={5}
+            area={{ left: 6.2, top: 19, width: 87.7, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>Al elegir la parte, Datarraya llena solo «Nombre completo de la parte».</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas del contrato"
+            clip={6}
+            area={{ left: 6.2, top: 26.8, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>En «Período de Contrato» escribe la «Fecha de inicio» y la «Fecha Final».</p>
+          </TourScene>
+          <TourScene
+            heading="Vigencia indicada"
+            clip={7}
+            area={{ left: 6.2, top: 26.8, width: 87.7, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Las fechas quedan escritas: el contrato rige del 1 de diciembre de 2026 al 30 de noviembre de 2027.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla de contrato"
+            clip={8}
+            area={{ left: 6.2, top: 27, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En «Plantilla de Contrato» elige la plantilla que quieras usar. Si no usas plantilla, escribes tú los «Terminos y Condiciones».</p>
+          </TourScene>
+          <TourScene
+            heading="Términos desde la plantilla"
+            clip={9}
+            area={{ left: 6.2, top: 42, width: 87.7, height: 28 }}
+            placement="top"
+          >
+            <p>La plantilla escribe los «Terminos y Condiciones» con el nombre de la parte y las fechas que ya pusiste.</p>
+          </TourScene>
+          <TourScene
+            heading="Requiere Cumplimiento"
+            clip={10}
+            area={{ left: 6.2, top: 46, width: 87.7, height: 22 }}
+            placement="top"
+          >
+            <p>Esta plantilla marca «Requiere Cumplimiento» y trae sus obligaciones en «Términos de Cumplimiento». Sin plantilla, marca la casilla y agrega las obligaciones con «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Guardar»"
+            clip={10}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Guardar». Mientras no lo hagas, el contrato no se crea.</p>
+          </TourScene>
+          <TourScene
+            heading="Contrato guardado"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que el contrato existe. Por ahora es un borrador.</p>
+          </TourScene>
+          <TourScene
+            heading="Botón «Validar»"
+            clip={11}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Validar» para dejar el contrato en firme.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma la validación"
+            clip={12}
+            area={{ left: 84.5, top: 15, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si quieres validar el contrato de forma permanente. Toca «Si».</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «No Firmado»"
+            clip={13}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El aviso «Validado» lo confirma y el punto de color junto al título marca el contrato como «No Firmado» hasta que se registre su firma.</p>
+          </TourScene>
+          <TourScene heading="Contrato registrado">
+            <p>El contrato con la empresa ya está validado, con su vigencia, sus términos y sus obligaciones.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

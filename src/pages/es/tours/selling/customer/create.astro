@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar un cliente nuevo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/customer/create'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar un cliente en Datarraya con sus condiciones de venta."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cliente nuevo" clip={0}>
+            <p>Librería El Samán Azul va a comprar al por mayor y a crédito. Mira cómo Camila la registra antes de venderle.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el cliente"
+            clip={1}
+            area={{ left: 83.9, top: 0.6, width: 14.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En Ventas, abre «Cliente» y selecciona «Agregar Cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={2}
+            area={{ left: 28.3, top: 93.2, width: 16.2, height: 5.6 }}
+            placement="top"
+          >
+            <p>Esta ventana corta no pide categoría ni territorio. Selecciona «Editar formulario completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Datos principales"
+            clip={3}
+            area={{ left: 26.1, top: 14.9, width: 68.9, height: 19.2 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre, confirma el tipo «Compañía» y elige la categoría y el territorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de venta"
+            clip={4}
+            area={{ left: 61.3, top: 52.6, width: 33.8, height: 19.2 }}
+            placement="left"
+          >
+            <p>En «Predeterminados» llena solo lo que difiere de lo general: esta librería compra con la lista mayorista y paga a 30 días.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos de impuestos"
+            clip={5}
+            area={{ left: 26.1, top: 14.9, width: 33.8, height: 25.5 }}
+            placement="right"
+          >
+            <p>En la pestaña «Impuesto», anota el ID Fiscal y elige la categoría de impuestos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que el cliente quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente habilitado"
+            clip={6}
+            area={{ left: 28.1, top: 0.8, width: 24.8, height: 5 }}
+            placement="bottom"
+          >
+            <p>El nombre ya encabeza la ficha, y el estado «Habilitado» indica que puedes venderle.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para vender"
+            clip={6}
+            area={{ left: 32.3, top: 38, width: 34.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Desde la ficha puedes hacerle una cotización o una orden de venta. Sus direcciones y contactos se agregan en «Dirección y Contacto».</p>
+          </TourScene>
+          <TourScene
+            heading="Ya está en la lista"
+            clip={7}
+            area={{ left: 22.7, top: 17.6, width: 77.3, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Al volver a «Cliente», la librería aparece de primera, con su categoría y su territorio.</p>
+          </TourScene>
+          <TourScene heading="Cliente registrado">
+            <p>Sus datos quedan en un solo lugar: las ventas toman de aquí la lista de precios, el plazo de pago y la categoría de impuestos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un cliente nuevo" clip={0}>
+            <p>Librería La Ceiba Dorada va a comprar al por mayor y a crédito. Mira cómo Camila la registra desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega el cliente"
+            clip={1}
+            area={{ left: 63, top: 0.5, width: 34.6, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Cliente» toca «Agregar».</p>
+          </TourScene>
+          <TourScene
+            heading="Formulario completo"
+            clip={2}
+            area={{ left: 2.6, top: 93.6, width: 53.7, height: 5.2 }}
+            placement="top"
+          >
+            <p>Esta ventana corta no pide categoría ni territorio. Toca «Editar formulario completo».</p>
+          </TourScene>
+          <TourScene
+            heading="Datos principales"
+            clip={3}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 41.6 }}
+            placement="bottom"
+          >
+            <p>Escribe el nombre, confirma el tipo «Compañía» y elige la categoría y el territorio.</p>
+          </TourScene>
+          <TourScene
+            heading="Condiciones de venta"
+            clip={4}
+            area={{ left: 6.2, top: 76.2, width: 87.7, height: 16.4 }}
+            placement="top"
+          >
+            <p>Baja a «Predeterminados» y llena solo lo que difiere de lo general: lista mayorista y pago a 30 días.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos de impuestos"
+            clip={5}
+            area={{ left: 6.2, top: 12.7, width: 87.7, height: 24.2 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «Impuesto», anota el ID Fiscal y elige la categoría de impuestos.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente guardado"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que el cliente quedó registrado.</p>
+          </TourScene>
+          <TourScene
+            heading="Cliente habilitado"
+            clip={6}
+            area={{ left: 10, top: 0.9, width: 38.5, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto azul junto al nombre significa «Habilitado»: ya puedes venderle.</p>
+          </TourScene>
+          <TourScene
+            heading="Listo para vender"
+            clip={6}
+            area={{ left: 16.6, top: 30.4, width: 66.6, height: 9 }}
+            placement="bottom"
+          >
+            <p>Desde la ficha puedes hacerle una cotización o una orden de venta. Sus direcciones y contactos se agregan en «Dirección y Contacto».</p>
+          </TourScene>
+          <TourScene
+            heading="Ya está en la lista"
+            clip={7}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>Vuelve con la flecha: la librería aparece de primera, con su tipo y su categoría.</p>
+          </TourScene>
+          <TourScene heading="Cliente registrado">
+            <p>Sus datos quedan en un solo lugar: las ventas toman de aquí la lista de precios, el plazo de pago y la categoría de impuestos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

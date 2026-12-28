@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Comprobar la consistencia del libro mayor de un producto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ledger-invariant-check/view'
+const DESKTOP_CLIPS = 4
+const MOBILE_CLIPS = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo comprobar en Datarraya que los movimientos del libro mayor de un producto son consistentes."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="¿Cuadran los movimientos?" clip={0}>
+            <p>Andrés quiere confirmar que las cifras guardadas en cada movimiento de una resma de papel coinciden con las recalculadas. Mira cómo lo hace.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En Almacén, selecciona «Inicio» en la barra lateral: allí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 49.9, top: 21.4, width: 20.2, height: 6.6 }}
+            placement="bottom"
+          >
+            <p>En «Informes de auditoría», selecciona «Comprobación de invariabilidad del libro mayor de existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Espera los filtros"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe abre vacío y no calcula nada hasta que se definan «Elemento» y «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y bodega"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Elige el producto y la bodega que quieres revisar. Con los dos definidos, el informe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del producto"
+            clip={3}
+            area={{ left: 22.7, top: 17, width: 77.3, height: 16.3 }}
+            placement="top"
+          >
+            <p>Cada fila es un movimiento del libro mayor, con las cifras guardadas y las recalculadas. Solo se consulta: el informe no corrige nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las filas con error"
+            clip={4}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Marca «Show Incorrect Entries» para ocultar los movimientos correctos y ver solo los que fallan.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada que corregir"
+            clip={4}
+            area={{ left: 55.3, top: 50.1, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» es el resultado esperado: ningún movimiento de este producto falla.</p>
+          </TourScene>
+          <TourScene heading="Libro mayor comprobado">
+            <p>Ya puedes repetir esta comprobación con otro producto y otra bodega cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="¿Cuadran los movimientos?" clip={0}>
+            <p>Andrés quiere confirmar que las cifras guardadas en cada movimiento de una resma de papel coinciden con las recalculadas. Mira cómo lo hace desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Inicio"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» y elige «Inicio»: allí están los informes del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 81.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Informes de auditoría», toca «Comprobación de invariabilidad del libro mayor de existencias».</p>
+          </TourScene>
+          <TourScene
+            heading="Espera los filtros"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe abre vacío y no calcula nada hasta que se definan «Elemento» y «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Producto y bodega"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>Elige el producto y la bodega que quieres revisar. Con los dos definidos, el informe se calcula solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Movimientos del producto"
+            clip={4}
+            area={{ left: 2.3, top: 24.1, width: 97.7, height: 13.9 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un movimiento del libro mayor, con las cifras guardadas y las recalculadas. Solo se consulta: el informe no corrige nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las filas con error"
+            clip={5}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>Marca «Show Incorrect Entries» para ocultar los movimientos correctos y ver solo los que fallan.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada que corregir"
+            clip={5}
+            area={{ left: 32.5, top: 59.7, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>«Nada para mostrar» es el resultado esperado: ningún movimiento de este producto falla.</p>
+          </TourScene>
+          <TourScene heading="Libro mayor comprobado">
+            <p>Ya puedes repetir esta comprobación con otro producto y otra bodega cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

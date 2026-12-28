@@ -1,0 +1,254 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las materias primas que necesita la producción pendiente'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/production-planning-report/view'
+const DESKTOP_CLIP_COUNT = 8
+const MOBILE_CLIP_COUNT = 10
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar las materias primas que necesitan los pedidos de venta pendientes de fabricar, y lo que hay en el almacén y por llegar, en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué materias primas hacen falta" clip={0}>
+            <p>Hay un pedido de mesas metálicas por fabricar y necesitas saber qué materias primas requiere, cuánto cubre el almacén y qué compras vienen en camino. Mira cómo el jefe de producción lo consulta en el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Manufactura» y, en su barra lateral, «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 49.9, top: 26.6, width: 20, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>En «Informes de planificación», selecciona «Informe de planificación de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y tipo de documento"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>«Compañía» y el tipo de documento, que empieza en «Orden de venta (OV)», ya vienen elegidos, por eso la tabla lista de entrada los pedidos pendientes de todos los clientes. Con ese tipo de documento puedes cambiar a «Solicitud de Materiales» u «Orden de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el pedido"
+            clip={2}
+            area={{ left: 47.6, top: 8.1, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Abre «Nombre de Documento», escribe el número del pedido y márcalo en la lista. Puedes marcar varios.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese pedido"
+            clip={3}
+            area={{ left: 25.2, top: 8.1, width: 42.7, height: 27.6 }}
+            placement="bottom"
+          >
+            <p>La tabla se actualiza sola y muestra solo el pedido elegido: su artículo, la mesa metálica, con 10 unidades en «Cant. pedido», y debajo sus materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>Falta decir en qué almacén se guardan las materias primas: en «Almacén de materia prima» elige «Taller PPR Materia Prima - DFS».</p>
+          </TourScene>
+          <TourScene
+            heading="El almacén de materia prima"
+            clip={4}
+            area={{ left: 25.2, top: 8.1, width: 48.3, height: 32.2 }}
+            placement="bottom"
+          >
+            <p>Con el almacén elegido, el informe toma de él las existencias para cubrir lo que pide el pedido. Las columnas de materias primas están a la derecha de la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades y llegadas"
+            clip={5}
+            area={{ left: 29.8, top: 19.7, width: 68.7, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>«Cant. Solicitada» es lo que se necesita y «Cantidad asignada» lo que cubre el almacén: tornillería 40 y 40, estructura soldada 10 y 0. A la derecha están las llegadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de clasificación"
+            clip={6}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>«Ordenar por» define cómo se ordenan los pedidos: por «Fecha de entrega», que es la opción elegida, o por «Importe total».</p>
+          </TourScene>
+          <TourScene
+            heading="Incluye el subensamblaje"
+            clip={6}
+            area={{ left: 85.1, top: 8.1, width: 13.4, height: 11.3 }}
+            placement="bottom"
+          >
+            <p>La estructura soldada es un subensamblaje con su propia lista de materiales. Marca «Incluir materias primas de subensamblaje» para ver qué lleva por dentro.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas del subensamblaje"
+            clip={7}
+            area={{ left: 25.3, top: 8.1, width: 73.2, height: 36.8 }}
+            placement="bottom"
+          >
+            <p>La estructura soldada se cambia por sus materias primas: la lámina «PPR-MAT-001» en dos filas y la tornillería.</p>
+          </TourScene>
+          <TourScene
+            heading="Faltante y compra en camino"
+            clip={8}
+            area={{ left: 58.2, top: 19.7, width: 40.3, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>De la lámina se necesitan 30 y el almacén cubre 20; los 10 que faltan van en la fila siguiente. Una compra de 50 llega el 05-01-2027.</p>
+          </TourScene>
+          <TourScene heading="Compras con tiempo">
+            <p>Ya sabes qué materias primas pide un pedido, cuánto cubre el almacén y qué compras llegan. Cambia el pedido o el almacén cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué materias primas hacen falta" clip={0}>
+            <p>Hay un pedido de mesas metálicas por fabricar y necesitas saber qué materias primas requiere, cuánto cubre el almacén y qué compras vienen en camino. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título de la pantalla para abrir la hoja de módulos, elige «Manufactura» y toca «Inicio».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 65.6, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En «Informes de planificación», toca «Informe de planificación de producción».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y tipo de documento"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>«Compañía» y el tipo de documento, que empieza en «Orden de venta (OV)», ya vienen elegidos, por eso la tabla lista de entrada los pedidos pendientes de todos los clientes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el pedido"
+            clip={3}
+            area={{ left: 2.3, top: 18.2, width: 95.4, height: 4.5 }}
+            placement="bottom"
+          >
+            <p>Toca «Nombre de Documento», escribe el número del pedido y márcalo en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese pedido"
+            clip={4}
+            area={{ left: 2.3, top: 0, width: 95.4, height: 35.6 }}
+            placement="bottom"
+          >
+            <p>La tabla se actualiza sola y muestra solo el pedido elegido: su artículo, la mesa metálica, y debajo sus materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el almacén"
+            clip={4}
+            area={{ left: 2.3, top: 4.7, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En «Almacén de materia prima» elige «Taller PPR Materia Prima - DFS», el almacén donde se guardan las materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="El almacén de materia prima"
+            clip={5}
+            area={{ left: 2.3, top: 4.7, width: 95.4, height: 34.8 }}
+            placement="bottom"
+          >
+            <p>Con el almacén elegido, el informe toma de él las existencias para cubrir lo que pide el pedido. Desliza la tabla para ver las materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades y llegadas"
+            clip={6}
+            area={{ left: 23.6, top: 22, width: 54.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>«Cant. Solicitada» dice cuánto se necesita y «Cantidad asignada» cuánto cubre el almacén: de la tornillería se piden 40 y hay 40; de la estructura soldada se piden 10 y no hay ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Compras en camino"
+            clip={7}
+            area={{ left: 17.2, top: 22, width: 80.5, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Al final de la tabla, «Fecha prevista de llegada» y «Cantidad de llegada» muestran las compras en camino de cada materia prima. Aquí no hay ninguna.</p>
+          </TourScene>
+          <TourScene
+            heading="Orden de clasificación"
+            clip={8}
+            area={{ left: 2.3, top: 29.4, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>«Ordenar por» define cómo se ordenan los pedidos: por «Fecha de entrega», que es la opción elegida, o por «Importe total».</p>
+          </TourScene>
+          <TourScene
+            heading="Incluye el subensamblaje"
+            clip={8}
+            area={{ left: 2.3, top: 35.1, width: 95.4, height: 5.5 }}
+            placement="bottom"
+          >
+            <p>La estructura soldada es un subensamblaje con su propia lista de materiales. Marca «Incluir materias primas de subensamblaje» para ver qué lleva por dentro.</p>
+          </TourScene>
+          <TourScene
+            heading="Materias primas del subensamblaje"
+            clip={9}
+            area={{ left: 2.3, top: 35.1, width: 95.4, height: 27.3 }}
+            placement="bottom"
+          >
+            <p>La estructura soldada ya no aparece como materia prima: se reemplaza por lo que lleva dentro, y ahora el pedido tiene tres filas de materias primas.</p>
+          </TourScene>
+          <TourScene
+            heading="Faltante y compra en camino"
+            clip={10}
+            area={{ left: 17.2, top: 40.9, width: 80.5, height: 21.4 }}
+            placement="top"
+          >
+            <p>Desliza hasta el final: de la lámina llega una compra de 50 el 05-01-2027. Las otras filas no tienen llegadas.</p>
+          </TourScene>
+          <TourScene heading="Compras con tiempo">
+            <p>Ya sabes qué materias primas pide un pedido, cuánto cubre el almacén y qué compras llegan. Cambia el pedido o el almacén cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

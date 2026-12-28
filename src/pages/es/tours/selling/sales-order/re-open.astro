@@ -1,0 +1,101 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Reabrir una orden de venta cerrada'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/selling/sales-order/re-open'
+const CLIP_COUNT = 3
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo reabrir una orden de venta cerrada en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Orden cerrada" clip={0}>
+            <p>En la lista de Orden de venta (OV), filtrada por «Cerrado», aparece la orden de Arquitectos Tres Samanes S.A.S. El cliente pidió más entregas: mira cómo Valentina la vuelve a abrir.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={1}
+            area={{ left: 56.4, top: 1.1, width: 5.6, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>Al abrir la orden, el encabezado muestra «Cerrado» junto al nombre del cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Re-Abrir»"
+            clip={2}
+            area={{ left: 74.9, top: 0.6, width: 12.3, height: 10 }}
+            placement="bottom"
+          >
+            <p>Abre «Estado» y selecciona «Re-Abrir». La orden deja de estar cerrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para entregar y facturar»"
+            clip={3}
+            area={{ left: 26.8, top: 1.1, width: 12.5, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>El estado pasa a «Para entregar y facturar», en naranja. Es el esperado: la orden vuelve a su etapa de entrega y facturación, y el stock pendiente queda reservado otra vez.</p>
+          </TourScene>
+          <TourScene heading="Orden abierta de nuevo">
+            <p>Ya puedes seguir entregando y facturando esta orden hasta completarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Orden cerrada" clip={0}>
+            <p>En la lista de Orden de venta (OV), filtrada por «Cerrado», aparece la orden de Consultores Alto Guayacán S.A.S. Mira cómo Valentina la vuelve a abrir desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={1}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>Toca la orden. El punto verde junto al título indica que está «Cerrado».</p>
+          </TourScene>
+          <TourScene
+            heading="Opción «Re-Abrir»"
+            clip={2}
+            area={{ left: 59, top: 0.5, width: 36.9, height: 9.2 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», luego «Estado», y elige «Re-Abrir». La orden deja de estar cerrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Para entregar y facturar»"
+            clip={3}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto pasa a naranja: «Para entregar y facturar». Es lo esperado: la orden vuelve a su etapa de entrega y facturación.</p>
+          </TourScene>
+          <TourScene heading="Orden abierta de nuevo">
+            <p>Ya puedes seguir entregando y facturando esta orden hasta completarla.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

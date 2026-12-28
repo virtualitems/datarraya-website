@@ -1,0 +1,229 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Crear una plantilla de contrato'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/crm/contract-template/create'
+const CLIP_COUNT = 11
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo crear en Datarraya una plantilla de contrato reutilizable."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una plantilla para repetir" clip={0}>
+            <p>Andrés Camacho, administrador del sistema, quiere dejar escrito un contrato que su equipo use una y otra vez. Mira cómo crea la plantilla.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 0.6, top: 7.6, width: 3.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista"
+            clip={2}
+            area={{ left: 28.2, top: 10.6, width: 43.7, height: 6.4 }}
+            placement="bottom"
+          >
+            <p>Escribe «Plantilla de Contrato» en «Buscar o escribir un comando» y elige «Lista Plantilla de Contrato».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una plantilla"
+            clip={3}
+            area={{ left: 79, top: 0.6, width: 19.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista selecciona «Agregar Plantilla de Contrato». Solo un usuario con el rol System Manager ve este botón; si falta, pide el rol al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el título"
+            clip={4}
+            area={{ left: 26.1, top: 7.6, width: 34.9, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre la plantilla nueva, sin guardar. Escribe el «Título»: es el nombre con el que la elegirás en los contratos.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe los términos"
+            clip={5}
+            area={{ left: 26.1, top: 17.5, width: 68.9, height: 22 }}
+            placement="bottom"
+          >
+            <p>«Términos y Condiciones del Contrato» es un editor de texto con barra de formato. Haz clic dentro y escribe el texto del contrato.</p>
+          </TourScene>
+          <TourScene
+            heading="Variables entre llaves"
+            clip={6}
+            area={{ left: 26.2, top: 26, width: 68.8, height: 12 }}
+            placement="bottom"
+          >
+            <p>Escribe entre dobles llaves el nombre de un campo del contrato, como party_name o start_date. En cada contrato se reemplaza por su valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Requiere cumplimiento"
+            clip={7}
+            area={{ left: 26.1, top: 71.8, width: 34.9, height: 5.1 }}
+            placement="top"
+          >
+            <p>Marca «Requiere Cumplimiento» cuando el contrato obliga a hacer seguimiento de obligaciones estándar.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade los requisitos"
+            clip={8}
+            area={{ left: 26.1, top: 77.4, width: 68.9, height: 21.8 }}
+            placement="top"
+          >
+            <p>Al marcar la casilla aparece la tabla «Términos y Condiciones de Cumplimiento». Selecciona «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe cada requisito"
+            clip={9}
+            area={{ left: 26.2, top: 85.8, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>La fila nueva está lista: escribe la obligación en «Requisito». Repite con «Añadir fila» por cada una.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la plantilla"
+            clip={10}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el requisito escrito, selecciona «Guardar». Si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla guardada"
+            clip={11}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la plantilla existe con el título que escribiste.</p>
+          </TourScene>
+          <TourScene heading="Lista para los contratos">
+            <p>Ya puedes elegir esta plantilla al crear un contrato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una plantilla para repetir" clip={0}>
+            <p>Andrés Camacho, administrador del sistema, quiere dejar escrito un contrato que su equipo use una y otra vez. Mira cómo crea la plantilla desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la búsqueda"
+            clip={1}
+            area={{ left: 23.5, top: 92.4, width: 28.1, height: 7.6 }}
+            placement="top"
+          >
+            <p>Toca «Buscar» en la barra inferior.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca la lista"
+            clip={2}
+            area={{ left: 10.8, top: 22.4, width: 50.7, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Escribe «Plantilla de Contrato» en el cuadro de búsqueda y toca «Lista Plantilla de Contrato».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una plantilla"
+            clip={3}
+            area={{ left: 70.3, top: 0.5, width: 27.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Agregar». Solo un usuario con el rol System Manager ve este botón; si falta, pide el rol al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el título"
+            clip={4}
+            area={{ left: 6.2, top: 6.5, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre la plantilla nueva, sin guardar. Escribe el «Título»: es el nombre con el que la elegirás en los contratos.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe los términos"
+            clip={5}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 22 }}
+            placement="bottom"
+          >
+            <p>«Términos y Condiciones del Contrato» es un editor de texto con barra de formato. Toca dentro y escribe el texto del contrato.</p>
+          </TourScene>
+          <TourScene
+            heading="Variables entre llaves"
+            clip={6}
+            area={{ left: 6.4, top: 28.3, width: 87.2, height: 12 }}
+            placement="bottom"
+          >
+            <p>Escribe entre dobles llaves el nombre de un campo del contrato, como party_name o start_date. En cada contrato se reemplaza por su valor.</p>
+          </TourScene>
+          <TourScene
+            heading="Requiere cumplimiento"
+            clip={7}
+            area={{ left: 6.2, top: 35.2, width: 87.7, height: 4.6 }}
+            placement="bottom"
+          >
+            <p>Marca «Requiere Cumplimiento» cuando el contrato obliga a hacer seguimiento de obligaciones estándar.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade los requisitos"
+            clip={8}
+            area={{ left: 6.2, top: 23, width: 87.7, height: 18.6 }}
+            placement="bottom"
+          >
+            <p>Al marcar la casilla aparece la tabla «Términos y Condiciones de Cumplimiento». Toca «Añadir fila».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe cada requisito"
+            clip={9}
+            area={{ left: 6.4, top: 30.2, width: 87.2, height: 6.7 }}
+            placement="bottom"
+          >
+            <p>La fila nueva está lista: escribe la obligación en «Requisito». Repite con «Añadir fila» por cada una.</p>
+          </TourScene>
+          <TourScene
+            heading="Guarda la plantilla"
+            clip={10}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el requisito escrito, toca «Guardar». Si sales antes, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Plantilla guardada"
+            clip={11}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma que la plantilla existe con el título que escribiste.</p>
+          </TourScene>
+          <TourScene heading="Lista para los contratos">
+            <p>Ya puedes elegir esta plantilla al crear un contrato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

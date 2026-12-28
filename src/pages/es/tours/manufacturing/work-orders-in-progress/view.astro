@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar las órdenes de trabajo en progreso'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/work-orders-in-progress/view'
+const DESKTOP_CLIP_COUNT = 4
+const MOBILE_CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar las órdenes de trabajo en progreso en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Órdenes a medias" clip={0}>
+            <p>Quieres saber qué órdenes de trabajo ya empezaron a fabricarse y aún no terminan. Mira cómo el jefe de producción las consulta en un informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 37.2, width: 17.1, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, selecciona «Órdenes de Trabajo en progreso».</p>
+          </TourScene>
+          <TourScene
+            heading="La lista de órdenes"
+            clip={2}
+            area={{ left: 26.1, top: 6, width: 71.4, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una orden validada que ya tiene movimientos de stock y cantidad pendiente: «Orden de trabajo», «Fecha» de creación, «Elemento», cantidades y «Compañía».</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={2}
+            area={{ left: 63, top: 6, width: 16.7, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>«To Produce» es la cantidad por producir y «Producido» lo fabricado hasta ahora. «To Produce» sale sin traducir.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra la lista"
+            clip={3}
+            area={{ left: 51.3, top: 6, width: 12.7, height: 20.6 }}
+            placement="bottom"
+          >
+            <p>Bajo cada título hay una caja de filtro. Al escribir «WIP-ART» en la de «Elemento», la tabla muestra solo las órdenes de ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una orden"
+            clip={3}
+            area={{ left: 26.1, top: 15.7, width: 16.6, height: 6.3 }}
+            placement="bottom"
+          >
+            <p>Selecciona el número de la orden que quieres revisar.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la orden"
+            clip={4}
+            area={{ left: 53.6, top: 5.8, width: 46.4, height: 7.5 }}
+            placement="left"
+          >
+            <p>La orden se abre en un panel lateral, con su estado «En Proceso», sin salir del informe. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene heading="En producción a la vista">
+            <p>Ya puedes revisar qué órdenes de trabajo están en marcha y abrir cualquiera de ellas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Órdenes a medias" clip={0}>
+            <p>Quieres saber qué órdenes de trabajo ya empezaron a fabricarse y aún no terminan. Mira cómo el jefe de producción las consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Manufactura» y elige «Inicio» en la hoja del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 56.1, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Entre los informes de producción, toca «Órdenes de Trabajo en progreso».</p>
+          </TourScene>
+          <TourScene
+            heading="La lista de órdenes"
+            clip={3}
+            area={{ left: 13.6, top: 5.1, width: 85.6, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una orden validada que ya tiene movimientos de stock y cantidad pendiente, con su «Orden de trabajo» y su «Fecha» de creación.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidades"
+            clip={4}
+            area={{ left: 49, top: 5.1, width: 51, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Al deslizar la tabla ves «Elemento», «To Produce» (cantidad por producir, sin traducir) y «Producido».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra la lista"
+            clip={5}
+            area={{ left: 10.3, top: 5.1, width: 41.8, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Bajo cada título hay una caja de filtro. Al escribir «WIP-ART» en la de «Elemento», la tabla muestra solo las órdenes de ese artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una orden"
+            clip={6}
+            area={{ left: 13.6, top: 13.4, width: 54.6, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla de vuelta y toca el número de la orden que quieres revisar.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la orden"
+            clip={7}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>En el celular la orden se abre como formulario completo, con su artículo en el título y su estado en el punto naranja, «En Proceso». Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+          <TourScene heading="En producción a la vista">
+            <p>Ya puedes revisar qué órdenes de trabajo están en marcha y abrir cualquiera de ellas cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

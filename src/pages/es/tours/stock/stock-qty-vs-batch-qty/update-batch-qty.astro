@@ -1,0 +1,150 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Corregir la cantidad de un lote desactualizado'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-qty-vs-batch-qty/update-batch-qty'
+const DESKTOP_CLIPS = 4
+const MOBILE_CLIPS = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo corregir en Datarraya la cantidad de un lote que no coincide con sus movimientos de existencias."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Un lote desactualizado" clip={0}>
+            <p>Laura, de Distribuciones Farallones, encontró un lote de leche cuya cantidad guardada no coincide con sus movimientos de existencias. Mira cómo la corrige en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 28.7, top: 11.7, width: 18.8, height: 3.9 }}
+            placement="right"
+          >
+            <p>En la barra izquierda de módulos selecciona «Buscar», escribe «Cant. de stock vs cant. de lote» y elige el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Lote con diferencia"
+            clip={2}
+            area={{ left: 22.7, top: 23.8, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un lote cuya cantidad guardada difiere de la de sus movimientos. Aquí el lote LAC-2613-D guarda 40 y sus movimientos suman 0.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={3}
+            area={{ left: 22.7, top: 24.6, width: 4.6, height: 5.4 }}
+            placement="bottom"
+          >
+            <p>Marca con la casilla la fila que quieres corregir. Si sales del informe sin pulsar el botón, no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Actualizar cantidad de lote"
+            clip={3}
+            area={{ left: 73.2, top: 0.6, width: 16.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Actualizar cantidad de lote». La corrección se aplica al instante, sin pedir confirmación.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de éxito"
+            clip={4}
+            area={{ left: 67.6, top: 91.4, width: 31.3, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Cantidad de lote actualizada correctamente» confirma que el lote ya guarda la cantidad de sus movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={4}
+            area={{ left: 55.3, top: 47.2, width: 10.7, height: 4.3 }}
+            placement="left"
+          >
+            <p>El informe se ejecutó de nuevo y ya no lista el lote: «Nada para mostrar» es lo esperado, porque las cantidades coinciden.</p>
+          </TourScene>
+          <TourScene heading="Lote corregido">
+            <p>La cantidad del lote quedó igual a la de sus movimientos de existencias.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Un lote desactualizado" clip={0}>
+            <p>Laura, de Distribuciones Farallones, encontró un lote de leche cuya cantidad guardada no coincide con sus movimientos de existencias. Mira cómo la corrige desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 69.2, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Cant. de stock vs cant. de lote» y toca el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Lote con diferencia"
+            clip={2}
+            area={{ left: 2.3, top: 25.9, width: 97.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un lote cuya cantidad guardada difiere de la de sus movimientos. Aquí el lote LAC-2613-D guarda 40 y sus movimientos suman 0.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={3}
+            area={{ left: 3.5, top: 26.5, width: 11, height: 5.2 }}
+            placement="bottom"
+          >
+            <p>Toca la casilla de la fila que quieres corregir. Si sales del informe sin pulsar el botón, no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Actualizar cantidad de lote"
+            clip={4}
+            area={{ left: 6.4, top: 8.5, width: 89.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Actualizar cantidad de lote». La corrección se aplica al instante, sin pedir confirmación.</p>
+          </TourScene>
+          <TourScene
+            heading="Aviso de éxito"
+            clip={5}
+            area={{ left: 41, top: 90.5, width: 59, height: 8.8 }}
+            placement="top"
+          >
+            <p>El aviso «Cantidad de lote actualizada correctamente» confirma que el lote ya guarda la cantidad de sus movimientos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nada para mostrar"
+            clip={5}
+            area={{ left: 32.5, top: 53.3, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>El informe se ejecutó de nuevo y ya no lista el lote: «Nada para mostrar» es lo esperado, porque las cantidades coinciden.</p>
+          </TourScene>
+          <TourScene heading="Lote corregido">
+            <p>La cantidad del lote quedó igual a la de sus movimientos de existencias.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

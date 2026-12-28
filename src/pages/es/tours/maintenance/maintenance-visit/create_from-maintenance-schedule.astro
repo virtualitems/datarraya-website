@@ -1,0 +1,438 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Registrar una visita planificada desde un calendario de mantenimiento'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/maintenance/maintenance-visit/create_from-maintenance-schedule'
+const DESKTOP_CLIP_COUNT = 21
+const MOBILE_CLIP_COUNT = 23
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo registrar una visita planificada desde un calendario de mantenimiento en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Una visita ya planificada" clip={0}>
+            <p>El técnico acaba de atender a un cliente y su calendario de mantenimiento ya estaba validado con tres fechas por visitar. Mira cómo se registra esa visita desde el propio calendario.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={1}
+            area={{ left: 0.4, top: 61.9, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda pulsa el módulo «Calidad»: ahí viven las pantallas de mantenimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la sección Mantenimiento"
+            clip={2}
+            area={{ left: 7.1, top: 36.2, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral de «Calidad» pulsa «Mantenimiento» para desplegar sus pantallas.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Calendario de Mantenimiento"
+            clip={3}
+            area={{ left: 7.1, top: 40.4, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Pulsa «Calendario de Mantenimiento» para ver la lista de calendarios.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el calendario validado"
+            clip={4}
+            area={{ left: 22.7, top: 40.4, width: 75.9, height: 7.4 }}
+            placement="top"
+          >
+            <p>Busca el calendario del cliente, con estado «Validado», y ábrelo. Solo un calendario validado permite registrar visitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas por visitar"
+            clip={5}
+            area={{ left: 23.9, top: 76.7, width: 51.7, height: 20 }}
+            placement="top"
+          >
+            <p>En «Programas» cada fecha prevista está «Pendiente». Mientras quede alguna sin visitar, el calendario ofrece crear la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú Crear"
+            clip={5}
+            area={{ left: 75.6, top: 0.6, width: 7.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Pulsa «Crear» en la parte superior. Si ya no quedara ninguna fecha pendiente, este botón no aparecería.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Visita de mantenimiento"
+            clip={6}
+            area={{ left: 76.6, top: 6.7, width: 13.5, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>El menú ofrece «Visita de mantenimiento». Púlsala.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del Producto"
+            clip={7}
+            area={{ left: 28.3, top: 13.5, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Se abre el cuadro «Introduzca los datos de la visita». Abre «Nombre del Producto» y elige el artículo que se atendió.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha prevista"
+            clip={8}
+            area={{ left: 28.3, top: 23.3, width: 43.4, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Con el artículo elegido, «Fecha prevista» ofrece solo sus fechas pendientes. Elige la que corresponde a esta visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear la visita"
+            clip={9}
+            area={{ left: 63.2, top: 37.5, width: 8.5, height: 5.6 }}
+            placement="top"
+          >
+            <p>Con el producto y la fecha elegidos, pulsa «Create Visit». Si cierras el cuadro sin pulsarlo, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="La visita ya trae datos"
+            clip={10}
+            area={{ left: 26.1, top: 7.6, width: 68.9, height: 29 }}
+            placement="bottom"
+          >
+            <p>La visita se abre con el cliente, el calendario de origen y la fecha de hoy como «Fecha de Mantenimiento». Revísalas: aún no está guardada.</p>
+          </TourScene>
+          <TourScene
+            heading="Lo que falta completar"
+            clip={11}
+            area={{ left: 26.2, top: 46.1, width: 68.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>En «Propósitos» ya viene el producto, pero «Persona de ventas» y «Trabajo Realizado» están vacíos y el «Estado de finalización» también. Abre la fila con el lápiz.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={12}
+            area={{ left: 50.7, top: 15.4, width: 31.4, height: 9.3 }}
+            placement="left"
+          >
+            <p>En la ventana de la fila, elige en «Persona de ventas» a quien hizo la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona elegida"
+            clip={13}
+            area={{ left: 50.7, top: 15.4, width: 31.4, height: 9.3 }}
+            placement="left"
+          >
+            <p>La persona queda en la fila. Falta lo más importante: lo que se hizo en la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo Realizado"
+            clip={14}
+            area={{ left: 16.7, top: 56.9, width: 65.4, height: 26.3 }}
+            placement="top"
+          >
+            <p>Más abajo está «Trabajo Realizado», obligatorio. Describe qué se hizo en la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Cerrar la fila"
+            clip={15}
+            area={{ left: 80.2, top: 6.1, width: 3.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con el trabajo escrito, cierra la ventana de la fila con la flecha de arriba a la derecha.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de finalización"
+            clip={16}
+            area={{ left: 26.1, top: 26.3, width: 33.8, height: 9.3 }}
+            placement="bottom"
+          >
+            <p>Elige el «Estado de finalización»: «Terminado completamente» o «Parcialmente completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la visita"
+            clip={17}
+            area={{ left: 91.9, top: 0.6, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con persona, trabajo y estado completos, pulsa «Guardar». Si falta alguno, un aviso lo nombra.</p>
+          </TourScene>
+          <TourScene
+            heading="Visita guardada"
+            clip={18}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el borrador de la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la visita"
+            clip={18}
+            area={{ left: 92.7, top: 0.6, width: 5.9, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El botón principal ahora dice «Validar». Púlsalo para registrar la visita de forma definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={19}
+            area={{ left: 68.4, top: 20.4, width: 3.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validas la visita de forma permanente. Pulsa «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Visita validada"
+            clip={20}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Aparece el aviso «Validado» y la visita queda en «Terminado completamente». Para volver al calendario, pulsa su enlace en «Calendario de Mantenimiento».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha marcada en el calendario"
+            clip={21}
+            area={{ left: 23.9, top: 73.8, width: 51.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>La primera fecha ahora muestra la «Fecha Real» de la visita y su estado «Terminado completamente»; las otras siguen «Pendiente».</p>
+          </TourScene>
+          <TourScene heading="Visita registrada">
+            <p>La visita planificada quedó registrada y el calendario sabe qué fechas faltan por visitar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Una visita ya planificada" clip={0}>
+            <p>El técnico acaba de atender a un cliente y su calendario de mantenimiento ya estaba validado con tres fechas por visitar. Mira cómo se registra esa visita desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la hoja de módulos"
+            clip={1}
+            area={{ left: 2.8, top: 0.7, width: 16.6, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título de la cabecera para abrir la hoja de módulos.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el módulo Calidad"
+            clip={2}
+            area={{ left: 80.1, top: 37.6, width: 15.1, height: 3.6 }}
+            placement="top"
+          >
+            <p>Desliza la fila de módulos y toca «Calidad»: ahí viven las pantallas de mantenimiento.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la sección Mantenimiento"
+            clip={3}
+            area={{ left: 10.8, top: 88.9, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>La hoja de «Calidad» trae la sección «Mantenimiento». Tócala para desplegarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Calendario de Mantenimiento"
+            clip={4}
+            area={{ left: 10.8, top: 83.9, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Calendario de Mantenimiento» para ver la lista de calendarios.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el calendario validado"
+            clip={5}
+            area={{ left: 2.6, top: 37.3, width: 97.4, height: 8.7 }}
+            placement="bottom"
+          >
+            <p>Toca el calendario del cliente, con estado «Validado». Solo uno validado permite registrar visitas.</p>
+          </TourScene>
+          <TourScene
+            heading="Fechas por visitar"
+            clip={6}
+            area={{ left: 6.4, top: 71.6, width: 86.9, height: 17.2 }}
+            placement="top"
+          >
+            <p>En «Programas» cada fecha prevista está pendiente. Mientras quede alguna, el calendario ofrece crear la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el menú ⋯"
+            clip={6}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» en la cabecera: en el celular el menú «Crear» está ahí.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Crear"
+            clip={7}
+            area={{ left: 4.1, top: 5.7, width: 64.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Crear». Si ya no quedara ninguna fecha pendiente, esta opción no estaría.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige Visita de mantenimiento"
+            clip={8}
+            area={{ left: 51.8, top: 6.4, width: 44.2, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>El submenú ofrece «Visita de mantenimiento». Tócala.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre del Producto"
+            clip={9}
+            area={{ left: 4.6, top: 12.9, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Se abre «Introduzca los datos de la visita». Toca «Nombre del Producto» y elige el artículo que se atendió.</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha prevista"
+            clip={10}
+            area={{ left: 4.6, top: 21.3, width: 90.8, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>«Fecha prevista» ofrece solo las fechas pendientes de ese artículo. Toca el campo y elige la de esta visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear la visita"
+            clip={11}
+            area={{ left: 67.6, top: 33.4, width: 27.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con producto y fecha elegidos, toca «Create Visit». Si cierras el cuadro sin tocarlo, no se crea nada.</p>
+          </TourScene>
+          <TourScene
+            heading="La visita ya trae datos"
+            clip={12}
+            area={{ left: 6.2, top: 14.9, width: 87.7, height: 24.8 }}
+            placement="bottom"
+          >
+            <p>La visita se abre con el cliente, el calendario de origen y la fecha de hoy como «Fecha de Mantenimiento». Aún no está guardada.</p>
+          </TourScene>
+          <TourScene
+            heading="Lo que falta completar"
+            clip={13}
+            area={{ left: 6.4, top: 46.7, width: 87.2, height: 6.7 }}
+            placement="top"
+          >
+            <p>En «Propósitos» ya viene el producto, pero faltan la persona de ventas y el trabajo realizado, y el estado de finalización. Abre la fila con el lápiz.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona de ventas"
+            clip={14}
+            area={{ left: 16.2, top: 33.1, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>En la ventana «Editando fila #1», elige en «Persona de ventas» a quien hizo la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Persona elegida"
+            clip={15}
+            area={{ left: 16.2, top: 33.1, width: 67.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>La persona queda en la fila. Falta lo más importante: lo que se hizo en la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Trabajo Realizado"
+            clip={16}
+            area={{ left: 16.2, top: 66, width: 67.7, height: 22.4 }}
+            placement="top"
+          >
+            <p>Más abajo está «Trabajo Realizado», obligatorio. Describe qué se hizo.</p>
+          </TourScene>
+          <TourScene
+            heading="Cerrar la fila"
+            clip={17}
+            area={{ left: 73.6, top: 5.9, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con el trabajo escrito, cierra la ventana de la fila con la flecha de arriba.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado de finalización"
+            clip={18}
+            area={{ left: 6.2, top: 29.3, width: 87.7, height: 7.9 }}
+            placement="bottom"
+          >
+            <p>Elige el «Estado de finalización»: «Terminado completamente» o «Parcialmente completado».</p>
+          </TourScene>
+          <TourScene
+            heading="Guardar la visita"
+            clip={19}
+            area={{ left: 75.9, top: 0.5, width: 21.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con persona, trabajo y estado completos, toca «Guardar». Si falta alguno, un aviso lo nombra.</p>
+          </TourScene>
+          <TourScene
+            heading="Visita guardada"
+            clip={20}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Guardado» confirma el borrador de la visita.</p>
+          </TourScene>
+          <TourScene
+            heading="Validar la visita"
+            clip={20}
+            area={{ left: 78.5, top: 0.5, width: 19.2, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El botón principal ahora dice «Validar». Tócalo para registrar la visita de forma definitiva.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirmar la validación"
+            clip={21}
+            area={{ left: 84.5, top: 17.5, width: 10.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si validas la visita de forma permanente. Toca «Sí».</p>
+          </TourScene>
+          <TourScene
+            heading="Visita validada"
+            clip={22}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>El aviso «Validado» confirma la visita, que queda «Terminado completamente». Para volver al calendario, toca su enlace en «Calendario de Mantenimiento».</p>
+          </TourScene>
+          <TourScene
+            heading="Fecha marcada en el calendario"
+            clip={23}
+            area={{ left: 6.4, top: 59.1, width: 86.9, height: 6.7 }}
+            placement="top"
+          >
+            <p>La primera fecha ahora muestra su «Fecha Real»; su estado «Terminado completamente» queda a la derecha en la tabla, y las otras fechas siguen pendientes.</p>
+          </TourScene>
+          <TourScene heading="Visita registrada">
+            <p>La visita planificada quedó registrada y el calendario sabe qué fechas faltan por visitar.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

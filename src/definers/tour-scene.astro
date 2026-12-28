@@ -1,0 +1,44 @@
+---
+/**
+ * Definition element <tour-scene>: the content of the consumer is the
+ * explanation of the step.
+ */
+import type { Placement } from './tour-scene.ts'
+
+interface Props {
+  heading: string
+  /** Clip shown before the explanation; 0 is the still image. */
+  clip?: number
+  /** Highlighted area, as percentages of the recorded screen. */
+  area?: {
+    readonly left: number
+    readonly top: number
+    readonly width: number
+    readonly height: number
+  }
+  placement?: Placement
+}
+
+const { heading, clip, area, placement } = Astro.props
+let box = ''
+if (area !== undefined) {
+  const { left, top, width, height } = area
+  box = `left:${left}%;top:${top}%;width:${width}%;height:${height}%`
+}
+---
+
+<tour-scene
+  heading={heading}
+  clip={clip}
+  placement={placement}
+  class="pointer-events-none absolute block"
+  style={box}
+>
+  <template><slot /></template>
+</tour-scene>
+
+<script>
+  import { TOUR_SCENE_TAG, TourSceneElement } from './tour-scene.ts'
+
+  customElements.define(TOUR_SCENE_TAG, TourSceneElement)
+</script>

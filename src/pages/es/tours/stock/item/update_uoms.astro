@@ -1,0 +1,133 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Agregar unidades de medida alternas a un producto'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/item/update_uoms'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo agregar una unidad de medida alterna con su factor de conversión a un producto en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Una caja, doce unidades" clip={0}>
+            <p>Papelería de Occidente vende fólderes sueltos y también por caja. Mira cómo Laura registra la caja de 12 como unidad alterna del producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el producto"
+            clip={1}
+            area={{ left: 22.7, top: 0.3, width: 30.4, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>En Almacén, abre «Elemento» y selecciona el producto. El formulario se abre en la pestaña «Detalles».</p>
+          </TourScene>
+          <TourScene
+            heading="Unidad alterna"
+            clip={2}
+            area={{ left: 29.5, top: 40.4, width: 23.9, height: 7.6 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «UdM» añade una fila y elige «Caja». Esa será la unidad alterna del producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Factor de conversión"
+            clip={3}
+            area={{ left: 52.5, top: 40.4, width: 20.8, height: 7.6 }}
+            placement="top"
+          >
+            <p>Escribe 12 en «Factor de conversión»: es el número de unidades de stock que trae una caja.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto guardado"
+            clip={4}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la unidad alterna ya está registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="La unidad en la tabla"
+            clip={4}
+            area={{ left: 23.9, top: 40.4, width: 51.7, height: 7.8 }}
+            placement="top"
+          >
+            <p>La fila de «Caja» con factor 12 queda en la tabla. Ya puedes elegirla en los documentos y las cantidades se convierten a la unidad de stock.</p>
+          </TourScene>
+          <TourScene heading="Unidad alterna lista">
+            <p>Ya puedes comprar y vender este producto por caja o por unidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Una caja, doce unidades" clip={0}>
+            <p>Papelería de Occidente vende grapas sueltas y también por caja. Mira cómo Laura registra desde el celular la caja de 12 como unidad alterna del producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el producto"
+            clip={1}
+            area={{ left: 9.5, top: 0.5, width: 39, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En Almacén, toca «Elemento» y luego el producto. El formulario se abre en la pestaña «Detalles».</p>
+          </TourScene>
+          <TourScene
+            heading="Unidad alterna"
+            clip={2}
+            area={{ left: 25.6, top: 33.8, width: 39, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>En la pestaña «UdM» toca «Añadir fila» y elige «Caja». Esa será la unidad alterna del producto.</p>
+          </TourScene>
+          <TourScene
+            heading="Factor de conversión"
+            clip={3}
+            area={{ left: 6.4, top: 33.8, width: 86.9, height: 6.7 }}
+            placement="top"
+          >
+            <p>Escribe 12 en «Factor de conversión»: es el número de unidades de stock que trae una caja.</p>
+          </TourScene>
+          <TourScene
+            heading="Producto guardado"
+            clip={4}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Al tocar «Guardar», el aviso «Guardado» confirma que la unidad alterna ya está registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="La unidad en la tabla"
+            clip={4}
+            area={{ left: 6.4, top: 33.8, width: 86.9, height: 6.7 }}
+            placement="top"
+          >
+            <p>La fila de «Caja» queda en la tabla. Ya puedes elegirla en los documentos y las cantidades se convierten a la unidad de stock.</p>
+          </TourScene>
+          <TourScene heading="Unidad alterna lista">
+            <p>Ya puedes comprar y vender este producto por caja o por unidad.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

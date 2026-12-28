@@ -1,0 +1,166 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el stock reservado para pedidos y producción'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/reserved-stock/view'
+const CLIP_COUNT_DESKTOP = 3
+const CLIP_COUNT_MOBILE = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar en Datarraya el stock reservado para pedidos y producción."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="¿Qué stock está reservado?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber cuánto stock está apartado para pedidos y producción. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>Con el módulo «Almacén» abierto, selecciona «Inicio» en la barra lateral. Ahí aparece la lista de informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={1}
+            area={{ left: 27, top: 21.4, width: 12.3, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Existencias Reservadas» para abrirlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía y con el último mes en «Desde la fecha» y «Hasta la fecha». Cámbialos cuando quieras otro período.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de comprobante"
+            clip={2}
+            area={{ left: 22.7, top: 14.7, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>«Tipo de Comprobante» llega con «Orden de venta (OV)», así que ves las reservas de pedidos de venta. Elige «Orden de trabajo» para ver las reservas de producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por reserva"
+            clip={2}
+            area={{ left: 49.7, top: 27.4, width: 34.1, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una reserva: el elemento y la cantidad reservada, junto con el documento al que se aparta el stock. Consultar no libera nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por elemento"
+            clip={3}
+            area={{ left: 60.1, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Escribe un código en «Elemento» y elige la opción. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo ese elemento"
+            clip={3}
+            area={{ left: 48.8, top: 27.4, width: 34.1, height: 25.1 }}
+            placement="bottom"
+          >
+            <p>La tabla queda con las reservas de ese elemento. Si no hubiera ninguna, el informe diría «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro período, otro tipo de comprobante u otros filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="¿Qué stock está reservado?" clip={0}>
+            <p>Laura, de Distribuciones Farallones, quiere saber desde el celular cuánto stock está apartado para pedidos y producción. Mira cómo lo consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Inicio de Almacén"
+            clip={1}
+            area={{ left: 10.8, top: 34.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Almacén» de la cabecera y elige «Inicio» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.3, width: 40.4, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>En la lista de informes de Inicio, toca «Existencias Reservadas».</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y período"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>El informe abre con tu compañía y con el último mes en «Desde la fecha» y «Hasta la fecha». Cámbialos cuando quieras otro período.</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo de comprobante"
+            clip={3}
+            area={{ left: 2.3, top: 41, width: 95.4, height: 4.7 }}
+            placement="top"
+          >
+            <p>«Tipo de Comprobante» llega con «Orden de venta (OV)», así que ves las reservas de pedidos de venta. Elige «Orden de trabajo» para ver las reservas de producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtra por elemento"
+            clip={4}
+            area={{ left: 2.3, top: 23.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Elemento», escribe un código y elige la opción. El informe se actualiza solo.</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por reserva"
+            clip={5}
+            area={{ left: 11.5, top: 25.4, width: 80.5, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una reserva de ese elemento, con su fecha y su almacén. Consultar no libera nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad reservada"
+            clip={6}
+            area={{ left: 35.9, top: 25.4, width: 31.5, height: 21.4 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hasta «Cant. Reservada»: es lo que está apartado para el documento de cada fila.</p>
+          </TourScene>
+          <TourScene heading="Consulta lista">
+            <p>Ya puedes repetir la consulta con otro período, otro tipo de comprobante u otros filtros cuando lo necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

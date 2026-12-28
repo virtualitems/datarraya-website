@@ -1,0 +1,222 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar la estructura de una lista de materiales'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/bom-explorer/view'
+const DESKTOP_CLIP_COUNT = 6
+const MOBILE_CLIP_COUNT = 8
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar la estructura de una lista de materiales en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIP_COUNT} />
+          <TourScene heading="Qué lleva un producto" clip={0}>
+            <p>Quieres saber todo lo que lleva un producto terminado, incluidos sus subensambles. Mira cómo el jefe de producción lo consulta en un informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 72.7, top: 30.1, width: 8.6, height: 3.9 }}
+            placement="left"
+          >
+            <p>Entre los informes de LdM, selecciona «LdM Explorador».</p>
+          </TourScene>
+          <TourScene
+            heading="Falta la LdM"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 45.5, height: 39.7 }}
+            placement="right"
+          >
+            <p>Mientras no elijas una LdM, el informe muestra «Por favor, defina los filtros» y el campo «LdM» sale marcado en rojo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la LdM"
+            clip={3}
+            area={{ left: 22.7, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="right"
+          >
+            <p>Escribe en «LdM» y elige de la lista la lista de materiales que quieres explorar. El informe se llena al elegirla.</p>
+          </TourScene>
+          <TourScene
+            heading="La estructura explotada"
+            clip={3}
+            area={{ left: 25.3, top: 14, width: 24.5, height: 38.9 }}
+            placement="right"
+          >
+            <p>Cada fila es un componente del producto, ordenado como se usa: primero el artículo con su nombre, y debajo de cada subensamble sus propios componentes, con sangría.</p>
+          </TourScene>
+          <TourScene
+            heading="Un subensamble"
+            clip={3}
+            area={{ left: 25.3, top: 28.3, width: 44.1, height: 6.3 }}
+            placement="top"
+          >
+            <p>Un subensamble lleva su propia LdM en la columna «LdM», y sus componentes aparecen justo debajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo fantasma"
+            clip={3}
+            area={{ left: 25.3, top: 42.1, width: 56.9, height: 6.3 }}
+            placement="top"
+          >
+            <p>La casilla de «Es artículo fantasma» marcada indica un artículo que no se fabrica aparte: solo agrupa sus componentes.</p>
+          </TourScene>
+          <TourScene
+            heading="Nivel de uso"
+            clip={4}
+            area={{ left: 77.9, top: 14, width: 8.8, height: 38.9 }}
+            placement="left"
+          >
+            <p>Al deslizar la tabla ves «LdM Nivel»: 0 para lo que lleva el producto directamente y 1 para lo que lleva cada subensamble. Más a la derecha está «Descripción estándar».</p>
+          </TourScene>
+          <TourScene
+            heading="Pliega un subensamble"
+            clip={5}
+            area={{ left: 25.3, top: 28.3, width: 44.1, height: 6.3 }}
+            placement="top"
+          >
+            <p>Selecciona la flecha junto al subensamble para ocultar sus componentes; vuelve a seleccionarla para mostrarlos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nivel y despliegue"
+            clip={6}
+            area={{ left: 21.5, top: 54.4, width: 78.2, height: 5.6 }}
+            placement="top"
+          >
+            <p>Bajo la tabla, «Establecer Nivel» muestra la estructura hasta el nivel que escribas. Con el nivel 1 solo quedan los componentes directos y aparece «Expandir todo» para abrirlo de nuevo.</p>
+          </TourScene>
+          <TourScene heading="Estructura a la vista">
+            <p>Ya puedes explorar cualquier lista de materiales hasta su último nivel. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIP_COUNT} />
+          <TourScene heading="Qué lleva un producto" clip={0}>
+            <p>Quieres saber todo lo que lleva un producto terminado, incluidos sus subensambles. Mira cómo el jefe de producción lo consulta desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Manufactura» y elige «Inicio» en la hoja del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 37.4, width: 28.4, height: 3.3 }}
+            placement="top"
+          >
+            <p>Entre los informes de LdM, toca «LdM Explorador».</p>
+          </TourScene>
+          <TourScene
+            heading="Falta la LdM"
+            clip={3}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 41.2 }}
+            placement="bottom"
+          >
+            <p>Mientras no elijas una LdM, el informe muestra «Por favor, defina los filtros» y el campo «LdM» sale marcado en rojo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la LdM"
+            clip={4}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «LdM», escribe y elige de la lista la lista de materiales que quieres explorar. El informe se llena al elegirla.</p>
+          </TourScene>
+          <TourScene
+            heading="La estructura explotada"
+            clip={4}
+            area={{ left: 11, top: 12, width: 80.3, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Cada fila es un componente del producto, con el artículo y su nombre; debajo de cada subensamble van sus propios componentes, con sangría.</p>
+          </TourScene>
+          <TourScene
+            heading="Un subensamble"
+            clip={4}
+            area={{ left: 11, top: 24.2, width: 80.3, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>La flecha marca un subensamble: debajo de él aparecen sus componentes.</p>
+          </TourScene>
+          <TourScene
+            heading="LdM del subensamble"
+            clip={5}
+            area={{ left: 0, top: 12, width: 32.8, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla: la columna «LdM» trae la lista de materiales propia de cada subensamble.</p>
+          </TourScene>
+          <TourScene
+            heading="Artículo fantasma"
+            clip={5}
+            area={{ left: 29.7, top: 12, width: 45, height: 29.3 }}
+            placement="bottom"
+          >
+            <p>La casilla de «Es artículo fantasma» marcada indica un artículo que no se fabrica aparte: solo agrupa sus componentes.</p>
+          </TourScene>
+          <TourScene
+            heading="Nivel de uso"
+            clip={6}
+            area={{ left: 29.9, top: 12, width: 29, height: 33.2 }}
+            placement="bottom"
+          >
+            <p>Más a la derecha, «LdM Nivel» es 0 para lo que lleva el producto directamente y 1 para lo que lleva cada subensamble.</p>
+          </TourScene>
+          <TourScene
+            heading="Pliega un subensamble"
+            clip={7}
+            area={{ left: 11, top: 24.2, width: 89, height: 5.3 }}
+            placement="bottom"
+          >
+            <p>Toca la flecha junto al subensamble para ocultar sus componentes; vuelve a tocarla para mostrarlos.</p>
+          </TourScene>
+          <TourScene
+            heading="Nivel y despliegue"
+            clip={8}
+            area={{ left: 0, top: 81, width: 100, height: 4.7 }}
+            placement="top"
+          >
+            <p>Bajo la tabla, «Establecer Nivel» muestra la estructura hasta el nivel que escribas. Con el nivel 1 solo quedan los componentes directos y aparece «Expandir todo».</p>
+          </TourScene>
+          <TourScene heading="Estructura a la vista">
+            <p>Ya puedes explorar cualquier lista de materiales hasta su último nivel. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

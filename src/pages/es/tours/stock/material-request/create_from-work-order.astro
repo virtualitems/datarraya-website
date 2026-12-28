@@ -1,0 +1,197 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Pedir los materiales de una orden de trabajo'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/material-request/create_from-work-order'
+const CLIP_COUNT = 6
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo pedir en Datarraya los materiales que una orden de trabajo aún necesita."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Faltan materiales" clip={0}>
+            <p>La orden de trabajo de las estructuras metálicas de silla ya está validada, pero sus tubos y tornillos siguen en la bodega. Mira cómo Diana los pide al almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las órdenes"
+            clip={1}
+            area={{ left: 4.6, top: 26.9, width: 17.1, height: 5.6 }}
+            placement="right"
+          >
+            <p>En Manufactura, selecciona «Orden de trabajo» en la barra lateral para ver las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 22.7, top: 0.3, width: 16.5, height: 6.1 }}
+            placement="bottom"
+          >
+            <p>Filtra por el identificador y abre la orden. El estado «No iniciado» indica que todavía no se ha transferido material.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicita los materiales"
+            clip={2}
+            area={{ left: 63.1, top: 0.6, width: 14.3, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Solicitud de Materiales» para pedir lo que la orden aún necesita.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad a solicitar"
+            clip={3}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 35.8 }}
+            placement="bottom"
+          >
+            <p>Datarraya propone la cantidad completa de la orden, con un máximo de 8. Selecciona «Crear» para abrir la solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los materiales"
+            clip={4}
+            area={{ left: 26.1, top: 71.5, width: 68.9, height: 28.1 }}
+            placement="top"
+          >
+            <p>La solicitud se abre con los materiales de la orden. Comprueba las cantidades, el almacén de destino y la fecha en que se requieren.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud guardada"
+            clip={5}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Al seleccionar «Guardar», el aviso «Guardado» confirma que la solicitud quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 61.3, top: 1.1, width: 5.9, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Borrador» significa que la solicitud todavía no está validada.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud validada"
+            clip={6}
+            area={{ left: 76.1, top: 91.4, width: 22.8, height: 7.8 }}
+            placement="top"
+          >
+            <p>Selecciona «Validar» y confirma. El aviso «Validado» indica que la solicitud ya está en firme.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Pendiente»"
+            clip={6}
+            area={{ left: 60.7, top: 1.1, width: 6.7, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Pendiente» en naranja es lo esperado: la solicitud queda a la espera de que se transfieran los materiales.</p>
+          </TourScene>
+          <TourScene heading="Materiales solicitados">
+            <p>La orden de trabajo ya tiene su solicitud de materiales validada y lista para atenderse.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Faltan materiales" clip={0}>
+            <p>La orden de trabajo de las estructuras metálicas de silla ya está validada, pero sus tubos y tornillos siguen en la bodega. Mira cómo Diana los pide al almacén desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre las órdenes"
+            clip={1}
+            area={{ left: 10.8, top: 64, width: 86.7, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca el título «Manufactura» y elige «Orden de trabajo» para ver las órdenes.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la orden"
+            clip={2}
+            area={{ left: 9.5, top: 0.5, width: 35, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Filtra por el identificador y toca la orden. El punto rojo indica el estado «No iniciado»: todavía no se ha transferido material.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicita los materiales"
+            clip={2}
+            area={{ left: 64.8, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯» y elige «Solicitud de Materiales» para pedir lo que la orden aún necesita.</p>
+          </TourScene>
+          <TourScene
+            heading="Cantidad a solicitar"
+            clip={3}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 30.5 }}
+            placement="bottom"
+          >
+            <p>Datarraya propone la cantidad completa de la orden, con un máximo de 8. Toca «Crear» para abrir la solicitud.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa los materiales"
+            clip={4}
+            area={{ left: 6.2, top: 75.6, width: 87.7, height: 24.1 }}
+            placement="top"
+          >
+            <p>La solicitud se abre con los materiales de la orden. Desliza la tabla y comprueba las cantidades y el almacén de destino.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud guardada"
+            clip={5}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Guardar»: el aviso «Guardado» confirma que la solicitud quedó registrada.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Borrador»"
+            clip={5}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto rojo es «Borrador»: la solicitud todavía no está validada.</p>
+          </TourScene>
+          <TourScene
+            heading="Solicitud validada"
+            clip={6}
+            area={{ left: 0.5, top: 92.7, width: 99, height: 6.6 }}
+            placement="top"
+          >
+            <p>Toca «Validar» y confirma. El aviso «Validado» indica que la solicitud ya está en firme.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Pendiente»"
+            clip={6}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja es «Pendiente». Es lo esperado: la solicitud espera a que se transfieran los materiales.</p>
+          </TourScene>
+          <TourScene heading="Materiales solicitados">
+            <p>La orden de trabajo ya tiene su solicitud de materiales validada y lista para atenderse.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

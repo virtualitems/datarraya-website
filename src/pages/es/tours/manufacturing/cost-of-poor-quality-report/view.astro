@@ -1,0 +1,238 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Consultar el costo de la mala calidad'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/manufacturing/cost-of-poor-quality-report/view'
+const CLIP_COUNT_DESKTOP = 9
+const CLIP_COUNT_MOBILE = 12
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo consultar el costo de la mala calidad de las tarjetas de trabajo correctivas en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT_DESKTOP} />
+          <TourScene heading="Cuánto cuesta rehacer" clip={0}>
+            <p>Eres jefe de producción y quieres saber cuánto costó el retrabajo de tus órdenes. Mira cómo Datarraya lo muestra en un informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 7.1, top: 7, width: 14.6, height: 3.7 }}
+            placement="right"
+          >
+            <p>En el módulo «Manufactura», selecciona «Inicio» en la barra lateral para ver los informes.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={1}
+            area={{ left: 27, top: 68.2, width: 21, height: 3.9 }}
+            placement="top"
+          >
+            <p>Selecciona «Informe sobre el coste de la mala calidad», en los informes de producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={2}
+            area={{ left: 21.5, top: 6, width: 78.2, height: 16.4 }}
+            placement="bottom"
+          >
+            <p>Compañía, «Desde la fecha» (hace un mes) y «Hasta la fecha» (ahora) traen valor. Los demás filtros son «Tarjeta de trabajo», «Orden de trabajo», «Operación», «Puesto de trabajo» y «Elemento».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por tarjeta"
+            clip={2}
+            area={{ left: 25.3, top: 20.7, width: 42, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una tarjeta de trabajo correctiva validada: su número, la orden de trabajo, el artículo y la operación de retrabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por orden de trabajo"
+            clip={3}
+            area={{ left: 72.6, top: 8.1, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Elige una «Orden de trabajo» y el informe deja solo la tarjeta correctiva de esa orden.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por puesto de trabajo"
+            clip={4}
+            area={{ left: 22.7, top: 14.7, width: 13.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con «Puesto de trabajo» ves cuánto retrabajo pasó por un mismo puesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por elemento"
+            clip={5}
+            area={{ left: 35.1, top: 14.7, width: 38.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Al elegir un «Elemento» aparecen también «Número de serie» y «Lote Nro.» para acotar más.</p>
+          </TourScene>
+          <TourScene
+            heading="Costo y tiempo"
+            clip={6}
+            area={{ left: 66.1, top: 20.7, width: 32.4, height: 29.7 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla a la derecha: «Puesto de trabajo», «Costo de Operación» y «Tiempo total (en minutos)», lo que costó rehacer cada tarjeta.</p>
+          </TourScene>
+          <TourScene
+            heading="Sin resultados"
+            clip={7}
+            area={{ left: 55.3, top: 53.8, width: 10.7, height: 4.3 }}
+            placement="top"
+          >
+            <p>Una orden sin retrabajo muestra «Nada para mostrar»: no tiene tarjetas correctivas en el período.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una tarjeta"
+            clip={8}
+            area={{ left: 25.9, top: 31.8, width: 9.1, height: 4 }}
+            placement="right"
+          >
+            <p>Selecciona el número de una tarjeta para ver su detalle.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la tarjeta"
+            clip={9}
+            area={{ left: 53.6, top: 5.8, width: 46.4, height: 7.5 }}
+            placement="left"
+          >
+            <p>Un panel lateral muestra la tarjeta correctiva con su orden, operación y puesto.</p>
+          </TourScene>
+          <TourScene heading="Calidad bajo control">
+            <p>Ya puedes revisar cuánto cuesta cada retrabajo por orden, puesto o elemento. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT_MOBILE} />
+          <TourScene heading="Cuánto cuesta rehacer" clip={0}>
+            <p>Eres jefe de producción y quieres saber cuánto costó el retrabajo de tus órdenes, desde el celular. Mira cómo Datarraya lo muestra.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Inicio»"
+            clip={1}
+            area={{ left: 10.8, top: 39.1, width: 86.7, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca el título «Manufactura» y elige «Inicio» en la hoja del módulo.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el informe"
+            clip={2}
+            area={{ left: 5.1, top: 18.2, width: 68.9, height: 3.3 }}
+            placement="bottom"
+          >
+            <p>Toca «Informe sobre el coste de la mala calidad», en los informes de producción.</p>
+          </TourScene>
+          <TourScene
+            heading="Los filtros del informe"
+            clip={3}
+            area={{ left: 0, top: 5.1, width: 100, height: 48.1 }}
+            placement="bottom"
+          >
+            <p>Compañía y las fechas traen valor (hace un mes hasta ahora); abajo están «Tarjeta de trabajo», «Orden de trabajo», «Operación», «Puesto de trabajo» y «Elemento».</p>
+          </TourScene>
+          <TourScene
+            heading="Una fila por tarjeta"
+            clip={4}
+            area={{ left: 11, top: 18.2, width: 89, height: 25.4 }}
+            placement="bottom"
+          >
+            <p>Cada fila es una tarjeta de trabajo correctiva validada, con su orden y su artículo.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por orden de trabajo"
+            clip={5}
+            area={{ left: 2.3, top: 29.6, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Elige una «Orden de trabajo» y queda solo su tarjeta correctiva.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por puesto de trabajo"
+            clip={6}
+            area={{ left: 2.3, top: 41, width: 95.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con «Puesto de trabajo» ves el retrabajo de un mismo puesto.</p>
+          </TourScene>
+          <TourScene
+            heading="Acota por elemento"
+            clip={7}
+            area={{ left: 2.3, top: 46.7, width: 95.4, height: 16.1 }}
+            placement="bottom"
+          >
+            <p>Al elegir un «Elemento» aparecen también «Número de serie» y «Lote Nro.».</p>
+          </TourScene>
+          <TourScene
+            heading="Puesto y costo"
+            clip={8}
+            area={{ left: 38.5, top: 63.2, width: 61.5, height: 25.4 }}
+            placement="top"
+          >
+            <p>Desliza la tabla: «Puesto de trabajo» y «Costo de Operación».</p>
+          </TourScene>
+          <TourScene
+            heading="Costo y tiempo"
+            clip={9}
+            area={{ left: 17.2, top: 63.2, width: 80.5, height: 25.4 }}
+            placement="top"
+          >
+            <p>Al final están «Costo de Operación» y «Tiempo total (en minutos)», lo que costó rehacer cada tarjeta.</p>
+          </TourScene>
+          <TourScene
+            heading="Sin resultados"
+            clip={10}
+            area={{ left: 32.5, top: 53.4, width: 35, height: 3.7 }}
+            placement="top"
+          >
+            <p>Una orden sin retrabajo muestra «Nada para mostrar».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige una tarjeta"
+            clip={11}
+            area={{ left: 12.8, top: 27.3, width: 29.8, height: 3.4 }}
+            placement="bottom"
+          >
+            <p>Toca el número de una tarjeta para ver su detalle.</p>
+          </TourScene>
+          <TourScene
+            heading="Se abre la tarjeta"
+            clip={12}
+            area={{ left: 0, top: 0, width: 100, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>La tarjeta correctiva se abre en su propia pantalla, con su orden, operación y puesto.</p>
+          </TourScene>
+          <TourScene heading="Calidad bajo control">
+            <p>Ya puedes revisar cuánto cuesta cada retrabajo. Consultar el informe no cambia ningún dato.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

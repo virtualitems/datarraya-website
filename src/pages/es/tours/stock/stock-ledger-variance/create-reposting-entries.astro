@@ -1,0 +1,149 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Corregir variaciones del libro mayor de existencias'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/stock-ledger-variance/create-reposting-entries'
+const CLIP_COUNT = 5
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo corregir en Datarraya los movimientos del libro mayor de existencias que muestran una variación, con entradas de reenvío."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un movimiento que no cuadra" clip={0}>
+            <p>Laura, de Distribuciones Farallones, encontró un movimiento de inventario cuyo valor no coincide con el saldo. Mira cómo lo corrige en Datarraya.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 32.5, top: 11.7, width: 19.6, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Buscar» en la barra izquierda, escribe «Variación del libro mayor de existencias» y elige el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y elemento"
+            clip={2}
+            area={{ left: 22.7, top: 8.1, width: 25.9, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con tu compañía. Elige el elemento que quieres revisar y el informe lista sus movimientos con variación.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={3}
+            area={{ left: 22.7, top: 26.7, width: 77.3, height: 6.5 }}
+            placement="bottom"
+          >
+            <p>Marca la casilla de cada fila que quieres corregir. Datarraya avisa cuántas filas llevas seleccionadas.</p>
+          </TourScene>
+          <TourScene
+            heading="Crear entradas de reenvío"
+            clip={3}
+            area={{ left: 73.5, top: 0.6, width: 16.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con la fila marcada, selecciona «Crear entradas de reenvío» en la cabecera. Antes consulta con contabilidad: el reenvío cambia el valor de las cuentas de inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={4}
+            area={{ left: 27.1, top: 29.7, width: 45.7, height: 9.9 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si estás seguro. Selecciona «Si» para crear las entradas; con «No» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entradas creadas"
+            clip={5}
+            area={{ left: 27.1, top: 3.1, width: 45.9, height: 17.5 }}
+            placement="bottom"
+          >
+            <p>El mensaje «Traspaso de entradas creadas» da el número de cada reenvío. Quedan en cola y se procesan en segundo plano.</p>
+          </TourScene>
+          <TourScene heading="Reenvío en marcha">
+            <p>Cuando termine el proceso, el movimiento queda corregido y deja de aparecer en el informe.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un movimiento que no cuadra" clip={0}>
+            <p>Laura, de Distribuciones Farallones, encontró desde el celular un movimiento de inventario cuyo valor no coincide con el saldo. Mira cómo lo corrige.</p>
+          </TourScene>
+          <TourScene
+            heading="Busca el informe"
+            clip={1}
+            area={{ left: 10.8, top: 22.4, width: 83.6, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Buscar» en la barra inferior, escribe «Variación del libro mayor de existencias» y toca el informe.</p>
+          </TourScene>
+          <TourScene
+            heading="Compañía y elemento"
+            clip={2}
+            area={{ left: 2.3, top: 6.9, width: 95.4, height: 10.4 }}
+            placement="bottom"
+          >
+            <p>El informe se abre con tu compañía. Elige el elemento que quieres revisar y el informe lista sus movimientos con variación.</p>
+          </TourScene>
+          <TourScene
+            heading="Marca la fila"
+            clip={3}
+            area={{ left: 2.3, top: 43.8, width: 97.7, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Toca la casilla de cada fila que quieres corregir.</p>
+          </TourScene>
+          <TourScene
+            heading="Menú «⋯»"
+            clip={3}
+            area={{ left: 87.4, top: 0.5, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Con la fila marcada, abre el menú «⋯» y toca «Crear entradas de reenvío». Antes consulta con contabilidad: el reenvío cambia el valor de las cuentas de inventario.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={4}
+            area={{ left: 0.8, top: 28, width: 98.5, height: 8.4 }}
+            placement="bottom"
+          >
+            <p>Datarraya pregunta si estás seguro. Toca «Si» para crear las entradas; con «No» no cambia nada.</p>
+          </TourScene>
+          <TourScene
+            heading="Entradas creadas"
+            clip={5}
+            area={{ left: 0.5, top: 0.2, width: 99, height: 14.9 }}
+            placement="bottom"
+          >
+            <p>El mensaje «Traspaso de entradas creadas» da el número de cada reenvío. Quedan en cola y se procesan en segundo plano.</p>
+          </TourScene>
+          <TourScene heading="Reenvío en marcha">
+            <p>Cuando termine el proceso, el movimiento queda corregido y deja de aparecer en el informe.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

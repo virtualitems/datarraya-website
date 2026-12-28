@@ -1,0 +1,165 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Base from '../../../../../roots/base.astro'
+import '../../../../../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const TITLE = 'Reservar el stock de una lista de selección'
+const PAGE_TITLE = `${TITLE} | Datarraya`
+const MEDIA_URL = '/es/tours/stock/pick-list/reserve'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Base
+  title={PAGE_TITLE}
+  description="Recorrido guiado: cómo reservar el stock de una lista de selección para entrega en Datarraya."
+  icon={ICON_URL}
+  siteName="Datarraya"
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Lista lista para entregar" clip={0}>
+            <p>Consultores Alto Guayacán tiene 52 resmas separadas en Bodega Principal. Ricardo tiene acceso al informe de existencias reservadas mediante el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Almacén"
+            clip={1}
+            area={{ left: 0.4, top: 45.0, width: 3.6, height: 6.4 }}
+            placement="right"
+          >
+            <p>En la barra izquierda, selecciona el módulo «Almacén».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Herramientas"
+            clip={2}
+            area={{ left: 7.1, top: 48.7, width: 12, height: 3.7 }}
+            placement="right"
+          >
+            <p>En la barra lateral, abre «Herramientas» para ver sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de selección"
+            clip={3}
+            area={{ left: 22.7, top: 17.6, width: 75.9, height: 7.4 }}
+            placement="bottom"
+          >
+            <p>Selecciona la lista de la fila. Ya está enviada y es para entregar al cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={4}
+            area={{ left: 41.7, top: 1.1, width: 4.2, height: 4.4 }}
+            placement="bottom"
+          >
+            <p>«Abrir» en naranja es el resultado esperado: la lista está enviada y la entrega aún no ocurre.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservar el stock"
+            clip={5}
+            area={{ left: 69.3, top: 5.8, width: 12.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En «Reservas de stock», elige «Reservar». Las cantidades se apartan para la orden según el stock disponible.</p>
+          </TourScene>
+          <TourScene
+            heading="Stock reservado"
+            clip={6}
+            area={{ left: 69.3, top: 10.0, width: 14.5, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El menú cambia: ahora ofrece «Anular reserva» y «Existencias Reservadas».</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias reservadas"
+            clip={7}
+            area={{ left: 21.5, top: 27.4, width: 78.2, height: 22.6 }}
+            placement="top"
+          >
+            <p>Con acceso al informe, verifica las cantidades reservadas: aquí, 40 unidades de PAP-019 y 12 de PAP-020 en Bodega Principal.</p>
+          </TourScene>
+          <TourScene heading="Stock listo para entregar">
+            <p>Si el informe no se abre, solicita acceso a ese informe al administrador. Las reservas ya creadas siguen vigentes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Lista lista para entregar" clip={0}>
+            <p>Consultores Alto Guayacán tiene 52 resmas separadas en Bodega Principal. Ricardo tiene acceso al informe mediante el rol System Manager.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Almacén"
+            clip={1}
+            area={{ left: 74.8, top: 21.4, width: 19.5, height: 10.2 }}
+            placement="left"
+          >
+            <p>Toca «Ventas» arriba y elige el módulo «Almacén» en la hoja que se abre.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Herramientas"
+            clip={2}
+            area={{ left: 10.8, top: 78.4, width: 78.2, height: 3.3 }}
+            placement="top"
+          >
+            <p>Toca «Herramientas» para ver sus opciones.</p>
+          </TourScene>
+          <TourScene
+            heading="Lista de selección"
+            clip={3}
+            area={{ left: 2.6, top: 15.4, width: 97.4, height: 8.8 }}
+            placement="bottom"
+          >
+            <p>Toca la lista de la fila. Ya está enviada y es para entregar al cliente.</p>
+          </TourScene>
+          <TourScene
+            heading="Estado «Abrir»"
+            clip={4}
+            area={{ left: 39.8, top: 0.9, width: 8.7, height: 3.8 }}
+            placement="bottom"
+          >
+            <p>El punto naranja significa «Abrir»: la lista está enviada y la entrega aún no ocurre.</p>
+          </TourScene>
+          <TourScene
+            heading="Reservar el stock"
+            clip={5}
+            area={{ left: 56.9, top: 12.8, width: 41, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «⋯», después «Reservas de stock» y elige «Reservar».</p>
+          </TourScene>
+          <TourScene
+            heading="Stock reservado"
+            clip={6}
+            area={{ left: 50.3, top: 16.4, width: 47.7, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El menú ahora muestra «Existencias Reservadas». Comprueba las cantidades, pues la reserva depende del stock disponible.</p>
+          </TourScene>
+          <TourScene
+            heading="Existencias reservadas"
+            clip={7}
+            area={{ left: 0, top: 80.2, width: 100, height: 19.8 }}
+            placement="top"
+          >
+            <p>Con acceso al informe, desliza la tabla para verificar las cantidades reservadas de cada artículo.</p>
+          </TourScene>
+          <TourScene heading="Stock listo para entregar">
+            <p>Si el informe no se abre, solicita acceso a ese informe al administrador. Las reservas ya creadas siguen vigentes.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Base>

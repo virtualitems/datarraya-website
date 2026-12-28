@@ -1,0 +1,35 @@
+---
+// Window and sidebar shared by the analytics screens.
+interface Props {
+  label: string
+  active: string
+}
+
+const { label, active } = Astro.props
+
+const SECTIONS = [
+  { title: 'Consultas', top: 80, items: ['Pedidos pendientes'] },
+  { title: 'Gráficos', top: 158, items: ['Ventas por mes', 'Ventas por línea', 'Indicadores', 'Ventas por estado'] },
+  { title: 'Tableros', top: 330, items: ['Análisis de ventas'] }
+] as const
+---
+
+<svg viewBox="0 48 900 572" role="img" aria-label={label} class="block h-auto w-full"
+    font-size="14" fill="#171717">
+  <rect width="900" height="620" fill="#fff" />
+  <path d="M176 48V620" stroke="#e5e5e5" />
+  {SECTIONS.map((section) => (
+    <g>
+      <text x="16" y={section.top} font-weight="600">{section.title}</text>
+      <text x="156" y={section.top + 1} font-size="18" text-anchor="middle">+</text>
+      {section.items.map((item, index) => (
+        <g>
+          {item === active && <rect x="8" y={section.top + 12 + index * 30} width="160" height="28" rx="7" fill="#f3f3f3" />}
+          <rect x="18" y={section.top + 20 + index * 30} width="11" height="11" rx="2" fill="none" stroke="#525252" />
+          <text x="37" y={section.top + 31 + index * 30} font-size="13">{item}</text>
+        </g>
+      ))}
+    </g>
+  ))}
+  <slot />
+</svg>

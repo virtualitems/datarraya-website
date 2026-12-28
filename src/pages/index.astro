@@ -1,0 +1,104 @@
+---
+import AssistantOverview from '../composites/assistant-overview.astro'
+import BrandLandscape from '../composites/brand-landscape.astro'
+import ContactSection from '../composites/contact-section.astro'
+import ERPOverview from '../composites/erp-overview.astro'
+import FAQSection from '../composites/faq-section.astro'
+import PricingSection from '../composites/pricing-section.astro'
+import ProductHero from '../composites/product-hero.astro'
+import SiteFooter from '../composites/site-footer.astro'
+import SiteHeader from '../composites/site-header.astro'
+import Insights from '../composites/insights.astro'
+import { PLANS } from '../composites/plans'
+import Base from '../roots/base.astro'
+import socialCard from '../assets/social-card.jpg?url'
+import '../styles/global.css'
+
+const ICON_URL = '/favicon.svg'
+const CONTACT_EMAIL = 'contacto@alejandrocr.co'
+const DEMO_SUBJECT = encodeURIComponent('Solicitud de demostración de Datarraya')
+const DEMO_BODY = encodeURIComponent(
+  'Hola, me interesa conocer Datarraya para mi empresa. Quisiera coordinar una demostración.'
+)
+const DEMO_HREF = `mailto:${CONTACT_EMAIL}?subject=${DEMO_SUBJECT}&body=${DEMO_BODY}`
+
+const TITLE = 'Datarraya: ERP con inteligencia artificial para empresas'
+const DESCRIPTION = 'ERP con asistente de inteligencia artificial para distribuidores y mipymes: compras, ventas, inventarios y finanzas. Desde $1.250.000 COP/mes más impuestos.'
+
+// Identifiers are absolute URLs, so the graph is published only with a public site address.
+const HOME_URL = Astro.site?.href
+const ORGANIZATION_ID = `${HOME_URL}#organization`
+
+const STRUCTURED_DATA = HOME_URL === undefined ? undefined : [
+  {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: 'Datarraya',
+    url: HOME_URL,
+    logo: new URL('/logo-square.svg', HOME_URL).href,
+    email: CONTACT_EMAIL,
+    address: { '@type': 'PostalAddress', addressRegion: 'Valle del Cauca', addressCountry: 'CO' }
+  },
+  {
+    '@type': 'WebSite',
+    name: 'Datarraya',
+    url: HOME_URL,
+    inLanguage: 'es-CO',
+    publisher: { '@id': ORGANIZATION_ID }
+  },
+  {
+    '@type': 'SoftwareApplication',
+    name: 'Datarraya',
+    description: DESCRIPTION,
+    url: HOME_URL,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    publisher: { '@id': ORGANIZATION_ID },
+    offers: PLANS.map((plan) => ({
+      '@type': 'Offer',
+      name: plan.name,
+      price: plan.monthlyPrice,
+      priceCurrency: 'COP',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: plan.monthlyPrice,
+        priceCurrency: 'COP',
+        unitCode: 'MON',
+        valueAddedTaxIncluded: false
+      }
+    }))
+  }
+]
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  image={socialCard}
+  imageAlt="Datarraya: ERP con inteligencia artificial para tu empresa"
+  icon={ICON_URL}
+  siteName="Datarraya"
+  structuredData={STRUCTURED_DATA}
+>
+  <SiteHeader />
+  <main id="main-content">
+    <ProductHero />
+    <AssistantOverview />
+    <Insights />
+    <ERPOverview />
+    <PricingSection />
+    <BrandLandscape />
+    <FAQSection />
+    <ContactSection email={CONTACT_EMAIL} demoHref={DEMO_HREF} />
+  </main>
+
+  <SiteFooter />
+</Base>
+
+<style is:global>
+  body {
+    --font-sans: system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    font-family: var(--font-sans);
+  }
+</style>
