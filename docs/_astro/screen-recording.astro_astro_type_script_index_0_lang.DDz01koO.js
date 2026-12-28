@@ -1,0 +1,1 @@
+import{n as e,t}from"./screen-recording.DzTM0Zwg.js";customElements.define(t,e);
