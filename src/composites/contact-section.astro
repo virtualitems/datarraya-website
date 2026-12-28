@@ -52,8 +52,31 @@ const DEMO_ENDPOINT = 'https://tqc5457pymbab2txklrssj3x2a0ptmqc.lambda-url.us-ea
           <textarea id="demo-need" name="need" rows="3" maxlength="1000" class="mt-1.5 block w-full rounded-lg border border-muted/75 px-3 py-2 text-base"></textarea>
         </div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-        <button type="submit" class="button-primary w-full disabled:cursor-wait disabled:opacity-60">{DEMO_ENDPOINT ? 'Enviar solicitud' : 'Continuar en mi correo'} <Icon name="mail" class="size-4" /></button>
-        <p id="demo-status" role="status" class="text-sm/6 text-muted empty:hidden"></p>
+        <button type="submit" class="button-primary w-full cursor-pointer disabled:cursor-wait disabled:opacity-60"><span data-label>{DEMO_ENDPOINT ? 'Enviar solicitud' : 'Continuar en mi correo'}</span> <Icon name="mail" class="size-4" /></button>
+        <div role="status">
+          <div id="demo-success" class="rounded-md bg-green-50 p-4" hidden>
+            <div class="flex">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="size-5 shrink-0 text-green-500">
+                <path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" fill-rule="evenodd" />
+              </svg>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-green-800">Recibimos tu solicitud</p>
+                <p class="mt-2 text-sm text-green-700">Te responderemos por correo.</p>
+              </div>
+            </div>
+          </div>
+          <div id="demo-error" class="rounded-md bg-red-50 p-4" hidden>
+            <div class="flex">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="size-5 shrink-0 text-red-500">
+                <path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" fill-rule="evenodd" />
+              </svg>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-red-800">No pudimos enviar la solicitud</p>
+                <p class="mt-2 text-sm text-red-700">Inténtalo de nuevo o escríbenos a {email}.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </form>
       {!DEMO_ENDPOINT && <noscript><a href={demoHref} class="button-primary mt-5">Continuar en mi correo</a></noscript>}
     </div>
@@ -81,9 +104,15 @@ const DEMO_ENDPOINT = 'https://tqc5457pymbab2txklrssj3x2a0ptmqc.lambda-url.us-ea
 
   /** Sends the request to the server and tells the visitor the result. */
   async function send(endpoint: string, fields: FormData) {
-    const status = document.querySelector<HTMLParagraphElement>('#demo-status')
+    const success = document.querySelector<HTMLDivElement>('#demo-success')
+    const failure = document.querySelector<HTMLDivElement>('#demo-error')
+    const label = SUBMIT?.querySelector<HTMLSpanElement>('[data-label]')
+    const text = label?.textContent ?? ''
+    if (success) success.hidden = true
+    if (failure) failure.hidden = true
     if (SUBMIT) SUBMIT.disabled = true
-    if (status) status.textContent = 'Enviando…'
+    if (label) label.textContent = 'Enviando…'
+    let result = failure
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -93,12 +122,14 @@ const DEMO_ENDPOINT = 'https://tqc5457pymbab2txklrssj3x2a0ptmqc.lambda-url.us-ea
       })
       if (!response.ok) throw new Error(String(response.status))
       FORM?.reset()
-      if (status) status.textContent = 'Recibimos tu solicitud. Te responderemos por correo.'
+      result = success
     } catch {
-      if (status) status.textContent = 'No pudimos enviar la solicitud. Escríbenos a ' + FORM?.dataset.email + '.'
+      // The error message is already selected.
     } finally {
       if (SUBMIT) SUBMIT.disabled = false
+      if (label) label.textContent = text
     }
+    if (result) result.hidden = false
   }
 
   if (FORM !== null) {
