@@ -15,8 +15,8 @@ interface Props {
 }
 
 const {
-  title = 'Alejandro Carrasco Rodríguez — Technical Lead · Web & AI Engineer',
-  description = 'Technical Lead and Web & AI Engineer specialized in AWS, web development, RPA/IPA automation, and AI-powered systems.',
+  title = 'Datarraya',
+  description = 'Datarraya integra la información dispersa de la operación y ofrece una visión completa para la toma de decisiones.',
   author,
   keywords,
   canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href,
@@ -45,6 +45,7 @@ const JSON_LD = structuredData && JSON.stringify({
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="only light">
     <meta name="description" content={description}>
     {canonical && <link rel="canonical" href={canonical}>}
     {author && <meta name="author" content={author}>}

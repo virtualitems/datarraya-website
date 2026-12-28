@@ -73,7 +73,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
-    color-scheme: light;
+    color-scheme: only light;
   }
 
   h1, h2, h3, h4 {

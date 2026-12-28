@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { email, demoHref } = Astro.props
+
+// "Endpoint" output of aws/demo-request.yaml. While empty, the form opens the visitor's mail app.
+const DEMO_ENDPOINT = 'https://tqc5457pymbab2txklrssj3x2a0ptmqc.lambda-url.us-east-1.on.aws/'
 ---
 
 <section id="demo" aria-labelledby="contact-title" class="sea-depth text-white">
@@ -18,8 +21,7 @@ const { email, demoHref } = Astro.props
           class="inline-block h-[0.96em] w-auto align-[-0.23em]" /> puede hacer por tu empresa
       </h2>
       <p class="mt-5 text-lg/7 text-white/90">
-        Solicita una demostración gratuita. Cuéntanos qué quieres mejorar en tu operación
-        y te mostramos cómo Datarraya puede ayudar a tu equipo.
+        Solicita una demostración gratuita. Te mostramos cómo Datarraya puede ayudar a tu equipo.
       </p>
       <a href="https://example.com" target="_blank" rel="noopener" class="button-primary mt-6">
         Agendar demostración <Icon name="arrowUpRight" class="size-4" />
@@ -28,8 +30,9 @@ const { email, demoHref } = Astro.props
 
     <div class="rounded-2xl bg-white p-5 text-ink lg:p-7">
       <h3 class="text-2xl font-semibold">Cuéntanos sobre tu empresa</h3>
-      <p class="mt-2 text-sm/6 text-muted">Completa tus datos y envía tu solicitud desde tu correo.</p>
-      <form id="demo-request" data-email={email} class="mt-5 space-y-4" hidden>
+      <p class="mt-2 text-sm/6 text-muted">{DEMO_ENDPOINT ? 'Completa tus datos y te responderemos por correo.' : 'Completa tus datos y envía tu solicitud desde tu correo.'}</p>
+      <form id="demo-request" data-email={email} data-endpoint={DEMO_ENDPOINT}
+        action={DEMO_ENDPOINT || undefined} method="post" class="mt-5 space-y-4" hidden={!DEMO_ENDPOINT}>
         <div>
           <label for="demo-email" class="text-sm font-semibold">Correo electrónico</label>
           <input id="demo-email" name="email" type="email" autocomplete="email" required
@@ -45,12 +48,14 @@ const { email, demoHref } = Astro.props
           </select>
         </div>
         <div>
-          <label for="demo-need" class="text-sm font-semibold">¿Qué quieres mejorar? (opcional)</label>
+          <label for="demo-need" class="text-sm font-semibold">¿Qué tareas le confiarías a Datarraya? (opcional)</label>
           <textarea id="demo-need" name="need" rows="3" maxlength="1000" class="mt-1.5 block w-full rounded-lg border border-muted/75 px-3 py-2 text-base"></textarea>
         </div>
-        <button type="submit" class="button-primary w-full disabled:cursor-wait disabled:opacity-60">Continuar en mi correo <Icon name="mail" class="size-4" /></button>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+        <button type="submit" class="button-primary w-full disabled:cursor-wait disabled:opacity-60">{DEMO_ENDPOINT ? 'Enviar solicitud' : 'Continuar en mi correo'} <Icon name="mail" class="size-4" /></button>
+        <p id="demo-status" role="status" class="text-sm/6 text-muted empty:hidden"></p>
       </form>
-      <noscript><a href={demoHref} class="button-primary mt-5">Continuar en mi correo</a></noscript>
+      {!DEMO_ENDPOINT && <noscript><a href={demoHref} class="button-primary mt-5">Continuar en mi correo</a></noscript>}
     </div>
   </div>
 </section>
@@ -74,11 +79,38 @@ const { email, demoHref } = Astro.props
   // Time the button stays locked, so that one request does not open several messages.
   const LOCK_MILLISECONDS = 2500
 
+  /** Sends the request to the server and tells the visitor the result. */
+  async function send(endpoint: string, fields: FormData) {
+    const status = document.querySelector<HTMLParagraphElement>('#demo-status')
+    if (SUBMIT) SUBMIT.disabled = true
+    if (status) status.textContent = 'Enviando…'
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(fields)),
+        signal: AbortSignal.timeout(15000)
+      })
+      if (!response.ok) throw new Error(String(response.status))
+      FORM?.reset()
+      if (status) status.textContent = 'Recibimos tu solicitud. Te responderemos por correo.'
+    } catch {
+      if (status) status.textContent = 'No pudimos enviar la solicitud. Escríbenos a ' + FORM?.dataset.email + '.'
+    } finally {
+      if (SUBMIT) SUBMIT.disabled = false
+    }
+  }
+
   if (FORM !== null) {
     FORM.hidden = false
-    FORM.addEventListener('submit', (event) => {
+    FORM.addEventListener('submit', async (event) => {
       event.preventDefault()
       const fields = new FormData(FORM)
+      const endpoint = FORM.dataset.endpoint
+      if (endpoint) {
+        await send(endpoint, fields)
+        return
+      }
       const lines = ['Hola, me interesa conocer Datarraya y coordinar una demostración.']
       const email = String(fields.get('email') ?? '').trim()
       const plan = String(fields.get('plan') ?? '').trim()
