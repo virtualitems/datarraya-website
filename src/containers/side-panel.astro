@@ -1,0 +1,68 @@
+---
+import Icon from '../contents/line-icon.astro'
+
+/**
+ * Hosts a heading and scrollable content in a modal panel. The caller supplies
+ * a unique id and a button targeting it with command="show-modal".
+ */
+interface Props {
+  id: string
+}
+
+const { id } = Astro.props
+---
+
+<dialog
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  closedby="any"
+  class="side-panel fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[38rem]
+    overflow-y-auto overscroll-contain bg-white text-ink shadow-2xl
+    backdrop:bg-slate-950/50 [color-scheme:light]"
+>
+  <div class="sticky top-0 z-10 flex items-center gap-4 border-b border-divider bg-white px-4 py-3 sm:px-6">
+    <div id={`${id}-heading`} class="min-w-0 flex-1">
+      <slot name="heading" />
+    </div>
+    <form method="dialog">
+      <button type="submit" aria-label="Cerrar" autofocus
+        class="grid size-9 place-items-center rounded-lg bg-surface text-ink hover:bg-divider">
+        <Icon name="close" />
+      </button>
+    </form>
+  </div>
+  <div class="px-4 py-5 sm:px-6">
+    <slot />
+  </div>
+</dialog>
+
+<style>
+  :global(html:has(.side-panel[open])) {
+    overflow: hidden;
+  }
+
+  .side-panel {
+    scroll-padding-block: 5rem 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .side-panel[open] {
+      animation: slide-in 220ms ease-out;
+    }
+
+    @keyframes slide-in {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+  }
+</style>
+
+<script>
+  // Older browsers need a click handler for the native dialog command.
+  if (('commandForElement' in HTMLButtonElement.prototype) === false) {
+    for (const panel of document.querySelectorAll<HTMLDialogElement>('.side-panel')) {
+      const trigger = document.querySelector(`button[commandfor="${panel.id}"]`)
+      trigger?.addEventListener('click', () => panel.showModal())
+    }
+  }
+</script>

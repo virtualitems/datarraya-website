@@ -6,5 +6,6 @@ export const NAVIGATION: { label: string; href: string; target?: string }[] = [
   { label: 'Módulos', href: '#modules' },
   { label: 'Precios', href: '#pricing' },
   { label: 'Preguntas frecuentes', href: '#faq' },
-  { label: 'Recorridos', href: `${import.meta.env.BASE_URL}es/tours/` }
+  { label: 'Recorridos', href: `${import.meta.env.BASE_URL}es/tours/` },
+  { label: 'Manuales', href: `${import.meta.env.BASE_URL}es/manuals/` }
 ]

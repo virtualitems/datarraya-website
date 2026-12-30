@@ -1,0 +1,1092 @@
+import type { ERP_MODULES } from './erp-modules'
+
+type ModuleId = typeof ERP_MODULES[number]['id']
+
+interface Manual {
+  title: string
+  start: string
+  result: string
+  steps: readonly string[]
+}
+
+interface ManualGroup {
+  id: ModuleId | 'despachos' | 'agroindustria'
+  module?: ModuleId
+  name?: string
+  manuals: readonly Manual[]
+}
+
+/** Each step is a path relative to /es/tours/. Repeated reports verify a change. */
+export const MANUAL_GROUPS: readonly ManualGroup[] = [
+  {
+    id: 'ventas',
+    manuals: [
+      {
+        title: 'Del cliente potencial al pedido confirmado',
+        start: 'Un contacto pide precios y cantidades.',
+        result: 'El pedido conserva los artículos y las cantidades de la cotización aceptada.',
+        steps: [
+          'crm/lead/create',
+          'crm/opportunity/create_from-lead',
+          'selling/customer/create_from-opportunity',
+          'selling/quotation/create_from-opportunity',
+          'selling/sales-order/create_from-quotation',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'De la cotización a la factura de un servicio',
+        start: 'Un cliente pide una oferta de servicios y acepta facturación directa.',
+        result: 'Factura las cotizaciones autorizadas y comprueba los documentos generados. Usa esta vía cuando el acuerdo permite facturar sin pedido intermedio.',
+        steps: [
+          'selling/quotation/create_from-customer',
+          'selling/quotation/create-sales-invoice'
+        ]
+      },
+      {
+        title: 'Pedido con anticipo y entregas programadas',
+        start: 'El cliente acordó pagar un anticipo y recibir el producto en varias fechas.',
+        result: 'Revisa las fechas y el estado de las condiciones de pago. Registra solo el anticipo pactado.',
+        steps: [
+          'selling/sales-order/create_from-customer',
+          'selling/sales-order/add-schedule',
+          'selling/delivery-schedule-item/view',
+          'selling/sales-order/create-advance-payment',
+          'selling/payment-terms-status-for-sales-order/view'
+        ]
+      },
+      {
+        title: 'Reservar y liberar mercancía de un pedido',
+        start: 'El pedido está confirmado. Después de reservar las unidades, el cliente pide aplazar la compra.',
+        result: 'Verifica la reserva, pon el pedido en espera y libera las unidades cuando corresponda. Comprueba su disponibilidad.',
+        steps: [
+          'selling/sales-order/reserve',
+          'stock/reserved-stock/view',
+          'selling/sales-order/hold',
+          'selling/sales-order/unreserve',
+          'stock/stock-reservation-entry/view'
+        ]
+      },
+      {
+        title: 'Reanudar un pedido que cambió de cantidad',
+        start: 'Un pedido en espera vuelve a estar autorizado y se acordó una nueva cantidad.',
+        result: 'Reanuda el pedido, ajusta las cantidades permitidas y comprueba lo que queda por entregar.',
+        steps: [
+          'selling/sales-order/resume',
+          'selling/sales-order/update_items',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Cotizar un producto que se comprará a un proveedor',
+        start: 'Existe una oportunidad y el proveedor envió su oferta.',
+        result: 'Pasa los productos de la oferta a la cotización del cliente y genera el pedido tras la aceptación.',
+        steps: [
+          'buying/supplier-quotation/create_from-opportunity',
+          'selling/quotation/create_from-supplier-quotation',
+          'selling/sales-order/create_from-quotation'
+        ]
+      },
+      {
+        title: 'Vender un conjunto de productos',
+        start: 'Los componentes ya existen y se venden juntos a un precio único.',
+        result: 'Comprueba cuántos conjuntos se pueden preparar antes de aceptar el pedido. Verifica el saldo tras la entrega.',
+        steps: [
+          'selling/product-bundle/create',
+          'stock/item-price/create',
+          'selling/available-stock-for-packing-items/view',
+          'selling/sales-order/create',
+          'stock/delivery-note/create_from-sales-order',
+          'stock/product-bundle-balance/view'
+        ]
+      },
+      {
+        title: 'Revisar ventas y comisiones por vendedor',
+        start: 'El período terminó y se asignaron metas a los vendedores.',
+        result: 'Contrasta ventas, cumplimiento y comisiones del mismo período. Descarga el informe para revisión.',
+        steps: [
+          'selling/sales-person-wise-transaction-summary/view',
+          'selling/sales-person-target-variance-based-on-item-group/view',
+          'selling/sales-person-commission-summary/view',
+          'desk/report-view/export'
+        ]
+      },
+      {
+        title: 'Retomar la venta con un cliente inactivo',
+        start: 'Se quiere recuperar clientes que dejaron de comprar.',
+        result: 'Identifica clientes inactivos, revisa sus compras previas y prepara una cotización para quien confirme interés.',
+        steps: [
+          'selling/inactive-customers/view',
+          'selling/item-wise-sales-history/view',
+          'selling/address-and-contacts/view',
+          'selling/quotation/create_from-customer'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'inventarios',
+    manuals: [
+      {
+        title: 'Abrir una bodega con inventario inicial',
+        start: 'La empresa tiene un conteo físico valorizado y una cuenta de inventario.',
+        result: 'Crea la bodega, asigna la cuenta y carga el saldo inicial una sola vez. Contrasta cantidades y valor con el conteo.',
+        steps: [
+          'stock/warehouse/create',
+          'stock/warehouse/update_account',
+          'stock/stock-reconciliation/create_opening-stock',
+          'stock/stock-balance/view'
+        ]
+      },
+      {
+        title: 'Crear un artículo y dejarlo listo para vender',
+        start: 'Hay una referencia nueva y se conocen su unidad, código y precio.',
+        result: 'Verifica el precio en la lista elegida. Agrega unidades alternas y códigos de barras cuando se usen.',
+        steps: [
+          'stock/item/create',
+          'stock/item/update_uoms',
+          'stock/item/update_barcodes',
+          'stock/price-list/create',
+          'stock/item-price/create',
+          'stock/item-wise-price-list-rate/view'
+        ]
+      },
+      {
+        title: 'Crear referencias por talla, medida o presentación',
+        start: 'Un producto se comercializa en varias combinaciones de atributos.',
+        result: 'Configura la plantilla y genera las combinaciones válidas. Revisa que cada variante sea única.',
+        steps: [
+          'stock/item-attribute/create',
+          'stock/item/create_has-variants',
+          'stock/item/create_multiple-variants',
+          'stock/item-variant-details/view'
+        ]
+      },
+      {
+        title: 'Identificar repuestos por fabricante y proveedor',
+        start: 'Hay un repuesto con códigos distintos en cada catálogo.',
+        result: 'Relaciona los números del fabricante y del proveedor con la misma referencia interna. Comprueba dónde se utiliza.',
+        steps: [
+          'stock/item/create',
+          'stock/manufacturer/create',
+          'stock/item-manufacturer/create',
+          'stock/item/update_supplier-items',
+          'stock/item-where-used/view'
+        ]
+      },
+      {
+        title: 'Trasladar mercancía entre bodegas por solicitud',
+        start: 'La bodega de destino necesita unidades de otra bodega.',
+        result: 'Solicita una transferencia interna, alista las unidades y registra el traslado. Comprueba origen y destino.',
+        steps: [
+          'stock/material-request/create',
+          'stock/pick-list/create_from-material-request',
+          'stock/stock-entry/create_from-pick-list',
+          'stock/warehouse-wise-stock-balance/view'
+        ]
+      },
+      {
+        title: 'Trasladar mercancía con tránsito entre sedes',
+        start: 'El transporte tarda y la empresa necesita distinguir lo despachado de lo recibido.',
+        result: 'Registra la salida y la recepción en destino. Comprueba que el saldo del traslado salió de tránsito.',
+        steps: [
+          'stock/stock-balance-page/view',
+          'stock/stock-entry/create_material-transfer_add-to-transit',
+          'stock/stock-ledger/view',
+          'stock/warehouse-wise-stock-balance/view'
+        ]
+      },
+      {
+        title: 'Registrar entradas y salidas internas',
+        start: 'Hay un ingreso ajeno a compras y una salida posterior para uso interno.',
+        result: 'Identifica los dos movimientos y verifica el saldo. Registra cada uno solo cuando ocurra.',
+        steps: [
+          'stock/stock-entry/create_material-receipt',
+          'stock/stock-entry/create_material-issue',
+          'stock/stock-ledger-entry/view',
+          'stock/quick-stock-balance/view'
+        ]
+      },
+      {
+        title: 'Cuadrar el inventario con un conteo físico',
+        start: 'Se hizo un conteo por artículo y bodega con una hora de corte.',
+        result: 'Compara el saldo, registra las diferencias comprobadas y vuelve a consultar la misma bodega.',
+        steps: [
+          'stock/stock-balance/view',
+          'stock/stock-reconciliation/create',
+          'stock/stock-ledger/view',
+          'stock/stock-balance/view'
+        ]
+      },
+      {
+        title: 'Separar y mover una parte de un lote',
+        start: 'Un lote disponible debe dividirse para enviar una parte a otra bodega.',
+        result: 'Identifica el lote hijo y trasládalo. Comprueba que la suma de los saldos conserva la cantidad original.',
+        steps: [
+          'stock/available-batch-report/view',
+          'stock/batch/split',
+          'stock/batch/move',
+          'stock/batch-wise-balance-history/view'
+        ]
+      },
+      {
+        title: 'Retirar lotes vencidos',
+        start: 'El responsable confirmó qué lotes vencieron y autorizó su retiro.',
+        result: 'Distingue los próximos a vencer de los vencidos. Retira los autorizados y comprueba el saldo de cada lote.',
+        steps: [
+          'stock/batch-item-expiry-status/view',
+          'stock/stock-entry/create_expired-batches',
+          'stock/batch-wise-balance-history/view'
+        ]
+      },
+      {
+        title: 'Rastrear el origen de un lote vendido',
+        start: 'Un cliente informa un problema con un lote identificado.',
+        result: 'Ubica el lote de la salida, rastrea su origen y revisa dónde quedan unidades del mismo lote.',
+        steps: [
+          'stock/serial-and-batch-summary/view',
+          'stock/serial-no-and-batch-traceability/view',
+          'stock/batch-wise-balance-history/view',
+          'stock/available-batch-report/view'
+        ]
+      },
+      {
+        title: 'Controlar equipos por número de serie',
+        start: 'Un equipo identificable ingresa a inventario con su número de serie.',
+        result: 'Registra la serie al dar de alta el equipo. Comprueba su ubicación y sigue sus movimientos por el mismo número.',
+        steps: [
+          'stock/serial-no/create',
+          'stock/serial-no-status/view',
+          'stock/serial-no-ledger/view'
+        ]
+      },
+      {
+        title: 'Reempacar un producto a granel',
+        start: 'Hay existencias a granel y referencias creadas para las presentaciones de salida.',
+        result: 'Registra el consumo y las unidades empacadas. Contrasta el saldo de entrada y salida según la equivalencia.',
+        steps: [
+          'stock/item-balance-simple/view',
+          'stock/stock-entry/create_repack',
+          'stock/stock-ledger/view',
+          'stock/item-balance-simple/view'
+        ]
+      },
+      {
+        title: 'Cerrar el inventario del período',
+        start: 'Los movimientos del período están registrados y se verificaron los saldos.',
+        result: 'Compara el valor del inventario con el contable. Si concilian, genera el cierre y revisa los saldos guardados.',
+        steps: [
+          'stock/stock-balance/view',
+          'stock/stock-and-account-value-comparison/view',
+          'stock/stock-closing-entry/create',
+          'stock/stock-closing-balance/view'
+        ]
+      },
+      {
+        title: 'Corregir un saldo de lote inconsistente',
+        start: 'El saldo de un lote difiere de sus movimientos confirmados.',
+        result: 'Contrasta los movimientos antes de corregir y repite la comparación para el mismo lote.',
+        steps: [
+          'stock/stock-qty-vs-batch-qty/view',
+          'stock/stock-qty-vs-batch-qty/update-batch-qty',
+          'stock/stock-qty-vs-batch-qty/view'
+        ]
+      },
+      {
+        title: 'Corregir la disponibilidad de equipos por serie',
+        start: 'El conteo de series disponibles difiere del saldo de una bodega.',
+        result: 'Verifica los movimientos y sincroniza el estado de las series. Repite el control en la misma bodega.',
+        steps: [
+          'stock/stock-qty-vs-serial-no-count/view',
+          'stock/serial-no-ledger/view',
+          'stock/stock-qty-vs-serial-no-count/sync-serial-no-status',
+          'stock/stock-qty-vs-serial-no-count/view'
+        ]
+      },
+      {
+        title: 'Actualizar precios desde una hoja de cálculo',
+        start: 'Hay precios nuevos aprobados y se conocen los identificadores de los registros.',
+        result: 'Exporta los precios, ajusta la hoja, importa los cambios y comprueba las tarifas de la lista elegida.',
+        steps: [
+          'core/data-export/export',
+          'core/data-import/import',
+          'stock/item-prices/view'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'despachos',
+    name: 'Despachos',
+    module: 'inventarios',
+    manuals: [
+      {
+        title: 'Del pedido al despacho y la factura',
+        start: 'El cliente confirmó el pedido y hay mercancía disponible.',
+        result: 'Alista el pedido, registra la entrega y factura las notas entregadas. Comprueba el saldo pendiente de cada pedido.',
+        steps: [
+          'selling/sales-order/create',
+          'stock/pick-list/create_from-sales-order',
+          'stock/delivery-note/create_from-pick-list',
+          'stock/delivery-note/create-sales-invoice',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Entrega parcial y control del saldo',
+        start: 'El pedido supera la cantidad disponible o el cliente acepta entregas parciales.',
+        result: 'Entrega solo lo disponible. Identifica el saldo y repite la entrega para el resto cuando haya existencias.',
+        steps: [
+          'selling/sales-order/create',
+          'stock/delivery-note/create_from-sales-order',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Facturación anticipada y entrega posterior',
+        start: 'Un pedido se factura antes del despacho y la factura permite generar la entrega.',
+        result: 'Verifica que la entrega corresponde a la factura y revisa el saldo del pedido.',
+        steps: [
+          'selling/sales-order/create_from-customer',
+          'selling/sales-order/create-sales-invoice',
+          'stock/delivery-note/create_from-sales-invoice',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Despacho y facturación por lotes de pedidos',
+        start: 'Hay varios pedidos confirmados listos para despacho.',
+        result: 'Selecciona los pedidos del mismo ciclo, genera las entregas y factura las notas correspondientes. Revisa los pendientes.',
+        steps: [
+          'selling/sales-order/create-delivery-note',
+          'stock/delivery-note/create-sales-invoice',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Pedido con entrega directa del proveedor',
+        start: 'El cliente compra un artículo que el proveedor enviará directamente a su destino.',
+        result: 'Registra la entrega del proveedor y comprueba el estado del pedido. El producto viaja directamente al cliente.',
+        steps: [
+          'selling/sales-order/create',
+          'buying/purchase-order/create_from-sales-order',
+          'buying/purchase-order/deliver-dropship',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Preparar paquetes y registrar el envío',
+        start: 'Existe una nota de entrega y el transportador necesita identificar los paquetes.',
+        result: 'Guarda las medidas del paquete, detalla el contenido y vincula el envío a la entrega.',
+        steps: [
+          'stock/shipment-parcel-template/create',
+          'stock/packing-slip/create',
+          'stock/shipment/create_from-delivery-note'
+        ]
+      },
+      {
+        title: 'Programar un viaje de reparto y revisar retrasos',
+        start: 'Hay notas de entrega con destinos y fechas comprometidas.',
+        result: 'Crea el viaje con las entregas previstas. Después del reparto, identifica los pedidos y artículos que llegaron tarde.',
+        steps: [
+          'selling/delivery-schedule-item/view',
+          'stock/delivery-trip/create_from-delivery-note',
+          'stock/delayed-order-report/view',
+          'stock/delayed-item-report/view'
+        ]
+      },
+      {
+        title: 'Recibir una devolución del cliente',
+        start: 'Existe una entrega original y el cliente devuelve parte o toda la mercancía.',
+        result: 'Registra la devolución contra la entrega y comprueba la entrada en la bodega de devolución.',
+        steps: [
+          'stock/delivery-note/create_sales-return',
+          'stock/stock-ledger/view',
+          'stock/item-balance-simple/view'
+        ]
+      },
+      {
+        title: 'Distribuir productos con vencimiento',
+        start: 'El mayorista tiene un pedido y varios lotes de la misma referencia.',
+        result: 'Descarta los lotes vencidos y selecciona los más próximos a vencer que cumplan la vida útil exigida por el cliente. Comprueba lo despachado y el saldo.',
+        steps: [
+          'stock/batch-item-expiry-status/view',
+          'stock/available-batch-report/view',
+          'stock/pick-list/create_from-sales-order',
+          'stock/delivery-note/create_from-pick-list',
+          'stock/serial-and-batch-summary/view',
+          'stock/batch-wise-balance-history/view'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'compras',
+    manuals: [
+      {
+        title: 'Comprar desde una solicitud de materiales',
+        start: 'La bodega solicita un artículo a un proveedor conocido.',
+        result: 'Sigue la solicitud hasta el recibo y la factura. Compara lo solicitado con lo recibido y lo facturado.',
+        steps: [
+          'stock/material-request/create',
+          'buying/purchase-order/create_from-material-request',
+          'stock/purchase-receipt/create_from-purchase-order',
+          'stock/purchase-receipt/create-purchase-invoice',
+          'buying/procurement-tracker/view',
+          'buying/purchase-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Comparar ofertas y elegir proveedor',
+        start: 'Hay una solicitud de materiales y varias ofertas para las mismas cantidades.',
+        result: 'Registra una oferta por proveedor, compara condiciones y genera el pedido desde la elegida.',
+        steps: [
+          'stock/material-request/create',
+          'buying/supplier-quotation/create_from-material-request',
+          'buying/supplier-quotation-comparison/view',
+          'buying/purchase-order/create_from-supplier-quotation'
+        ]
+      },
+      {
+        title: 'Reponer inventario por nivel mínimo',
+        start: 'Hay historial de consumo y un plazo de abastecimiento conocido.',
+        result: 'Configura el nivel por bodega, revisa la solicitud automática y controla el recibo del pedido generado.',
+        steps: [
+          'stock/item-lead-time/create',
+          'stock/itemwise-recommended-reorder-level/view',
+          'stock/item/update_reorder-levels',
+          'stock/material-request/create_from-reorder-levels',
+          'buying/purchase-order/create_from-material-request',
+          'stock/purchase-receipt/create_from-purchase-order',
+          'stock/stock-projected-qty/view'
+        ]
+      },
+      {
+        title: 'Comprar faltantes para un pedido de cliente',
+        start: 'Hay un pedido confirmado y falta mercancía para despacharlo.',
+        result: 'Compra el faltante para la bodega, recibe el artículo y completa la entrega del pedido original.',
+        steps: [
+          'selling/pending-so-items-for-purchase-request/view',
+          'stock/material-request/create_from-sales-order',
+          'buying/purchase-order/create_from-material-request',
+          'stock/purchase-receipt/create_from-purchase-order',
+          'stock/delivery-note/create_from-sales-order',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Comprar con anticipo y factura antes del recibo',
+        start: 'El proveedor exige anticipo y factura antes de enviar.',
+        result: 'Registra el anticipo acordado, factura la orden y recibe la mercancía desde la factura. Revisa pendientes.',
+        steps: [
+          'buying/purchase-order/create_from-supplier',
+          'buying/purchase-order/create-advance-payment',
+          'buying/purchase-order/create-purchase-invoice',
+          'stock/purchase-receipt/create_from-purchase-invoice',
+          'buying/purchase-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Recibir y facturar varias compras juntas',
+        start: 'Hay varias órdenes listas para recepción y documentos del proveedor.',
+        result: 'Genera los recibos y factura los correspondientes. Contrasta los saldos de cada orden.',
+        steps: [
+          'buying/purchase-order-analysis/view',
+          'buying/purchase-order/create-purchase-receipt',
+          'stock/purchase-receipt/create-purchase-invoice',
+          'buying/purchase-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Incluir flete en el costo de la mercancía',
+        start: 'Hay una orden de compra y un gasto de transporte atribuible a los artículos.',
+        result: 'Recibe la mercancía, distribuye el flete y revisa el costo resultante por artículo.',
+        steps: [
+          'stock/purchase-receipt/create_from-purchase-order',
+          'stock/landed-cost-voucher/create_from-purchase-receipt',
+          'stock/landed-cost-report/view'
+        ]
+      },
+      {
+        title: 'Devolver mercancía al proveedor',
+        start: 'La empresa ya recibió los artículos y acordó devolverlos.',
+        result: 'Registra la devolución contra el recibo original y verifica la salida de la bodega correspondiente.',
+        steps: [
+          'stock/purchase-receipt/create_purchase-return',
+          'stock/stock-ledger/view',
+          'buying/purchase-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Evaluar proveedores por período',
+        start: 'Hay compras registradas y criterios de evaluación acordados.',
+        result: 'Define variables, criterios y rangos. Revisa la puntuación del proveedor y el detalle del período.',
+        steps: [
+          'buying/supplier-scorecard-variable/create',
+          'buying/supplier-scorecard-criteria/create',
+          'buying/supplier-scorecard-standing/create',
+          'buying/supplier-scorecard/create',
+          'buying/supplier-scorecard-period/view',
+          'buying/supplier-scorecard/view'
+        ]
+      },
+      {
+        title: 'Dar de alta un proveedor y emitir el primer pedido',
+        start: 'Se validaron los datos del proveedor y las cuentas que se usarán.',
+        result: 'Registra la ficha y las cuentas, genera el pedido y guarda la orden para enviarla al proveedor.',
+        steps: [
+          'buying/supplier/create',
+          'buying/supplier/update_accounts',
+          'buying/purchase-order/create_from-supplier',
+          'printing/print/print'
+        ]
+      },
+      {
+        title: 'Revisar pedidos de compra atrasados',
+        start: 'Hay solicitudes y órdenes abiertas al corte.',
+        result: 'Identifica qué artículos siguen sin ordenar, cuáles están pendientes de recibir y a qué proveedor corresponde cada pedido.',
+        steps: [
+          'buying/requested-items-to-order-and-receive/view',
+          'buying/procurement-tracker/view',
+          'buying/purchase-order-analysis/view',
+          'buying/item-wise-purchase-history/view',
+          'desk/report-view/export'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'manufactura',
+    manuals: [
+      {
+        title: 'Preparar la planta para fabricar un producto',
+        start: 'Se conocen las máquinas, operaciones y tiempos de fabricación.',
+        result: 'Configura los puestos, define la secuencia y revisa los tiempos de las operaciones en la lista de materiales del producto.',
+        steps: [
+          'manufacturing/plant-floor/create',
+          'manufacturing/workstation-type/create',
+          'manufacturing/workstation/create',
+          'manufacturing/operation/create',
+          'manufacturing/routing/create',
+          'manufacturing/bom/create',
+          'manufacturing/bom-operations-time/view'
+        ]
+      },
+      {
+        title: 'Diseñar un producto con subconjuntos',
+        start: 'Se conocen los componentes y las cantidades por nivel.',
+        result: 'Valida el diseño, genera las listas de materiales y comprueba la estructura y disponibilidad de los componentes.',
+        steps: [
+          'manufacturing/bom-creator/create',
+          'manufacturing/bom-creator/create-boms',
+          'manufacturing/bom-explorer/view',
+          'manufacturing/bom-stock-analysis/view'
+        ]
+      },
+      {
+        title: 'Actualizar la receta de un producto',
+        start: 'Una lista de materiales vigente requiere cambiar insumos o cantidades.',
+        result: 'Compara la versión nueva con la anterior, actualiza el costo y asigna la nueva versión predeterminada tras la aprobación.',
+        steps: [
+          'manufacturing/bom/create_new-version',
+          'manufacturing/bom-comparison-tool/view',
+          'manufacturing/bom/update-cost',
+          'manufacturing/bom/update_is-default',
+          'manufacturing/bom/view'
+        ]
+      },
+      {
+        title: 'Sustituir un subconjunto en varias listas de materiales',
+        start: 'Se aprobó un reemplazo y se conocen las listas de materiales anterior y nueva.',
+        result: 'Identifica las listas afectadas, aplica el reemplazo autorizado y verifica el registro de cambios.',
+        steps: [
+          'stock/bom-search/view',
+          'manufacturing/bom-update-tool/replace',
+          'manufacturing/bom-update-log/view',
+          'manufacturing/bom-explorer/view'
+        ]
+      },
+      {
+        title: 'Planificar compras y fabricación desde la demanda',
+        start: 'Hay una previsión comercial y listas de materiales vigentes.',
+        result: 'Crea el programa maestro y convierte las necesidades calculadas en pedidos de compra y órdenes de trabajo. Revisa los pendientes.',
+        steps: [
+          'manufacturing/sales-forecast/create',
+          'manufacturing/master-production-schedule/create_from-sales-forecast',
+          'manufacturing/material-requirements-planning-report/view',
+          'manufacturing/material-requirements-planning-report/make-purchase-work-order',
+          'buying/purchase-order-analysis/view',
+          'manufacturing/open-work-orders/view'
+        ]
+      },
+      {
+        title: 'Planificar la producción de varios pedidos',
+        start: 'Hay pedidos confirmados de productos fabricados y se conocen las listas de materiales.',
+        result: 'Crea el plan, solicita faltantes y genera las órdenes. Verifica los trabajos previstos y las compras externas si corresponden.',
+        steps: [
+          'manufacturing/production-plan/create',
+          'manufacturing/production-plan/material-request',
+          'manufacturing/production-plan/work-order-subcontract-po',
+          'manufacturing/production-plan-summary/view'
+        ]
+      },
+      {
+        title: 'Fabricar un pedido de cliente y entregarlo',
+        start: 'Existe una lista de materiales activa y el artículo se fabrica bajo pedido.',
+        result: 'Usa la misma orden de venta para fabricar y entregar. Comprueba la entrada del producto terminado antes de despacharlo.',
+        steps: [
+          'selling/sales-order/create',
+          'manufacturing/work-order/create_from-sales-order',
+          'stock/stock-entry/create_from-work-order_material-transfer-for-manufacture',
+          'stock/stock-entry/create_from-work-order_manufacture',
+          'manufacturing/completed-work-orders/view',
+          'stock/delivery-note/create_from-sales-order',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Fabricar para mantener existencias',
+        start: 'Hay una lista de materiales y una cantidad objetivo para inventario.',
+        result: 'Comprueba disponibilidad, reserva y traslada insumos. Registra la producción y verifica el saldo del producto terminado.',
+        steps: [
+          'manufacturing/bom-stock-analysis/view',
+          'manufacturing/work-order/create_from-bom',
+          'manufacturing/work-order/reserve',
+          'stock/stock-entry/create_from-work-order_material-transfer-for-manufacture',
+          'stock/stock-entry/create_from-work-order_manufacture',
+          'stock/stock-balance/view'
+        ]
+      },
+      {
+        title: 'Abastecer una orden de trabajo con faltantes',
+        start: 'Una orden de trabajo está pendiente por falta de materia prima.',
+        result: 'Pide los faltantes, recíbelos y comprueba que el stock ya alcanza. Traslada a producción las cantidades necesarias.',
+        steps: [
+          'manufacturing/work-order-stock-report/view',
+          'stock/material-request/create_from-work-order',
+          'buying/purchase-order/create_from-material-request',
+          'stock/purchase-receipt/create_from-purchase-order',
+          'manufacturing/work-order-stock-report/view',
+          'stock/stock-entry/create_from-work-order_material-transfer-for-manufacture'
+        ]
+      },
+      {
+        title: 'Registrar el trabajo y la salida de un semiterminado',
+        start: 'La orden requiere tarjetas de trabajo y una operación produce un artículo intermedio.',
+        result: 'Valida la tarjeta antes de registrar su salida. Comprueba la cantidad producida en esa operación.',
+        steps: [
+          'manufacturing/work-order/create-job-card',
+          'manufacturing/job-card/complete-job',
+          'manufacturing/job-card/record-output',
+          'manufacturing/job-card-summary/view'
+        ]
+      },
+      {
+        title: 'Controlar consumo, sobrantes y pérdidas de fabricación',
+        start: 'La orden usa registro separado de consumos y tiene materiales en proceso.',
+        result: 'Registra lo consumido, devuelve los sobrantes y registra el producto final. Contrasta el consumo real con el previsto y revisa las pérdidas.',
+        steps: [
+          'manufacturing/issued-items-against-work-order/view',
+          'stock/stock-entry/create_material-consumption-for-manufacture',
+          'stock/stock-entry/create_from-work-order_return-components',
+          'stock/stock-entry/create_from-work-order_manufacture',
+          'manufacturing/work-order-consumed-materials/view',
+          'manufacturing/bom-variance-report/view',
+          'manufacturing/process-loss-report/view'
+        ]
+      },
+      {
+        title: 'Repetir una operación defectuosa',
+        start: 'Una tarjeta de trabajo validada exige repetir una operación.',
+        result: 'Crea la tarjeta correctiva, registra el trabajo repetido y comprueba el resultado en el resumen.',
+        steps: [
+          'manufacturing/job-card/create_corrective-job-card',
+          'manufacturing/job-card/complete-job',
+          'manufacturing/job-card-summary/view'
+        ]
+      },
+      {
+        title: 'Registrar una parada y medir su impacto',
+        start: 'La máquina está identificada y se conocen las horas de la parada.',
+        result: 'Registra el intervalo y revisa el tiempo de inactividad por máquina y período.',
+        steps: [
+          'manufacturing/visual-plant-floor/view',
+          'manufacturing/downtime-entry/create',
+          'manufacturing/downtime-analysis/view'
+        ]
+      },
+      {
+        title: 'Desmontar un producto y recuperar sus componentes',
+        start: 'Hay un producto fabricado en stock y se autorizó su desmontaje.',
+        result: 'Comprueba la salida del producto y la entrada de las piezas recuperadas.',
+        steps: [
+          'manufacturing/bom/view',
+          'stock/stock-entry/create_disassemble',
+          'stock/stock-ledger/view',
+          'stock/item-balance-simple/view'
+        ]
+      },
+      {
+        title: 'Procesar una partida de materia prima y controlar su rendimiento',
+        start: 'Una planta de alimentos tiene una receta, una orden de trabajo y una partida de insumo disponible.',
+        result: 'Traslada el insumo, registra la producción y compara el rendimiento y las pérdidas. Usa los lotes de entrada y salida para rastrear el producto terminado.',
+        steps: [
+          'stock/available-batch-report/view',
+          'stock/stock-entry/create_from-work-order_material-transfer-for-manufacture',
+          'stock/stock-entry/create_from-work-order_manufacture',
+          'manufacturing/process-loss-report/view',
+          'stock/serial-no-and-batch-traceability/view'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'subcontratacion',
+    manuals: [
+      {
+        title: 'Enviar materiales a un taller y recuperar sobrantes',
+        start: 'Existe una orden de subcontratación con materias primas a cargo de la empresa.',
+        result: 'Revisa lo pendiente, envía los insumos y, al terminar el trabajo, recupera los sobrantes. Comprueba los materiales de la orden.',
+        steps: [
+          'buying/subcontracted-raw-materials-to-be-transferred/view',
+          'stock/stock-entry/create_from-subcontracting-order',
+          'stock/stock-entry/create_from-subcontracting-order_return-components',
+          'buying/subcontract-order-summary/view'
+        ]
+      },
+      {
+        title: 'Recibir y facturar el servicio de un taller',
+        start: 'Existe un recibo de subcontratación validado por el trabajo entregado.',
+        result: 'Genera el recibo de compra del servicio, factura ese recibo y revisa el saldo de la orden de compra.',
+        steps: [
+          'stock/purchase-receipt/create_from-subcontracting-receipt',
+          'stock/purchase-receipt/create-purchase-invoice',
+          'buying/purchase-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Fabricar con materiales del cliente y entregar el pedido',
+        start: 'Existe una orden de subcontratación entrante y el cliente aporta los insumos.',
+        result: 'Recibe el material, fabrica contra la orden y entrega el producto. Devuelve los sobrantes si los hay. El ejemplo usa cajas.',
+        steps: [
+          'stock/stock-entry/create_from-subcontracting-inward-order',
+          'manufacturing/work-order/create_from-subcontracting-inward-order',
+          'stock/stock-entry/create_from-work-order_material-transfer-for-manufacture',
+          'stock/stock-entry/create_from-work-order_manufacture',
+          'stock/stock-entry/create_from-subcontracting-inward-order_delivery',
+          'stock/stock-entry/create_from-subcontracting-inward-order_return-materials',
+          'stock/stock-ledger/view'
+        ]
+      },
+      {
+        title: 'Recibir una devolución de productos fabricados para un cliente',
+        start: 'El cliente devolvió unidades entregadas bajo una orden de subcontratación entrante.',
+        result: 'Registra la devolución contra esa orden y confirma la entrada de los productos devueltos.',
+        steps: [
+          'stock/stock-entry/create_from-subcontracting-inward-order_return-finished-goods',
+          'stock/stock-ledger/view',
+          'stock/item-balance-simple/view'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'calidad',
+    manuals: [
+      {
+        title: 'Preparar un control de calidad para compras',
+        start: 'Se conocen las características y tolerancias que se deben medir.',
+        result: 'Define los parámetros y la plantilla. Úsala en una recepción de prueba y comprueba el resultado.',
+        steps: [
+          'stock/quality-inspection-parameter-group/create',
+          'stock/quality-inspection-parameter/create',
+          'stock/quality-inspection-template/create',
+          'stock/quality-inspection/create',
+          'manufacturing/quality-inspection-summary/view'
+        ]
+      },
+      {
+        title: 'Inspeccionar una recepción con unidades rechazadas',
+        start: 'La entrega incluye unidades que incumplen los criterios de aceptación.',
+        result: 'Inspecciona antes de validar el recibo. Separa cantidades aceptadas y rechazadas y comprueba sus saldos por bodega.',
+        steps: [
+          'stock/quality-inspection/create',
+          'stock/purchase-receipt/create_rejected-qty',
+          'stock/warehouse-wise-stock-balance/view'
+        ]
+      },
+      {
+        title: 'Inspeccionar antes de despachar',
+        start: 'El cliente exige una inspección y la nota de entrega está en preparación.',
+        result: 'Registra el resultado desde la nota. Verifica el resultado antes de autorizar la salida.',
+        steps: [
+          'stock/quality-inspection/create_from-delivery-note',
+          'manufacturing/quality-inspection-summary/view'
+        ]
+      },
+      {
+        title: 'Conservar muestras de un lote recibido',
+        start: 'Hay un recibo de compra con lote y una bodega de muestras.',
+        result: 'Traslada las unidades de retención y comprueba el saldo del lote en la bodega de muestras.',
+        steps: [
+          'stock/purchase-receipt/create_from-purchase-order',
+          'stock/stock-entry/create_from-purchase-receipt_sample-retention',
+          'stock/batch-wise-balance-history/view'
+        ]
+      },
+      {
+        title: 'Resolver una no conformidad',
+        start: 'Se detectó un incumplimiento en un producto o proceso.',
+        result: 'Registra el problema y la acción correctiva. Documenta la resolución y cierra el caso tras comprobar la corrección.',
+        steps: [
+          'quality-management/non-conformance/create',
+          'quality-management/quality-action/create',
+          'quality-management/quality-action/update_resolutions',
+          'quality-management/non-conformance/update_status'
+        ]
+      },
+      {
+        title: 'Revisar un objetivo de calidad y ejecutar mejoras',
+        start: 'Existe un procedimiento y se acordó un objetivo medible.',
+        result: 'Registra los resultados de la revisión. Identifica las acciones que surgieron y documenta su resolución.',
+        steps: [
+          'quality-management/quality-goal/create',
+          'quality-management/quality-review/create',
+          'quality-management/quality-review/update_reviews',
+          'quality-management/review/view',
+          'quality-management/quality-action/update_resolutions'
+        ]
+      },
+      {
+        title: 'Recoger y revisar comentarios de calidad',
+        start: 'Se necesita evaluar un producto o servicio con preguntas comunes.',
+        result: 'Prepara la plantilla, recoge los comentarios y documenta en el acta las decisiones de la reunión.',
+        steps: [
+          'quality-management/quality-feedback-template/create',
+          'quality-management/quality-feedback/create',
+          'quality-management/quality-meeting/create',
+          'quality-management/quality-meeting/update_minutes'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'activos',
+    manuals: [
+      {
+        title: 'Capitalizar un equipo compuesto',
+        start: 'El activo compuesto está en borrador y el montaje se registró como proyecto. Hay soportes de materiales y servicios.',
+        result: 'Revisa los costos del montaje y selecciona solo los importes que corresponden al activo. Comprueba el valor transferido. El activo queda pendiente de completar y validar.',
+        steps: [
+          'projects/project-wise-stock-tracking/view',
+          'projects/project/view_costing',
+          'assets/asset-capitalization/create_from-asset'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'mantenimiento',
+    manuals: [
+      {
+        title: 'Instalar un equipo vendido y planificar el servicio',
+        start: 'El pedido incluye un equipo y visitas de mantenimiento contratadas.',
+        result: 'Registra la entrega e instalación. Planifica las visitas desde el pedido y comprueba la primera visita realizada.',
+        steps: [
+          'selling/sales-order/create',
+          'stock/delivery-note/create_from-sales-order',
+          'selling/installation-note/create_from-delivery-note',
+          'maintenance/maintenance-schedule/create_from-sales-order',
+          'maintenance/maintenance-schedules/view',
+          'maintenance/maintenance-visit/create_from-maintenance-schedule'
+        ]
+      },
+      {
+        title: 'Programar y ejecutar mantenimiento preventivo',
+        start: 'El cliente tiene equipos y se acordó la frecuencia de las visitas.',
+        result: 'Crea el calendario, verifica la próxima fecha y registra el trabajo de la visita planificada.',
+        steps: [
+          'maintenance/maintenance-schedule/create',
+          'maintenance/maintenance-schedules/view',
+          'maintenance/maintenance-visit/create_from-maintenance-schedule'
+        ]
+      },
+      {
+        title: 'Atender un contrato de servicio ya facturado',
+        start: 'Hay una factura de venta con el servicio contratado y un equipo con serie.',
+        result: 'Verifica la vigencia, programa las visitas desde la factura y registra la atención del equipo.',
+        steps: [
+          'stock/serial-no-service-contract-expiry/view',
+          'maintenance/maintenance-schedule/create_from-sales-invoice',
+          'maintenance/maintenance-schedules/view',
+          'maintenance/maintenance-visit/create_from-maintenance-schedule'
+        ]
+      },
+      {
+        title: 'Atender una reclamación de garantía',
+        start: 'Existe una reclamación de garantía y se conoce la serie del equipo.',
+        result: 'Comprueba el equipo y la vigencia de la garantía. Registra la visita vinculada a esa reclamación.',
+        steps: [
+          'stock/serial-no-status/view',
+          'stock/serial-no-warranty-expiry/view',
+          'maintenance/maintenance-visit/create_from-warranty-claim'
+        ]
+      },
+      {
+        title: 'Preparar y entregar repuestos para una intervención',
+        start: 'El técnico conoce la referencia interna del repuesto. Hay una visita planificada para un equipo con número de serie.',
+        result: 'Comprueba dónde se usa el repuesto, verifica el saldo y registra la salida interna. Documenta la visita en el calendario del cliente.',
+        steps: [
+          'stock/item-where-used/view',
+          'stock/stock-balance-page/view',
+          'stock/stock-entry/create_material-issue',
+          'stock/serial-no-status/view',
+          'maintenance/maintenance-visit/create_from-maintenance-schedule'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'proyectos',
+    manuals: [
+      {
+        title: 'Ejecutar un proyecto vendido y controlar sus costos',
+        start: 'Hay un pedido de instalación o servicio con trabajo por tareas.',
+        result: 'Crea el proyecto desde el pedido, asigna el trabajo y registra las horas. Revisa los costos antes de completar el proyecto.',
+        steps: [
+          'projects/project/create_from-sales-order',
+          'projects/task/create',
+          'projects/task/assign',
+          'projects/timesheet/create_from-task',
+          'projects/task/update_status',
+          'projects/project/update-costing-and-billing',
+          'projects/project/view_costing',
+          'projects/project/set-project-status'
+        ]
+      },
+      {
+        title: 'Repetir una instalación con una plantilla',
+        start: 'Se realiza el mismo tipo de instalación para varios clientes.',
+        result: 'Prepara la plantilla con tareas y crea un proyecto nuevo. Revisa su calendario y asigna responsables.',
+        steps: [
+          'projects/project-template/create',
+          'projects/task/create_template-task',
+          'projects/project/create_from-project-template',
+          'projects/project/view',
+          'projects/task/assign'
+        ]
+      },
+      {
+        title: 'Organizar tareas dependientes y recuperar retrasos',
+        start: 'Hay un proyecto en curso con un plazo comprometido.',
+        result: 'Define las dependencias, asigna responsables y revisa los retrasos. Actualiza el avance y comprueba el calendario.',
+        steps: [
+          'projects/task/add-multiple',
+          'projects/task/update_dependencies',
+          'projects/task/assign',
+          'projects/delayed-tasks-summary/view',
+          'projects/task/update_status',
+          'projects/project/view'
+        ]
+      },
+      {
+        title: 'Medir horas y revisar el importe facturable',
+        start: 'Se conocen las actividades, las tarifas por empleado y las tareas del proyecto.',
+        result: 'Registra el tiempo de cada tarea y comprueba las horas diarias y el importe facturable. Usa el temporizador para cada intervalo y guarda las horas en la tarea correspondiente.',
+        steps: [
+          'projects/activity-type/create',
+          'projects/activity-cost/create',
+          'projects/timesheet/start-timer',
+          'projects/daily-timesheet-summary/view',
+          'projects/timesheet-billing-summary/view'
+        ]
+      },
+      {
+        title: 'Controlar materiales y mano de obra de un proyecto',
+        start: 'El proyecto tiene movimientos de inventario asociados y registros de horas.',
+        result: 'Contrasta el costo de los materiales con el de las horas y revisa el costo actualizado del proyecto.',
+        steps: [
+          'projects/project-wise-stock-tracking/view',
+          'projects/timesheet-billing-summary/view',
+          'projects/project/update-costing-and-billing',
+          'projects/project/view_costing'
+        ]
+      },
+      {
+        title: 'Resolver una incidencia con una tarea de proyecto',
+        start: 'Hay una incidencia abierta que requiere trabajo técnico.',
+        result: 'Crea y asigna la tarea, registra el tiempo y actualiza el estado. Cierra la incidencia cuando se confirme la solución.',
+        steps: [
+          'projects/task/create_from-issue',
+          'projects/task/assign',
+          'projects/timesheet/create_from-task',
+          'projects/task/update_status',
+          'support/issue/close'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'crm',
+    manuals: [
+      {
+        title: 'Formalizar un contrato de servicio',
+        start: 'El cliente aceptó las condiciones y se cuenta con un modelo de contrato.',
+        result: 'Prepara la plantilla, genera el contrato y registra la firma cuando se reciba.',
+        steps: [
+          'crm/contract-template/create',
+          'crm/contract/create',
+          'crm/contract/update_signed'
+        ]
+      },
+      {
+        title: 'Documentar una oportunidad comercial perdida',
+        start: 'Una oportunidad abierta terminó sin venta y se conoce el motivo.',
+        result: 'Registra el motivo y marca la oportunidad como perdida. Revisa el avance de las oportunidades en el embudo.',
+        steps: [
+          'crm/opportunity-lost-reason/create',
+          'crm/opportunity/set-as-lost',
+          'selling/sales-funnel/view'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'punto-de-venta',
+    manuals: [
+      {
+        title: 'Venta y cobro en mostrador',
+        start: 'Hay un punto de venta configurado y el comprador se lleva el artículo.',
+        result: 'Comprueba la venta en el historial del artículo y el saldo en la bodega del punto de venta.',
+        steps: [
+          'stock/item-price-stock/view',
+          'selling/point-of-sale/create',
+          'selling/item-wise-sales-history/view',
+          'stock/quick-stock-balance/view'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'agroindustria',
+    name: 'Agroindustria',
+    module: 'manufactura',
+    manuals: [
+      {
+        title: 'Recibir y despachar una cosecha por lote',
+        start: 'Una finca entrega una partida identificada a una comercializadora. Se conoce el origen y existe una orden de compra.',
+        result: 'Crea el lote, inspecciona la partida, registra la recepción y despacha las unidades pedidas. Verifica desde la salida qué lote ingresó y qué saldo queda.',
+        steps: [
+          'stock/batch/create',
+          'stock/quality-inspection/create',
+          'stock/purchase-receipt/create_from-purchase-order',
+          'stock/available-batch-report/view',
+          'selling/sales-order/create',
+          'stock/delivery-note/create_from-sales-order',
+          'stock/serial-no-and-batch-traceability/view',
+          'stock/batch-wise-balance-history/view'
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+---
+import SidePanel from '../containers/side-panel.astro'
+import Icon from '../contents/line-icon.astro'
+import type { ManualEntry } from './catalog-data'
+
+/** Pairs a manual's catalog entry with its ordered links. */
+interface Props {
+  manual: ManualEntry
+}
+
+const { manual } = Astro.props
+const COUNT = `${manual.steps.length} recorridos`
+---
+
+<button
+  type="button"
+  command="show-modal"
+  commandfor={manual.id}
+  aria-controls={manual.id}
+  aria-haspopup="dialog"
+  class="flex h-full w-full cursor-pointer items-start gap-3 rounded-lg border
+    border-white/15 bg-white/5 p-4 text-left hover:border-brand-light hover:bg-white/10
+    focus-visible:outline-brand-light"
+>
+  <Icon name={manual.icon} class="mt-0.5 size-5 shrink-0 text-brand-light" />
+  <span class="flex-1">
+    <span class="block text-base leading-5 font-semibold">{manual.title}</span>
+    <span class="mt-2 block text-sm text-dark-muted">{COUNT}</span>
+  </span>
+  <Icon name="arrowRight" class="mt-0.5 size-4 shrink-0 text-brand-light" />
+</button>
+
+<SidePanel id={manual.id}>
+  <div slot="heading" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+    <span class="inline-flex items-center gap-2 font-semibold text-brand-strong">
+      <Icon name={manual.icon} />
+      {manual.module}
+    </span>
+    <span class="border-l border-divider pl-3 text-muted">{COUNT}</span>
+    <span class="sr-only">{manual.title}</span>
+  </div>
+  <h2 class="text-2xl leading-tight font-semibold sm:text-3xl">{manual.title}</h2>
+  <p class="mt-2 text-base leading-6 text-muted">{manual.start}</p>
+  <section class="mt-5 rounded-xl border border-divider px-4">
+    <h3 class="flex items-center gap-2 py-3 text-lg font-semibold">
+      <Icon name="book" class="size-5 text-brand-strong" />
+      Recorridos
+    </h3>
+    <ol class="divide-y divide-divider border-t border-divider">
+      {manual.steps.map((step, index) => (
+        <li>
+          <a href={step.href} target="_blank" rel="noopener"
+            class="flex items-center gap-3 py-3 text-base leading-5 hover:text-brand-strong">
+            <span class="grid size-7 shrink-0 place-items-center rounded-md bg-brand-soft
+              text-sm font-semibold text-brand-strong">{index + 1}</span>
+            <span class="flex-1">{step.title}</span>
+            <Icon name="arrowUpRight" class="size-4 shrink-0 text-muted" />
+            <span class="sr-only">Se abre en una pestaña nueva</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</SidePanel>
