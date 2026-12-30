@@ -2,11 +2,13 @@ import type { ERP_MODULES } from './erp-modules'
 
 type ModuleId = typeof ERP_MODULES[number]['id']
 
+type ManualStep = string | { path: string; note: string }
+
 interface Manual {
   title: string
   start: string
   result: string
-  steps: readonly string[]
+  steps: readonly ManualStep[]
 }
 
 interface ManualGroup {
@@ -16,7 +18,7 @@ interface ManualGroup {
   manuals: readonly Manual[]
 }
 
-/** Each step is a path relative to /es/tours/. Repeated reports verify a change. */
+/** Steps reference /es/tours/ and may explain how to apply a tour at this stage. */
 export const MANUAL_GROUPS: readonly ManualGroup[] = [
   {
     id: 'ventas',
@@ -41,6 +43,29 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
         steps: [
           'selling/quotation/create_from-customer',
           'selling/quotation/create-sales-invoice'
+        ]
+      },
+      {
+        title: 'Registrar un anticipo parcial de un cliente',
+        start: 'El cliente pagó una parte del pedido por adelantado. Ten a mano el importe recibido, la fecha y la referencia del pago.',
+        result: 'La entrada de pago validada registra el importe recibido como anticipo de la orden de venta.',
+        steps: [
+          {
+            path: 'selling/customer/update_accounts',
+            note: 'Si el cliente usa cuentas propias, comprueba la cuenta de anticipos de la compañía. Si usa las cuentas predeterminadas, continúa con el pedido.'
+          },
+          {
+            path: 'selling/sales-order/create_from-customer',
+            note: 'Usa la orden existente o créala si aún falta. Revisa el total, las condiciones de pago y el número de la orden validada.'
+          },
+          {
+            path: 'selling/sales-order/create-advance-payment',
+            note: 'Selecciona la orden del cliente y elige «Pago adelantado». En el borrador, registra solo el importe recibido. Comprueba la cuenta y la referencia antes de validar.'
+          },
+          {
+            path: 'selling/payment-terms-status-for-sales-order/view',
+            note: 'Cuando el anticipo se haya aplicado a la factura, consulta cuánto se pagó por cada plazo y cuál sigue pendiente. Este informe muestra los pagos asociados a las facturas de la orden.'
+          }
         ]
       },
       {
@@ -186,6 +211,34 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
         ]
       },
       {
+        title: 'Surtir una solicitud de traslado en varias entregas',
+        start: 'La bodega de destino solicitó más unidades de las que puedes enviar hoy. Usa la misma solicitud para cada traslado.',
+        result: 'Comprueba que la solicitud ya no tenga cantidades pendientes y que ambas bodegas reflejen los movimientos.',
+        steps: [
+          {
+            path: 'stock/requested-items-to-be-transferred/view',
+            note: 'Ubica la solicitud y revisa cuánto falta por transferir de cada artículo.'
+          },
+          {
+            path: 'stock/stock-entry/create_from-material-request',
+            note: 'En el primer traslado reduce las cantidades a lo disponible y valida la entrada.'
+          },
+          {
+            path: 'stock/requested-items-to-be-transferred/view',
+            note: 'Comprueba cuánto enviaste y qué saldo queda pendiente.'
+          },
+          {
+            path: 'stock/stock-entry/create_from-material-request',
+            note: 'Cuando haya existencias, abre la misma solicitud y transfiere el saldo disponible.'
+          },
+          {
+            path: 'stock/requested-items-to-be-transferred/view',
+            note: 'Si completaste el traslado, la solicitud deja de aparecer entre los pendientes.'
+          },
+          'stock/warehouse-wise-stock-balance/view'
+        ]
+      },
+      {
         title: 'Trasladar mercancía con tránsito entre sedes',
         start: 'El transporte tarda y la empresa necesita distinguir lo despachado de lo recibido.',
         result: 'Registra la salida y la recepción en destino. Comprueba que el saldo del traslado salió de tránsito.',
@@ -272,6 +325,29 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
         ]
       },
       {
+        title: 'Desempacar mercancía para manejarla por unidad',
+        start: 'El inventario está registrado por empaque y necesitas controlar las piezas sueltas. Ten a mano las referencias del empaque y de la unidad, y cuántas piezas trae cada uno.',
+        result: 'El inventario refleja la salida de los empaques abiertos y la entrada de sus unidades, con el mismo valor total.',
+        steps: [
+          {
+            path: 'stock/stock-balance/view',
+            note: 'Revisa la cantidad y el valor de los empaques en la bodega. Calcula cuántas unidades obtendrás de los que vas a abrir.'
+          },
+          {
+            path: 'stock/stock-entry/create_repack',
+            note: 'El ejemplo agrupa unidades. Para desempacar, registra los empaques abiertos como consumo y las piezas sueltas como artículo acabado en la misma bodega. Compara los valores antes de validar.'
+          },
+          {
+            path: 'stock/stock-ledger/view',
+            note: 'Busca el comprobante y verifica la salida de los empaques y la entrada de las unidades.'
+          },
+          {
+            path: 'stock/stock-balance/view',
+            note: 'Comprueba el saldo de ambas referencias. Los empaques que quedaron cerrados conservan su presentación y el valor total se mantiene.'
+          }
+        ]
+      },
+      {
         title: 'Cerrar el inventario del período',
         start: 'Los movimientos del período están registrados y se verificaron los saldos.',
         result: 'Compara el valor del inventario con el contable. Si concilian, genera el cierre y revisa los saldos guardados.',
@@ -340,6 +416,21 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
           'selling/sales-order/create',
           'stock/delivery-note/create_from-sales-order',
           'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Instalar por etapas los equipos entregados',
+        start: 'El cliente ya recibió los equipos. Registra cada visita desde la misma nota de entrega validada.',
+        result: 'La nota de entrega muestra las unidades instaladas y las que quedan por instalar.',
+        steps: [
+          {
+            path: 'selling/installation-note/create_from-delivery-note',
+            note: 'En la primera visita registra la fecha y la cantidad instalada de cada equipo. Valida la nota de instalación.'
+          },
+          {
+            path: 'selling/installation-note/create_from-delivery-note',
+            note: 'En la siguiente visita vuelve a elegir la entrega original. Revisa el saldo que propone el sistema y registra solo lo instalado ese día.'
+          }
         ]
       },
       {
@@ -437,6 +528,58 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
         ]
       },
       {
+        title: 'Recibir mercancía sin una orden de compra previa',
+        start: 'La mercancía llegó con la remisión del proveedor. Ten a mano las cantidades, los precios y la bodega de destino.',
+        result: 'El recibo validado registra la entrada y queda pendiente de facturación.',
+        steps: [
+          {
+            path: 'stock/item/update_uoms',
+            note: 'Si compras en una unidad distinta de la que almacenas, revisa la equivalencia antes de recibir.'
+          },
+          {
+            path: 'stock/purchase-receipt/create',
+            note: 'Crea el recibo directamente. Registra la remisión y valida solo la cantidad que llegó.'
+          },
+          'stock/stock-ledger/view',
+          'stock/stock-balance/view'
+        ]
+      },
+      {
+        title: 'Recibir y facturar una orden de compra por entregas',
+        start: 'El proveedor entrega una orden en varias fechas y factura cada entrega por separado. Conserva la orden original para registrar los faltantes.',
+        result: 'Comprueba por separado las cantidades que faltan por recibir y los importes que faltan por facturar.',
+        steps: [
+          {
+            path: 'stock/purchase-receipt/create_from-purchase-order',
+            note: 'En el primer recibo ajusta las cantidades a lo que llegó y retira las líneas pendientes. Registra la remisión de esta entrega.'
+          },
+          {
+            path: 'buying/purchase-order-analysis/view',
+            note: 'Identifica lo recibido y lo que el proveedor aún debe entregar.'
+          },
+          {
+            path: 'stock/purchase-receipt/create-purchase-invoice',
+            note: 'Selecciona el recibo de la primera entrega y contrasta el borrador con la factura del proveedor antes de validarla.'
+          },
+          {
+            path: 'buying/purchase-order-analysis/view',
+            note: 'Comprueba qué importe se facturó y cuánto queda pendiente.'
+          },
+          {
+            path: 'stock/purchase-receipt/create_from-purchase-order',
+            note: 'Cuando llegue otra entrega, crea un recibo desde la misma orden por las cantidades que acabas de recibir.'
+          },
+          {
+            path: 'stock/purchase-receipt/create-purchase-invoice',
+            note: 'Factura el nuevo recibo cuando tengas la factura correspondiente.'
+          },
+          {
+            path: 'buying/purchase-order-analysis/view',
+            note: 'Revisa ambos saldos. Si quedan unidades pendientes, repite el ciclo con la próxima entrega.'
+          }
+        ]
+      },
+      {
         title: 'Comparar ofertas y elegir proveedor',
         start: 'Hay una solicitud de materiales y varias ofertas para las mismas cantidades.',
         result: 'Registra una oferta por proveedor, compara condiciones y genera el pedido desde la elegida.',
@@ -472,6 +615,25 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
           'stock/purchase-receipt/create_from-purchase-order',
           'stock/delivery-note/create_from-sales-order',
           'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Pagar un anticipo parcial a un proveedor',
+        start: 'Acordaste adelantar una parte del valor de la compra. Confirma el importe pactado y la cuenta desde la que harás el pago.',
+        result: 'La entrada de pago validada registra el anticipo por el importe acordado para la orden de compra.',
+        steps: [
+          {
+            path: 'buying/supplier/update_accounts',
+            note: 'Si el proveedor usa cuentas propias, comprueba su cuenta de anticipos. Si usa las cuentas predeterminadas de la compañía, continúa con la orden.'
+          },
+          {
+            path: 'buying/purchase-order/create_from-supplier',
+            note: 'Usa la orden existente o créala si aún falta. Revisa el total de la orden validada y calcula el anticipo según lo pactado.'
+          },
+          {
+            path: 'buying/purchase-order/create-advance-payment',
+            note: 'Selecciona la orden y elige «Pago adelantado». En el borrador, sustituye el total de la orden en «Cantidad Pagada» por el valor del anticipo. Revisa las cuentas y valida el pago.'
+          }
         ]
       },
       {
@@ -658,6 +820,27 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
         ]
       },
       {
+        title: 'Cerrar una orden de trabajo incompleta y recuperar materiales',
+        start: 'La orden tiene producción registrada y materiales en proceso. La empresa decidió que el saldo pendiente ya no se fabricará.',
+        result: 'La orden conserva la producción registrada y los materiales sin consumir vuelven a la bodega.',
+        steps: [
+          'manufacturing/work-orders-in-progress/view',
+          {
+            path: 'manufacturing/work-order-summary/view',
+            note: 'Compara la cantidad prevista con la producida y confirma qué saldo se abandona.'
+          },
+          {
+            path: 'manufacturing/work-order/close',
+            note: 'El cierre es definitivo. Si solo necesitas pausar la producción, detén la orden para poder reanudarla.'
+          },
+          {
+            path: 'stock/stock-entry/create_from-work-order_return-components',
+            note: 'Devuelve únicamente las cantidades transferidas que quedaron sin consumir.'
+          },
+          'stock/stock-ledger/view'
+        ]
+      },
+      {
         title: 'Abastecer una orden de trabajo con faltantes',
         start: 'Una orden de trabajo está pendiente por falta de materia prima.',
         result: 'Pide los faltantes, recíbelos y comprueba que el stock ya alcanza. Traslada a producción las cantidades necesarias.',
@@ -779,6 +962,29 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
         ]
       },
       {
+        title: 'Recibir por partes los materiales que aporta el cliente',
+        start: 'El cliente entrega sus materiales en fechas distintas. Usa la misma orden de subcontratación entrante para cada recepción.',
+        result: 'Contrasta las cantidades recibidas con lo que requiere la orden antes de iniciar la fabricación.',
+        steps: [
+          {
+            path: 'stock/stock-entry/create_from-subcontracting-inward-order',
+            note: 'Registra solo las cantidades de la primera entrega en la bodega del cliente.'
+          },
+          {
+            path: 'stock/stock-ledger/view',
+            note: 'Revisa las entradas por material y comprueba qué cantidades siguen pendientes en la orden.'
+          },
+          {
+            path: 'stock/stock-entry/create_from-subcontracting-inward-order',
+            note: 'Abre la orden original. Comprueba los faltantes que propone el sistema y ajusta la entrada a lo que llegó esta vez.'
+          },
+          {
+            path: 'stock/stock-balance/view',
+            note: 'Filtra por la bodega del cliente y compara los saldos con los materiales que exige el pedido.'
+          }
+        ]
+      },
+      {
         title: 'Recibir una devolución de productos fabricados para un cliente',
         start: 'El cliente devolvió unidades entregadas bajo una orden de subcontratación entrante.',
         result: 'Registra la devolución contra esa orden y confirma la entrada de los productos devueltos.',
@@ -813,6 +1019,48 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
           'stock/quality-inspection/create',
           'stock/purchase-receipt/create_rejected-qty',
           'stock/warehouse-wise-stock-balance/view'
+        ]
+      },
+      {
+        title: 'Apartar mercancía defectuosa después de validar la recepción',
+        start: 'El defecto se detectó después de validar el recibo. Identifica la mercancía afectada y la bodega de cuarentena.',
+        result: 'La cantidad afectada queda separada del inventario disponible en la bodega de origen.',
+        steps: [
+          {
+            path: 'stock/stock-ledger/view',
+            note: 'Localiza el recibo original y comprueba las cantidades que ingresaron.'
+          },
+          {
+            path: 'stock/stock-entry/create_from-purchase-receipt',
+            note: 'Desde el recibo validado, traslada solo las unidades afectadas a cuarentena. Retira del traslado los artículos conformes.'
+          },
+          {
+            path: 'stock/warehouse-wise-stock-balance/view',
+            note: 'Verifica los saldos de origen y cuarentena. La separación por bodega no bloquea por sí sola el uso de la mercancía.'
+          }
+        ]
+      },
+      {
+        title: 'Recuperar y liberar mercancía de una partida rechazada',
+        start: 'La partida está en cuarentena y puedes separar las unidades afectadas. Reinspecciona la mercancía según los criterios de Calidad y registra el resultado por unidad.',
+        result: 'Las unidades aprobadas pasan a la bodega autorizada y las demás permanecen en cuarentena.',
+        steps: [
+          {
+            path: 'stock/stock-balance/view',
+            note: 'Identifica el artículo, la cantidad y el valor en cuarentena. Conserva la referencia al rechazo original.'
+          },
+          {
+            path: 'manufacturing/quality-inspection-summary/view',
+            note: 'Abre la reinspección y revisa las lecturas. Distingue la cantidad examinada de la cantidad conforme. Documenta qué unidades autorizó liberar Calidad.'
+          },
+          {
+            path: 'stock/stock-entry/create_material-transfer',
+            note: 'Traslada solo las unidades autorizadas desde cuarentena. Si el traslado requiere inspección, vincula la inspección de liberación y valídala antes de confirmar el movimiento.'
+          },
+          {
+            path: 'stock/warehouse-wise-stock-balance/view',
+            note: 'Contrasta la cantidad liberada con la autorización y confirma que el resto siga en cuarentena.'
+          }
         ]
       },
       {

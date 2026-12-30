@@ -53,7 +53,10 @@ const COUNT = `${manual.steps.length} recorridos`
             class="flex items-center gap-3 py-3 text-base leading-5 hover:text-brand-strong">
             <span class="grid size-7 shrink-0 place-items-center rounded-md bg-brand-soft
               text-sm font-semibold text-brand-strong">{index + 1}</span>
-            <span class="flex-1">{step.title}</span>
+          <span class="flex-1">
+            <span class="block">{step.title}</span>
+            {step.note && <span class="mt-1 block text-sm leading-5 text-muted">{step.note}</span>}
+          </span>
             <Icon name="arrowUpRight" class="size-4 shrink-0 text-muted" />
             <span class="sr-only">Se abre en una pestaña nueva</span>
           </a>

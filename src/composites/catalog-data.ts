@@ -82,12 +82,13 @@ export function getManualModules() {
       id: `manual-${group.id}-${index}`,
       icon: module.icon,
       module: name,
-      steps: manual.steps.map((path) => {
+      steps: manual.steps.map((step) => {
+        const path = typeof step === 'string' ? step : step.path
         const tour = tours.get(path)
         if (tour === undefined) {
           throw new Error(`Missing tour in "${manual.title}": ${path}`)
         }
-        return tour
+        return { ...tour, note: typeof step === 'string' ? undefined : step.note }
       })
     }))
     return { id: group.id, name, items }
