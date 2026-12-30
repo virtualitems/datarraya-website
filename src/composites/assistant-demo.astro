@@ -1,59 +1,9 @@
 ---
 import chatStyles from '../../../erpnext/data_assistant/data_assistant/public/css/data_assistant.bundle.css?raw'
+import { EXAMPLES } from './proposal-data'
 
 const LOGO_URL = `${import.meta.env.BASE_URL}logo-square.svg`
 
-const EXAMPLES = [
-  {
-    label: '¿Cuánto está vencido?',
-    question: '¿Cuánto nos deben en total los clientes y cuánto de eso está vencido?',
-    answer: 'Los clientes nos deben $16.560.000 COP. De ese total, $10.890.000 ya están vencidos.\n\n' +
-      'El saldo de la factura 00008 ya refleja el abono de $400.000. Quedan $450.000 por cobrar.',
-    sources: ['7 facturas de venta', 'Pago ACC-PAY-2026-00002']
-  },
-  {
-    label: '¿Cómo van las ventas?',
-    question: 'Compara las ventas facturadas de agosto a diciembre de 2026.',
-    answer: 'Noviembre fue el mes de mayor facturación, con $6.040.000 COP. ' +
-      'En diciembre facturamos $3.120.000, una caída de $2.920.000.\n\n' +
-      'Agosto · $900.000\nSeptiembre · $4.200.000\nOctubre · $3.600.000',
-    sources: ['8 facturas de venta de 2026']
-  },
-  {
-    label: '¿Cuánto vale lo rechazado?',
-    question: '¿Por qué rechazamos parte del pedido de motores industriales y cuánto vale esa mercancía?',
-    answer: 'Tres de los 10 motores industriales se sobrecalentaron durante la prueba de carga. ' +
-      'El equipo de calidad rechazó esas tres unidades.\n\n' +
-      'El proveedor, Motores Andinos SAS, facturó $8.000.000 COP por motor. ' +
-      'Las unidades rechazadas suman $24.000.000 COP.',
-    sources: ['Inspección de calidad simulada', 'Factura de compra simulada']
-  },
-  {
-    label: '¿Quién compra más sillas?',
-    question: '¿Cuántas sillas ergonómicas hemos vendido y a qué clientes?',
-    answer: 'Vendimos 17 sillas ergonómicas. Distribuidora Andina SAS compró 10, ' +
-      'Comercializadora del Pacífico Ltda. compró 5 y Clínica Santa Lucía compró 2.',
-    sources: ['Artículo ART-003', '3 facturas de venta']
-  },
-  {
-    label: '¿Qué cobros priorizo?',
-    question: '¿Cuáles son las 5 facturas de venta sin cobrar más grandes y cuánto suman?',
-    answer: 'Las cinco suman $15.090.000 COP. Estos son los saldos pendientes por factura.\n\n' +
-      'Distribuidora Andina SAS · $4.200.000\nSupermercados La Sabana SA · $3.600.000\n' +
-      'Clínica Santa Lucía · $2.640.000\nFerretería El Constructor · $2.550.000\n' +
-      'Comercializadora del Pacífico Ltda. · $2.100.000',
-    sources: ['Facturas ACC-SINV-2026-00001 a 00005']
-  },
-  {
-    label: '¿Cuánto puedo gastar en el viaje?',
-    question: 'Voy a viajar para cobrar la factura vencida más grande. ' +
-      '¿Cuánto nos deben y cuál es el tope diario de alimentación?',
-    answer: 'Distribuidora Andina SAS debe $4.200.000 COP por esa factura.\n\n' +
-      'La política de viáticos cubre hasta $80.000 COP diarios en alimentación en Colombia ' +
-      'y hasta USD 60 diarios en el exterior.',
-    sources: ['Factura ACC-SINV-2026-00001', 'Política de viáticos']
-  }
-] as const
 ---
 
 <assistant-demo id="bachue-demo" class="block min-w-0">

@@ -1,15 +1,9 @@
 ---
 import Icon from '../contents/line-icon.astro'
+import { FEATURES } from './proposal-data'
 import DesktopCarousel from './insights/desktop-carousel.astro'
 import MobileCarousel from './insights/mobile-carousel.astro'
 
-// Self-service analytics, presented apart from the ERP and the assistant.
-const FEATURES = [
-  { icon: 'grid', title: 'Tú decides qué ver', text: 'Ventas, cartera, inventario o lo que quieras medir.' },
-  { icon: 'arrowUpRight', title: 'Se entiende rápido', text: 'Los gráficos muestran qué sube y qué baja.' },
-  { icon: 'link', title: 'Todo en un lugar', text: 'El ERP y tus hojas de cálculo, juntos.' },
-  { icon: 'clipboard', title: 'Uno para cada área', text: 'Cada equipo crea el tablero que necesita.' }
-] as const
 ---
 
 <section id="dashboards" aria-labelledby="cases-title" class="section-space">

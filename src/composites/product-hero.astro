@@ -1,5 +1,6 @@
 ---
 import Icon from '../contents/line-icon.astro'
+import { BENEFITS } from './proposal-data'
 import DatarrayaDiagram from './datarraya-diagram.astro'
 
 // Montage of Pexels License clips: pexels.com/video/{id}/ for 6618331, 36375968, 30281178,
@@ -7,23 +8,6 @@ import DatarrayaDiagram from './datarraya-diagram.astro'
 import heroVideo from '../assets/hero-port.mp4?url'
 import heroPoster from '../assets/hero-port.jpg?url'
 
-const BENEFITS = [
-  {
-    icon: 'clock',
-    title: 'Dedica menos tiempo a buscar información',
-    description: 'Haz una pregunta y obtén en una sola respuesta la información que antes buscabas cruzando distintos registros y documentos.'
-  },
-  {
-    icon: 'link',
-    title: 'Toma decisiones con todo el contexto de tu operación',
-    description: 'Evalúa tus opciones con datos de todas las áreas de tu empresa y recomendaciones que tienen en cuenta tus políticas internas.'
-  },
-  {
-    icon: 'users',
-    title: 'Dale autonomía a tu equipo',
-    description: 'Cada persona tiene a mano las guías y los datos que necesita para avanzar por su cuenta.'
-  }
-] as const
 ---
 
 <section aria-labelledby="hero-title" class="relative isolate bg-ink text-white">

@@ -1,63 +1,8 @@
 ---
 import Icon from '../contents/line-icon.astro'
+import { CAPACITY_ROWS, ADDONS } from './proposal-data'
 import { PLANS } from './plans'
 
-const CAPACITY_ROWS = [
-  ['Sitios ERP', '1', '1'],
-  ['Empresas de la misma organización', '1', '2'],
-  ['Usuarios internos habilitados', '10', '30'],
-  ['Departamentos operativos', '10', '30'],
-  ['Centros de costos', '5', '25'],
-  ['Dimensiones contables adicionales', '2', '5'],
-  ['Cuentas bancarias', '3', '10'],
-  ['Listas de precios de compra / venta', '3 / 5', '10 / 20'],
-  ['Territorios comerciales', '5', '20'],
-  ['Bodegas comerciales operativas', '3', '15'],
-  ['Espacios de producción', '1', '3'],
-  ['Estaciones de trabajo', '5', '25'],
-  ['Perfiles de punto de venta', '2', '10'],
-  ['Proyectos activos', '10', '50'],
-  ['Configuraciones de acuerdos de servicio', '3', '10'],
-  ['Roles personalizados', '5', '20'],
-  ['Campos personalizados', '50', '250'],
-  ['Tipos de registro personalizados', '5', '20'],
-  ['Formatos de impresión y reportes personalizados', '10 / 10', '30 / 30'],
-  ['Flujos de aprobación personalizados activos', '5', '20'],
-  ['Notificaciones personalizadas', '10', '50'],
-  ['Webhooks activos', '5', '20'],
-  ['Créditos de inteligencia artificial al mes', '25', '75'],
-  ['Consultas mensuales estimadas', 'Hasta 4.300', 'Hasta 12.900'],
-  ['Documentos corporativos / texto', '100 / 5 MB', '500 / 25 MB'],
-  ['Archivos del ERP', '5 GB', '25 GB'],
-  ['Base de datos', '1 GB', '2 GB'],
-  ['Copias de seguridad', 'Diaria · 2 copias', 'Cada 8 h · 6 copias'],
-  ['Acompañamiento inicial (primeros 30 días)', '3 horas', '6 horas'],
-  ['Acompañamiento mensual no acumulable', '1 hora', '3 horas'],
-  ['Primera respuesta objetivo de soporte', '1 día hábil', '4 horas hábiles']
-]
-
-const ADDONS = [
-  {
-    name: 'Usuarios internos', price: '$120.000', unit: 'por cada 5',
-    starter: { base: '10', max: '20 usuarios' },
-    standard: { base: '30', max: '50 usuarios' }
-  },
-  {
-    name: 'Almacenamiento de archivos', price: '$45.000', unit: 'por cada 5 GB',
-    starter: { base: '5 GB', max: '15 GB' },
-    standard: { base: '25 GB', max: '40 GB' }
-  },
-  {
-    name: 'Base de datos', price: '$30.000', unit: 'por cada GB',
-    starter: { base: '1 GB', max: '2 GB' },
-    standard: { base: '2 GB', max: '5 GB' }
-  },
-  {
-    name: 'Documentos para consultas del asistente', price: '$50.000', unit: 'por cada 100 documentos y 5 MB',
-    starter: { base: '100 y 5 MB', max: '300 documentos y 15 MB' },
-    standard: { base: '500 y 25 MB', max: '800 documentos y 40 MB' }
-  }
-]
 ---
 
 <section id="pricing" aria-labelledby="pricing-title" class="bg-brand-mist section-space">
@@ -85,7 +30,6 @@ const ADDONS = [
               tracking-[-0.04em] text-ink tabular-nums">{plan.price}</span>
             <span class="text-sm font-medium text-muted">COP / mes</span>
           </div>
-          <p class="mt-1 text-xs text-muted">Antes de impuestos</p>
           <a href="#demo" data-demo-plan={plan.name}
             class:list={['mt-6 w-full', plan.featured ? 'button-primary' : 'button-secondary']}>
             Consultar plan {plan.name} <Icon name="arrowRight" class="size-4" />
