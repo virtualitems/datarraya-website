@@ -37,3 +37,10 @@
 .env.keys
 .env.local
 .env.*.local
+
+# Javascript
+
+node_modules/
+
+# Astro
+.astro/
