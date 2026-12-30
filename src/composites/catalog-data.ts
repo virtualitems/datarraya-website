@@ -71,17 +71,17 @@ export const TOUR_MODULES = [...new Set(TOURS.map((tour) => tour.module))]
 /** Resolves the ordered paths against the same published tours as the tour catalog. */
 export function getManualModules() {
   const tours = new Map(TOURS.map((tour) => [tour.id, tour]))
-  return MANUAL_GROUPS.map((group) => {
-    const module = ERP_MODULES.find((entry) => entry.id === (group.module ?? group.id))
-    if (module === undefined) {
-      throw new Error(`Unknown manual module: ${group.id}`)
+  const groups = new Map(MANUAL_GROUPS.map((group) => [group.id, group.manuals]))
+  return ERP_MODULES.flatMap((module) => {
+    const manuals = groups.get(module.id)
+    if (manuals === undefined || manuals.length === 0) {
+      return []
     }
-    const name = group.name ?? module.title
-    const items = group.manuals.map((manual, index) => ({
+    const items = manuals.map((manual, index) => ({
       ...manual,
-      id: `manual-${group.id}-${index}`,
+      id: `manual-${module.id}-${index}`,
       icon: module.icon,
-      module: name,
+      module: module.title,
       steps: manual.steps.map((step) => {
         const path = typeof step === 'string' ? step : step.path
         const tour = tours.get(path)
@@ -91,7 +91,7 @@ export function getManualModules() {
         return { ...tour, note: typeof step === 'string' ? undefined : step.note }
       })
     }))
-    return { id: group.id, name, items }
+    return [{ id: module.id, name: module.title, items }]
   })
 }
 

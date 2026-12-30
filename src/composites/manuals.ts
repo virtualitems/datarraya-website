@@ -12,9 +12,7 @@ interface Manual {
 }
 
 interface ManualGroup {
-  id: ModuleId | 'despachos' | 'agroindustria'
-  module?: ModuleId
-  name?: string
+  id: ModuleId
   manuals: readonly Manual[]
 }
 
@@ -145,6 +143,60 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
           'selling/item-wise-sales-history/view',
           'selling/address-and-contacts/view',
           'selling/quotation/create_from-customer'
+        ]
+      },
+      {
+        title: 'Del pedido al despacho y la factura',
+        start: 'El cliente confirmó el pedido y hay mercancía disponible.',
+        result: 'Alista el pedido, registra la entrega y factura las notas entregadas. Comprueba el saldo pendiente de cada pedido.',
+        steps: [
+          'selling/sales-order/create',
+          'stock/pick-list/create_from-sales-order',
+          'stock/delivery-note/create_from-pick-list',
+          'stock/delivery-note/create-sales-invoice',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Entrega parcial y control del saldo',
+        start: 'El pedido supera la cantidad disponible o el cliente acepta entregas parciales.',
+        result: 'Entrega solo lo disponible. Identifica el saldo y repite la entrega para el resto cuando haya existencias.',
+        steps: [
+          'selling/sales-order/create',
+          'stock/delivery-note/create_from-sales-order',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Facturación anticipada y entrega posterior',
+        start: 'Un pedido se factura antes del despacho y la factura permite generar la entrega.',
+        result: 'Verifica que la entrega corresponde a la factura y revisa el saldo del pedido.',
+        steps: [
+          'selling/sales-order/create_from-customer',
+          'selling/sales-order/create-sales-invoice',
+          'stock/delivery-note/create_from-sales-invoice',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Despacho y facturación por lotes de pedidos',
+        start: 'Hay varios pedidos confirmados listos para despacho.',
+        result: 'Selecciona los pedidos del mismo ciclo, genera las entregas y factura las notas correspondientes. Revisa los pendientes.',
+        steps: [
+          'selling/sales-order/create-delivery-note',
+          'stock/delivery-note/create-sales-invoice',
+          'selling/sales-order-analysis/view'
+        ]
+      },
+      {
+        title: 'Pedido con entrega directa del proveedor',
+        start: 'El cliente compra un artículo que el proveedor enviará directamente a su destino.',
+        result: 'Registra la entrega del proveedor y comprueba el estado del pedido. El producto viaja directamente al cliente.',
+        steps: [
+          'selling/sales-order/create',
+          'buying/purchase-order/create_from-sales-order',
+          'buying/purchase-order/deliver-dropship',
+          'selling/sales-order-analysis/view'
         ]
       }
     ]
@@ -388,82 +440,6 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
           'core/data-import/import',
           'stock/item-prices/view'
         ]
-      }
-    ]
-  },
-  {
-    id: 'despachos',
-    name: 'Despachos',
-    module: 'inventarios',
-    manuals: [
-      {
-        title: 'Del pedido al despacho y la factura',
-        start: 'El cliente confirmó el pedido y hay mercancía disponible.',
-        result: 'Alista el pedido, registra la entrega y factura las notas entregadas. Comprueba el saldo pendiente de cada pedido.',
-        steps: [
-          'selling/sales-order/create',
-          'stock/pick-list/create_from-sales-order',
-          'stock/delivery-note/create_from-pick-list',
-          'stock/delivery-note/create-sales-invoice',
-          'selling/sales-order-analysis/view'
-        ]
-      },
-      {
-        title: 'Entrega parcial y control del saldo',
-        start: 'El pedido supera la cantidad disponible o el cliente acepta entregas parciales.',
-        result: 'Entrega solo lo disponible. Identifica el saldo y repite la entrega para el resto cuando haya existencias.',
-        steps: [
-          'selling/sales-order/create',
-          'stock/delivery-note/create_from-sales-order',
-          'selling/sales-order-analysis/view'
-        ]
-      },
-      {
-        title: 'Instalar por etapas los equipos entregados',
-        start: 'El cliente ya recibió los equipos. Registra cada visita desde la misma nota de entrega validada.',
-        result: 'La nota de entrega muestra las unidades instaladas y las que quedan por instalar.',
-        steps: [
-          {
-            path: 'selling/installation-note/create_from-delivery-note',
-            note: 'En la primera visita registra la fecha y la cantidad instalada de cada equipo. Valida la nota de instalación.'
-          },
-          {
-            path: 'selling/installation-note/create_from-delivery-note',
-            note: 'En la siguiente visita vuelve a elegir la entrega original. Revisa el saldo que propone el sistema y registra solo lo instalado ese día.'
-          }
-        ]
-      },
-      {
-        title: 'Facturación anticipada y entrega posterior',
-        start: 'Un pedido se factura antes del despacho y la factura permite generar la entrega.',
-        result: 'Verifica que la entrega corresponde a la factura y revisa el saldo del pedido.',
-        steps: [
-          'selling/sales-order/create_from-customer',
-          'selling/sales-order/create-sales-invoice',
-          'stock/delivery-note/create_from-sales-invoice',
-          'selling/sales-order-analysis/view'
-        ]
-      },
-      {
-        title: 'Despacho y facturación por lotes de pedidos',
-        start: 'Hay varios pedidos confirmados listos para despacho.',
-        result: 'Selecciona los pedidos del mismo ciclo, genera las entregas y factura las notas correspondientes. Revisa los pendientes.',
-        steps: [
-          'selling/sales-order/create-delivery-note',
-          'stock/delivery-note/create-sales-invoice',
-          'selling/sales-order-analysis/view'
-        ]
-      },
-      {
-        title: 'Pedido con entrega directa del proveedor',
-        start: 'El cliente compra un artículo que el proveedor enviará directamente a su destino.',
-        result: 'Registra la entrega del proveedor y comprueba el estado del pedido. El producto viaja directamente al cliente.',
-        steps: [
-          'selling/sales-order/create',
-          'buying/purchase-order/create_from-sales-order',
-          'buying/purchase-order/deliver-dropship',
-          'selling/sales-order-analysis/view'
-        ]
       },
       {
         title: 'Preparar paquetes y registrar el envío',
@@ -506,6 +482,21 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
           'stock/pick-list/create_from-sales-order',
           'stock/delivery-note/create_from-pick-list',
           'stock/serial-and-batch-summary/view',
+          'stock/batch-wise-balance-history/view'
+        ]
+      },
+      {
+        title: 'Recibir y despachar una cosecha por lote',
+        start: 'Una finca entrega una partida identificada a una comercializadora. Se conoce el origen y existe una orden de compra.',
+        result: 'Crea el lote, inspecciona la partida, registra la recepción y despacha las unidades pedidas. Verifica desde la salida qué lote ingresó y qué saldo queda.',
+        steps: [
+          'stock/batch/create',
+          'stock/quality-inspection/create',
+          'stock/purchase-receipt/create_from-purchase-order',
+          'stock/available-batch-report/view',
+          'selling/sales-order/create',
+          'stock/delivery-note/create_from-sales-order',
+          'stock/serial-no-and-batch-traceability/view',
           'stock/batch-wise-balance-history/view'
         ]
       }
@@ -924,6 +915,47 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     ]
   },
   {
+    id: 'crm',
+    manuals: [
+      {
+        title: 'Formalizar un contrato de servicio',
+        start: 'El cliente aceptó las condiciones y se cuenta con un modelo de contrato.',
+        result: 'Prepara la plantilla, genera el contrato y registra la firma cuando se reciba.',
+        steps: [
+          'crm/contract-template/create',
+          'crm/contract/create',
+          'crm/contract/update_signed'
+        ]
+      },
+      {
+        title: 'Documentar una oportunidad comercial perdida',
+        start: 'Una oportunidad abierta terminó sin venta y se conoce el motivo.',
+        result: 'Registra el motivo y marca la oportunidad como perdida. Revisa el avance de las oportunidades en el embudo.',
+        steps: [
+          'crm/opportunity-lost-reason/create',
+          'crm/opportunity/set-as-lost',
+          'selling/sales-funnel/view'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'punto-de-venta',
+    manuals: [
+      {
+        title: 'Venta y cobro en mostrador',
+        start: 'Hay un punto de venta configurado y el comprador se lleva el artículo.',
+        result: 'Comprueba la venta en el historial del artículo y el saldo en la bodega del punto de venta.',
+        steps: [
+          'stock/item-price-stock/view',
+          'selling/point-of-sale/create',
+          'selling/item-wise-sales-history/view',
+          'stock/quick-stock-balance/view'
+        ]
+      }
+    ]
+  },
+  {
     id: 'subcontratacion',
     manuals: [
       {
@@ -1150,6 +1182,21 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
         ]
       },
       {
+        title: 'Instalar por etapas los equipos entregados',
+        start: 'El cliente ya recibió los equipos. Registra cada visita desde la misma nota de entrega validada.',
+        result: 'La nota de entrega muestra las unidades instaladas y las que quedan por instalar.',
+        steps: [
+          {
+            path: 'selling/installation-note/create_from-delivery-note',
+            note: 'En la primera visita registra la fecha y la cantidad instalada de cada equipo. Valida la nota de instalación.'
+          },
+          {
+            path: 'selling/installation-note/create_from-delivery-note',
+            note: 'En la siguiente visita vuelve a elegir la entrega original. Revisa el saldo que propone el sistema y registra solo lo instalado ese día.'
+          }
+        ]
+      },
+      {
         title: 'Programar y ejecutar mantenimiento preventivo',
         start: 'El cliente tiene equipos y se acordó la frecuencia de las visitas.',
         result: 'Crea el calendario, verifica la próxima fecha y registra el trabajo de la visita planificada.',
@@ -1270,69 +1317,6 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
           'projects/timesheet/create_from-task',
           'projects/task/update_status',
           'support/issue/close'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'crm',
-    manuals: [
-      {
-        title: 'Formalizar un contrato de servicio',
-        start: 'El cliente aceptó las condiciones y se cuenta con un modelo de contrato.',
-        result: 'Prepara la plantilla, genera el contrato y registra la firma cuando se reciba.',
-        steps: [
-          'crm/contract-template/create',
-          'crm/contract/create',
-          'crm/contract/update_signed'
-        ]
-      },
-      {
-        title: 'Documentar una oportunidad comercial perdida',
-        start: 'Una oportunidad abierta terminó sin venta y se conoce el motivo.',
-        result: 'Registra el motivo y marca la oportunidad como perdida. Revisa el avance de las oportunidades en el embudo.',
-        steps: [
-          'crm/opportunity-lost-reason/create',
-          'crm/opportunity/set-as-lost',
-          'selling/sales-funnel/view'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'punto-de-venta',
-    manuals: [
-      {
-        title: 'Venta y cobro en mostrador',
-        start: 'Hay un punto de venta configurado y el comprador se lleva el artículo.',
-        result: 'Comprueba la venta en el historial del artículo y el saldo en la bodega del punto de venta.',
-        steps: [
-          'stock/item-price-stock/view',
-          'selling/point-of-sale/create',
-          'selling/item-wise-sales-history/view',
-          'stock/quick-stock-balance/view'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'agroindustria',
-    name: 'Agroindustria',
-    module: 'manufactura',
-    manuals: [
-      {
-        title: 'Recibir y despachar una cosecha por lote',
-        start: 'Una finca entrega una partida identificada a una comercializadora. Se conoce el origen y existe una orden de compra.',
-        result: 'Crea el lote, inspecciona la partida, registra la recepción y despacha las unidades pedidas. Verifica desde la salida qué lote ingresó y qué saldo queda.',
-        steps: [
-          'stock/batch/create',
-          'stock/quality-inspection/create',
-          'stock/purchase-receipt/create_from-purchase-order',
-          'stock/available-batch-report/view',
-          'selling/sales-order/create',
-          'stock/delivery-note/create_from-sales-order',
-          'stock/serial-no-and-batch-traceability/view',
-          'stock/batch-wise-balance-history/view'
         ]
       }
     ]
