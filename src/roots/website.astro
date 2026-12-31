@@ -1,0 +1,25 @@
+---
+import Base from './base.astro'
+import '../styles/global.css'
+
+const SITE_NAME = 'Datarraya'
+const ICON_URL = '/favicon.png'
+
+interface Props {
+  /** Name of the page. The name of the site is added when the title lacks it. */
+  title?: string
+  description?: string
+  image?: string
+  imageAlt?: string
+  /** JSON-LD graph that describes what the page shows. */
+  structuredData?: Record<string, unknown>[]
+}
+
+const { title = SITE_NAME, ...props } = Astro.props
+
+const PAGE_TITLE = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`
+---
+
+<Base {...props} title={PAGE_TITLE} icon={ICON_URL} siteName={SITE_NAME}>
+  <slot />
+</Base>
