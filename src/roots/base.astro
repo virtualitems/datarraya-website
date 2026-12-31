@@ -24,7 +24,7 @@ const {
   image,
   imageAlt,
   icon,
-  appleTouchIcon,
+  appleTouchIcon = '/apple-touch-icon.png',
   structuredData
 } = Astro.props
 
@@ -67,8 +67,9 @@ const JSON_LD = structuredData && JSON.stringify({
     <meta name="twitter:card" content={IMAGE_URL ? 'summary_large_image' : 'summary'}>
     <meta name="theme-color" content="#005cad">
     {JSON_LD && <script is:inline type="application/ld+json" set:html={JSON_LD} />}
-    <link rel="icon" href={icon}>
-    {appleTouchIcon && <link rel="apple-touch-icon" href={appleTouchIcon}>}
+    <link rel="icon" href={icon} type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href={appleTouchIcon}>
+    <link rel="manifest" href="/manifest.webmanifest">
     <slot name="head-extra" />
   </head>
   <body id="top">
