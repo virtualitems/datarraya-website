@@ -4,12 +4,9 @@ import MediaContent from '../../../../../containers/media-content.astro'
 import TourFrame from '../../../../../containers/tour-frame.astro'
 import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
-import Base from '../../../../../roots/base.astro'
-import '../../../../../styles/global.css'
+import Website from '../../../../../roots/website.astro'
 
-const ICON_URL = '/favicon.svg'
 const TITLE = 'Revisar dónde falla el valor de las existencias'
-const PAGE_TITLE = `${TITLE} | Datarraya`
 const MEDIA_URL = '/es/tours/stock/incorrect-stock-value-report/view'
 const DESKTOP_CLIPS = 3
 const MOBILE_CLIPS = 4
@@ -18,11 +15,9 @@ const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
 ---
 
-<Base
-  title={PAGE_TITLE}
+<Website
+  title={TITLE}
   description="Recorrido guiado: cómo revisar en Datarraya dónde el valor de las existencias de una cuenta deja de coincidir con la contabilidad."
-  icon={ICON_URL}
-  siteName="Datarraya"
 >
   <TourFrame title={TITLE}>
     <MediaContent>
@@ -147,4 +142,4 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
       </template>
     </MediaContent>
   </TourFrame>
-</Base>
+</Website>

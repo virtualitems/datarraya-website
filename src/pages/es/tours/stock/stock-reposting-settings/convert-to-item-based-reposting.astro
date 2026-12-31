@@ -4,12 +4,9 @@ import MediaContent from '../../../../../containers/media-content.astro'
 import TourFrame from '../../../../../containers/tour-frame.astro'
 import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
-import Base from '../../../../../roots/base.astro'
-import '../../../../../styles/global.css'
+import Website from '../../../../../roots/website.astro'
 
-const ICON_URL = '/favicon.svg'
 const TITLE = 'Convertir el recálculo en cola a artículo y almacén'
-const PAGE_TITLE = `${TITLE} | Datarraya`
 const MEDIA_URL = '/es/tours/stock/stock-reposting-settings/convert-to-item-based-reposting'
 const CLIP_COUNT = 3
 // The platform draws its mobile layout below 768 pixels of width.
@@ -17,11 +14,9 @@ const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
 ---
 
-<Base
-  title={PAGE_TITLE}
+<Website
+  title={TITLE}
   description="Recorrido guiado: cómo convertir en Datarraya el recálculo de valoración en cola por documento en recálculo por artículo y almacén."
-  icon={ICON_URL}
-  siteName="Datarraya"
 >
   <TourFrame title={TITLE}>
     <MediaContent>
@@ -98,4 +93,4 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
       </template>
     </MediaContent>
   </TourFrame>
-</Base>
+</Website>

@@ -4,12 +4,9 @@ import MediaContent from '../../../../../containers/media-content.astro'
 import TourFrame from '../../../../../containers/tour-frame.astro'
 import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
-import Base from '../../../../../roots/base.astro'
-import '../../../../../styles/global.css'
+import Website from '../../../../../roots/website.astro'
 
-const ICON_URL = '/favicon.svg'
 const TITLE = 'Consultar el estado y la ubicación de los números de serie'
-const PAGE_TITLE = `${TITLE} | Datarraya`
 const MEDIA_URL = '/es/tours/stock/serial-no-status/view'
 const CLIP_COUNT_DESKTOP = 3
 const CLIP_COUNT_MOBILE = 4
@@ -18,11 +15,9 @@ const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
 ---
 
-<Base
-  title={PAGE_TITLE}
+<Website
+  title={TITLE}
   description="Recorrido guiado: cómo consultar en Datarraya el estado y la ubicación de cada número de serie."
-  icon={ICON_URL}
-  siteName="Datarraya"
 >
   <TourFrame title={TITLE}>
     <MediaContent>
@@ -147,4 +142,4 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
       </template>
     </MediaContent>
   </TourFrame>
-</Base>
+</Website>

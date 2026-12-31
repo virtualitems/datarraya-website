@@ -4,12 +4,9 @@ import MediaContent from '../../../../../containers/media-content.astro'
 import TourFrame from '../../../../../containers/tour-frame.astro'
 import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
-import Base from '../../../../../roots/base.astro'
-import '../../../../../styles/global.css'
+import Website from '../../../../../roots/website.astro'
 
-const ICON_URL = '/favicon.svg'
 const TITLE = 'Comparar lo solicitado con lo consumido en las órdenes de trabajo'
-const PAGE_TITLE = `${TITLE} | Datarraya`
 const MEDIA_URL = '/es/tours/manufacturing/bom-variance-report/view'
 const DESKTOP_CLIPS = 5
 const MOBILE_CLIPS = 9
@@ -18,11 +15,9 @@ const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
 ---
 
-<Base
-  title={PAGE_TITLE}
+<Website
+  title={TITLE}
   description="Recorrido guiado: cómo comparar en Datarraya las cantidades solicitadas y consumidas de las órdenes de trabajo."
-  icon={ICON_URL}
-  siteName="Datarraya"
 >
   <TourFrame title={TITLE}>
     <MediaContent>
@@ -211,4 +206,4 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
       </template>
     </MediaContent>
   </TourFrame>
-</Base>
+</Website>

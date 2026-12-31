@@ -4,12 +4,9 @@ import MediaContent from '../../../../../containers/media-content.astro'
 import TourFrame from '../../../../../containers/tour-frame.astro'
 import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
-import Base from '../../../../../roots/base.astro'
-import '../../../../../styles/global.css'
+import Website from '../../../../../roots/website.astro'
 
-const ICON_URL = '/favicon.svg'
 const TITLE = 'Consultar el resumen de las órdenes de trabajo'
-const PAGE_TITLE = `${TITLE} | Datarraya`
 const MEDIA_URL = '/es/tours/manufacturing/work-order-summary/view'
 const DESKTOP_CLIP_COUNT = 6
 const MOBILE_CLIP_COUNT = 9
@@ -18,11 +15,9 @@ const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
 ---
 
-<Base
-  title={PAGE_TITLE}
+<Website
+  title={TITLE}
   description="Recorrido guiado: cómo consultar el resumen de las órdenes de trabajo y su avance en Datarraya."
-  icon={ICON_URL}
-  siteName="Datarraya"
 >
   <TourFrame title={TITLE}>
     <MediaContent>
@@ -187,4 +182,4 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
       </template>
     </MediaContent>
   </TourFrame>
-</Base>
+</Website>
