@@ -10,11 +10,9 @@ import SiteFooter from '../composites/site-footer.astro'
 import SiteHeader from '../composites/site-header.astro'
 import Insights from '../composites/insights.astro'
 import { PLANS } from '../composites/plans'
-import Base from '../roots/base.astro'
+import Website from '../roots/website.astro'
 import socialCard from '../assets/social-card.jpg?url'
-import '../styles/global.css'
 
-const ICON_URL = '/favicon.svg'
 const CONTACT_EMAIL = 'contacto@alejandrocr.co'
 const DEMO_SUBJECT = encodeURIComponent('Solicitud de demostración de Datarraya')
 const DEMO_BODY = encodeURIComponent(
@@ -71,13 +69,11 @@ const STRUCTURED_DATA = HOME_URL === undefined ? undefined : [
 ]
 ---
 
-<Base
+<Website
   title={TITLE}
   description={DESCRIPTION}
   image={socialCard}
   imageAlt="Datarraya: ERP con inteligencia artificial para tu empresa"
-  icon={ICON_URL}
-  siteName="Datarraya"
   structuredData={STRUCTURED_DATA}
 >
   <SiteHeader />
@@ -93,7 +89,7 @@ const STRUCTURED_DATA = HOME_URL === undefined ? undefined : [
   </main>
 
   <SiteFooter />
-</Base>
+</Website>
 
 <style is:global>
   body {
