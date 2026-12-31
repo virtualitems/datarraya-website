@@ -1,10 +1,10 @@
 # Datarraya
 
-> Datarraya integra la información dispersa de la operación y ofrece una visión completa para la toma de decisiones.
+> Datarraya es un ERP en español que reúne los datos de compras, ventas, inventarios y otras áreas de la empresa. Incluye el asistente de inteligencia artificial Bachué.
 
 Los equipos acceden desde el navegador. Bachué consulta registros del ERP, documentos de la empresa y guías de uso según los permisos de cada persona. El equipo conserva el control de las operaciones.
 
-Las conversaciones de la demostración usan datos de ejemplo. Para consultar los precios vigentes en pesos colombianos, los impuestos y los límites de cada plan, revisa la sección de precios.
+Las conversaciones de la demostración usan datos de ejemplo.
 
 ## Producto
 
@@ -15,13 +15,11 @@ Las conversaciones de la demostración usan datos de ejemplo. Para consultar los
 
 ## Planes y puesta en marcha
 
-- [Precios y planes](https://datarraya.com/#pricing): comparación de Starter y Standard por usuarios, empresas, capacidad y créditos de inteligencia artificial.
+- [Precios y planes](https://datarraya.com/#pricing): precios mensuales en pesos colombianos, impuestos y límites de Starter y Standard. Incluye opciones para ampliar la capacidad y solicitar un plan Custom a medida.
 - [Preguntas frecuentes](https://datarraya.com/#faq): importación de datos, alojamiento, permisos, copias de seguridad y soporte.
 - [Solicitar una demostración](https://datarraya.com/#demo): cómo compartir las necesidades de tu empresa con el equipo de Datarraya.
 
-## Recorridos interactivos en español
+## Manuales y recorridos en español
 
-- [Catálogo de recorridos](https://datarraya.com/es/tours/): busca una tarea por nombre o explora los recorridos por módulo.
-- [Pedir mercancía a un proveedor](https://datarraya.com/es/tours/buying/purchase-order/create/): cómo crear una orden de compra.
-- [Registrar el pedido de un cliente](https://datarraya.com/es/tours/selling/sales-order/create/): cómo crear una orden de venta.
-- [Cuadrar el inventario con un conteo](https://datarraya.com/es/tours/stock/stock-reconciliation/create/): cómo ajustar las existencias al conteo físico.
+- [Manuales](https://datarraya.com/es/manuals/): sigue un proceso de principio a fin, como convertir un cliente potencial en un pedido confirmado. Cada manual explica el punto de partida, ordena los recorridos y describe el resultado esperado.
+- [Recorridos interactivos](https://datarraya.com/es/tours/): busca una tarea por nombre o por módulo y aprende a realizarla paso a paso, como crear una orden de compra o ajustar las existencias tras un conteo físico.
