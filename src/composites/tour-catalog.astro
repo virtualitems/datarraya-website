@@ -93,7 +93,8 @@ const PAGE_BUTTON = [
             <h2 id={`title-${module.id}`} class="text-2xl font-semibold lg:hidden">{module.name}</h2>
             <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:contents lg:mt-0">
               {module.items.map((item) => (
-                <li data-keywords={item.keywords}>
+                <li data-keywords={[module.name, ...item.keywords.split(',')
+                  .filter((term) => term && term.toLowerCase() !== module.name.toLowerCase())].join(',')}>
                   {'steps' in item ? <ManualCard manual={item} /> : (
                     <a href={item.href} target="_blank" rel="noopener" class="flex h-full items-start gap-2 rounded-lg border
                       border-white/15 bg-white/5 p-3 text-sm/6 hover:border-brand-light
