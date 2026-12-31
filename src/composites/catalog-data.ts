@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ERP_MODULES } from './erp-modules'
 import { MANUAL_GROUPS } from './manuals'
+import { TOUR_KEYWORDS } from './tour-keywords'
 
 /** Names of the module folders; the order is the order of the menu. */
 const MODULE_NAMES: Record<string, string> = {
@@ -55,7 +56,13 @@ const TOURS = readdirSync(TOURS_DIRECTORY, { recursive: true, encoding: 'utf8' }
       return []
     }
     const id = path.slice(0, -'.astro'.length)
-    return [{ id, module: path.split('/')[0], href: `${import.meta.env.BASE_URL}es/tours/${id}/`, title }]
+    return [{
+      id,
+      module: path.split('/')[0],
+      href: `${import.meta.env.BASE_URL}es/tours/${id}/`,
+      title,
+      keywords: TOUR_KEYWORDS[id] ?? ''
+    }]
   })
   .sort((first, second) => first.href.localeCompare(second.href))
 

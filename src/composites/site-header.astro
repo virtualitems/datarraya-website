@@ -22,13 +22,6 @@ const LINKS = NAVIGATION.map((link) => {
 })
 ---
 
-<a
-  href="#main-content"
-  class="sr-only z-50 bg-white px-4 py-3 font-semibold focus:not-sr-only focus:fixed
-    focus:top-3 focus:left-3"
->
-  Ir al contenido principal
-</a>
 <header class="sticky top-0 z-30 border-b border-divider bg-white">
   <nav aria-label="Navegación principal" class="page-shell flex h-17 items-center gap-2 lg:gap-4">
     <a href={import.meta.env.BASE_URL} aria-label="Datarraya, inicio" class="block shrink-0">
@@ -91,21 +84,7 @@ const LINKS = NAVIGATION.map((link) => {
     }
   } //:: handleNavigationClick
 
-  /**
-   * Close the mobile navigation with Escape and return focus to its trigger.
-   * @param event Keyboard event within the navigation.
-   */
-  function handleNavigationKeydown(event: KeyboardEvent): void {
-    if (MOBILE_MENU === null || MOBILE_MENU.open === false || event.key !== 'Escape') {
-      return
-    }
-
-    MOBILE_MENU.open = false
-    MOBILE_MENU.querySelector('summary')?.focus()
-  } //:: handleNavigationKeydown
-
   if (MOBILE_MENU !== null) {
     document.addEventListener('click', handleNavigationClick)
-    MOBILE_MENU.addEventListener('keydown', handleNavigationKeydown)
   }
 </script>

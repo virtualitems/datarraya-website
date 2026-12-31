@@ -12,7 +12,6 @@ import { ERP_MODULES } from './erp-modules'
         id={`tab-${module.id}`}
         aria-controls={`module-${module.id}`}
         aria-selected={index === 0}
-        tabindex={index === 0 ? 0 : -1}
       >
         {module.title}
         <span class="text-sm text-brand-light">{module.features.length}</span>
@@ -26,7 +25,6 @@ import { ERP_MODULES } from './erp-modules'
         class="module-panel"
         id={`module-${module.id}`}
         aria-labelledby={`title-${module.id}`}
-        tabindex="0"
         data-active={index === 0}
       >
         <div class="flex items-center justify-between gap-3">
@@ -49,7 +47,6 @@ import { ERP_MODULES } from './erp-modules'
       tabs.forEach((tab, position) => {
         const selected = position === index
         tab.setAttribute('aria-selected', String(selected))
-        tab.tabIndex = selected ? 0 : -1
         panels[position].dataset.active = String(selected)
       })
       panels[index].scrollTop = 0
@@ -57,19 +54,6 @@ import { ERP_MODULES } from './erp-modules'
 
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => selectModule(index))
-      tab.addEventListener('keydown', (event) => {
-        const destinations: Record<string, number> = {
-          ArrowUp: (index + tabs.length - 1) % tabs.length,
-          ArrowDown: (index + 1) % tabs.length,
-          Home: 0,
-          End: tabs.length - 1
-        }
-        const next = destinations[event.key]
-        if (next === undefined) return
-        event.preventDefault()
-        tabs[next].focus()
-        selectModule(next)
-      })
     })
 
     catalog.setAttribute('data-ready', '')

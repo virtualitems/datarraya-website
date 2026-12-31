@@ -6,6 +6,7 @@ type ManualStep = string | { path: string; note: string }
 
 interface Manual {
   title: string
+  keywords: string
   start: string
   result: string
   steps: readonly ManualStep[]
@@ -23,6 +24,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Del cliente potencial al pedido confirmado',
+        keywords: 'lead,CRM,prospecto,conversión,embudo,negociación',
         start: 'Un contacto pide precios y cantidades.',
         result: 'El pedido conserva los artículos y las cantidades de la cotización aceptada.',
         steps: [
@@ -36,6 +38,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'De la cotización a la factura de un servicio',
+        keywords: 'propuesta,presupuesto,prestación,comprobante',
         start: 'Un cliente pide una oferta de servicios y acepta facturación directa.',
         result: 'Factura las cotizaciones autorizadas y comprueba los documentos generados. Usa esta vía cuando el acuerdo permite facturar sin pedido intermedio.',
         steps: [
@@ -45,6 +48,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Registrar un anticipo parcial de un cliente',
+        keywords: 'abono,cuota,inicial,adelanto,depósito,cobro',
         start: 'El cliente pagó una parte del pedido por adelantado. Ten a mano el importe recibido, la fecha y la referencia del pago.',
         result: 'La entrada de pago validada registra el importe recibido como anticipo de la orden de venta.',
         steps: [
@@ -68,6 +72,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Pedido con anticipo y entregas programadas',
+        keywords: 'cuotas,cronograma,despacho,fraccionar,abono',
         start: 'El cliente acordó pagar un anticipo y recibir el producto en varias fechas.',
         result: 'Revisa las fechas y el estado de las condiciones de pago. Registra solo el anticipo pactado.',
         steps: [
@@ -80,6 +85,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Reservar y liberar mercancía de un pedido',
+        keywords: 'apartar,desbloquear,pausa,retener,comprometido',
         start: 'El pedido está confirmado. Después de reservar las unidades, el cliente pide aplazar la compra.',
         result: 'Verifica la reserva, pon el pedido en espera y libera las unidades cuando corresponda. Comprueba su disponibilidad.',
         steps: [
@@ -92,6 +98,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Reanudar un pedido que cambió de cantidad',
+        keywords: 'reactivar,modificar,OV,ajustar,desbloquear,continuar',
         start: 'Un pedido en espera vuelve a estar autorizado y se acordó una nueva cantidad.',
         result: 'Reanuda el pedido, ajusta las cantidades permitidas y comprueba lo que queda por entregar.',
         steps: [
@@ -102,6 +109,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Cotizar un producto que se comprará a un proveedor',
+        keywords: 'presupuesto,intermediario,comercial,terceros',
         start: 'Existe una oportunidad y el proveedor envió su oferta.',
         result: 'Pasa los productos de la oferta a la cotización del cliente y genera el pedido tras la aceptación.',
         steps: [
@@ -112,6 +120,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Vender un conjunto de productos',
+        keywords: 'kit,combo,agrupación,disponibilidad,referencias',
         start: 'Los componentes ya existen y se venden juntos a un precio único.',
         result: 'Comprueba cuántos conjuntos se pueden preparar antes de aceptar el pedido. Verifica el saldo tras la entrega.',
         steps: [
@@ -125,6 +134,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Revisar ventas y comisiones por vendedor',
+        keywords: 'incentivos,liquidación,desempeño,comercial',
         start: 'El período terminó y se asignaron metas a los vendedores.',
         result: 'Contrasta ventas, cumplimiento y comisiones del mismo período. Descarga el informe para revisión.',
         steps: [
@@ -136,6 +146,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Retomar la venta con un cliente inactivo',
+        keywords: 'reactivar,fidelización,abandono,seguimiento,CRM',
         start: 'Se quiere recuperar clientes que dejaron de comprar.',
         result: 'Identifica clientes inactivos, revisa sus compras previas y prepara una cotización para quien confirme interés.',
         steps: [
@@ -147,6 +158,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Del pedido al despacho y la factura',
+        keywords: 'alistamiento,picking,remisión,envío,distribución,despachos',
         start: 'El cliente confirmó el pedido y hay mercancía disponible.',
         result: 'Alista el pedido, registra la entrega y factura las notas entregadas. Comprueba el saldo pendiente de cada pedido.',
         steps: [
@@ -159,6 +171,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Entrega parcial y control del saldo',
+        keywords: 'fraccionar,despacho,remisión,pendientes,OV,faltantes',
         start: 'El pedido supera la cantidad disponible o el cliente acepta entregas parciales.',
         result: 'Entrega solo lo disponible. Identifica el saldo y repite la entrega para el resto cuando haya existencias.',
         steps: [
@@ -169,6 +182,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Facturación anticipada y entrega posterior',
+        keywords: 'cobro previo,remisión,envío,prepago,OV',
         start: 'Un pedido se factura antes del despacho y la factura permite generar la entrega.',
         result: 'Verifica que la entrega corresponde a la factura y revisa el saldo del pedido.',
         steps: [
@@ -180,6 +194,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Despacho y facturación por lotes de pedidos',
+        keywords: 'masivo,remisiones,despachos,consolidar,comprobantes,OV',
         start: 'Hay varios pedidos confirmados listos para despacho.',
         result: 'Selecciona los pedidos del mismo ciclo, genera las entregas y factura las notas correspondientes. Revisa los pendientes.',
         steps: [
@@ -190,6 +205,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Pedido con entrega directa del proveedor',
+        keywords: 'dropshipping,triangulación,terceros,despacho,envío,intermediario',
         start: 'El cliente compra un artículo que el proveedor enviará directamente a su destino.',
         result: 'Registra la entrega del proveedor y comprueba el estado del pedido. El producto viaja directamente al cliente.',
         steps: [
@@ -206,6 +222,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Abrir una bodega con inventario inicial',
+        keywords: 'alta,depósito,saldos iniciales,habilitar,primer stock,arranque',
         start: 'La empresa tiene un conteo físico valorizado y una cuenta de inventario.',
         result: 'Crea la bodega, asigna la cuenta y carga el saldo inicial una sola vez. Contrasta cantidades y valor con el conteo.',
         steps: [
@@ -217,6 +234,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Crear un artículo y dejarlo listo para vender',
+        keywords: 'alta,SKU,tarifa,código de barras',
         start: 'Hay una referencia nueva y se conocen su unidad, código y precio.',
         result: 'Verifica el precio en la lista elegida. Agrega unidades alternas y códigos de barras cuando se usen.',
         steps: [
@@ -230,6 +248,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Crear referencias por talla, medida o presentación',
+        keywords: 'modelo,SKU,configuración,opciones',
         start: 'Un producto se comercializa en varias combinaciones de atributos.',
         result: 'Configura la plantilla y genera las combinaciones válidas. Revisa que cada variante sea única.',
         steps: [
@@ -241,6 +260,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Identificar repuestos por fabricante y proveedor',
+        keywords: 'equivalencias,referencia,parte,SKU',
         start: 'Hay un repuesto con códigos distintos en cada catálogo.',
         result: 'Relaciona los números del fabricante y del proveedor con la misma referencia interna. Comprueba dónde se utiliza.',
         steps: [
@@ -253,6 +273,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Trasladar mercancía entre bodegas por solicitud',
+        keywords: 'transferencia,almacenes,alistamiento,picking,requisición,stock',
         start: 'La bodega de destino necesita unidades de otra bodega.',
         result: 'Solicita una transferencia interna, alista las unidades y registra el traslado. Comprueba origen y destino.',
         steps: [
@@ -264,6 +285,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Surtir una solicitud de traslado en varias entregas',
+        keywords: 'transferencia,parcial,abastecer,stock,almacenes',
         start: 'La bodega de destino solicitó más unidades de las que puedes enviar hoy. Usa la misma solicitud para cada traslado.',
         result: 'Comprueba que la solicitud ya no tenga cantidades pendientes y que ambas bodegas reflejen los movimientos.',
         steps: [
@@ -292,6 +314,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Trasladar mercancía con tránsito entre sedes',
+        keywords: 'transferencia,despacho,recepción,almacenes,envío,stock',
         start: 'El transporte tarda y la empresa necesita distinguir lo despachado de lo recibido.',
         result: 'Registra la salida y la recepción en destino. Comprueba que el saldo del traslado salió de tránsito.',
         steps: [
@@ -303,6 +326,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Registrar entradas y salidas internas',
+        keywords: 'consumo,egreso,bodega,ajuste',
         start: 'Hay un ingreso ajeno a compras y una salida posterior para uso interno.',
         result: 'Identifica los dos movimientos y verifica el saldo. Registra cada uno solo cuando ocurra.',
         steps: [
@@ -314,6 +338,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Cuadrar el inventario con un conteo físico',
+        keywords: 'ajuste,auditoría,diferencias,conciliación,stock,existencias',
         start: 'Se hizo un conteo por artículo y bodega con una hora de corte.',
         result: 'Compara el saldo, registra las diferencias comprobadas y vuelve a consultar la misma bodega.',
         steps: [
@@ -325,6 +350,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Separar y mover una parte de un lote',
+        keywords: 'fraccionar,partida,traslado,transferencia,stock',
         start: 'Un lote disponible debe dividirse para enviar una parte a otra bodega.',
         result: 'Identifica el lote hijo y trasládalo. Comprueba que la suma de los saldos conserva la cantidad original.',
         steps: [
@@ -336,6 +362,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Retirar lotes vencidos',
+        keywords: 'baja,expiración,caducidad,descarte,stock,merma',
         start: 'El responsable confirmó qué lotes vencieron y autorizó su retiro.',
         result: 'Distingue los próximos a vencer de los vencidos. Retira los autorizados y comprueba el saldo de cada lote.',
         steps: [
@@ -346,6 +373,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Rastrear el origen de un lote vendido',
+        keywords: 'trazabilidad,partida,procedencia,seguimiento,despachos',
         start: 'Un cliente informa un problema con un lote identificado.',
         result: 'Ubica el lote de la salida, rastrea su origen y revisa dónde quedan unidades del mismo lote.',
         steps: [
@@ -357,6 +385,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Controlar equipos por número de serie',
+        keywords: 'seriales,trazabilidad,unidades,seguimiento,stock',
         start: 'Un equipo identificable ingresa a inventario con su número de serie.',
         result: 'Registra la serie al dar de alta el equipo. Comprueba su ubicación y sigue sus movimientos por el mismo número.',
         steps: [
@@ -367,6 +396,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Reempacar un producto a granel',
+        keywords: 'embalaje,agrupar,paquetes,conversión,empaque,valoración',
         start: 'Hay existencias a granel y referencias creadas para las presentaciones de salida.',
         result: 'Registra el consumo y las unidades empacadas. Contrasta el saldo de entrada y salida según la equivalencia.',
         steps: [
@@ -378,6 +408,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Desempacar mercancía para manejarla por unidad',
+        keywords: 'fraccionar,abrir cajas,conversión,reempaque,desembalar',
         start: 'El inventario está registrado por empaque y necesitas controlar las piezas sueltas. Ten a mano las referencias del empaque y de la unidad, y cuántas piezas trae cada uno.',
         result: 'El inventario refleja la salida de los empaques abiertos y la entrada de sus unidades, con el mismo valor total.',
         steps: [
@@ -401,6 +432,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Cerrar el inventario del período',
+        keywords: 'corte,conciliación,contabilidad,valoración',
         start: 'Los movimientos del período están registrados y se verificaron los saldos.',
         result: 'Compara el valor del inventario con el contable. Si concilian, genera el cierre y revisa los saldos guardados.',
         steps: [
@@ -412,6 +444,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Corregir un saldo de lote inconsistente',
+        keywords: 'descuadre,ajuste,partida,stock,registro,existencias',
         start: 'El saldo de un lote difiere de sus movimientos confirmados.',
         result: 'Contrasta los movimientos antes de corregir y repite la comparación para el mismo lote.',
         steps: [
@@ -422,6 +455,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Corregir la disponibilidad de equipos por serie',
+        keywords: 'seriales,descuadre,ajuste,existencias',
         start: 'El conteo de series disponibles difiere del saldo de una bodega.',
         result: 'Verifica los movimientos y sincroniza el estado de las series. Repite el control en la misma bodega.',
         steps: [
@@ -433,6 +467,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Actualizar precios desde una hoja de cálculo',
+        keywords: 'masivo,Excel,CSV,importación,tarifas,catálogo',
         start: 'Hay precios nuevos aprobados y se conocen los identificadores de los registros.',
         result: 'Exporta los precios, ajusta la hoja, importa los cambios y comprueba las tarifas de la lista elegida.',
         steps: [
@@ -443,6 +478,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Preparar paquetes y registrar el envío',
+        keywords: 'remisión,guía,despacho,bultos',
         start: 'Existe una nota de entrega y el transportador necesita identificar los paquetes.',
         result: 'Guarda las medidas del paquete, detalla el contenido y vincula el envío a la entrega.',
         steps: [
@@ -453,6 +489,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Programar un viaje de reparto y revisar retrasos',
+        keywords: 'ruta,vehículo,conductor,demoras,despacho,logística',
         start: 'Hay notas de entrega con destinos y fechas comprometidas.',
         result: 'Crea el viaje con las entregas previstas. Después del reparto, identifica los pedidos y artículos que llegaron tarde.',
         steps: [
@@ -464,6 +501,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir una devolución del cliente',
+        keywords: 'retorno,reintegro,entrada,remisión',
         start: 'Existe una entrega original y el cliente devuelve parte o toda la mercancía.',
         result: 'Registra la devolución contra la entrega y comprueba la entrada en la bodega de devolución.',
         steps: [
@@ -474,6 +512,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Distribuir productos con vencimiento',
+        keywords: 'caducidad,expiración,FEFO,rotación,despacho,vida útil',
         start: 'El mayorista tiene un pedido y varios lotes de la misma referencia.',
         result: 'Descarta los lotes vencidos y selecciona los más próximos a vencer que cumplan la vida útil exigida por el cliente. Comprueba lo despachado y el saldo.',
         steps: [
@@ -487,6 +526,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir y despachar una cosecha por lote',
+        keywords: 'agroindustria,trazabilidad,acopio,producción agrícola',
         start: 'Una finca entrega una partida identificada a una comercializadora. Se conoce el origen y existe una orden de compra.',
         result: 'Crea el lote, inspecciona la partida, registra la recepción y despacha las unidades pedidas. Verifica desde la salida qué lote ingresó y qué saldo queda.',
         steps: [
@@ -507,6 +547,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Comprar desde una solicitud de materiales',
+        keywords: 'requisición,abastecimiento,insumos,recepción',
         start: 'La bodega solicita un artículo a un proveedor conocido.',
         result: 'Sigue la solicitud hasta el recibo y la factura. Compara lo solicitado con lo recibido y lo facturado.',
         steps: [
@@ -520,6 +561,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir mercancía sin una orden de compra previa',
+        keywords: 'sin OC,ingreso,entrada directa,recepción',
         start: 'La mercancía llegó con la remisión del proveedor. Ten a mano las cantidades, los precios y la bodega de destino.',
         result: 'El recibo validado registra la entrada y queda pendiente de facturación.',
         steps: [
@@ -537,6 +579,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir y facturar una orden de compra por entregas',
+        keywords: 'parcial,OC,remisiones,recepción',
         start: 'El proveedor entrega una orden en varias fechas y factura cada entrega por separado. Conserva la orden original para registrar los faltantes.',
         result: 'Comprueba por separado las cantidades que faltan por recibir y los importes que faltan por facturar.',
         steps: [
@@ -572,6 +615,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Comparar ofertas y elegir proveedor',
+        keywords: 'cotizaciones,comparativo,adjudicar,tarifas,abastecimiento',
         start: 'Hay una solicitud de materiales y varias ofertas para las mismas cantidades.',
         result: 'Registra una oferta por proveedor, compara condiciones y genera el pedido desde la elegida.',
         steps: [
@@ -583,6 +627,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Reponer inventario por nivel mínimo',
+        keywords: 'stock,automático,existencias,requisición',
         start: 'Hay historial de consumo y un plazo de abastecimiento conocido.',
         result: 'Configura el nivel por bodega, revisa la solicitud automática y controla el recibo del pedido generado.',
         steps: [
@@ -597,6 +642,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Comprar faltantes para un pedido de cliente',
+        keywords: 'abastecimiento,requisición,despacho,insumos,stock',
         start: 'Hay un pedido confirmado y falta mercancía para despacharlo.',
         result: 'Compra el faltante para la bodega, recibe el artículo y completa la entrega del pedido original.',
         steps: [
@@ -610,6 +656,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Pagar un anticipo parcial a un proveedor',
+        keywords: 'abono,adelanto,desembolso,OC,cuota,prepago',
         start: 'Acordaste adelantar una parte del valor de la compra. Confirma el importe pactado y la cuenta desde la que harás el pago.',
         result: 'La entrada de pago validada registra el anticipo por el importe acordado para la orden de compra.',
         steps: [
@@ -629,6 +676,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Comprar con anticipo y factura antes del recibo',
+        keywords: 'adelanto,prepago,entrada,abono',
         start: 'El proveedor exige anticipo y factura antes de enviar.',
         result: 'Registra el anticipo acordado, factura la orden y recibe la mercancía desde la factura. Revisa pendientes.',
         steps: [
@@ -641,6 +689,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir y facturar varias compras juntas',
+        keywords: 'masivo,recepciones,comprobantes,remisiones',
         start: 'Hay varias órdenes listas para recepción y documentos del proveedor.',
         result: 'Genera los recibos y factura los correspondientes. Contrasta los saldos de cada orden.',
         steps: [
@@ -652,6 +701,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Incluir flete en el costo de la mercancía',
+        keywords: 'importación,gastos,valoración,distribución,aduana',
         start: 'Hay una orden de compra y un gasto de transporte atribuible a los artículos.',
         result: 'Recibe la mercancía, distribuye el flete y revisa el costo resultante por artículo.',
         steps: [
@@ -662,6 +712,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Devolver mercancía al proveedor',
+        keywords: 'retorno,devolución,defectos,nota de crédito',
         start: 'La empresa ya recibió los artículos y acordó devolverlos.',
         result: 'Registra la devolución contra el recibo original y verifica la salida de la bodega correspondiente.',
         steps: [
@@ -672,6 +723,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Evaluar proveedores por período',
+        keywords: 'desempeño,ranking,indicadores,scorecard',
         start: 'Hay compras registradas y criterios de evaluación acordados.',
         result: 'Define variables, criterios y rangos. Revisa la puntuación del proveedor y el detalle del período.',
         steps: [
@@ -685,6 +737,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Dar de alta un proveedor y emitir el primer pedido',
+        keywords: 'registro,acreedor,OC,abastecimiento,terceros',
         start: 'Se validaron los datos del proveedor y las cuentas que se usarán.',
         result: 'Registra la ficha y las cuentas, genera el pedido y guarda la orden para enviarla al proveedor.',
         steps: [
@@ -696,6 +749,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Revisar pedidos de compra atrasados',
+        keywords: 'pendientes,OC,demoras,recepción,abastecimiento,seguimiento',
         start: 'Hay solicitudes y órdenes abiertas al corte.',
         result: 'Identifica qué artículos siguen sin ordenar, cuáles están pendientes de recibir y a qué proveedor corresponde cada pedido.',
         steps: [
@@ -713,6 +767,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Preparar la planta para fabricar un producto',
+        keywords: 'estaciones,ensamble,línea,producción,maquinaria,centro de trabajo',
         start: 'Se conocen las máquinas, operaciones y tiempos de fabricación.',
         result: 'Configura los puestos, define la secuencia y revisa los tiempos de las operaciones en la lista de materiales del producto.',
         steps: [
@@ -727,6 +782,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Diseñar un producto con subconjuntos',
+        keywords: 'BOM,LdM,receta,despiece,subensambles',
         start: 'Se conocen los componentes y las cantidades por nivel.',
         result: 'Valida el diseño, genera las listas de materiales y comprueba la estructura y disponibilidad de los componentes.',
         steps: [
@@ -738,6 +794,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Actualizar la receta de un producto',
+        keywords: 'BOM,LdM,composición,costos',
         start: 'Una lista de materiales vigente requiere cambiar insumos o cantidades.',
         result: 'Compara la versión nueva con la anterior, actualiza el costo y asigna la nueva versión predeterminada tras la aprobación.',
         steps: [
@@ -750,6 +807,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Sustituir un subconjunto en varias listas de materiales',
+        keywords: 'BOM,LdM,receta,despiece,insumos',
         start: 'Se aprobó un reemplazo y se conocen las listas de materiales anterior y nueva.',
         result: 'Identifica las listas afectadas, aplica el reemplazo autorizado y verifica el registro de cambios.',
         steps: [
@@ -761,6 +819,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Planificar compras y fabricación desde la demanda',
+        keywords: 'MRP,MPS,pronóstico,insumos,abastecimiento,programación',
         start: 'Hay una previsión comercial y listas de materiales vigentes.',
         result: 'Crea el programa maestro y convierte las necesidades calculadas en pedidos de compra y órdenes de trabajo. Revisa los pendientes.',
         steps: [
@@ -774,6 +833,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Planificar la producción de varios pedidos',
+        keywords: 'fabricación,OT,insumos,programación,demanda',
         start: 'Hay pedidos confirmados de productos fabricados y se conocen las listas de materiales.',
         result: 'Crea el plan, solicita faltantes y genera las órdenes. Verifica los trabajos previstos y las compras externas si corresponden.',
         steps: [
@@ -785,6 +845,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Fabricar un pedido de cliente y entregarlo',
+        keywords: 'OV,despacho,insumos,orden de fabricación,planta',
         start: 'Existe una lista de materiales activa y el artículo se fabrica bajo pedido.',
         result: 'Usa la misma orden de venta para fabricar y entregar. Comprueba la entrada del producto terminado antes de despacharlo.',
         steps: [
@@ -799,6 +860,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Fabricar para mantener existencias',
+        keywords: 'OT,BOM,insumos,reposición,planificación',
         start: 'Hay una lista de materiales y una cantidad objetivo para inventario.',
         result: 'Comprueba disponibilidad, reserva y traslada insumos. Registra la producción y verifica el saldo del producto terminado.',
         steps: [
@@ -812,6 +874,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Cerrar una orden de trabajo incompleta y recuperar materiales',
+        keywords: 'OT,insumos,retorno,finalizar',
         start: 'La orden tiene producción registrada y materiales en proceso. La empresa decidió que el saldo pendiente ya no se fabricará.',
         result: 'La orden conserva la producción registrada y los materiales sin consumir vuelven a la bodega.',
         steps: [
@@ -833,6 +896,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Abastecer una orden de trabajo con faltantes',
+        keywords: 'OT,insumos,abastecimiento,requisición',
         start: 'Una orden de trabajo está pendiente por falta de materia prima.',
         result: 'Pide los faltantes, recíbelos y comprueba que el stock ya alcanza. Traslada a producción las cantidades necesarias.',
         steps: [
@@ -846,6 +910,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Registrar el trabajo y la salida de un semiterminado',
+        keywords: 'subensamble,operarios,producción,entrada,OT',
         start: 'La orden requiere tarjetas de trabajo y una operación produce un artículo intermedio.',
         result: 'Valida la tarjeta antes de registrar su salida. Comprueba la cantidad producida en esa operación.',
         steps: [
@@ -857,6 +922,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Controlar consumo, sobrantes y pérdidas de fabricación',
+        keywords: 'merma,desperdicio,insumos,OT,desviaciones,variaciones',
         start: 'La orden usa registro separado de consumos y tiene materiales en proceso.',
         result: 'Registra lo consumido, devuelve los sobrantes y registra el producto final. Contrasta el consumo real con el previsto y revisa las pérdidas.',
         steps: [
@@ -871,6 +937,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Repetir una operación defectuosa',
+        keywords: 'reproceso,retrabajo,corrección,calidad,OT',
         start: 'Una tarjeta de trabajo validada exige repetir una operación.',
         result: 'Crea la tarjeta correctiva, registra el trabajo repetido y comprueba el resultado en el resumen.',
         steps: [
@@ -881,6 +948,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Registrar una parada y medir su impacto',
+        keywords: 'avería,tiempo muerto,interrupción,producción,indisponibilidad',
         start: 'La máquina está identificada y se conocen las horas de la parada.',
         result: 'Registra el intervalo y revisa el tiempo de inactividad por máquina y período.',
         steps: [
@@ -891,6 +959,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Desmontar un producto y recuperar sus componentes',
+        keywords: 'desarmar,desensamblar,despiece,partes,reciclaje',
         start: 'Hay un producto fabricado en stock y se autorizó su desmontaje.',
         result: 'Comprueba la salida del producto y la entrada de las piezas recuperadas.',
         steps: [
@@ -902,6 +971,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Procesar una partida de materia prima y controlar su rendimiento',
+        keywords: 'merma,transformación,insumos,eficiencia',
         start: 'Una planta de alimentos tiene una receta, una orden de trabajo y una partida de insumo disponible.',
         result: 'Traslada el insumo, registra la producción y compara el rendimiento y las pérdidas. Usa los lotes de entrada y salida para rastrear el producto terminado.',
         steps: [
@@ -919,6 +989,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Formalizar un contrato de servicio',
+        keywords: 'acuerdo,convenio,vigencia,formalización',
         start: 'El cliente aceptó las condiciones y se cuenta con un modelo de contrato.',
         result: 'Prepara la plantilla, genera el contrato y registra la firma cuando se reciba.',
         steps: [
@@ -929,6 +1000,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Documentar una oportunidad comercial perdida',
+        keywords: 'desistimiento,negocio,competencia,embudo',
         start: 'Una oportunidad abierta terminó sin venta y se conoce el motivo.',
         result: 'Registra el motivo y marca la oportunidad como perdida. Revisa el avance de las oportunidades en el embudo.',
         steps: [
@@ -944,6 +1016,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Venta y cobro en mostrador',
+        keywords: 'POS,caja,tienda,efectivo,minorista,comercio',
         start: 'Hay un punto de venta configurado y el comprador se lleva el artículo.',
         result: 'Comprueba la venta en el historial del artículo y el saldo en la bodega del punto de venta.',
         steps: [
@@ -960,6 +1033,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Enviar materiales a un taller y recuperar sobrantes',
+        keywords: 'maquila,insumos,tercerización,retorno,componentes',
         start: 'Existe una orden de subcontratación con materias primas a cargo de la empresa.',
         result: 'Revisa lo pendiente, envía los insumos y, al terminar el trabajo, recupera los sobrantes. Comprueba los materiales de la orden.',
         steps: [
@@ -971,6 +1045,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir y facturar el servicio de un taller',
+        keywords: 'maquila,tercerización,proveedor,recepción,compras',
         start: 'Existe un recibo de subcontratación validado por el trabajo entregado.',
         result: 'Genera el recibo de compra del servicio, factura ese recibo y revisa el saldo de la orden de compra.',
         steps: [
@@ -981,6 +1056,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Fabricar con materiales del cliente y entregar el pedido',
+        keywords: 'maquila,tercerización,despacho,taller,encargo',
         start: 'Existe una orden de subcontratación entrante y el cliente aporta los insumos.',
         result: 'Recibe el material, fabrica contra la orden y entrega el producto. Devuelve los sobrantes si los hay. El ejemplo usa cajas.',
         steps: [
@@ -995,6 +1071,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir por partes los materiales que aporta el cliente',
+        keywords: 'maquila,insumos,parcial,tercerización',
         start: 'El cliente entrega sus materiales en fechas distintas. Usa la misma orden de subcontratación entrante para cada recepción.',
         result: 'Contrasta las cantidades recibidas con lo que requiere la orden antes de iniciar la fabricación.',
         steps: [
@@ -1018,6 +1095,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recibir una devolución de productos fabricados para un cliente',
+        keywords: 'maquila,retorno,tercerización,entrada,defectos',
         start: 'El cliente devolvió unidades entregadas bajo una orden de subcontratación entrante.',
         result: 'Registra la devolución contra esa orden y confirma la entrada de los productos devueltos.',
         steps: [
@@ -1033,6 +1111,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Preparar un control de calidad para compras',
+        keywords: 'criterios,muestra,estándar,pruebas,medición,protocolo',
         start: 'Se conocen las características y tolerancias que se deben medir.',
         result: 'Define los parámetros y la plantilla. Úsala en una recepción de prueba y comprueba el resultado.',
         steps: [
@@ -1045,6 +1124,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Inspeccionar una recepción con unidades rechazadas',
+        keywords: 'cuarentena,defectos,muestra,parcial',
         start: 'La entrega incluye unidades que incumplen los criterios de aceptación.',
         result: 'Inspecciona antes de validar el recibo. Separa cantidades aceptadas y rechazadas y comprueba sus saldos por bodega.',
         steps: [
@@ -1055,6 +1135,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Apartar mercancía defectuosa después de validar la recepción',
+        keywords: 'rechazo,aislar,defectos,segregación,retener,avería',
         start: 'El defecto se detectó después de validar el recibo. Identifica la mercancía afectada y la bodega de cuarentena.',
         result: 'La cantidad afectada queda separada del inventario disponible en la bodega de origen.',
         steps: [
@@ -1074,6 +1155,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recuperar y liberar mercancía de una partida rechazada',
+        keywords: 'parcial,clasificación,aprobación,recuperación,segregación,desbloquear,aceptación',
         start: 'La partida está en cuarentena y puedes separar las unidades afectadas. Reinspecciona la mercancía según los criterios de Calidad y registra el resultado por unidad.',
         result: 'Las unidades aprobadas pasan a la bodega autorizada y las demás permanecen en cuarentena.',
         steps: [
@@ -1097,6 +1179,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Inspeccionar antes de despachar',
+        keywords: 'control,salida,muestra,verificación',
         start: 'El cliente exige una inspección y la nota de entrega está en preparación.',
         result: 'Registra el resultado desde la nota. Verifica el resultado antes de autorizar la salida.',
         steps: [
@@ -1106,6 +1189,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Conservar muestras de un lote recibido',
+        keywords: 'inspección,archivo,trazabilidad,pruebas',
         start: 'Hay un recibo de compra con lote y una bodega de muestras.',
         result: 'Traslada las unidades de retención y comprueba el saldo del lote en la bodega de muestras.',
         steps: [
@@ -1116,6 +1200,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Resolver una no conformidad',
+        keywords: 'defecto,desviación,hallazgo,correctiva',
         start: 'Se detectó un incumplimiento en un producto o proceso.',
         result: 'Registra el problema y la acción correctiva. Documenta la resolución y cierra el caso tras comprobar la corrección.',
         steps: [
@@ -1127,6 +1212,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Revisar un objetivo de calidad y ejecutar mejoras',
+        keywords: 'auditoría,indicadores,meta,seguimiento,correctiva,evaluación',
         start: 'Existe un procedimiento y se acordó un objetivo medible.',
         result: 'Registra los resultados de la revisión. Identifica las acciones que surgieron y documenta su resolución.',
         steps: [
@@ -1139,6 +1225,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Recoger y revisar comentarios de calidad',
+        keywords: 'retroalimentación,opiniones,encuesta,satisfacción,acta,comité',
         start: 'Se necesita evaluar un producto o servicio con preguntas comunes.',
         result: 'Prepara la plantilla, recoge los comentarios y documenta en el acta las decisiones de la reunión.',
         steps: [
@@ -1155,6 +1242,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Capitalizar un equipo compuesto',
+        keywords: 'maquinaria,activo fijo,inversión,ensamble,patrimonio,capitalización',
         start: 'El activo compuesto está en borrador y el montaje se registró como proyecto. Hay soportes de materiales y servicios.',
         result: 'Revisa los costos del montaje y selecciona solo los importes que corresponden al activo. Comprueba el valor transferido. El activo queda pendiente de completar y validar.',
         steps: [
@@ -1170,6 +1258,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Instalar un equipo vendido y planificar el servicio',
+        keywords: 'montaje,puesta en marcha,posventa,puesta en servicio,asistencia',
         start: 'El pedido incluye un equipo y visitas de mantenimiento contratadas.',
         result: 'Registra la entrega e instalación. Planifica las visitas desde el pedido y comprueba la primera visita realizada.',
         steps: [
@@ -1183,6 +1272,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Instalar por etapas los equipos entregados',
+        keywords: 'montaje,parcial,visitas,puesta en marcha,pendientes,posventa',
         start: 'El cliente ya recibió los equipos. Registra cada visita desde la misma nota de entrega validada.',
         result: 'La nota de entrega muestra las unidades instaladas y las que quedan por instalar.',
         steps: [
@@ -1198,6 +1288,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Programar y ejecutar mantenimiento preventivo',
+        keywords: 'cronograma,agenda,servicio técnico,planificar',
         start: 'El cliente tiene equipos y se acordó la frecuencia de las visitas.',
         result: 'Crea el calendario, verifica la próxima fecha y registra el trabajo de la visita planificada.',
         steps: [
@@ -1208,6 +1299,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Atender un contrato de servicio ya facturado',
+        keywords: 'agenda,equipos,cronograma,posventa',
         start: 'Hay una factura de venta con el servicio contratado y un equipo con serie.',
         result: 'Verifica la vigencia, programa las visitas desde la factura y registra la atención del equipo.',
         steps: [
@@ -1219,6 +1311,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Atender una reclamación de garantía',
+        keywords: 'servicio técnico,incidencia,reparación,posventa',
         start: 'Existe una reclamación de garantía y se conoce la serie del equipo.',
         result: 'Comprueba el equipo y la vigencia de la garantía. Registra la visita vinculada a esa reclamación.',
         steps: [
@@ -1229,6 +1322,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Preparar y entregar repuestos para una intervención',
+        keywords: 'insumos,piezas,servicio técnico,stock,componentes',
         start: 'El técnico conoce la referencia interna del repuesto. Hay una visita planificada para un equipo con número de serie.',
         result: 'Comprueba dónde se usa el repuesto, verifica el saldo y registra la salida interna. Documenta la visita en el calendario del cliente.',
         steps: [
@@ -1246,6 +1340,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
     manuals: [
       {
         title: 'Ejecutar un proyecto vendido y controlar sus costos',
+        keywords: 'OV,cliente,ejecución,rentabilidad',
         start: 'Hay un pedido de instalación o servicio con trabajo por tareas.',
         result: 'Crea el proyecto desde el pedido, asigna el trabajo y registra las horas. Revisa los costos antes de completar el proyecto.',
         steps: [
@@ -1261,6 +1356,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Repetir una instalación con una plantilla',
+        keywords: 'modelo,duplicar,cronograma,reutilización,clonar',
         start: 'Se realiza el mismo tipo de instalación para varios clientes.',
         result: 'Prepara la plantilla con tareas y crea un proyecto nuevo. Revisa su calendario y asigna responsables.',
         steps: [
@@ -1273,6 +1369,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Organizar tareas dependientes y recuperar retrasos',
+        keywords: 'dependencias,planificación,demoras,cronograma,seguimiento',
         start: 'Hay un proyecto en curso con un plazo comprometido.',
         result: 'Define las dependencias, asigna responsables y revisa los retrasos. Actualiza el avance y comprueba el calendario.',
         steps: [
@@ -1286,6 +1383,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Medir horas y revisar el importe facturable',
+        keywords: 'tiempos,jornada,cobro,dedicación',
         start: 'Se conocen las actividades, las tarifas por empleado y las tareas del proyecto.',
         result: 'Registra el tiempo de cada tarea y comprueba las horas diarias y el importe facturable. Usa el temporizador para cada intervalo y guarda las horas en la tarea correspondiente.',
         steps: [
@@ -1298,6 +1396,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Controlar materiales y mano de obra de un proyecto',
+        keywords: 'insumos,rentabilidad,gastos,presupuesto,consumo',
         start: 'El proyecto tiene movimientos de inventario asociados y registros de horas.',
         result: 'Contrasta el costo de los materiales con el de las horas y revisa el costo actualizado del proyecto.',
         steps: [
@@ -1309,6 +1408,7 @@ export const MANUAL_GROUPS: readonly ManualGroup[] = [
       },
       {
         title: 'Resolver una incidencia con una tarea de proyecto',
+        keywords: 'ticket,soporte,caso,servicio al cliente,seguimiento,solución',
         start: 'Hay una incidencia abierta que requiere trabajo técnico.',
         result: 'Crea y asigna la tarea, registra el tiempo y actualiza el estado. Cierra la incidencia cuando se confirme la solución.',
         steps: [
