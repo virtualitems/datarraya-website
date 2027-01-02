@@ -6,12 +6,10 @@ import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
 import Website from '../../../../../roots/website.astro'
 
-// FILL: what the person achieves, with an infinitive verb, as in "Consultar el mayor de una cuenta".
-// Two lines at most.
-const TITLE = 'FILL title'
+const TITLE = 'Consultar un tablero y filtrar sus datos'
 const MEDIA_URL = '/es/tours/insights/dashboard/view'
-// FILL: the number of clips of each view; both views have the same number.
-const CLIP_COUNT = 0
+// Both views read and filter the dashboard with the same number of videos.
+const CLIP_COUNT = 5
 // The platform draws its mobile layout below 768 pixels of width.
 const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
@@ -19,38 +17,98 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
 
 <Website
   title={TITLE}
-  description="FILL: Recorrido guiado: cómo ... en Datarraya."
+  description="Recorrido guiado: cómo consultar un tablero y filtrar sus datos en Datarraya."
 >
   <TourFrame title={TITLE}>
     <MediaContent>
       <template data-media={DESKTOP_MEDIA}>
         <GuidedTour width={1280} height={720}>
           <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
-          {/* First step: the situation, over the initial image (clip 0), no area. */}
-          <TourScene heading="FILL situation" clip={0}>
-            <p>FILL: who needs what, and "Mira cómo ... lo hace".</p>
+          <TourScene heading="Las compras de un vistazo" clip={0}>
+            <p>Mariana quiere saber cuánto se ha comprado a un proveedor. Mira cómo lo consulta en un tablero.</p>
           </TourScene>
-          {/* A step with an area: the numbers come from the s1, s2 lines that record.ts prints. clip is the video that plays before it. */}
           <TourScene
-            heading="FILL first action"
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Tableros"
             clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            area={{ left: 0.2, top: 8.3, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Tableros». Insights ya abre en esa lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el tablero"
+            clip={1}
+            area={{ left: 17.7, top: 18.5, width: 82.1, height: 7.2 }}
             placement="bottom"
           >
-            <p>FILL: one or two sentences, what to select and why.</p>
+            <p>Selecciona «Seguimiento de compras».</p>
           </TourScene>
-          {/* A confirmation step: the same clip as the action it confirms, another area, and a text that says what appears and what it means. */}
           <TourScene
-            heading="FILL confirmation"
-            clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
-            placement="top"
+            heading="Los gráficos"
+            clip={2}
+            area={{ left: 18.4, top: 14.2, width: 80.9, height: 36.1 }}
+            placement="bottom"
           >
-            <p>FILL: the notice or status that appears and what it means.</p>
+            <p>Espera a que todos muestren sus datos: el total comprado, las compras por proveedor y por mes.</p>
           </TourScene>
-          {/* Last step: no clip, no area. The buttons come from GuidedTour. */}
-          <TourScene heading="FILL closing">
-            <p>FILL: what is ready now.</p>
+          <TourScene
+            heading="Filtro por proveedor"
+            clip={2}
+            area={{ left: 18.4, top: 8.1, width: 24, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona el filtro «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Marca el valor"
+            clip={3}
+            area={{ left: 18.7, top: 26.6, width: 19.1, height: 6 }}
+            placement="right"
+          >
+            <p>Marca «Pinturas Nevado SA» y haz clic fuera de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro aplicado"
+            clip={4}
+            area={{ left: 18.4, top: 8.1, width: 24, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>El botón muestra «Proveedor is Pinturas Nevado SA».</p>
+          </TourScene>
+          <TourScene
+            heading="Los gráficos cambian"
+            clip={4}
+            area={{ left: 18.4, top: 14.2, width: 80.9, height: 36.1 }}
+            placement="bottom"
+          >
+            <p>Ahora cuentan solo las compras a ese proveedor: el total pasa de 264,1 M a 64,2 M.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelve a calcular"
+            clip={4}
+            area={{ left: 87.3, top: 0.5, width: 9.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Para traer los datos actuales, selecciona «Actualizar».</p>
+          </TourScene>
+          <TourScene
+            heading="Datos al día"
+            clip={5}
+            area={{ left: 18.4, top: 14.2, width: 80.9, height: 36.1 }}
+            placement="bottom"
+          >
+            <p>Los gráficos se cargan otra vez con el mismo filtro. Los datos de origen no cambian.</p>
+          </TourScene>
+          <TourScene heading="Tablero consultado">
+            <p>Ya puedes ver las compras de cada proveedor cuando lo necesites.</p>
           </TourScene>
         </GuidedTour>
       </template>
@@ -58,28 +116,91 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
       <template data-media={MOBILE_MEDIA}>
         <GuidedTour width={390} height={844}>
           <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
-          {/* Same steps as above with the text and the area of the mobile interface: "toca" instead of "selecciona", the "⋯" menu, the short labels. */}
-          <TourScene heading="FILL situation" clip={0}>
-            <p>FILL: the same situation, "desde el celular".</p>
+          <TourScene heading="Las compras de un vistazo" clip={0}>
+            <p>Mariana quiere saber cuánto se ha comprado a un proveedor. Mira cómo lo consulta desde el celular.</p>
           </TourScene>
           <TourScene
-            heading="FILL first action"
-            clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
             placement="bottom"
           >
-            <p>FILL: one or two sentences, what to tap and why.</p>
+            <p>En la pantalla principal toca «Insights».</p>
           </TourScene>
           <TourScene
-            heading="FILL confirmation"
+            heading="Tableros"
             clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            area={{ left: 0, top: 90.8, width: 26.5, height: 9.2 }}
             placement="top"
           >
-            <p>FILL: the notice or status that appears and what it means.</p>
+            <p>En la barra inferior toca «Tableros». Insights ya abre en esa lista.</p>
           </TourScene>
-          <TourScene heading="FILL closing">
-            <p>FILL: what is ready now.</p>
+          <TourScene
+            heading="Elige el tablero"
+            clip={1}
+            area={{ left: 0.5, top: 12.5, width: 99, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Toca «Seguimiento de compras».</p>
+          </TourScene>
+          <TourScene
+            heading="Los gráficos"
+            clip={2}
+            area={{ left: 2.6, top: 12.6, width: 94.9, height: 51.7 }}
+            placement="bottom"
+          >
+            <p>Espera a que todos muestren sus datos.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro por proveedor"
+            clip={2}
+            area={{ left: 2.6, top: 7.3, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca el filtro «Proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Marca el valor"
+            clip={3}
+            area={{ left: 3.6, top: 23.2, width: 62.6, height: 5.1 }}
+            placement="bottom"
+          >
+            <p>Marca «Pinturas Nevado SA» y toca fuera de la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Filtro aplicado"
+            clip={4}
+            area={{ left: 2.6, top: 7.3, width: 94.9, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>El botón muestra «Proveedor is Pinturas Nevado SA».</p>
+          </TourScene>
+          <TourScene
+            heading="Los gráficos cambian"
+            clip={4}
+            area={{ left: 2.6, top: 12.6, width: 94.9, height: 51.7 }}
+            placement="bottom"
+          >
+            <p>El total pasa de 264,1 M a 64,2 M.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelve a calcular"
+            clip={4}
+            area={{ left: 80, top: 0.7, width: 10.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Para traer los datos actuales, toca el botón de las dos flechas.</p>
+          </TourScene>
+          <TourScene
+            heading="Datos al día"
+            clip={5}
+            area={{ left: 2.6, top: 12.6, width: 94.9, height: 51.7 }}
+            placement="bottom"
+          >
+            <p>Los gráficos se cargan otra vez. Los datos de origen no cambian.</p>
+          </TourScene>
+          <TourScene heading="Tablero consultado">
+            <p>Ya puedes ver las compras de cada proveedor cuando lo necesites.</p>
           </TourScene>
         </GuidedTour>
       </template>
