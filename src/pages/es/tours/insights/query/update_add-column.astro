@@ -1,5 +1,210 @@
 ---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
 import Website from '../../../../../roots/website.astro'
+
+const TITLE = 'Agregar una columna calculada a una consulta'
+const MEDIA_URL = '/es/tours/insights/query/update_add-column'
+// The phone cannot edit a workbook, so its view has fewer clips.
+const DESKTOP_CLIPS = 8
+const MOBILE_CLIPS = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
 ---
 
-<Website />
+<Website
+  title={TITLE}
+  description="Recorrido guiado: cómo agregar una columna calculada a una consulta de Insights en Datarraya."
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Ver los totales en miles" clip={0}>
+            <p>Mariana quiere leer en miles el total pedido a cada proveedor. Mira cómo agrega una columna calculada.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 0.2, top: 12.8, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 17.7, top: 18.6, width: 82.1, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>Selecciona el libro «Totales por proveedor en miles».</p>
+          </TourScene>
+          <TourScene
+            heading="El libro está listo"
+            clip={3}
+            area={{ left: 0.6, top: 7.7, width: 20, height: 36.1 }}
+            placement="right"
+          >
+            <p>A la izquierda aparecen «Consultas», «Gráficos» y «Tableros».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la consulta"
+            clip={3}
+            area={{ left: 0.6, top: 7.7, width: 16.1, height: 8.5 }}
+            placement="right"
+          >
+            <p>En «Consultas» está «Total pedido por proveedor», ya abierta. Si no lo está, selecciónala.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade una operación"
+            clip={3}
+            area={{ left: 76.8, top: 30.7, width: 11.6, height: 5 }}
+            placement="left"
+          >
+            <p>La tabla suma lo pedido en «sum_of_grand_total». A la derecha selecciona «Añadir operación».</p>
+          </TourScene>
+          <TourScene
+            heading="Añadir nueva columna"
+            clip={4}
+            area={{ left: 59.6, top: 58.1, width: 17.3, height: 14.6 }}
+            placement="left"
+          >
+            <p>En el menú selecciona «Añadir nueva columna».</p>
+          </TourScene>
+          <TourScene
+            heading="Ventana «Create Column»"
+            clip={5}
+            area={{ left: 25.2, top: 23.4, width: 49.7, height: 39.6 }}
+            placement="left"
+          >
+            <p>Se abre la ventana «Create Column». Selecciona el editor para escribir la expresión.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe la expresión"
+            clip={6}
+            area={{ left: 27.7, top: 31.2, width: 47, height: 5 }}
+            placement="bottom"
+          >
+            <p>Escribe «sum_of_grand_total / 1000», con el nombre de columna tal como aparece en la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombra la columna"
+            clip={7}
+            area={{ left: 25.2, top: 62.4, width: 25, height: 8.5 }}
+            placement="top"
+          >
+            <p>En «Column Name», reemplaza «new_column» por «total_en_miles».</p>
+          </TourScene>
+          <TourScene
+            heading="Tipo automático"
+            clip={7}
+            area={{ left: 49.8, top: 62.4, width: 25, height: 8.5 }}
+            placement="top"
+          >
+            <p>Deja «Column Type» en «Auto».</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma"
+            clip={7}
+            area={{ left: 68.5, top: 70.3, width: 6.3, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Confirm».</p>
+          </TourScene>
+          <TourScene
+            heading="La columna nueva"
+            clip={8}
+            area={{ left: 58.9, top: 13.6, width: 14, height: 23.5 }}
+            placement="left"
+          >
+            <p>«total_en_miles» muestra en cada fila el total dividido entre mil.</p>
+          </TourScene>
+          <TourScene
+            heading="La operación queda registrada"
+            clip={8}
+            area={{ left: 79.5, top: 36.3, width: 19.9, height: 4.7 }}
+            placement="left"
+          >
+            <p>En «Operations» aparece «Calculate» con el nombre de la columna.</p>
+          </TourScene>
+          <TourScene heading="Columna lista">
+            <p>La consulta ya muestra cada total en pesos y en miles.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Ver los totales en miles" clip={0}>
+            <p>Mariana quiere agregar una columna calculada. Desde el celular puede ver la consulta, pero no cambiarla.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>En la pantalla principal toca «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 23.5, top: 90.8, width: 28.1, height: 9.2 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 0.5, top: 12.6, width: 99, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Toca el libro «Importes de proveedores abreviados».</p>
+          </TourScene>
+          <TourScene
+            heading="Se edita en un computador"
+            clip={3}
+            area={{ left: 4.6, top: 8.3, width: 90.8, height: 9.1 }}
+            placement="bottom"
+          >
+            <p>El aviso indica que para editar se necesita una pantalla más ancha.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la consulta"
+            clip={3}
+            area={{ left: 2.1, top: 20.9, width: 52.8, height: 7.3 }}
+            placement="bottom"
+          >
+            <p>En «Consultas» toca «Total pedido por proveedor».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin «Añadir operación»"
+            clip={4}
+            area={{ left: 4.9, top: 94.2, width: 27.6, height: 3.5 }}
+            placement="top"
+          >
+            <p>Ves las filas, sin el botón «Añadir operación» para agregar la columna.</p>
+          </TourScene>
+          <TourScene heading="Sigue en el computador">
+            <p>Allí abre la consulta y selecciona «Añadir operación» y después «Añadir nueva columna».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Website>
