@@ -1,0 +1,207 @@
+---
+import Base from '../roots/base.astro'
+import { ERP_MODULES } from './erp-modules'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+
+const HOME = import.meta.env.BASE_URL
+---
+
+<Base title={title} icon={`${HOME}favicon.png`}>
+  <nav aria-label="Propuesta comercial">
+    <a href={HOME}>Volver al sitio</a>
+    <button type="button">Imprimir o guardar en PDF</button>
+  </nav>
+
+  <main>
+    <header>
+      <img src={`${HOME}logo.svg`} alt="Datarraya" width="645" height="177" />
+      <h1>Propuesta comercial</h1>
+    </header>
+
+    <h2>Conecta tu operación con la inteligencia de negocio</h2>
+    <p>
+      El asistente de inteligencia artificial de Datarraya reúne datos de tus registros y documentos
+      para responder preguntas y orientar a tu equipo en sus decisiones y tareas diarias.
+    </p>
+    <h2>Módulos incluidos</h2>
+    <ul>
+      {ERP_MODULES.map((module) => <li>{module.title}</li>)}
+    </ul>
+
+    <slot />
+
+    <footer>
+      <span>www.datarraya.com</span>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  /** Opens the browser's print dialog. */
+  function printProposal(): void {
+    window.print()
+  }
+
+  document.querySelector('button')?.addEventListener('click', printProposal)
+</script>
+
+<!-- Global so that the rules also reach the content that each page puts in the slot. -->
+<style is:global>
+  body {
+    margin: 0;
+    color: black;
+    font: 12pt/1.28 Arial, sans-serif;
+  }
+
+  nav, header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3mm;
+  }
+
+  nav, main {
+    box-sizing: border-box;
+    margin: auto;
+    max-width: 210mm;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    background: black;
+    color: white;
+    padding: 0.7em 1em;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  header {
+    border-bottom: 2px solid;
+    padding-bottom: 3mm;
+  }
+
+  img {
+    width: 42mm;
+    height: auto;
+    filter: brightness(0);
+  }
+
+  h1, h2, thead th {
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: 21pt;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 14pt;
+    margin: 3.5mm 0 1.5mm;
+  }
+
+  p {
+    margin: 2mm 0;
+  }
+
+  ul {
+    columns: 3;
+    column-gap: 4mm;
+    list-style: disc;
+    margin: 0;
+    padding: 0;
+    font-size: 11.5pt;
+    line-height: 1.35;
+  }
+
+  li {
+    break-inside: avoid;
+    margin-left: 4mm;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3.5mm 0 1.5mm;
+    font-size: 11.5pt;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th, td {
+    padding: 0.9mm 2mm 0.9mm 0;
+  }
+
+  tbody th {
+    font-weight: normal;
+  }
+
+  thead th {
+    border-bottom: 1pt solid;
+  }
+
+  thead th:first-child {
+    width: 40%;
+  }
+
+  thead strong {
+    display: block;
+    font-size: 12pt;
+  }
+
+  table + p {
+    margin-top: 2.5mm;
+    font-size: 11.5pt;
+  }
+
+  footer {
+    border-top: 2px solid;
+    margin-top: 4mm;
+    padding-top: 3mm;
+    text-align: center;
+    font-size: 12pt;
+  }
+
+  @media screen {
+    body {
+      background: #eee;
+    }
+
+    nav {
+      padding: 4mm;
+    }
+
+    main {
+      background: white;
+      padding: min(7vw, 15mm);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media screen and (max-width: 580px) {
+    table, thead strong, ul {
+      font-size: 9pt;
+    }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  @media print {
+    nav {
+      display: none;
+    }
+  }
+</style>

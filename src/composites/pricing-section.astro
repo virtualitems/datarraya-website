@@ -1,7 +1,14 @@
 ---
 import Icon from '../contents/line-icon.astro'
-import { CAPACITY_ROWS, ADDONS } from './proposal-data'
+import { CUSTOM_ADDONS } from './proposal-data'
 import { PLANS } from './plans'
+
+// One frame per plan, from the simplest to the recommended one.
+const CARD_FRAMES = [
+  'ring-1 ring-brand-border',
+  'shadow-md shadow-ink/5 ring-1 ring-brand-strong',
+  'shadow-lg shadow-brand-strong/10 ring-2 ring-brand-strong'
+]
 
 ---
 
@@ -12,22 +19,18 @@ import { PLANS } from './plans'
         Planes y precios
       </h2>
       <p class="mx-auto mt-4 max-w-2xl text-lg/7 text-muted">
-        Ambos planes incluyen el asistente de inteligencia artificial y todos los módulos del ERP.
+        Todos los planes incluyen el asistente de inteligencia artificial y todos los módulos del ERP.
         Elige según el tamaño de tu operación.
       </p>
     </div>
 
-    <div class="mx-auto mt-10 grid max-w-5xl gap-5 lg:grid-cols-2">
-      {PLANS.map((plan) => (
-        <article class:list={[
-          'flex flex-col rounded-2xl bg-white p-6 lg:p-8',
-          plan.featured ? 'shadow-lg shadow-brand-strong/10 ring-2 ring-brand-strong' : 'ring-1 ring-brand-border'
-        ]}>
+    <div class="mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-3">
+      {PLANS.map((plan, index) => (
+        <article class:list={['flex flex-col rounded-2xl bg-white p-6 lg:p-7', CARD_FRAMES[index]]}>
           <h3 class="text-2xl font-semibold tracking-tight text-brand-strong">{plan.name}</h3>
-          <p class="mt-3 text-sm/6 text-muted lg:min-h-12">{plan.description}</p>
+          <p class="mt-3 text-sm/6 text-muted lg:min-h-18">{plan.description}</p>
           <div class="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span class="font-display text-[clamp(2.25rem,4vw,3.25rem)] font-semibold
-              tracking-[-0.04em] text-ink tabular-nums">{plan.price}</span>
+            <span class="font-display text-2xl font-semibold tracking-tight text-ink tabular-nums">{plan.price}</span>
             <span class="text-sm font-medium text-muted">COP / mes</span>
           </div>
           <a href="#demo" data-demo-plan={plan.name}
@@ -47,94 +50,74 @@ import { PLANS } from './plans'
           </div>
         </article>
       ))}
-      <article class="flex flex-col gap-5 rounded-2xl border border-divider border-l-4 border-l-brand-strong
-        bg-white p-6 lg:p-7 lg:col-span-2 lg:flex-row lg:items-center
-        lg:justify-between">
-        <div>
-          <h3 class="text-xl font-semibold tracking-tight text-ink">Custom</h3>
-          <p class="mt-2 max-w-2xl text-sm/6 text-muted">
-            Si tu organización necesita más capacidad que Standard con sus ampliaciones,
-            acordamos un plan según tus necesidades.
-          </p>
+      <article class="rounded-2xl border border-divider border-l-4 border-l-brand-strong
+        bg-white p-6 lg:p-7 lg:col-span-3">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h3 class="text-xl font-semibold tracking-tight text-ink">Custom</h3>
+            <p class="mt-2 max-w-2xl text-sm/6 text-muted">
+              Para definir la capacidad según el ritmo de tu operación, sobre una infraestructura dedicada.
+            </p>
+            <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span class="text-sm font-medium text-muted">Desde</span>
+              <span class="font-display text-lg font-semibold text-ink tabular-nums">
+                $4.740.000
+              </span>
+              <span class="text-sm font-medium text-muted">COP / mes</span>
+              <span class="ml-1 rounded-full bg-brand-mist px-3 py-1 text-xs font-semibold text-brand-strong">
+                + ampliaciones
+              </span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col gap-3">
+            <a href="#demo" data-demo-plan="Custom" class="button-secondary">
+              Adquirir un plan a medida <Icon name="arrowRight" class="size-4" />
+            </a>
+            <button type="button" data-addons-toggle aria-expanded="false" aria-controls="custom-addons"
+              class="button-secondary group cursor-pointer">
+              Ver detalles
+              <Icon name="chevronDown"
+                class="size-4 shrink-0 transition-transform group-aria-expanded:rotate-180" />
+            </button>
+          </div>
         </div>
-        <a href="#demo" data-demo-plan="Custom" class="button-secondary shrink-0 lg:self-center">
-          Consultar un plan a medida <Icon name="arrowRight" class="size-4" />
-        </a>
-      </article>
-    </div>
-
-    <div class="mx-auto mt-5 max-w-5xl space-y-3">
-      <details class="group overflow-hidden rounded-xl border border-brand-strong bg-white shadow-md shadow-ink/5">
-        <summary class="flex list-none items-center justify-between gap-4 px-5 py-4
-          focus-visible:-outline-offset-4 lg:px-6">
-          <span class="text-sm font-semibold text-brand-strong lg:text-base">Ampliaciones</span>
-          <Icon name="chevronDown" class="size-5 shrink-0 text-brand-strong transition-transform
-            group-open:rotate-180" />
-        </summary>
-        <div class="border-t border-divider px-3 py-5 lg:px-6">
+        <div id="custom-addons" hidden class="mt-5 border-t border-divider pt-2">
           <table class="w-full table-fixed text-left text-sm">
-            <caption class="sr-only">Ampliaciones de capacidad por plan</caption>
+            <caption class="sr-only">Ampliaciones de capacidad del plan Custom</caption>
             <thead class="border-b border-divider text-ink">
               <tr>
-                <th scope="col" class="w-[50%] py-3 pr-2 font-semibold">Capacidad</th>
-                <th scope="col" class="w-[24%] py-3 pr-2 font-semibold">Starter</th>
-                <th scope="col" class="w-[26%] py-3 font-semibold">Standard</th>
+                <th scope="col" class="w-[60%] py-3 pr-2 font-semibold">Capacidad adicional</th>
+                <th scope="col" class="w-[40%] py-3"><span class="sr-only">Incluido y máximo</span></th>
               </tr>
             </thead>
             <tbody>
-              {ADDONS.map((addon) => (
+              {CUSTOM_ADDONS.map((addon) => (
                 <tr class="border-b border-divider">
                   <th scope="row" class="py-3 pr-2 font-medium text-muted">
                     {addon.name}
                     <span class="mt-1 block font-semibold text-ink">{addon.price} / mes {addon.unit}</span>
                   </th>
-                  {[addon.starter, addon.standard].map((capacity) => (
-                    <td class="py-3 pr-2">
-                      <span class="block font-semibold text-ink">Hasta {capacity.max}</span>
-                      <span class="mt-1 block text-xs text-muted">El plan incluye {capacity.base}</span>
-                    </td>
-                  ))}
+                  <td class="py-3">
+                    <span class="block font-semibold text-ink">Hasta {addon.max}</span>
+                    <span class="mt-1 block text-xs text-muted">El plan incluye {addon.base}</span>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </details>
-      <details class="group overflow-hidden rounded-xl border border-divider bg-white">
-        <summary class="flex list-none items-center justify-between gap-4 px-5 py-4
-          lg:px-6">
-          <span class="text-sm font-semibold text-ink lg:text-base">
-            Comparación detallada de capacidades
-          </span>
-          <Icon name="chevronDown" class="size-5 shrink-0 text-muted transition-transform
-            group-open:rotate-180" />
-        </summary>
-        <div class="border-t border-divider px-3 pb-4 lg:px-6">
-          <table class="w-full table-fixed text-left text-xs lg:text-sm">
-            <caption class="sr-only">Comparación de capacidades de Starter y Standard</caption>
-            <thead class="border-b border-divider text-ink">
-              <tr>
-                <th scope="col" class="w-[46%] py-4 font-semibold">Capacidad</th>
-                <th scope="col" class="w-[27%] py-4 font-semibold">Starter</th>
-                <th scope="col" class="w-1/4 py-4 font-semibold">Standard</th>
-              </tr>
-            </thead>
-            <tbody class="align-top">
-              {CAPACITY_ROWS.map((row) => (
-                <tr class="border-b border-divider/75">
-                  <th scope="row" class="py-3 pr-2 font-medium text-muted wrap-break-word">{row[0]}</th>
-                  <td class="py-3 pr-2 font-medium text-ink tabular-nums wrap-break-word">{row[1]}</td>
-                  <td class="py-3 font-medium text-ink tabular-nums">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p class="mt-4 text-xs/5 text-muted">
-            Las capacidades son por organización y se comparten entre sus empresas.
-            Las cuotas de documentos aplican al primer límite alcanzado. Los usuarios
-            externos de portal están incluidos.
-          </p>
-        </div>
-      </details>    </div>
+      </article>
+    </div>
   </div>
 </section>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-addons-toggle]')
+  const addons = document.getElementById('custom-addons')
+
+  toggle?.addEventListener('click', () => {
+    if (!addons) return
+    addons.hidden = !addons.hidden
+    toggle.setAttribute('aria-expanded', String(!addons.hidden))
+  })
+</script>

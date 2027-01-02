@@ -1,0 +1,74 @@
+---
+import PrintProposal from '../composites/print-proposal.astro'
+import { CUSTOM_ADDONS } from '../composites/proposal-data'
+---
+
+<PrintProposal title="Propuesta comercial de Datarraya · Plan Custom">
+  <h2>Plan Custom</h2>
+  <p>Para definir la capacidad según el ritmo de tu operación, sobre una infraestructura dedicada.</p>
+  <p class="price">Desde <strong>$4.740.000</strong> COP / mes + ampliaciones</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Capacidad</th>
+        <th scope="col">Incluye</th>
+        <th scope="col">Hasta</th>
+        <th scope="col">Ampliación mensual</th>
+      </tr>
+    </thead>
+    <tbody>
+      {CUSTOM_ADDONS.map((addon) => (
+        <tr>
+          <th scope="row">{addon.name}</th>
+          <td>{addon.base}</td>
+          <td>{addon.max}</td>
+          <td>
+            <strong>{addon.price}</strong>
+            <small>{addon.unit}</small>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>Incluye alojamiento, actualizaciones y soporte remoto.</p>
+</PrintProposal>
+
+<style>
+  .price strong {
+    font-size: 15pt;
+  }
+
+  table {
+    font-size: 10.5pt;
+    overflow-wrap: normal;
+  }
+
+  thead th:first-child {
+    width: 30%;
+  }
+
+  thead th:nth-child(2), thead th:nth-child(3) {
+    width: 21%;
+  }
+
+  th, td {
+    padding: 1.4mm 3mm 1.4mm 0;
+    vertical-align: top;
+  }
+
+  tbody tr {
+    border-bottom: 0.5pt solid #ccc;
+    break-inside: avoid;
+  }
+
+  td strong {
+    display: block;
+    font-weight: 700;
+  }
+
+  small {
+    display: block;
+    color: #555;
+    font-size: 9pt;
+  }
+</style>

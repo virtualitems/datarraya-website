@@ -76,57 +76,49 @@ export const FEATURES = [
   { icon: 'clipboard', title: 'Uno para cada área', text: 'Cada equipo crea el tablero que necesita.' }
 ] as const
 
+/** Capacity of the fixed plans: label, Starter, Plus and Standard. */
 export const CAPACITY_ROWS = [
-  ['Sitios ERP', '1', '1'],
-  ['Empresas de la misma organización', '1', '2'],
-  ['Usuarios internos habilitados', '10', '30'],
-  ['Departamentos operativos', '10', '30'],
-  ['Centros de costos', '5', '25'],
-  ['Dimensiones contables adicionales', '2', '5'],
-  ['Cuentas bancarias', '3', '10'],
-  ['Listas de precios de compra / venta', '3 / 5', '10 / 20'],
-  ['Territorios comerciales', '5', '20'],
-  ['Bodegas comerciales operativas', '3', '15'],
-  ['Espacios de producción', '1', '3'],
-  ['Estaciones de trabajo', '5', '25'],
-  ['Perfiles de punto de venta', '2', '10'],
-  ['Proyectos activos', '10', '50'],
-  ['Configuraciones de acuerdos de servicio', '3', '10'],
-  ['Roles personalizados', '5', '20'],
-  ['Campos personalizados', '50', '250'],
-  ['Tipos de registro personalizados', '5', '20'],
-  ['Formatos de impresión y reportes personalizados', '10 / 10', '30 / 30'],
-  ['Flujos de aprobación personalizados activos', '5', '20'],
-  ['Notificaciones personalizadas', '10', '50'],
-  ['Webhooks activos', '5', '20'],
-  ['Créditos de inteligencia artificial al mes', '25', '75'],
-  ['Consultas mensuales estimadas', 'Hasta 4.300', 'Hasta 12.900'],
-  ['Documentos corporativos / texto', '100 / 5 MB', '500 / 25 MB'],
-  ['Archivos del ERP', '5 GB', '25 GB'],
-  ['Base de datos', '1 GB', '2 GB'],
-  ['Copias de seguridad', 'Diaria · 2 copias', 'Cada 8 h · 6 copias']
+  ['Usuarios internos', '20', '30', '50'],
+  ['Consultas al asistente al mes', 'Hasta 4.854', 'Hasta 7.281', 'Hasta 12.135'],
+  ['Conversaciones guardadas', '2.000', '3.000', '5.000'],
+  ['Documentos para el asistente', '35 MB', '50 MB', '75 MB'],
+  ['Almacenamiento de archivos', '15 GB', '25 GB', '40 GB'],
+  ['Base de datos', '6 GB', '9 GB', '15 GB'],
+  ['Correos salientes al mes', '20.000', '20.000', '30.000'],
+  ['Copias de seguridad', 'Cada 24 h', 'Cada 12 h', 'Cada 8 h']
 ]
 
-export const ADDONS = [
+export const CUSTOM_ADDONS = [
+  { name: 'Usuarios internos', price: 'Desde $18.000', unit: 'por cada 5', base: '50', max: '200 usuarios' },
+  { name: 'Almacenamiento de archivos', price: 'Desde $23.000', unit: 'por cada 10 GB', base: '40 GB', max: '500 GB' },
+  { name: 'Base de datos', price: 'Desde $12.000', unit: 'por cada 10 GB', base: '15 GB', max: '100 GB' },
   {
-    name: 'Usuarios internos', price: '$120.000', unit: 'por cada 5',
-    starter: { base: '10', max: '20 usuarios' },
-    standard: { base: '30', max: '50 usuarios' }
+    name: 'Conversaciones guardadas', price: 'Desde $10.000', unit: 'por cada 500',
+    base: '5.000', max: '80.000 conversaciones'
   },
   {
-    name: 'Almacenamiento de archivos', price: '$45.000', unit: 'por cada 5 GB',
-    starter: { base: '5 GB', max: '15 GB' },
-    standard: { base: '25 GB', max: '40 GB' }
+    name: 'Documentos para el asistente', price: 'Desde $14.000', unit: 'por cada 25 MB de texto',
+    base: '75 MB de texto', max: '250 MB de texto'
   },
   {
-    name: 'Base de datos', price: '$30.000', unit: 'por cada GB',
-    starter: { base: '1 GB', max: '2 GB' },
-    standard: { base: '2 GB', max: '5 GB' }
+    name: 'Créditos de inteligencia artificial', price: '$4.000', unit: 'por cada crédito',
+    base: '125 créditos', max: '750 créditos'
   },
   {
-    name: 'Documentos para consultas del asistente', price: '$50.000', unit: 'por cada 100 documentos y 5 MB',
-    starter: { base: '100 y 5 MB', max: '300 documentos y 15 MB' },
-    standard: { base: '500 y 25 MB', max: '800 documentos y 40 MB' }
+    name: 'Correo saliente', price: '$12.000', unit: 'por cada 10.000 correos y 1 GB de adjuntos',
+    base: '30.000 correos y 3 GB', max: '200.000 correos y 20 GB'
+  },
+  {
+    name: 'Días de copias de seguridad', price: 'Desde $10.000', unit: 'por cada día',
+    base: '2 días', max: '35 días'
+  },
+  {
+    name: 'Frecuencia de copias de seguridad', price: 'Desde $10.000', unit: 'por cada 2 horas menos entre copias',
+    base: 'una cada 8 horas', max: 'una cada 2 horas'
+  },
+  {
+    name: 'Réplica de la base de datos en otra zona', price: 'Desde $1.261.000', unit: 'por la réplica',
+    base: 'la base en una zona', max: '1 réplica'
   }
 ]
 

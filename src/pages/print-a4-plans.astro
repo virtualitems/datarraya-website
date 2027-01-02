@@ -1,0 +1,25 @@
+---
+import PrintProposal from '../composites/print-proposal.astro'
+import { PLANS } from '../composites/plans'
+import { CAPACITY_ROWS } from '../composites/proposal-data'
+---
+
+<PrintProposal title="Propuesta comercial de Datarraya">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Planes</th>
+        {PLANS.map((plan) => <th scope="col">{plan.name}<strong>{plan.price}</strong></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {CAPACITY_ROWS.map(([label, ...capacities]) => (
+        <tr>
+          <th scope="row">{label}</th>
+          {capacities.map((capacity) => <td>{capacity}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>Todos los planes incluyen alojamiento, actualizaciones y soporte remoto.</p>
+</PrintProposal>
