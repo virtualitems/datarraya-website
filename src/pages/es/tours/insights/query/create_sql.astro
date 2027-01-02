@@ -1,0 +1,202 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Website from '../../../../../roots/website.astro'
+
+const TITLE = 'Crear una consulta escribiendo SQL'
+const MEDIA_URL = '/es/tours/insights/query/create_sql'
+// The phone cannot edit a workbook, so its view has fewer clips.
+const DESKTOP_CLIPS = 8
+const MOBILE_CLIPS = 3
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Website
+  title={TITLE}
+  description="Recorrido guiado: cómo crear una consulta de Insights escribiendo SQL en Datarraya."
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Ver las órdenes de compra" clip={0}>
+            <p>Mariana quiere listar las órdenes de compra con su proveedor y su total. Mira cómo lo hace con una sentencia SQL.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 0.2, top: 12.8, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 17.7, top: 29.7, width: 82.1, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>Selecciona el libro «Proveedores frecuentes».</p>
+          </TourScene>
+          <TourScene
+            heading="El libro está listo"
+            clip={3}
+            area={{ left: 0.6, top: 7.7, width: 20, height: 36.1 }}
+            placement="right"
+          >
+            <p>A la izquierda aparecen «Consultas», «Gráficos» y «Tableros».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega una consulta"
+            clip={3}
+            area={{ left: 17.8, top: 7.2, width: 2.8, height: 5 }}
+            placement="right"
+          >
+            <p>Selecciona el botón «+» que está junto a «Consultas».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el editor SQL"
+            clip={4}
+            area={{ left: 53.8, top: 57, width: 14.4, height: 7.6 }}
+            placement="top"
+          >
+            <p>Se agrega «Query 2» a la lista. Selecciona «SQL Editor» para escribir la consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Editor de texto"
+            clip={5}
+            area={{ left: 22.1, top: 12.6, width: 53.3, height: 43.7 }}
+            placement="right"
+          >
+            <p>Se abre un editor vacío. Aquí va la sentencia.</p>
+          </TourScene>
+          <TourScene
+            heading="Fuente de datos"
+            clip={5}
+            area={{ left: 42, top: 6.9, width: 22.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Selecciona una fuente de datos».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige «Site DB»"
+            clip={6}
+            area={{ left: 42.3, top: 24.7, width: 22, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>En la lista selecciona «Site DB», la fuente con los datos de la empresa.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe la sentencia"
+            clip={7}
+            area={{ left: 24.6, top: 13.5, width: 50.8, height: 5 }}
+            placement="bottom"
+          >
+            <p>Pide el número, el proveedor y el total de la tabla «tabPurchase Order», la de órdenes de compra.</p>
+          </TourScene>
+          <TourScene
+            heading="Ejecuta la consulta"
+            clip={7}
+            area={{ left: 64.4, top: 6.9, width: 8.2, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Ejecutar».</p>
+          </TourScene>
+          <TourScene
+            heading="Las filas del resultado"
+            clip={8}
+            area={{ left: 22.1, top: 61.6, width: 53.3, height: 31.9 }}
+            placement="top"
+          >
+            <p>Debajo del editor aparece cada orden con las tres columnas que pediste.</p>
+          </TourScene>
+          <TourScene
+            heading="Total de filas"
+            clip={8}
+            area={{ left: 22.7, top: 93.2, width: 9.1, height: 4.1 }}
+            placement="top"
+          >
+            <p>«Showing 47 rows» indica que la consulta trajo 47 filas.</p>
+          </TourScene>
+          <TourScene
+            heading="Guardada en «Consultas»"
+            clip={8}
+            area={{ left: 2.8, top: 11.8, width: 13.3, height: 8.5 }}
+            placement="right"
+          >
+            <p>«Query 2» queda guardada debajo de la consulta que ya tenía el libro.</p>
+          </TourScene>
+          <TourScene heading="Consulta creada">
+            <p>Ya puedes volver a abrirla desde «Consultas» cuando la necesites.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Ver las órdenes de compra" clip={0}>
+            <p>Mariana quiere consultar órdenes de compra con SQL. Desde el celular puede abrir su libro, pero no escribir la consulta.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>En la pantalla principal toca «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 23.5, top: 90.8, width: 28.1, height: 9.2 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 0.5, top: 12.6, width: 99, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Toca el libro «Control de pedidos».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin botón «+»"
+            clip={3}
+            area={{ left: 2.1, top: 20.9, width: 50.9, height: 7.3 }}
+            placement="bottom"
+          >
+            <p>«Consultas» muestra las que ya existen, sin el botón «+» para agregar otra.</p>
+          </TourScene>
+          <TourScene
+            heading="Se escribe en un computador"
+            clip={3}
+            area={{ left: 4.6, top: 8.3, width: 90.8, height: 9.1 }}
+            placement="bottom"
+          >
+            <p>El aviso indica que para editar se necesita una pantalla más ancha.</p>
+          </TourScene>
+          <TourScene heading="Sigue en el computador">
+            <p>Allí abre el libro, selecciona «+» junto a «Consultas» y después «SQL Editor».</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Website>

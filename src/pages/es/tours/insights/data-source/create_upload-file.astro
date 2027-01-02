@@ -1,0 +1,224 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Website from '../../../../../roots/website.astro'
+
+const TITLE = 'Cargar un archivo como tabla de datos'
+const MEDIA_URL = '/es/tours/insights/data-source/create_upload-file'
+const CLIP_COUNT = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Website
+  title={TITLE}
+  description="Recorrido guiado: cómo cargar un archivo CSV como tabla de datos de Insights en Datarraya."
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un archivo para analizar" clip={0}>
+            <p>Andrés tiene las remisiones del mes en un archivo CSV y necesita consultarlas en Insights. Mira cómo lo carga como tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Fuentes de datos"
+            clip={1}
+            area={{ left: 0.2, top: 17.2, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Fuentes de datos».</p>
+          </TourScene>
+          <TourScene
+            heading="Nueva fuente"
+            clip={2}
+            area={{ left: 83.8, top: 0.5, width: 16.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Nueva fuente de datos».</p>
+          </TourScene>
+          <TourScene
+            heading="Subir un archivo"
+            clip={3}
+            area={{ left: 37.7, top: 71.9, width: 30.9, height: 10.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Subir CSV o Excel».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el archivo"
+            clip={4}
+            area={{ left: 31.4, top: 37, width: 37.2, height: 25.5 }}
+            placement="bottom"
+          >
+            <p>Selecciona este recuadro y elige tu archivo, o arrástralo hasta aquí.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la vista previa"
+            clip={5}
+            area={{ left: 16.5, top: 25, width: 67, height: 68.1 }}
+            placement="top"
+          >
+            <p>Comprueba que las columnas y las filas sean las de tu archivo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la tabla"
+            clip={5}
+            area={{ left: 16.4, top: 15.8, width: 16.4, height: 8.5 }}
+            placement="right"
+          >
+            <p>«Table Name» toma el nombre del archivo. Así se llamará la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Importa la tabla"
+            clip={5}
+            area={{ left: 78.1, top: 94.9, width: 5.5, height: 5.1 }}
+            placement="top"
+          >
+            <p>Selecciona «Import».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla importada"
+            clip={6}
+            area={{ left: 69.5, top: 84.3, width: 29.1, height: 13.2 }}
+            placement="top"
+          >
+            <p>El aviso «Tabla importada» confirma que la carga terminó bien.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Uploads"
+            clip={6}
+            area={{ left: 23.8, top: 27.1, width: 5.2, height: 4.3 }}
+            placement="right"
+          >
+            <p>Selecciona «Uploads», la fuente donde quedan los archivos cargados.</p>
+          </TourScene>
+          <TourScene
+            heading="La tabla está lista"
+            clip={7}
+            area={{ left: 21.6, top: 21.3, width: 12, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Al buscarla por su nombre aparece la tabla nueva, disponible para tus consultas.</p>
+          </TourScene>
+          <TourScene heading="Datos cargados">
+            <p>Ya puedes usar esta tabla en las consultas de tus libros de trabajo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un archivo para analizar" clip={0}>
+            <p>Andrés tiene las remisiones del mes en un archivo CSV y necesita consultarlas en Insights. Mira cómo lo carga desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>En la pantalla principal toca «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Fuentes de datos"
+            clip={1}
+            area={{ left: 48.5, top: 90.8, width: 28.1, height: 9.2 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Fuentes de datos».</p>
+          </TourScene>
+          <TourScene
+            heading="Nueva fuente"
+            clip={2}
+            area={{ left: 46.7, top: 0.4, width: 52.8, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Nueva fuente de datos».</p>
+          </TourScene>
+          <TourScene
+            heading="Subir un archivo"
+            clip={3}
+            area={{ left: 27.2, top: 68.7, width: 66.2, height: 9 }}
+            placement="top"
+          >
+            <p>Toca «Subir CSV o Excel».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige el archivo"
+            clip={4}
+            area={{ left: 6.7, top: 37.8, width: 86.7, height: 23.8 }}
+            placement="bottom"
+          >
+            <p>Toca este recuadro y elige el archivo guardado en tu celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la vista previa"
+            clip={5}
+            area={{ left: 6.9, top: 24.6, width: 86.2, height: 58.1 }}
+            placement="top"
+          >
+            <p>Comprueba que las columnas y las filas sean las de tu archivo.</p>
+          </TourScene>
+          <TourScene
+            heading="Nombre de la tabla"
+            clip={5}
+            area={{ left: 6.7, top: 16.8, width: 53.8, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>«Table Name» toma el nombre del archivo. Así se llamará la tabla.</p>
+          </TourScene>
+          <TourScene
+            heading="Importa la tabla"
+            clip={5}
+            area={{ left: 75.2, top: 84.2, width: 18.1, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Import».</p>
+          </TourScene>
+          <TourScene
+            heading="Tabla importada"
+            clip={6}
+            area={{ left: 2.6, top: 87.6, width: 94.9, height: 11.3 }}
+            placement="top"
+          >
+            <p>El aviso «Tabla importada» confirma que la carga terminó bien.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Uploads"
+            clip={6}
+            area={{ left: 0.5, top: 18.7, width: 99, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Toca «Uploads», la fuente donde quedan los archivos cargados.</p>
+          </TourScene>
+          <TourScene
+            heading="La tabla está lista"
+            clip={7}
+            area={{ left: 13.3, top: 18.2, width: 39.8, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>Al buscarla por su nombre aparece la tabla nueva, disponible para tus consultas.</p>
+          </TourScene>
+          <TourScene heading="Datos cargados">
+            <p>Ya puedes usar esta tabla en las consultas de tus libros de trabajo.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Website>

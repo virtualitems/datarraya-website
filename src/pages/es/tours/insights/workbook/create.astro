@@ -1,0 +1,144 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Website from '../../../../../roots/website.astro'
+
+const TITLE = 'Crear un libro de trabajo'
+const MEDIA_URL = '/es/tours/insights/workbook/create'
+const CLIP_COUNT = 4
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Website
+  title={TITLE}
+  description="Recorrido guiado: cómo crear un libro de trabajo de Insights en Datarraya."
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
+          <TourScene heading="Un análisis nuevo" clip={0}>
+            <p>Mariana necesita un lugar donde reunir las consultas y los gráficos de un análisis. Mira cómo crea un libro de trabajo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 0.2, top: 12.8, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un libro"
+            clip={2}
+            area={{ left: 84.2, top: 0.5, width: 15.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Nuevo libro de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Libro creado"
+            clip={3}
+            area={{ left: 46.2, top: 0.8, width: 7.6, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>El libro se abre con un nombre numerado. Ya quedó guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige cómo consultar"
+            clip={3}
+            area={{ left: 48.5, top: 40.4, width: 24.2, height: 24.2 }}
+            placement="left"
+          >
+            <p>La primera consulta está vacía. Puedes armarla con «Query Builder» o escribirla con «SQL Editor».</p>
+          </TourScene>
+          <TourScene
+            heading="Está en la lista"
+            clip={4}
+            area={{ left: 21.2, top: 20.1, width: 49.8, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Al volver a la lista, el libro nuevo aparece como privado.</p>
+          </TourScene>
+          <TourScene heading="Listo para analizar">
+            <p>Ya tienes un libro donde guardar consultas, gráficos y tableros.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
+          <TourScene heading="Un análisis nuevo" clip={0}>
+            <p>Mariana necesita un lugar donde reunir las consultas y los gráficos de un análisis. Mira cómo crea un libro de trabajo desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>En la pantalla principal toca «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 23.5, top: 90.8, width: 28.1, height: 9.2 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un libro"
+            clip={2}
+            area={{ left: 48.2, top: 0.4, width: 51.3, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Nuevo libro de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Libro creado"
+            clip={3}
+            area={{ left: 13.8, top: 1.1, width: 72.3, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>El libro se abre con un nombre numerado. Ya quedó guardado.</p>
+          </TourScene>
+          <TourScene
+            heading="Las consultas, en computador"
+            clip={3}
+            area={{ left: 4.6, top: 8.3, width: 90.8, height: 9.1 }}
+            placement="bottom"
+          >
+            <p>El aviso indica que en el celular el libro es de consulta. Para agregar y editar usa una pantalla más ancha.</p>
+          </TourScene>
+          <TourScene
+            heading="Está en la lista"
+            clip={4}
+            area={{ left: 13.8, top: 13.7, width: 82.6, height: 5.7 }}
+            placement="bottom"
+          >
+            <p>Al volver a la lista, el libro nuevo aparece como privado.</p>
+          </TourScene>
+          <TourScene heading="Libro listo">
+            <p>Continúa desde un computador para agregar consultas, gráficos y tableros.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Website>

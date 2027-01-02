@@ -1,0 +1,176 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Website from '../../../../../roots/website.astro'
+
+const TITLE = 'Crear un equipo de usuarios'
+const MEDIA_URL = '/es/tours/insights/team/create'
+// The phone opens the settings from the menu «Usted», one tap more.
+const DESKTOP_CLIPS = 6
+const MOBILE_CLIPS = 7
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Website
+  title={TITLE}
+  description="Recorrido guiado: cómo crear un equipo de usuarios de Insights en Datarraya."
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene
+            heading="Un grupo de trabajo nuevo"
+            clip={0}
+          >
+            <p>Andrés necesita agrupar en un equipo a las personas de compras. Mira cómo lo crea en Insights.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración"
+            clip={1}
+            area={{ left: 0.2, top: 26.1, width: 12, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Permisos"
+            clip={2}
+            area={{ left: 15.3, top: 46, width: 9.5, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la ventana de configuración selecciona «Permisos».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un equipo"
+            clip={3}
+            area={{ left: 72.6, top: 63.1, width: 9.8, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «New Team». Si este botón no aparece, pide el permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={4}
+            area={{ left: 31.4, top: 44.1, width: 37.2, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>Se abre la ventana «Crear equipo». En «Team Name» escribe el nombre del equipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma con «Crear»"
+            clip={5}
+            area={{ left: 63.5, top: 56.5, width: 5.1, height: 5.6 }}
+            placement="top"
+          >
+            <p>Con el nombre escrito, selecciona «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Equipo creado"
+            clip={6}
+            area={{ left: 33.9, top: 74.4, width: 48.4, height: 7.4 }}
+            placement="top"
+          >
+            <p>El equipo aparece en la lista, debajo del campo «Nombre del equipo». Todavía no tiene miembros ni accesos.</p>
+          </TourScene>
+          <TourScene heading="Equipo listo">
+            <p>Ya puedes abrir el equipo para agregarle miembros y darle accesos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene
+            heading="Un grupo de trabajo nuevo"
+            clip={0}
+          >
+            <p>Andrés necesita agrupar en un equipo a las personas de compras. Mira cómo lo crea en Insights desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>En la pantalla principal toca «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Tu menú"
+            clip={1}
+            area={{ left: 73.5, top: 90.8, width: 26.5, height: 9.2 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Usted».</p>
+          </TourScene>
+          <TourScene
+            heading="Configuración"
+            clip={2}
+            area={{ left: 11.8, top: 73.2, width: 27.1, height: 3.7 }}
+            placement="top"
+          >
+            <p>En el menú toca «Configuración».</p>
+          </TourScene>
+          <TourScene
+            heading="Permisos"
+            clip={3}
+            area={{ left: 5.1, top: 33.8, width: 31.1, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>En la ventana de configuración toca «Permisos».</p>
+          </TourScene>
+          <TourScene
+            heading="Agrega un equipo"
+            clip={4}
+            area={{ left: 6.7, top: 67.2, width: 32.1, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «New Team». Si este botón no aparece, pide el permiso al administrador del sistema.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={5}
+            area={{ left: 6.7, top: 45, width: 86.7, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>Se abre la ventana «Crear equipo». En «Team Name» escribe el nombre del equipo.</p>
+          </TourScene>
+          <TourScene
+            heading="Confirma con «Crear»"
+            clip={6}
+            area={{ left: 76.6, top: 55.5, width: 16.8, height: 4.7 }}
+            placement="top"
+          >
+            <p>Con el nombre escrito, toca «Crear».</p>
+          </TourScene>
+          <TourScene
+            heading="Equipo creado"
+            clip={7}
+            area={{ left: 6.7, top: 76.9, width: 86.7, height: 6.3 }}
+            placement="top"
+          >
+            <p>El equipo aparece en la lista, debajo del campo «Nombre del equipo». Todavía no tiene miembros ni accesos.</p>
+          </TourScene>
+          <TourScene heading="Equipo listo">
+            <p>Ya puedes abrir el equipo para agregarle miembros y darle accesos.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Website>

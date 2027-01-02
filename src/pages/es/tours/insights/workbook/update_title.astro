@@ -1,0 +1,146 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Website from '../../../../../roots/website.astro'
+
+const TITLE = 'Cambiar el título de un libro de trabajo'
+const MEDIA_URL = '/es/tours/insights/workbook/update_title'
+// The phone cannot edit a workbook, so its view has fewer clips.
+const DESKTOP_CLIPS = 5
+const MOBILE_CLIPS = 3
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Website
+  title={TITLE}
+  description="Recorrido guiado: cómo cambiar el título de un libro de trabajo de Insights en Datarraya."
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Un título más claro" clip={0}>
+            <p>Mariana quiere que su libro de cartera diga exactamente qué analiza. Mira cómo le cambia el título.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 0.2, top: 12.8, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 17.7, top: 18.6, width: 82.1, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>Selecciona el libro «Cartera por cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="El libro está listo"
+            clip={3}
+            area={{ left: 0.6, top: 7.7, width: 20, height: 36.1 }}
+            placement="right"
+          >
+            <p>A la izquierda aparecen «Consultas», «Gráficos» y «Tableros».</p>
+          </TourScene>
+          <TourScene
+            heading="Selecciona el título"
+            clip={3}
+            area={{ left: 44.7, top: 0.8, width: 10.7, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>El título actual está arriba, en el centro. Selecciónalo.</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el título nuevo"
+            clip={4}
+            area={{ left: 42.9, top: 0.8, width: 14.3, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>Borra el texto, escribe «Cartera vencida a 60 días» y pulsa Enter. El título nuevo queda arriba.</p>
+          </TourScene>
+          <TourScene
+            heading="También en la lista"
+            clip={5}
+            area={{ left: 17.7, top: 18.6, width: 82.1, height: 7.2 }}
+            placement="bottom"
+          >
+            <p>Al volver a la lista con el logo de arriba a la izquierda, el libro aparece con su título nuevo.</p>
+          </TourScene>
+          <TourScene heading="Título actualizado">
+            <p>El libro ya se identifica por lo que analiza.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Un título más claro" clip={0}>
+            <p>Mariana quiere cambiar el título de su libro de cartera. Desde el celular puede abrirlo, pero no editarlo.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>En la pantalla principal toca «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
+            clip={1}
+            area={{ left: 23.5, top: 90.8, width: 28.1, height: 9.2 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 0.5, top: 12.6, width: 99, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Toca el libro «Cartera por cliente».</p>
+          </TourScene>
+          <TourScene
+            heading="El título, arriba"
+            clip={3}
+            area={{ left: 13.8, top: 1.1, width: 72.3, height: 3.9 }}
+            placement="bottom"
+          >
+            <p>Aquí ves el título actual del libro. En el celular no se puede editar.</p>
+          </TourScene>
+          <TourScene
+            heading="El cambio, en computador"
+            clip={3}
+            area={{ left: 4.6, top: 8.3, width: 90.8, height: 9.1 }}
+            placement="bottom"
+          >
+            <p>El aviso indica que para editar se necesita una pantalla más ancha. Cambia el título desde un computador.</p>
+          </TourScene>
+          <TourScene heading="Sigue en el computador">
+            <p>Allí selecciona el título, escribe el nuevo y pulsa Enter.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Website>

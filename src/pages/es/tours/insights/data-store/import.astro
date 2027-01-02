@@ -1,0 +1,226 @@
+---
+import GuidedTour from '../../../../../composites/guided-tour.astro'
+import MediaContent from '../../../../../containers/media-content.astro'
+import TourFrame from '../../../../../containers/tour-frame.astro'
+import ScreenRecording from '../../../../../contents/screen-recording.astro'
+import TourScene from '../../../../../definers/tour-scene.astro'
+import Website from '../../../../../roots/website.astro'
+
+const TITLE = 'Importar una tabla al almacén de datos'
+const MEDIA_URL = '/es/tours/insights/data-store/import'
+// The phone needs two more videos: it opens «Usted» and slides the table.
+const DESKTOP_CLIPS = 7
+const MOBILE_CLIPS = 9
+// The platform draws its mobile layout below 768 pixels of width.
+const MOBILE_MEDIA = '(max-width: 767.98px)'
+const DESKTOP_MEDIA = '(min-width: 768px)'
+---
+
+<Website
+  title={TITLE}
+  description="Recorrido guiado: cómo importar una tabla al almacén de datos de Insights en Datarraya."
+>
+  <TourFrame title={TITLE}>
+    <MediaContent>
+      <template data-media={DESKTOP_MEDIA}>
+        <GuidedTour width={1280} height={720}>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Una tabla para analizar" clip={0}>
+            <p>Andrés necesita analizar los proveedores en Insights. Mira cómo copia esa tabla al almacén de datos.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de datos"
+            clip={1}
+            area={{ left: 0.2, top: 21.7, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Almacén de datos».</p>
+          </TourScene>
+          <TourScene
+            heading="Nueva importación"
+            clip={2}
+            area={{ left: 88.4, top: 0.5, width: 11.4, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Importar tabla».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la fuente"
+            clip={3}
+            area={{ left: 33.9, top: 41.5, width: 32.2, height: 8.5 }}
+            placement="top"
+          >
+            <p>En «Data Source» elige la fuente. «Site DB» es la base de datos del sitio.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la tabla"
+            clip={4}
+            area={{ left: 33.9, top: 50.6, width: 32.2, height: 8.5 }}
+            placement="top"
+          >
+            <p>En «Table» escribe el nombre y elige la tabla. Para los proveedores es «tabSupplier».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la selección"
+            clip={5}
+            area={{ left: 33.9, top: 44.6, width: 32.2, height: 20.3 }}
+            placement="top"
+          >
+            <p>Comprueba la tabla. Debajo se indica cuántas filas tiene.</p>
+          </TourScene>
+          <TourScene
+            heading="Importa la tabla"
+            clip={5}
+            area={{ left: 59.5, top: 65.5, width: 6.6, height: 5.6 }}
+            placement="top"
+          >
+            <p>Selecciona «Importar».</p>
+          </TourScene>
+          <TourScene
+            heading="Importación terminada"
+            clip={6}
+            area={{ left: 69.5, top: 81.4, width: 29.1, height: 16.1 }}
+            placement="top"
+          >
+            <p>El aviso «Import Completed» indica que la tabla ya se copió al almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelve a cargar"
+            clip={6}
+            area={{ left: 21.6, top: 21.4, width: 9.6, height: 10 }}
+            placement="bottom"
+          >
+            <p>La lista todavía muestra solo las tablas anteriores. Vuelve a cargar la página del navegador.</p>
+          </TourScene>
+          <TourScene
+            heading="La tabla está en el almacén"
+            clip={7}
+            area={{ left: 21.6, top: 21.4, width: 56.6, height: 4.3 }}
+            placement="bottom"
+          >
+            <p>«tabSupplier» ya aparece. En «Última sincronización», «just now» indica que se copió hace un momento.</p>
+          </TourScene>
+          <TourScene heading="Datos en el almacén">
+            <p>La tabla ya está guardada en el almacén de datos de Insights.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+
+      <template data-media={MOBILE_MEDIA}>
+        <GuidedTour width={390} height={844}>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Una tabla para analizar" clip={0}>
+            <p>Andrés necesita analizar las bodegas en Insights. Mira cómo copia esa tabla al almacén de datos desde el celular.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
+            placement="bottom"
+          >
+            <p>En la pantalla principal toca «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre «Usted»"
+            clip={1}
+            area={{ left: 73.5, top: 90.8, width: 26.5, height: 9.2 }}
+            placement="top"
+          >
+            <p>En la barra inferior toca «Usted».</p>
+          </TourScene>
+          <TourScene
+            heading="Almacén de datos"
+            clip={2}
+            area={{ left: 1.5, top: 68.8, width: 46.3, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Almacén de datos».</p>
+          </TourScene>
+          <TourScene
+            heading="Nueva importación"
+            clip={3}
+            area={{ left: 62.1, top: 0.4, width: 37.4, height: 4.7 }}
+            placement="bottom"
+          >
+            <p>Toca «Importar tabla».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la fuente"
+            clip={4}
+            area={{ left: 6.7, top: 42.8, width: 86.7, height: 7.2 }}
+            placement="top"
+          >
+            <p>En «Data Source» elige la fuente. «Site DB» es la base de datos del sitio.</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la tabla"
+            clip={5}
+            area={{ left: 6.7, top: 50.5, width: 86.7, height: 7.2 }}
+            placement="top"
+          >
+            <p>En «Table» escribe el nombre y elige la tabla. Para las bodegas es «tabWarehouse».</p>
+          </TourScene>
+          <TourScene
+            heading="Revisa la selección"
+            clip={6}
+            area={{ left: 6.7, top: 45.4, width: 86.7, height: 17.3 }}
+            placement="top"
+          >
+            <p>Comprueba la tabla. Debajo se indica cuántas filas tiene.</p>
+          </TourScene>
+          <TourScene
+            heading="Importa la tabla"
+            clip={6}
+            area={{ left: 71.7, top: 63.2, width: 21.6, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Importar».</p>
+          </TourScene>
+          <TourScene
+            heading="Importación terminada"
+            clip={7}
+            area={{ left: 2.6, top: 85.1, width: 94.9, height: 13.7 }}
+            placement="top"
+          >
+            <p>El aviso «Import Completed» indica que la tabla ya se copió al almacén.</p>
+          </TourScene>
+          <TourScene
+            heading="Vuelve a cargar"
+            clip={7}
+            area={{ left: 13.3, top: 18.3, width: 31.4, height: 8.5 }}
+            placement="bottom"
+          >
+            <p>La lista todavía muestra solo las tablas anteriores. Vuelve a cargar la página del navegador.</p>
+          </TourScene>
+          <TourScene
+            heading="La tabla está en el almacén"
+            clip={8}
+            area={{ left: 13.3, top: 18.3, width: 27.5, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>«tabWarehouse» ya aparece en la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Última sincronización"
+            clip={9}
+            area={{ left: 58.4, top: 13, width: 36, height: 8.9 }}
+            placement="bottom"
+          >
+            <p>Desliza la tabla hacia un lado. «just now» indica que se copió hace un momento.</p>
+          </TourScene>
+          <TourScene heading="Datos en el almacén">
+            <p>La tabla ya está guardada en el almacén de datos de Insights.</p>
+          </TourScene>
+        </GuidedTour>
+      </template>
+    </MediaContent>
+  </TourFrame>
+</Website>
