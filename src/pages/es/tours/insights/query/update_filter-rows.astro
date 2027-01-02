@@ -6,12 +6,11 @@ import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
 import Website from '../../../../../roots/website.astro'
 
-// FILL: what the person achieves, with an infinitive verb, as in "Consultar el mayor de una cuenta".
-// Two lines at most.
-const TITLE = 'FILL title'
+const TITLE = 'Filtrar las filas de una consulta'
 const MEDIA_URL = '/es/tours/insights/query/update_filter-rows'
-// FILL: the number of clips of each view; both views have the same number.
-const CLIP_COUNT = 0
+// The phone cannot edit a workbook, so its view has fewer clips.
+const DESKTOP_CLIPS = 12
+const MOBILE_CLIPS = 4
 // The platform draws its mobile layout below 768 pixels of width.
 const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
@@ -19,67 +18,206 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
 
 <Website
   title={TITLE}
-  description="FILL: Recorrido guiado: cómo ... en Datarraya."
+  description="Recorrido guiado: cómo filtrar las filas de una consulta de Insights en Datarraya."
 >
   <TourFrame title={TITLE}>
     <MediaContent>
       <template data-media={DESKTOP_MEDIA}>
         <GuidedTour width={1280} height={720}>
-          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
-          {/* First step: the situation, over the initial image (clip 0), no area. */}
-          <TourScene heading="FILL situation" clip={0}>
-            <p>FILL: who needs what, and "Mira cómo ... lo hace".</p>
+          <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={DESKTOP_CLIPS} />
+          <TourScene heading="Ver lo que falta por recibir" clip={0}>
+            <p>Mariana quiere ver solo las órdenes de compra pendientes de recibir. Mira cómo filtra la consulta.</p>
           </TourScene>
-          {/* A step with an area: the numbers come from the s1, s2 lines that record.ts prints. clip is the video that plays before it. */}
           <TourScene
-            heading="FILL first action"
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
             clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            area={{ left: 0.2, top: 12.8, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 17.7, top: 18.6, width: 82.1, height: 7.2 }}
             placement="bottom"
           >
-            <p>FILL: one or two sentences, what to select and why.</p>
+            <p>Selecciona el libro «Entregas pendientes de obra».</p>
           </TourScene>
-          {/* A confirmation step: the same clip as the action it confirms, another area, and a text that says what appears and what it means. */}
           <TourScene
-            heading="FILL confirmation"
-            clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            heading="El libro está listo"
+            clip={3}
+            area={{ left: 0.6, top: 7.7, width: 20, height: 36.1 }}
+            placement="right"
+          >
+            <p>A la izquierda aparecen «Consultas», «Gráficos» y «Tableros».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la consulta"
+            clip={3}
+            area={{ left: 0.6, top: 7.7, width: 12.5, height: 8.5 }}
+            placement="right"
+          >
+            <p>En «Consultas» está «Órdenes de compra», ya abierta. Si no lo está, selecciónala.</p>
+          </TourScene>
+          <TourScene
+            heading="Añade una operación"
+            clip={3}
+            area={{ left: 76.8, top: 30.7, width: 11.6, height: 5 }}
+            placement="left"
+          >
+            <p>La consulta muestra 47 filas. A la derecha selecciona «Añadir operación».</p>
+          </TourScene>
+          <TourScene
+            heading="Filtrar filas"
+            clip={4}
+            area={{ left: 43.2, top: 47.8, width: 17.3, height: 11.9 }}
             placement="top"
           >
-            <p>FILL: the notice or status that appears and what it means.</p>
+            <p>En el menú selecciona «Filtrar filas».</p>
           </TourScene>
-          {/* Last step: no clip, no area. The buttons come from GuidedTour. */}
-          <TourScene heading="FILL closing">
-            <p>FILL: what is ready now.</p>
+          <TourScene
+            heading="Añade un filtro"
+            clip={5}
+            area={{ left: 25.2, top: 53.3, width: 10.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Se abre la ventana «Filtrar». Selecciona «Añadir filtro».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la columna"
+            clip={6}
+            area={{ left: 30.8, top: 52.8, width: 17.7, height: 8.3 }}
+            placement="bottom"
+          >
+            <p>Abre «Column», escribe «status», que es el estado de la orden, y selecciónala.</p>
+          </TourScene>
+          <TourScene
+            heading="Condición y valor"
+            clip={7}
+            area={{ left: 48.4, top: 47.8, width: 23.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Con la columna elegida, la condición y el valor se habilitan. La condición empieza en «is».</p>
+          </TourScene>
+          <TourScene
+            heading="Elige la condición"
+            clip={8}
+            area={{ left: 48.5, top: 47.8, width: 11.6, height: 40.7 }}
+            placement="right"
+          >
+            <p>Una columna de texto ofrece, entre otras, «is», «is not», «contiene» y «empieza con». Deja «is».</p>
+          </TourScene>
+          <TourScene
+            heading="Marca el valor"
+            clip={9}
+            area={{ left: 60.4, top: 61.7, width: 16.3, height: 5.6 }}
+            placement="left"
+          >
+            <p>Selecciona «Value» y marca «To Receive and Bill»: órdenes por recibir y facturar.</p>
+          </TourScene>
+          <TourScene
+            heading="Cierra la lista"
+            clip={10}
+            area={{ left: 25.2, top: 40.8, width: 47.5, height: 5 }}
+            placement="top"
+          >
+            <p>El valor queda marcado. Selecciona el título «Filtrar» para cerrar la lista.</p>
+          </TourScene>
+          <TourScene
+            heading="Aplica los filtros"
+            clip={11}
+            area={{ left: 65.8, top: 53.3, width: 9.1, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Aplicar filtros». Si cierras la ventana antes, la consulta no cambia.</p>
+          </TourScene>
+          <TourScene
+            heading="Solo las filas pedidas"
+            clip={12}
+            area={{ left: 22.7, top: 93.2, width: 8.4, height: 4.1 }}
+            placement="top"
+          >
+            <p>Las filas se actualizan: «Showing 8 rows» indica que quedan 8 de las 47.</p>
+          </TourScene>
+          <TourScene
+            heading="El filtro queda a la vista"
+            clip={12}
+            area={{ left: 79.5, top: 36.3, width: 19.9, height: 4.7 }}
+            placement="left"
+          >
+            <p>En «Operations» aparece «Filter» con el nombre de la columna, «status».</p>
+          </TourScene>
+          <TourScene heading="Consulta filtrada">
+            <p>Ya ves solo las órdenes de compra pendientes de recibir y facturar.</p>
           </TourScene>
         </GuidedTour>
       </template>
 
       <template data-media={MOBILE_MEDIA}>
         <GuidedTour width={390} height={844}>
-          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
-          {/* Same steps as above with the text and the area of the mobile interface: "toca" instead of "selecciona", the "⋯" menu, the short labels. */}
-          <TourScene heading="FILL situation" clip={0}>
-            <p>FILL: the same situation, "desde el celular".</p>
+          <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={MOBILE_CLIPS} />
+          <TourScene heading="Ver lo que falta por recibir" clip={0}>
+            <p>Mariana quiere filtrar sus órdenes de compra. Desde el celular puede ver la consulta, pero no filtrarla.</p>
           </TourScene>
           <TourScene
-            heading="FILL first action"
-            clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
             placement="bottom"
           >
-            <p>FILL: one or two sentences, what to tap and why.</p>
+            <p>En la pantalla principal toca «Insights».</p>
           </TourScene>
           <TourScene
-            heading="FILL confirmation"
+            heading="Libros de trabajo"
             clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            area={{ left: 23.5, top: 90.8, width: 28.1, height: 9.2 }}
             placement="top"
           >
-            <p>FILL: the notice or status that appears and what it means.</p>
+            <p>En la barra inferior toca «Libros de trabajo».</p>
           </TourScene>
-          <TourScene heading="FILL closing">
-            <p>FILL: what is ready now.</p>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 0.5, top: 12.6, width: 99, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Toca el libro «Órdenes abiertas del mes».</p>
+          </TourScene>
+          <TourScene
+            heading="Se edita en un computador"
+            clip={3}
+            area={{ left: 4.6, top: 8.3, width: 90.8, height: 9.1 }}
+            placement="bottom"
+          >
+            <p>El aviso indica que para editar se necesita una pantalla más ancha.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la consulta"
+            clip={3}
+            area={{ left: 2.1, top: 20.9, width: 41.1, height: 7.3 }}
+            placement="bottom"
+          >
+            <p>En «Consultas» toca «Órdenes de compra».</p>
+          </TourScene>
+          <TourScene
+            heading="Sin «Añadir operación»"
+            clip={4}
+            area={{ left: 4.9, top: 94.2, width: 29.7, height: 3.5 }}
+            placement="top"
+          >
+            <p>Ves las 47 filas, sin el botón «Añadir operación» para filtrarlas.</p>
+          </TourScene>
+          <TourScene heading="Sigue en el computador">
+            <p>Allí abre la consulta y selecciona «Añadir operación» y después «Filtrar filas».</p>
           </TourScene>
         </GuidedTour>
       </template>
