@@ -1,6 +1,6 @@
 ---
 import Icon from '../contents/line-icon.astro'
-import { CUSTOM_ADDONS } from './proposal-data'
+import { DEDICATED_ADDONS } from './proposal-data'
 import { PLANS } from './plans'
 
 // One frame per plan, from the simplest to the recommended one.
@@ -50,56 +50,66 @@ const CARD_FRAMES = [
           </div>
         </article>
       ))}
-      <article class="rounded-2xl border border-divider border-l-4 border-l-brand-strong
-        bg-white p-6 lg:p-7 lg:col-span-3">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <article class="relative overflow-hidden rounded-2xl bg-ink p-7 shadow-2xl shadow-brand-strong/25
+        ring-1 ring-brand-strong lg:col-span-3 lg:p-11
+        bg-[radial-gradient(ellipse_at_top_right,color-mix(in_oklab,var(--color-brand)_38%,transparent),transparent_62%),linear-gradient(135deg,var(--color-dark-panel),var(--color-brand-deep))]">
+        <span aria-hidden="true"
+          class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-light to-transparent">
+        </span>
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h3 class="text-xl font-semibold tracking-tight text-ink">Custom</h3>
-            <p class="mt-2 max-w-2xl text-sm/6 text-muted">
+            <h3 class="text-3xl font-semibold tracking-[0.28em] text-brand-light uppercase">Dedicated</h3>
+            <span aria-hidden="true" class="mt-4 block h-px w-14 bg-brand"></span>
+            <p class="mt-4 max-w-2xl text-base/7 text-brand-border">
               Para definir la capacidad según el ritmo de tu operación, sobre una infraestructura dedicada.
             </p>
-            <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <span class="text-sm font-medium text-muted">Desde</span>
-              <span class="font-display text-lg font-semibold text-ink tabular-nums">
+            <div class="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-2">
+              <span class="text-sm font-medium text-brand-light">Desde</span>
+              <span class="font-display text-xl font-semibold tracking-wide text-white tabular-nums">
                 $4.740.000
               </span>
-              <span class="text-sm font-medium text-muted">COP / mes</span>
-              <span class="ml-1 rounded-full bg-brand-mist px-3 py-1 text-xs font-semibold text-brand-strong">
+              <span class="text-sm font-medium text-brand-light">COP / mes</span>
+              <span class="ml-2 rounded-full border border-brand-light/40 px-3 py-1 text-xs font-semibold
+                tracking-wide text-brand-light">
                 + ampliaciones
               </span>
             </div>
           </div>
           <div class="flex shrink-0 flex-col gap-3">
-            <a href="#demo" data-demo-plan="Custom" class="button-secondary">
+            <a href="#demo" data-demo-plan="Dedicated"
+              class="button-primary bg-brand-action-hover hover:brightness-110">
               Adquirir un plan a medida <Icon name="arrowRight" class="size-4" />
             </a>
-            <button type="button" data-addons-toggle aria-expanded="false" aria-controls="custom-addons"
-              class="button-secondary group cursor-pointer">
+            <button type="button" data-addons-toggle aria-expanded="false" aria-controls="dedicated-addons"
+              class="button-secondary group cursor-pointer border-2 border-brand-light bg-transparent
+                text-brand-light hover:border-white hover:bg-white/10 hover:text-white">
               Ver detalles
               <Icon name="chevronDown"
                 class="size-4 shrink-0 transition-transform group-aria-expanded:rotate-180" />
             </button>
           </div>
         </div>
-        <div id="custom-addons" hidden class="mt-5 border-t border-divider pt-2">
+        <div id="dedicated-addons" hidden class="mt-8 border-t border-brand-light/25 pt-3">
           <table class="w-full table-fixed text-left text-sm">
-            <caption class="sr-only">Ampliaciones de capacidad del plan Custom</caption>
-            <thead class="border-b border-divider text-ink">
+            <caption class="sr-only">Ampliaciones de capacidad del plan Dedicated</caption>
+            <thead class="border-b border-brand-light/25 text-brand-light">
               <tr>
-                <th scope="col" class="w-[60%] py-3 pr-2 font-semibold">Capacidad adicional</th>
+                <th scope="col" class="w-[60%] py-3 pr-2 text-xs font-semibold tracking-[0.18em] uppercase">
+                  Capacidad adicional
+                </th>
                 <th scope="col" class="w-[40%] py-3"><span class="sr-only">Incluido y máximo</span></th>
               </tr>
             </thead>
             <tbody>
-              {CUSTOM_ADDONS.map((addon) => (
-                <tr class="border-b border-divider">
-                  <th scope="row" class="py-3 pr-2 font-medium text-muted">
+              {DEDICATED_ADDONS.map((addon) => (
+                <tr class="border-b border-brand-light/15 last:border-b-0">
+                  <th scope="row" class="py-4 pr-2 font-medium text-brand-border">
                     {addon.name}
-                    <span class="mt-1 block font-semibold text-ink">{addon.price} / mes {addon.unit}</span>
+                    <span class="mt-1 block font-semibold text-white">{addon.price} / mes {addon.unit}</span>
                   </th>
-                  <td class="py-3">
-                    <span class="block font-semibold text-ink">Hasta {addon.max}</span>
-                    <span class="mt-1 block text-xs text-muted">El plan incluye {addon.base}</span>
+                  <td class="py-4">
+                    <span class="block font-semibold text-brand-light">Hasta {addon.max}</span>
+                    <span class="mt-1 block text-xs text-brand-border">El plan incluye {addon.base}</span>
                   </td>
                 </tr>
               ))}
@@ -113,7 +123,7 @@ const CARD_FRAMES = [
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-addons-toggle]')
-  const addons = document.getElementById('custom-addons')
+  const addons = document.getElementById('dedicated-addons')
 
   toggle?.addEventListener('click', () => {
     if (!addons) return

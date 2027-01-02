@@ -1,10 +1,10 @@
 ---
 import PrintProposal from '../composites/print-proposal.astro'
-import { CUSTOM_ADDONS } from '../composites/proposal-data'
+import { DEDICATED_ADDONS } from '../composites/proposal-data'
 ---
 
-<PrintProposal title="Propuesta comercial de Datarraya · Plan Custom">
-  <h2>Plan Custom</h2>
+<PrintProposal title="Propuesta comercial de Datarraya · Plan Dedicated">
+  <h2>Plan Dedicated</h2>
   <p>Para definir la capacidad según el ritmo de tu operación, sobre una infraestructura dedicada.</p>
   <p class="price">Desde <strong>$4.740.000</strong> COP / mes + ampliaciones</p>
   <table>
@@ -17,7 +17,7 @@ import { CUSTOM_ADDONS } from '../composites/proposal-data'
       </tr>
     </thead>
     <tbody>
-      {CUSTOM_ADDONS.map((addon) => (
+      {DEDICATED_ADDONS.map((addon) => (
         <tr>
           <th scope="row">{addon.name}</th>
           <td>{addon.base}</td>

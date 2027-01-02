@@ -67,6 +67,8 @@
   --color-dark-surface: #383838;
   --color-dark-panel: #0f0f0f;
   --color-dark-muted: #c7c7c7;
+  /* Deep shade of the logo blue, for the Dedicated plan card. */
+  --color-brand-deep: color-mix(in oklab, var(--color-brand-strong) 42%, var(--color-dark-panel));
 }
 
 @layer base {

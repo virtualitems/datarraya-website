@@ -88,7 +88,7 @@ export const CAPACITY_ROWS = [
   ['Copias de seguridad', 'Cada 24 h', 'Cada 12 h', 'Cada 8 h']
 ]
 
-export const CUSTOM_ADDONS = [
+export const DEDICATED_ADDONS = [
   { name: 'Usuarios internos', price: 'Desde $18.000', unit: 'por cada 5', base: '50', max: '200 usuarios' },
   { name: 'Almacenamiento de archivos', price: 'Desde $23.000', unit: 'por cada 10 GB', base: '40 GB', max: '500 GB' },
   { name: 'Base de datos', price: 'Desde $12.000', unit: 'por cada 10 GB', base: '15 GB', max: '100 GB' },
