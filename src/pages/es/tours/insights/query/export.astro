@@ -6,12 +6,9 @@ import ScreenRecording from '../../../../../contents/screen-recording.astro'
 import TourScene from '../../../../../definers/tour-scene.astro'
 import Website from '../../../../../roots/website.astro'
 
-// FILL: what the person achieves, with an infinitive verb, as in "Consultar el mayor de una cuenta".
-// Two lines at most.
-const TITLE = 'FILL title'
+const TITLE = 'Exportar una consulta a un archivo CSV'
 const MEDIA_URL = '/es/tours/insights/query/export'
-// FILL: the number of clips of each view; both views have the same number.
-const CLIP_COUNT = 0
+const CLIP_COUNT = 7
 // The platform draws its mobile layout below 768 pixels of width.
 const MOBILE_MEDIA = '(max-width: 767.98px)'
 const DESKTOP_MEDIA = '(min-width: 768px)'
@@ -19,38 +16,98 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
 
 <Website
   title={TITLE}
-  description="FILL: Recorrido guiado: cómo ... en Datarraya."
+  description="Recorrido guiado: cómo exportar el resultado de una consulta de Insights a un archivo CSV en Datarraya."
 >
   <TourFrame title={TITLE}>
     <MediaContent>
       <template data-media={DESKTOP_MEDIA}>
         <GuidedTour width={1280} height={720}>
           <ScreenRecording media={`${MEDIA_URL}/desktop`} clips={CLIP_COUNT} />
-          {/* First step: the situation, over the initial image (clip 0), no area. */}
-          <TourScene heading="FILL situation" clip={0}>
-            <p>FILL: who needs what, and "Mira cómo ... lo hace".</p>
+          <TourScene heading="Las órdenes en un archivo" clip={0}>
+            <p>Mariana necesita entregar a contabilidad las órdenes de compra de una consulta. Mira cómo las descarga.</p>
           </TourScene>
-          {/* A step with an area: the numbers come from the s1, s2 lines that record.ts prints. clip is the video that plays before it. */}
           <TourScene
-            heading="FILL first action"
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 28.8, top: 19, width: 8.2, height: 13.1 }}
+            placement="right"
+          >
+            <p>En la pantalla principal selecciona «Insights».</p>
+          </TourScene>
+          <TourScene
+            heading="Libros de trabajo"
             clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            area={{ left: 0.2, top: 12.8, width: 17.2, height: 5.6 }}
+            placement="right"
+          >
+            <p>En la barra izquierda selecciona «Libros de trabajo».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 17.7, top: 18.6, width: 82.1, height: 7.2 }}
             placement="bottom"
           >
-            <p>FILL: one or two sentences, what to select and why.</p>
+            <p>Selecciona el libro «Conciliación con contabilidad».</p>
           </TourScene>
-          {/* A confirmation step: the same clip as the action it confirms, another area, and a text that says what appears and what it means. */}
           <TourScene
-            heading="FILL confirmation"
-            clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            heading="El libro está listo"
+            clip={3}
+            area={{ left: 0.6, top: 7.7, width: 20, height: 36.1 }}
+            placement="right"
+          >
+            <p>A la izquierda aparecen las secciones «Consultas», «Gráficos» y «Tableros».</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la consulta"
+            clip={3}
+            area={{ left: 2.8, top: 11.8, width: 11.7, height: 4.4 }}
+            placement="right"
+          >
+            <p>En «Consultas» selecciona «Órdenes para conciliar».</p>
+          </TourScene>
+          <TourScene
+            heading="El botón de descarga"
+            clip={4}
+            area={{ left: 71.6, top: 92.4, width: 3.1, height: 5.6 }}
+            placement="left"
+          >
+            <p>Abajo a la derecha de la tabla selecciona «Exportar».</p>
+          </TourScene>
+          <TourScene
+            heading="Deja el formato CSV"
+            clip={5}
+            area={{ left: 36.4, top: 39.6, width: 27.2, height: 8.5 }}
             placement="top"
           >
-            <p>FILL: the notice or status that appears and what it means.</p>
+            <p>Se abre «Exportar Datos». Deja «Formato de exportación» en «CSV».</p>
           </TourScene>
-          {/* Last step: no clip, no area. The buttons come from GuidedTour. */}
-          <TourScene heading="FILL closing">
-            <p>FILL: what is ready now.</p>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={6}
+            area={{ left: 36.4, top: 48.6, width: 14.7, height: 8.5 }}
+            placement="right"
+          >
+            <p>En «Nombre del archivo» escribe cómo quieres llamarlo, por ejemplo «ordenes_para_conciliar».</p>
+          </TourScene>
+          <TourScene
+            heading="Exporta"
+            clip={6}
+            area={{ left: 57, top: 61, width: 6.6, height: 5.6 }}
+            placement="bottom"
+          >
+            <p>Selecciona «Exportar».</p>
+          </TourScene>
+          <TourScene
+            heading="El archivo se descarga"
+            clip={7}
+            area={{ left: 22.7, top: 92.4, width: 52, height: 5.6 }}
+            placement="top"
+          >
+            <p>El navegador descarga «ordenes_para_conciliar.csv». La ventana se cierra y la consulta queda sin cambios.</p>
+          </TourScene>
+          <TourScene heading="Archivo listo">
+            <p>Ya puedes entregar el archivo CSV o abrirlo en una hoja de cálculo.</p>
           </TourScene>
         </GuidedTour>
       </template>
@@ -58,28 +115,91 @@ const DESKTOP_MEDIA = '(min-width: 768px)'
       <template data-media={MOBILE_MEDIA}>
         <GuidedTour width={390} height={844}>
           <ScreenRecording media={`${MEDIA_URL}/mobile`} clips={CLIP_COUNT} />
-          {/* Same steps as above with the text and the area of the mobile interface: "toca" instead of "selecciona", the "⋯" menu, the short labels. */}
-          <TourScene heading="FILL situation" clip={0}>
-            <p>FILL: the same situation, "desde el celular".</p>
+          <TourScene heading="Las órdenes en un archivo" clip={0}>
+            <p>Mariana necesita entregar a contabilidad las órdenes de compra de una consulta. Mira cómo las descarga desde el celular.</p>
           </TourScene>
           <TourScene
-            heading="FILL first action"
-            clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            heading="Abre Insights"
+            clip={0}
+            area={{ left: 38.2, top: 9.5, width: 24.4, height: 10.7 }}
             placement="bottom"
           >
-            <p>FILL: one or two sentences, what to tap and why.</p>
+            <p>En la pantalla principal toca «Insights».</p>
           </TourScene>
           <TourScene
-            heading="FILL confirmation"
+            heading="Libros de trabajo"
             clip={1}
-            area={{ left: 0, top: 0, width: 10, height: 10 }}
+            area={{ left: 23.5, top: 90.8, width: 28.1, height: 9.2 }}
             placement="top"
           >
-            <p>FILL: the notice or status that appears and what it means.</p>
+            <p>En la barra inferior toca «Libros de trabajo».</p>
           </TourScene>
-          <TourScene heading="FILL closing">
-            <p>FILL: what is ready now.</p>
+          <TourScene
+            heading="Abre el libro"
+            clip={2}
+            area={{ left: 0.5, top: 12.6, width: 99, height: 8.1 }}
+            placement="bottom"
+          >
+            <p>Toca el libro «Conciliación con contabilidad».</p>
+          </TourScene>
+          <TourScene
+            heading="El libro está listo"
+            clip={3}
+            area={{ left: 2.1, top: 20.9, width: 95.9, height: 30.8 }}
+            placement="bottom"
+          >
+            <p>Aparecen las secciones «Consultas», «Gráficos» y «Tableros». El aviso sobre editar no impide exportar.</p>
+          </TourScene>
+          <TourScene
+            heading="Abre la consulta"
+            clip={3}
+            area={{ left: 9.2, top: 24.4, width: 38.4, height: 3.7 }}
+            placement="bottom"
+          >
+            <p>En «Consultas» toca «Órdenes para conciliar».</p>
+          </TourScene>
+          <TourScene
+            heading="El botón de descarga"
+            clip={4}
+            area={{ left: 84.9, top: 93.5, width: 10.3, height: 4.7 }}
+            placement="top"
+          >
+            <p>Abajo a la derecha de la tabla toca «Exportar».</p>
+          </TourScene>
+          <TourScene
+            heading="Deja el formato CSV"
+            clip={5}
+            area={{ left: 6.7, top: 41.1, width: 86.7, height: 7.2 }}
+            placement="top"
+          >
+            <p>Se abre «Exportar Datos». Deja «Formato de exportación» en «CSV».</p>
+          </TourScene>
+          <TourScene
+            heading="Escribe el nombre"
+            clip={6}
+            area={{ left: 6.7, top: 48.8, width: 48.2, height: 7.2 }}
+            placement="top"
+          >
+            <p>En «Nombre del archivo» escribe, por ejemplo, «ordenes_para_conciliar».</p>
+          </TourScene>
+          <TourScene
+            heading="Exporta"
+            clip={6}
+            area={{ left: 71.7, top: 59.4, width: 21.6, height: 4.7 }}
+            placement="top"
+          >
+            <p>Toca «Exportar».</p>
+          </TourScene>
+          <TourScene
+            heading="El archivo se descarga"
+            clip={7}
+            area={{ left: 4.9, top: 93.5, width: 90.3, height: 4.7 }}
+            placement="top"
+          >
+            <p>El navegador descarga «ordenes_para_conciliar.csv». La consulta queda sin cambios.</p>
+          </TourScene>
+          <TourScene heading="Archivo listo">
+            <p>Ya puedes entregar el archivo CSV desde tu celular.</p>
           </TourScene>
         </GuidedTour>
       </template>
